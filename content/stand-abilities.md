@@ -18,7 +18,7 @@ Time stays the rarest theme. Each Time ability is limited use rather than condit
 
 **Outside combat**
 - **Unseen slip-past:** Use the 1st-level reaction when a guard's crossbow, a trap's dart or a thrown net targets you: you Stride half your Speed, and no one sees you move. Out of combat, that can get you past a checkpoint or a closing door.
-- **Epitaph hunch (5th):** The initiative glimpse fits flavour for spotting an ambush. The GM can treat rolling twice as a moment of foresight just before the fight starts.
+- **Foresight hunch (5th):** The initiative glimpse fits flavour for spotting an ambush. The GM can treat rolling twice as a moment of foresight just before the fight starts.
 - *GM note:* the skip needs a targeting attack or effect, so it isn't a general teleport.
 
 ### Time Stop
