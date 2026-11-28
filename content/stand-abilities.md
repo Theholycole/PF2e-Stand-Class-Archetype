@@ -808,7 +808,7 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 **Outside combat**
 - **Hold the high ground:** Release mold (1 minute, 30 ft) around a stairwell or cellar door. Anyone who goes down gets infected, which deters people from coming down after you or leaving a basement.
 - **Spot the movers:** Persistent damage only triggers on downward movement, so you learn who crouched, ducked or dropped prone to hide.
-- *GM note:* the mold doesn't affect allies until 13th, so mark the area for your party first.
+- *GM note:* until 13th the mold hits allies too (they're immune from 13th), so mark the area for your party first.
 
 ### Rage Field
 
@@ -881,7 +881,7 @@ From Aqua Necklace · **Price:** the target must drink or breathe your stand's w
 - **17:** A critical failure leaves it slowed 1 for 1 minute.
 
 **Outside combat**
-- **Spiked drink:** Your stand waits as water in a cup, canteen or kettle. When the target drinks it, use the 1-action entry (Fortitude negates) to leave them sickened for 1 minute. That's enough to cut a feast short, ruin a rival's speech, or send a guard off to be sick."
+- **Spiked drink:** Your stand waits as water in a cup, canteen or kettle. When the target drinks it, use the 1-action entry (Fortitude negates) to leave them sickened for 1 minute. That's enough to cut a feast short, ruin a rival's speech, or send a guard off to be sick.
 - **Leverage (9th):** An infected creature can't eat or drink until you call your stand back, which gives you pressure in Intimidation or a negotiation.
 - *GM note:* the infection lasts only 1 minute and can be retched out, so this is a short squeeze, not ongoing torture.
 
