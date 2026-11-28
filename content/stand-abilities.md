@@ -25,11 +25,11 @@ Time stays the rarest theme. Each Time ability is limited use rather than condit
 
 From The World, Star Platinum · **Price:** limited charges; attacks you make in stopped time only land when time resumes, and you can't use two charges in the same round.
 
-- **Charges:** you have 1 Time Stop charge, 2 at 9th level and 3 at 17th. All spent charges come back when you rest for 10 minutes (Refocusing counts). Time Stop doesn't cost Stand Points. Surge, free action: regain 1 spent charge. You can't use this in a round in which you used a charge.
+- **Charges:** you have 1 Time Stop charge, 2 at 13th level and 3 at 17th. All spent charges come back when you rest for 10 minutes (Refocusing counts). Time Stop doesn't cost Stand Points.
 - **1:** Free action (once per round), 1 charge: stop time and take 1 extra action at once while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are off-guard against them.
 - **5:** You can use a charge as a reaction when a creature you can see starts an action; your stopped-time actions happen before its action resolves. You also gain +1 status bonus to initiative.
-- **9:** Stopped time lasts 2 actions.
-- **13:** You can move through enemies' spaces in stopped time, and a frozen creature can't take reactions against what you did there.
+- **9:** You can move through enemies' spaces in stopped time, and a frozen creature can't take reactions against what you did there.
+- **13:** Stopped time lasts 2 actions.
 - **17:** Stopped time lasts 3 actions.
 
 **Outside combat**
@@ -320,7 +320,7 @@ From West End Girl · **Price:** your stand can only attack from a gap between t
 
 From Crazy Diamond · Fix what is broken, but never yourself.
 
-- **1:** 1 action: stand repairs an object it touches (as a success on Repair, no tools), or mends a creature's wound it touches, healing D. Surge, 2 actions: heal a creature 2d8 + your key attribute, +1d8 per 2 levels. Can't target you or your stand. Reassemble: when your stand restores a broken object (1 action), it can fuse a creature it touches into it (Reflex): immobilized on a failure, restrained on a critical failure, for 1 round, and either way off-guard for 1 minute (its joints fused wrong). Once per turn your stand can Reassemble the creature it hits as part of a Strike (1 action), breaking and fixing it in one blow; that Strike deals one extra weapon damage die. When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
+- **1:** 1 action: stand repairs an object it touches (as a success on Repair, no tools), or mends a creature's wound it touches, healing D. Surge, 2 actions: heal a creature 2d8 + your key attribute, +1d8 per 2 levels. Can't target you or your stand. Reassemble: when your stand restores a broken object (1 action), it can fuse a creature it touches into it (Reflex): immobilized on a failure, restrained on a critical failure, for 1 round, and off-guard (its joints fused wrong) for 1 round on a failure or 1 minute on a critical failure. Once per turn your stand can Reassemble the creature it hits as part of a Strike (1 action), breaking and fixing it in one blow; that Strike deals one extra weapon damage die. When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
 - **5:** Homing repair: your stand touches a piece of a creature (a drop of its blood, a shard of its armor). For 1 minute you know the creature's direction, and once you can spend 1 action to let the piece fly home: a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft.
 - **9:** Healing also ends one of persistent damage, enfeebled, clumsy or drained 1. Your surge heal takes 1 action.
 - **13:** Surge heals two creatures. Mending a wound heals 2D.
@@ -738,10 +738,10 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 
 From Little Feet · Your stand's blows shrink whatever they hit.
 
-- **1:** When your stand hits with a Strike, the target is off-guard to your stand until the end of your next turn as it starts to shrink (no save), and it attempts Fortitude: failure, enfeebled 1 and off-guard until the end of your next turn; critical failure, enfeebled 2 and off-guard as well, and it shrinks one size for 1 minute (enfeebled 2 for that minute). Crushing blows: your stand's Strikes deal 1d6 extra damage to a creature that's enfeebled from Shrink. Shrinking pinch: 1 action: your stand pinches a creature within 30 ft down to size without a Strike; the squeeze deals D bludgeoning damage, at most 2d6 (basic Fortitude); a failure makes it enfeebled as above (not off-guard), and a critical failure has the same effects as above.
-- **5:** A failure's enfeebled 1 now lasts 1 minute, and a critical failure also makes the target clumsy 1 for 1 minute. Crushing blows deal 2d6. Surge: shrink yourself and your stand to Tiny for 10 minutes (+2 Stealth, can squeeze through any gap). Your stand can shrink an unattended object it cuts (up to a cart or rowboat) to negligible Bulk for up to 1 day, and you can return it to full size with a free action if there's room for it.
+- **1:** When your stand hits with a Strike, the target starts to shrink and attempts Fortitude: failure, enfeebled 1 until the end of your next turn; critical failure, enfeebled 2 and off-guard until the end of your next turn, and it shrinks one size for 1 minute (enfeebled 2 for that minute). Shrinking pinch: 1 action: your stand pinches a creature within 30 ft down to size without a Strike; the squeeze deals D bludgeoning damage, at most 2d6 (basic Fortitude); a failure makes it enfeebled as above (not off-guard), and a critical failure has the same effects as above.
+- **5:** A critical failure also makes the target clumsy 1 for 1 minute. Surge: shrink yourself and your stand to Tiny for 10 minutes (+2 Stealth, can squeeze through any gap). Your stand can shrink an unattended object it cuts (up to a cart or rowboat) to negligible Bulk for up to 1 day, and you can return it to full size with a free action if there's room for it.
 - **9:** Your surge can shrink one willing adjacent ally along with you.
-- **13:** Shrinking now lasts 1 minute and stacks once more on a later hit (up to two sizes): a failure makes the target enfeebled 2. Crushing blows deal 3d6.
+- **13:** Shrinking now lasts 1 minute and stacks once more on a later hit (up to two sizes): a failure makes the target enfeebled 2 for 1 minute.
 - **17:** A creature that fails while already shrunk becomes Tiny and enfeebled 3 for 1 minute (incapacitation).
 
 **Outside combat**
@@ -952,8 +952,8 @@ From Whitesnake · Pull a disc of memory, skill or will out of a creature.
 
 From Heaven's Door · **Price:** the target must see your drawing or your stand's face.
 
-- **1:** 1 action: a creature that can see your stand (Will) turns into a book, its pages torn open: D mental (basic Will). Failure: you read one fact and can write a minor command in it for 1 round (see 5th); critical failure: three facts, the command, and it's stunned 1. Each fact is the true answer to one question you ask about the creature: what a Recall Knowledge success would tell you (a weakness, a resistance, its best or worst save, an ability), or something it personally knows or remembers.
-- **5:** Your minor commands can be any short order ("can't Strike you", "can't speak", "drop to the ground"), still for 1 round. Surge (incapacitation): rip a page as you write, S mental (basic Will), and on a failure the command lasts 1 minute.
+- **1:** 1 action: a creature that can see your stand (Will) turns into a book, its pages torn open: D mental (basic Will). Failure: you read one fact and can write a minor command in it for 1 round (see 5th); critical failure: three facts and the command. Each fact is the true answer to one question you ask about the creature: what a Recall Knowledge success would tell you (a weakness, a resistance, its best or worst save, an ability), or something it personally knows or remembers.
+- **5:** Your minor commands can be any short order ("can't Strike you", "can't speak", "drop to the ground"), still for 1 round. Surge (incapacitation): rip a page as you write, half S mental (basic Will); on a failure the command lasts 1 round, and on a critical failure it lasts 1 minute and the creature is stunned 1.
 - **9:** 1 action: write one short order on yourself or a willing ally your stand touches, lasting 1 minute (e.g. "can't be frightened", "acts quickly" for +2 initiative, "speaks this language").
 - **13:** Tear a page: the creature forgets the last 10 minutes.
 - **17:** Your commands can be anything the command spell can do (outside a fight, lasting 1 hour; incapacitation).
@@ -968,7 +968,7 @@ From Heaven's Door · **Price:** the target must see your drawing or your stand'
 
 From Moody Blues · **Price:** it only replays the past, and while it does your stand can't fight.
 
-- **1:** 10 minutes: replay what happened in a 30-ft area during the last day. You learn everything that was seen there. Or, in a fight, 1 action: replay a creature's last few seconds; for 1 minute you and allies within 30 ft gain a +1 status bonus to AC and saves against that creature and to attack rolls against it.
+- **1:** 10 minutes: replay what happened in a 30-ft area during the last day. You learn everything that was seen there. Or, in a fight, 1 action: replay a creature's last few seconds; for 1 round you and allies within 30 ft gain a +1 status bonus to AC and saves against that creature.
 - **5:** Your stand can take the form of a creature it replayed (+4 to Impersonate). Surge, 1 action: replay a creature's last action: you learn what it did and to whom, and for 1 minute you and allies within 30 ft gain +2 status bonus to AC and saves against that creature. Your stand can repeat a task a replayed creature performed in that area (steering a ship, working a lock, a secret knock): for that check you count as trained and gain a +2 circumstance bonus.
 - **9:** The replayed action shows its next one too: the 5th-level surge's bonus applies against every creature that acted alongside it.
 - **13:** Replay a week.
@@ -1001,7 +1001,7 @@ From Death Thirteen · **Price:** it needs a sleeping target.
 
 - **1:** You can enter the dream of a sleeping creature within 30 ft and talk with it. Surge, 2 actions: a creature within 30 ft falls asleep (Will, incapacitation): unconscious for 1 round on a failure, 1 minute on a critical failure; damage or an ally's Interact wakes it. You shape the dream's place and objects as you like, and while you're in it you gain a +1 circumstance bonus to Deception and Intimidation checks against the dreamer.
 - **5:** Surge: in the dream, your stand attacks the creature: S mental (basic Will).
-- **9:** Make the dream feel real: the creature wakes up frightened 2 (frightened 1 if it succeeded at its save against the dream attack).
+- **9:** Make the dream feel real: a creature that failed its save against the dream attack wakes up frightened 1 (frightened 2 on a critical failure).
 - **13:** Bring an ally into the dream.
 - **17:** The creature forgets the dream unless it succeeds at a Will save.
 
@@ -1090,8 +1090,8 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 2 o
 
 From Cheap Trick · **Price:** your stand must touch the target's back.
 
-- **1:** 1 action: your stand leaps onto a creature's back unseen, D bludgeoning as it lands (basic Reflex), and rides it on a failure; you hear what it hears, the creature takes –2 to attack rolls against your stand while it rides, and it can't turn to face what's on its back: off-guard until the start of your next turn (for as long as the stand rides on a critical failure), and frightened 1 by the voice at its ear.
-- **5:** Surge: the stand screams into its ear (Will): S mental (basic Will), and frightened 1 on a success, frightened 2 on a failure, frightened 3 on a critical failure.
+- **1:** 1 action: your stand leaps onto a creature's back unseen (Reflex) and rides it on a failure; you hear what it hears, the creature takes –2 to attack rolls against your stand while it rides, and it can't turn to face what's on its back: off-guard until the start of your next turn. On a critical failure it stays off-guard for as long as the stand rides and is frightened 1 by the voice at its ear.
+- **5:** Surge: the stand screams into its ear (Will): S mental (basic Will), and frightened 1 on a failure, frightened 2 on a critical failure.
 - **9:** It can't see your stand at all. 1 action: the stand makes it drop prone (Fortitude negates).
 - **13:** While the stand rides, the creature can't reduce its frightened value below 1.
 - **17:** Attacks against your stand while it rides a creature also hit that creature: it takes the same damage.
@@ -1136,7 +1136,7 @@ From Bohemian Rhapsody · **Price:** the target must know the story.
 
 From King Nothing · **Price:** you need an item the target touched.
 
-- **1:** You can track a creature by scent; +2 Survival to Track. 1 action: your stand follows the scent of a creature within 30 ft and pounces where it's about to be: D bludgeoning (basic Reflex); on a failure it's off-guard until the start of your next turn (1 minute on a critical failure), as you smell each move before it makes it. Your stand can break into pieces to follow a scent through any gap an inch wide.
+- **1:** You can track a creature by scent; +2 Survival to Track. 1 action: your stand follows the scent of a creature within 30 ft and pounces where it's about to be (Reflex): on a critical failure it's off-guard for 1 minute, as you smell each move before it makes it. Your stand can break into pieces to follow a scent through any gap an inch wide.
 - **5:** You know its location within 1 mile. Surge: in a fight, read the trail it's about to make, and your stand is waiting where it steps: S bludgeoning (basic Reflex); on a failure it's off-guard for 1 minute, and frightened 1 too on a critical failure.
 - **9:** Surge: follow a scent back to learn where the target was 1 hour ago. 10 minutes: your stand assembles into the shape of the creature or broken object whose scent it holds, showing its face or whole form for 1 minute.
 - **13:** You can track through teleportation.
