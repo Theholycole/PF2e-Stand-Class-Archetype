@@ -814,7 +814,7 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 
 From Survivor · **Price:** it can make allies fight each other too.
 
-- **1:** 1 action: spread water in a 20-ft burst within 30 ft for 1 minute. Creatures in it see each other's strength and take –1 to Will saves against fear and emotion. An enemy that starts its turn in it is frightened 1, or frightened 2 on a critical failure (Will negates). Also, 1 action: goad up to two creatures within 30 ft with its rival's strength: D mental damage (basic Will); on a failure it's frightened 1; on a critical failure frightened 2 and it must Strike the nearest creature on its next turn.
+- **1:** 1 action: spread water in a 20-ft burst within 30 ft for 1 minute. Creatures in it see each other's strength and take –1 to Will saves against fear and emotion. An enemy that starts its turn in it is frightened 1, or frightened 2 on a critical failure (Will negates). Also, 1 action: goad up to two creatures within 30 ft with their rivals' strength: D mental damage (basic Will); on a failure a creature is frightened 1; on a critical failure frightened 2 and it must Strike the nearest creature on its next turn.
 - **5:** Surge: enemies in the area make a Will save or must Strike the nearest creature on their turn (incapacitation): 1 round on a failure, 1 minute on a critical failure. Allies who fail must save too. Your goad deals half S mental damage. An enemy that fails its save against the field is frightened 2 (frightened 3 on a critical failure).
 - **9:** The area is 30 ft.
 - **13:** Allies get +2 to the save. Your goad can target up to three creatures, and a creature that fails against it must also Strike the nearest creature on its next turn.
