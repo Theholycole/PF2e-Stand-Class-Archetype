@@ -41,7 +41,7 @@ From The World, Star Platinum · **Price:** limited charges; attacks you make in
 
 From Mandom · **Price:** you must hold a watch or clock in one hand and turn it back (Interact as part of the reaction).
 
-- **1:** Reaction, surge: when a creature within 30 ft succeeds or fails at a check, it rerolls and must use the second result. Only you remember the first roll.
+- **1:** Reaction, surge: when a creature within 30 ft succeeds or fails at a check, it rerolls and must use the second result. Everyone affected remembers the rewound moment, but only you know it was your doing.
 - **5:** You can use Rewind on your own check. When a Strike hits an ally within range, you can spend a Stand Point to turn the watch back a heartbeat: the target gains a +2 circumstance bonus to AC against that Strike, which can turn the hit into a miss (this uses your reaction).
 - **9:** Once per day, undo a creature's last action instead: it returns to where it was, and any action it spent is refunded, but it must choose a different action.
 - **13:** Rewind's range becomes 60 ft and it no longer costs a Stand Point once per 10 minutes.
@@ -71,7 +71,7 @@ From Made in Heaven · **Price:** the aura speeds up everyone else's world but y
 
 From Bites the Dust · **Price:** it only works through a willing ally who keeps your secret, and only one bomb between rests.
 
-- **1:** Plant a bomb in a willing ally (it comes back when you rest for 10 minutes; Refocusing counts). The first enemy that Strikes or targets that ally takes S damage with no save, then the bomb is gone.
+- **1:** Plant a bomb in a willing ally (it comes back when you rest for 10 minutes; Refocusing counts). The first enemy that Strikes or targets that ally takes S damage with no save, then the bomb is gone. You can instead set the bomb to go off on the first creature that questions the ally about you or learns your identity from them.
 - **5:** Surge, 2 actions: plant a second bomb before your next rest, in the same or another willing ally (only one bomb at a time); the second bomb deals no damage, it only rewinds. When the bomb goes off, everyone within 30 ft except you returns to the space they held at the start of the round.
 - **9:** You can choose whether the bomb triggers when it's set off.
 - **13:** The ally can reroll one save or check against the triggering creature's effect, keeping the better result. Once per day, outside combat, the rewind can instead turn back up to 10 minutes for everyone within 30 ft, and only the bomb's host remembers what happened.
@@ -207,7 +207,7 @@ From Achtung Baby · **Price:** only you and what you touch; you can't attack an
 
 ### Pocket Room
 
-From Mr. President · **Price:** you need a small object to hold the room, and it can be stolen; binding a room takes 10 minutes, so in combat you can only use a room bound beforehand.
+From Mr. President · **Price:** you need a small object to hold the room, and it can be stolen; binding a room takes 10 minutes, so in combat you can only use a room bound beforehand. If the object is broken or something is pried from it, everyone inside is thrown out beside it.
 
 - **1:** 10 minutes: bind an extradimensional room (10 ft cube) to a small object. Creatures and items can enter by touching it. Surge, 1 action: your stand presses the object to a Medium or smaller creature and shoves it into the room (Reflex negates). It's shut inside until the start of your next turn, or for 1 minute on a critical failure, and can't affect anything outside; on a success it stays outside, but part of its body is pulled toward the object: it's off-guard until the end of your next turn. Once per turn, when your stand hits a creature with a Strike, it can press the object to it and pull part of its body toward the room: the creature stays outside but is off-guard until the start of your next turn. Creatures inside can see and hear what's around the object, as if looking up from its surface.
 - **5:** The room is 20 ft and has light and air. Your stand can shove up to two creatures within its reach into the room with one use.
@@ -598,10 +598,10 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 
 ### Weather
 
-From Weather Report · **Price:** it needs open sky for anything beyond fog, except the oxygen overdose, which needs an enclosed space.
+From Weather Report · **Price:** it needs open sky for anything beyond fog and clouds wrapped around a creature, except the oxygen overdose, which needs an enclosed space.
 
-- **1:** 2 actions: fog in a 15-ft burst (concealed) for 1 minute, or calm the wind. 1 action, outdoors: hail on a creature within 30 ft: half S cold (basic Reflex); off-guard until the start of your next turn on a failure.
-- **5:** Surge, outdoors: rain or wind in a 30-ft burst for 1 minute: difficult terrain and –2 to ranged attacks, for creatures you choose. Surge, outdoors: lightning strike on one creature: S electricity (basic Reflex); stunned 1 on a failure or critical failure.
+- **1:** 2 actions: fog in a 15-ft burst (concealed) for 1 minute, or calm the wind. 1 action, outdoors: hail on a creature within 30 ft: half S cold (basic Reflex); off-guard until the start of your next turn on a failure. Reaction, when you or a creature within 30 ft falls or is thrown from a cart or mount: a cushion of air catches it, and it takes no damage from the first 30 ft of the fall or the crash.
+- **5:** Surge, outdoors: rain or wind in a 30-ft burst for 1 minute: difficult terrain and –2 to ranged attacks, for creatures you choose. Surge, outdoors: lightning strike on one creature: S electricity (basic Reflex); stunned 1 on a failure or critical failure. 2 actions: wrap yourself or an adjacent ally in a cloud suit for 1 minute; the wearer can breathe normally where the air is thin, foul or gone.
 - **9:** 1 action: pull moisture from a creature's surroundings: it's sickened 2 (sickened 3 on a critical failure; Fortitude negates), once per creature per day. Oxygen Overdose, 2 actions, only in an enclosed space (walls and a ceiling): flood a 10-foot burst within 30 feet with oxygen; each creature in it attempts a Fortitude save. Failure: sickened 1 and slowed 1 for 1 round. Critical failure: sickened 2 and slowed 1 for 1 round.
 - **13:** The lightning strike forks to up to 3 creatures, and you can pull moisture from up to 3 creatures with one action.
 - **17:** Once per day, outdoors: heavy weather for 1 minute: every non-ally creature in 60 ft attempts a Will save each round with a –2 penalty; on a failure it's stupefied 2 and slowed 1, and on a critical failure it's stupefied 2 and slowed 2. The lightning strike forks to up to 5 creatures.
@@ -1031,7 +1031,7 @@ From Tenore Sax · **Price:** the illusion breaks if a creature touches the wall
 
 - **1:** 2 actions: make an illusion of a 10-ft corridor. Or 1 action: fold the corridor around a creature within 30 ft: walls that aren't there close in, D mental (basic Will), and on a critical failure it's turned around, off-guard until the start of your next turn.
 - **5:** Surge: each creature you choose in a 5-ft burst within 30 ft is lost in the maze for 1 round (Will negates): it can only Stride in a direction you choose.
-- **9:** Disbelieving takes a Recall Knowledge or Seek check vs your DC.
+- **9:** Disbelieving takes a Recall Knowledge or Seek check vs your DC. A creature that tracks by scent can attempt the disbelief check each round, with a +2 circumstance bonus.
 - **13:** The lost surge's range is 60 ft. Your illusions also carry sound, wind, warmth and wet, though never smell.
 - **17:** 10 minutes: hold the maze as a lasting illusion over a whole building or a 60-ft area for 1 hour, with endless hallways and false rooms; touching a wall still breaks it for that creature only.
 
