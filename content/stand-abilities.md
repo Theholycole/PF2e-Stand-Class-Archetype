@@ -16,6 +16,11 @@ From King Crimson · Erase a moment; you alone move through it.
 
 Time stays the rarest theme. Each Time ability is limited use rather than conditional, like the time stop model.
 
+**Outside combat**
+- **Unseen slip-past:** Use the 1st-level reaction when a guard's crossbow, a trap's dart or a thrown net targets you: you Stride half your Speed, and no one sees you move. Out of combat, that can get you past a checkpoint or a closing door.
+- **Epitaph hunch (5th):** The initiative glimpse fits flavour for spotting an ambush. The GM can treat rolling twice as a moment of foresight just before the fight starts.
+- *GM note:* the skip needs a targeting attack or effect, so it isn't a general teleport.
+
 ### Time Stop
 
 From The World, Star Platinum · **Price:** limited charges; attacks you make in stopped time only land when time resumes, and you can't use two charges in the same round.
@@ -27,6 +32,11 @@ From The World, Star Platinum · **Price:** limited charges; attacks you make in
 - **13:** You can move through enemies' spaces in stopped time, and a frozen creature can't take reactions against what you did there.
 - **17:** Stopped time lasts 3 actions.
 
+**Outside combat**
+- **Sleight in a frozen moment:** Spend a charge in social or heist scenes for 1 extra action while everyone is frozen: Interact to pocket a key, swap a goblet, or move an object. No one sees it happen. Charges come back after 10 minutes of rest, so this is a per-scene trick.
+- **Catch the fall:** Use the 5th-level reaction when an NPC starts to fall or a vehicle swerves, then use your stopped-time action to Interact and grab them.
+- *GM note:* 1 action (2 at 9th) is the limit; a frozen creature still notices the result.
+
 ### Rewind
 
 From Mandom · **Price:** you must hold a watch or clock in one hand and turn it back (Interact as part of the reaction).
@@ -36,6 +46,11 @@ From Mandom · **Price:** you must hold a watch or clock in one hand and turn it
 - **9:** Once per day, undo a creature's last action instead: it returns to where it was, and any action it spent is refunded, but it must choose a different action.
 - **13:** Rewind's range becomes 60 ft and it no longer costs a Stand Point once per 10 minutes.
 - **17:** Once per day, rewind 6 seconds for your allies: each ally within 30 ft returns to the space and Hit Points it had at the start of your last turn.
+
+**Outside combat**
+- **Second take:** At 5th level, use Rewind on your own check, such as a failed Diplomacy line or a botched Thievery attempt, and reroll. Only you remember the first try. You must hold and turn back a watch, so you need a free hand and a timepiece.
+- **Disorienting rewind:** Rewind an NPC's successful Perception or Survival check, for example a tracker finding your trail. It must use the new roll.
+- *GM note:* it's a surge reaction with 30-ft range, so it's limited by Stand Points, not free.
 
 ### Accelerate
 
@@ -47,6 +62,11 @@ From Made in Heaven · **Price:** the aura speeds up everyone else's world but y
 - **13:** Your quickened action can be used for any action.
 - **17:** Once per day, every other creature within 30 ft attempts a Will save: slowed 1 for 1 round on a failure, 1 minute on a critical failure (incapacitation).
 
+**Outside combat**
+- **Rush travel:** The +10-ft status bonus to Speed raises your overland travel speed (PF2e travel speed scales with Speed). That helps with chases, deliveries and getting ahead of a party.
+- **Quick hands:** Use the stand's quickened action out of combat to Stride ahead and scout a corridor. At 13th, use it for any action, such as an extra Interact while working a lock.
+- *GM note:* don't let it speed up time-based tasks like crafting; the text affects actions, not hours.
+
 ### Loop
 
 From Bites the Dust · **Price:** it only works through a willing ally who keeps your secret, and only one bomb between rests.
@@ -56,6 +76,11 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **9:** You can choose whether the bomb triggers when it's set off.
 - **13:** The ally can reroll one save or check against the triggering creature's effect, keeping the better result.
 - **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn, and it starts its next turn slowed 1.
+
+**Outside combat**
+- **Secret keeper:** Plant the bomb in a willing ally who carries a secret or is going into a dangerous meeting. The first enemy who targets them takes S damage, which deters interrogation that turns violent.
+- **Undo a bad scene (5th):** The rewind bomb returns everyone within 30 ft to where they stood at the start of the round. You can use it to reset a fumbled ambush or a doorway that went wrong.
+- *GM note:* it only rewinds positions, not words or knowledge.
 
 ## Space
 
@@ -69,6 +94,11 @@ From Sticky Fingers · Put a zipper on anything and open it.
 - **13:** Passages work through walls up to 20 ft thick and last 1 minute.
 - **17:** Critical failure on the hit save also detaches a limb: clumsy 2 and it can't use one hand for 1 minute.
 
+**Outside combat**
+- **Instant door:** 1 action to open a passage through a wall, floor or locked door up to 5 ft thick (20 ft for 1 minute at 13th). That's a way around Thievery or Athletics for breaching.
+- **Hidden pocket:** Hide a light item inside a zippered wall, crate or floorboard to smuggle it past a search. Searchers need a Perception check against your Stealth DC or Stand DC.
+- **Zip-line descent (5th):** Zip along a surface 30 ft to climb or descend a shaft safely.
+
 ### Erasure
 
 From The Hand · **Price:** the right hand only, by swipe range.
@@ -78,6 +108,12 @@ From The Hand · **Price:** the right hand only, by swipe range.
 - **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
 - **13:** The swipe can erase a non-magical object up to 5 ft across, or a projectile aimed at an ally within reach (reaction).
 - **17:** On a critical hit with the surge Strike, the target is also drained 2.
+
+**Outside combat**
+- **Fetch from afar:** Swipe to pull yourself 20 ft toward the stand. That crosses a chasm, gets you up a ledge or brings you to a far rooftop without an Athletics check.
+- **Extraction (9th):** Pull a willing ally 30 ft with no save, out of a collapsing room or quicksand, or away from a conversation that is turning bad.
+- **Erase an obstacle (13th):** Erase a non-magical object up to 5 ft across, such as a lock, a bar or a stuck door.
+- *GM note:* erased objects are gone for good, and may count as evidence or property destroyed.
 
 ### Void
 
@@ -89,6 +125,11 @@ From Cream · **Price:** you can't see or hear while inside the void, and you ca
 - **13:** You can peek out for 1 action to see for an instant without leaving the void.
 - **17:** Moving inside the void costs 1 action for double your Speed.
 
+**Outside combat**
+- **Tunnel:** Enter the void (2 actions) and move in straight lines, destroying the walls and doors you pass through, to bore a path or escape. You're undetected but blinded and deafened, so plan the line first.
+- **Hide in nothing:** While in the void you're undetected and can't be targeted, so you can wait out a search for up to 1 minute. At 13th, peek out for 1 action to check.
+- *GM note:* the destruction is loud and obvious. It isn't a stealth tool once you move.
+
 ### Dimension Step
 
 From D4C · **Price:** you must be pressed between two objects, such as a door and its frame, or under a flag.
@@ -98,6 +139,11 @@ From D4C · **Price:** you must be pressed between two objects, such as a door a
 - **9:** A creature that critically fails its Will save against the parallel world is lost there for 1 minute.
 - **13:** Range becomes 120 ft.
 - **17:** Reaction, once per minute, while you're sandwiched between two objects: when a melee attack would hit you, step halfway into the other world; the attack misses.
+
+**Outside combat**
+- **Door-to-door escape:** While pressed between a door and its frame, step out next to another pair of objects within 30 ft (120 ft at 13th). Use it to get past a locked room or slip out of a crowd.
+- **Smuggle a friend (5th):** Bring a willing adjacent creature along.
+- **Stash a witness (5th):** Pull a creature caught between objects into the other world for 1 round (Will negates) to break up a confrontation.
 
 ### Phase Store
 
@@ -109,6 +155,10 @@ From Diver Down · **Price:** the stand has to dive into an object first, and th
 - **13:** Store two blows in two objects.
 - **17:** A creature hit by a stored blow is also immobilized by the object's shape for 1 round (Fortitude negates).
 
+**Outside combat**
+- **Ward an object:** Dive into a door, chest or desk and store a Strike for up to 1 hour. Whoever touches it next takes the hit, which makes a trap for a thief or alarms you to a break-in.
+- *GM note:* a stored blow is damage, not a lock. Allies who touch it are hit too.
+
 ### Reflection Travel
 
 From Hanged Man · **Price:** you need a reflective surface, such as a mirror, water or polished metal.
@@ -118,6 +168,11 @@ From Hanged Man · **Price:** you need a reflective surface, such as a mirror, w
 - **9:** You can see through any reflection within 60 ft.
 - **13:** Surge: your stand jumps between up to three reflections, making a Strike from each against different creatures.
 - **17:** While in a reflection, your stand can only be targeted by creatures that can see that reflection.
+
+**Outside combat**
+- **Spy through mirrors (9th):** See through any reflection within 60 ft: windows, ponds, polished armour. You can watch a room or read a document reflected in a glass. Earlier, your stand can sit in a reflection concealed and scout.
+- **Silent courier:** The stand moves between reflections within range as if they were one space, so it can scout a hall of mirrors or a canal quickly.
+- *GM note:* it needs a reflective surface; dark or dull rooms block it.
 
 ### Photo Prison
 
@@ -129,6 +184,11 @@ From Atom Heart Father · **Price:** you need a photo or drawing of the target.
 - **13:** Picture range 5 miles. You can trap a picture of up to two creatures at once. Your surge tear takes 1 action, and tearing a corner affects up to two creatures in the same picture.
 - **17:** You can trap a whole picture of up to four creatures at once.
 
+**Outside combat**
+- **Tracking photo:** Spend 10 minutes making a picture of a creature. While you hold it, you know the direction to it within 1 mile (5 miles at 13th). That's ideal for finding a fugitive, a lost child or a marked rival.
+- **Hold a suspect:** Snap a quick picture and pin someone (Will negates) so they can't run while you question them. At 9th, trap them in the picture for longer.
+- *GM note:* the picture is the Price; if it's stolen, the tracking goes with it.
+
 ### Invisibility
 
 From Achtung Baby · **Price:** only you and what you touch; you can't attack and stay invisible.
@@ -138,6 +198,12 @@ From Achtung Baby · **Price:** only you and what you touch; you can't attack an
 - **9:** Surge: invisibility no longer ends when you attack, for 1 round.
 - **13:** Up to three touched creatures. Your invisible stand's Strikes deal two extra weapon damage dice instead of one.
 - **17:** Invisibility lasts 10 minutes.
+
+**Outside combat**
+- **Sneak in:** 2 actions and Concentrate: become invisible for up to 1 minute (10 at 17th) to get past guards.
+- **Escort out (5th):** Touch an ally or a rescued NPC to make them invisible too (up to three at 13th), so you can walk a hostage out.
+- **Invisible scout:** Make your stand invisible (surge) for 1 minute to scout ahead while you stay put.
+- *GM note:* it only covers you and what you touch. Noise and footprints still give you away.
 
 ### Pocket Room
 
@@ -149,6 +215,12 @@ From Mr. President · **Price:** you need a small object to hold the room, and i
 - **13:** You can bind it to a second object and travel between the two.
 - **17:** Creatures inside are hidden from all divinations.
 
+**Outside combat**
+- **Hidden cargo:** Bind a 10-ft room to a small object and stash gear, loot or contraband inside. Anyone can enter by touching the object.
+- **Smuggle the party:** Carry allies through a checkpoint inside the room while one person holds the object. At 9th, the room holds eight creatures and counts as a safe place to rest, which gives you a camp anywhere.
+- **Portal (13th):** Bind a second object and travel between the two, for example by leaving one at home.
+- *GM note:* the object can be stolen, which makes good plot hooks.
+
 ### Ghost Objects
 
 From Burning Down the House · **Price:** only objects that were destroyed or lost.
@@ -158,6 +230,12 @@ From Burning Down the House · **Price:** only objects that were destroyed or lo
 - **9:** 1 minute: open the ghost of a destroyed or lost room you know behind a crack in a wall. Only stand users can see the entrance. Up to 4 creatures can rest inside; it lasts until you leave or 8 hours pass.
 - **13:** A ghost weapon uses the lost weapon's base stats and has the ghost touch property. Your stand can wield one: its first Strike with it each turn deals one extra weapon damage die.
 - **17:** Ghost objects last 10 minutes.
+
+**Outside combat**
+- **Ghost reference library:** You summon a lost or burned book, ledger or map you once saw and read it for 1 minute (10 minutes at 17th). This gives you the information it held, which can stand in for a Recall Knowledge or Decipher Writing source.
+- **Hidden safehouse (9th):** You open a ghost room behind a wall crack and the party rests there unseen for up to 8 hours.
+- **Ghost bridge (5th):** You summon a collapsed bridge, door or cart so the party can cross a chasm or block a passage, using it only by touch.
+- *GM note:* the object must be one you know specifically, so "a lost key to this exact lock" needs a sighting or a reliable description.
 
 ### Folded Distance
 
@@ -169,6 +247,11 @@ From Green, Green Grass of Home · **Price:** only inside a zone you marked befo
 - **13:** Your marked zone is a 40-foot burst.
 - **17:** Enemies inside the zone treat it as greater difficult terrain.
 
+**Outside combat**
+- **Fast errands:** You mark a 20-foot zone (a market square, a workshop) and move at double Speed inside it. This helps with timed chases, races or hauling goods back and forth.
+- **Crowd herding (5th):** Your zone is difficult terrain for creatures you treat as enemies, so pursuers or a mob slow down while you and your allies cross at full speed. Use it to cover an escape or hold a doorway during a chase.
+- **Fetch (9th):** Use the surge's pull to drag a reluctant or fleeing creature in the zone to your stand so you can question it (Fortitude negates).
+
 ### Grid Teleport
 
 From Chocolate Disco · **Price:** only inside a grid you drew beforehand.
@@ -178,6 +261,11 @@ From Chocolate Disco · **Price:** only inside a grid you drew beforehand.
 - **9:** Reaction, once per round: when a ranged weapon attack targets a creature in your grid, teleport the projectile. The attack misses, and the attacker, if it's in your grid, takes D bludgeoning (basic Reflex).
 - **13:** Teleport yourself within the grid. A creature that critically fails its save against a falling object is knocked prone.
 - **17:** Teleport a creature within the grid (Will negates).
+
+**Outside combat**
+- **Reach the unreachable:** You draw a grid over a room and teleport a key, scroll or lever-weight from a high shelf, a locked cage or a trapped floor tile to a safe square. 1 action, unattended objects only.
+- **Sleight of hand (5th):** You teleport an attended object out of someone's belt pouch to another square (Reflex negates). It's a stealthy theft if the owner doesn't notice. Pair it with Thievery or Deception to cover the motion.
+- **Grid travel (13th):** You teleport yourself across a pit, over bars or past a guard line, as long as both squares are inside your grid.
 
 ### Card Storage
 
@@ -189,6 +277,12 @@ From Space Trucking · **Price:** you need your deck, and it can be taken.
 - **13:** Store a Medium creature (it counts as sealed, see Defaults).
 - **17:** Store creatures up to Large.
 
+**Outside combat**
+- **Hidden pockets:** You store a phone-sized object, a weapon or contraband of Bulk 1 or less between cards. A search of your gear finds only a deck. Use Deception or Stealth against the searcher's Perception.
+- **Smuggle a person (5th, 13th):** You store a willing Small creature (Medium at 13th) to sneak them past guards for up to 1 minute, enough to get through a gate.
+- **Press and extract:** Crushing a stored herb or fruit between the cards yields its juice or sap for Crafting or Medicine.
+- *GM note:* the deck can be taken, so confiscating it also confiscates its contents.
+
 ### Hand Transfer
 
 From Schott Key No.1 · **Price:** touch only, and only from your left hand to your right.
@@ -199,6 +293,11 @@ From Schott Key No.1 · **Price:** touch only, and only from your left hand to y
 - **13:** Move a Small creature your left hand touches to any space within 10 ft of you (Fortitude negates).
 - **17:** Move a Medium creature.
 
+**Outside combat**
+- **Palming:** Your left hand brushes a coin, note or key on a table and it appears in your right hand, which makes Palm an Object or Steal much harder to spot. The GM can give a circumstance bonus to Thievery.
+- **Pickpocket by touch (5th):** You bump into a mark and take an attended item (Reflex negates), which you can play as a Steal check.
+- **Doorless entry (9th):** Surge to remove a 5-foot section of wall and leave a hole you can climb through. This can replace forcing a lock or breaking down a door.
+
 ### Gap Crush
 
 From West End Girl · **Price:** your stand can only attack from a gap between two objects, and it's defenseless on open surfaces.
@@ -208,6 +307,12 @@ From West End Girl · **Price:** your stand can only attack from a gap between t
 - **9:** Your crushing surge can hit up to two creatures next to the same gap.
 - **13:** Crushing also immobilizes on a failure.
 - **17:** You can attack from two gaps per turn.
+
+**Outside combat**
+- **Unseen lookout:** Your stand watches and listens from a door crack or the gap between crates, so you can Seek or eavesdrop on a room while your body stays out of sight.
+- **Intimidation through the gap (5th):** A threat whispered from a gap, followed by a crushing surge on a nearby object, can back up Coerce or Demoralize. Only the visible gap gives you away.
+- **Gap demolition:** Use the crush on objects next to a gap to jam a door or pop a lock housing open, using Strike damage against the object's Hardness.
+- *GM note:* the stand is defenseless on open surfaces, so scouting in open rooms is risky.
 
 ## Matter and Life
 
@@ -221,6 +326,12 @@ From Crazy Diamond · Fix what is broken, but never yourself.
 - **13:** Surge heals two creatures. Mending a wound heals 2D.
 - **17:** Once per day, restore a creature that died since your last turn to 1 HP, if its body is intact and your stand can touch it.
 
+**Outside combat**
+- **Field mechanic:** 1 action repairs an object your stand touches as a success on Repair with no tools: torn rope, a snapped axle, a broken lock, a shattered vase you need to put back before anyone notices.
+- **Paper trail (5th):** Touch a drop of blood or a scrap of cloth to learn the owner's direction for 1 minute. You can track a fleeing thief or find a hostage. You don't have to let the piece fly home.
+- **Reassemble evidence:** Repairing a torn letter or a smashed seal shows what it said or who sent it, which you can use as a clue in investigation scenes.
+- *GM note:* Restore can't heal you or your stand.
+
 ### Life-Giving
 
 From Gold Experience · Pour life into objects and too much life into foes.
@@ -230,6 +341,12 @@ From Gold Experience · Pour life into objects and too much life into foes.
 - **9:** Keep two animals. **Leap In** (reaction, once per 10 minutes): when an ally adjacent to one of your animals is hit by a Strike, the animal leaps in the way: it and the ally each take half the damage (the animal's half isn't reflected).
 - **13:** Your animal minions can be Small or Medium and gain your stand's Strike. A creature that damages one of your animals takes half that damage back.
 - **17:** Surge: your stand's next hit overloads the target's senses (Will): slowed 1 and stupefied 2 for 1 round, slowed 2 on a critical failure (incapacitation).
+
+**Outside combat**
+- **Living scout:** 2 actions turn a pebble or button into a Tiny animal minion (a mouse, a bird). It slips under doors or carries a note for 1 minute. You command it with 1 action, and it uses normal minion rules.
+- **Two animals (9th):** One animal watches a corridor while the other runs messages, or both distract guards so you can Sneak.
+- **Living mount or tool (13th):** A Medium animal can carry a light load, act as a guard dog or haul a rope across a gap.
+- *GM note:* animals last only 1 minute, so they work for short tasks, not lasting companions.
 
 ### Property Theft
 
@@ -241,6 +358,12 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target.
 - **13:** Your bubbles pass through walls and cover up to 1 ft thick, and ignore cover.
 - **17:** Steal the air: the creature is suffocating for 1 round (Fortitude negates).
 
+**Outside combat**
+- **Silent entry:** A bubble steals the sound from a squeaky door, a bell or a guard's whistle for 1 round (1 minute with the surge at 5th). This covers a quick Sneak or lockpick.
+- **Slick or still:** Stealing friction from a floor or a crate makes it slide easily for hauling, or lets an object slip free of a tangle.
+- **Dry out:** Steal the water from a soaked map, wet powder or a flooded lock for 1 round (1 minute with the surge) so you can use or repair it.
+- *GM note:* the bubble moves slowly in a straight line and must touch its target, so it's hard to use subtly in a crowd.
+
 ### Duplicate
 
 From Kiss · **Price:** a sticker your stand must place by touch; the damage only comes when it's removed.
@@ -250,6 +373,12 @@ From Kiss · **Price:** a sticker your stand must place by touch; the damage onl
 - **9:** Two stickers.
 - **13:** Your surge sticker also splits the creature's weapon or limb: it's enfeebled 1 until the start of your next turn.
 - **17:** Duplicate yourself: a copy gives you one extra Stride per round.
+
+**Outside combat**
+- **Copy a key or document:** A sticker splits a key, letter or token into two. Hand one over, then peel the sticker to snap them back together, so the copy disappears from someone else's pocket.
+- **Double the tool:** Split a rope, lantern or crowbar so two people can use one at once, then remove the sticker to merge them.
+- **Decoy (17th):** Your duplicate's extra Stride lets you be seen in two places. The GM decides how convincing it is, and you can use Deception.
+- *GM note:* duplicates snap back together, so they can't make permanent extra gold or consumables.
 
 ### Unravel
 
@@ -261,6 +390,12 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
 - **13:** String reach 30 ft. Your surge net takes 1 action.
 - **17:** You can sew wounds closed: allies heal D each turn while touched (once per round, max 1 minute).
 
+**Outside combat**
+- **Squeeze anywhere:** You unravel to slip through any gap, such as a keyhole, a grate or bars. This replaces most Squeeze checks.
+- **15-foot hands:** Reach 15 feet (30 at 13th) to Interact: pull a lever across a pit, snag a key from a guard's desk, or lower a string as a climbing line.
+- **Tripwire and listening line:** Stretch a strand across a corridor to feel intruders pass, as a reach-limited alarm. The GM can let you use your Perception while touching it.
+- *GM note:* damage to the string is damage to you.
+
 ### Fix in Place
 
 From Kraft Work · **Price:** touch only, and anything you fix also stops your stand's hand.
@@ -270,6 +405,12 @@ From Kraft Work · **Price:** touch only, and anything you fix also stops your s
 - **9:** Your surge can fix up to two creatures your stand hits this turn (one save each).
 - **13:** Fix yourself: 1 action: your stand fixes your clothing in place relative to the space you're in, so you can stand on air, and you can't be moved, Shoved, Tripped or knocked prone against your will until you move again.
 - **17:** Immobilize for 1 minute on a critical failure.
+
+**Outside combat**
+- **Instant anchor:** Touch a door, a falling crate or a rope and it stops in place, even in midair. You can make a stair of floating planks or hold a bridge plank steady for 1 minute.
+- **Lock the door:** Fix a door shut. It can't move until you release it, which works as a temporary barricade.
+- **Stand on air (13th):** Fix your clothing in place to stand still on air, perch at a window, or resist being blown or pushed.
+- *GM note:* whatever you fix also stops your stand's hand, so you can hold only one anchor at a time.
 
 ### Wish Golems
 
@@ -281,6 +422,11 @@ From Judgement · **Price:** the golem takes the shape of what the target wishes
 - **13:** Three golems, and one of them can be Large (reach 10 ft).
 - **17:** A creature facing its golem is also fascinated for 1 round (Will negates).
 
+**Outside combat**
+- **Read desires:** You don't choose the golem's shape. It takes the shape of what its target wishes for, so seeing it shows you what an NPC wants. The GM can grant a circumstance bonus to Sense Motive or to Make an Impression afterward.
+- **Clay laborer:** A Small clay minion works for 1 minute to dig, carry or block a doorway, commanded with 1 action.
+- **Interrogation (9th):** A golem shaped like someone the target knows has that person's voice and memories, which you can use to pry loose a secret. The GM decides how much it knows, and Deception and Diplomacy work as normal.
+
 ### Disguise
 
 From Khnum · **Price:** only faces; voice and body stay yours.
@@ -290,6 +436,12 @@ From Khnum · **Price:** only faces; voice and body stay yours.
 - **9:** The surge's false-face burst is 30 ft.
 - **13:** Change voice too; the off-guard from your trusted face lasts 1 minute, and a creature that critically fails against it is also stupefied 1 for 1 round.
 - **17:** Reaction: change your face as a creature looks at you, ending a gaze or visual-recognition effect.
+
+**Outside combat**
+- **Borrowed face:** 1 action to wear the face of someone you've seen, with +4 status to Impersonate them. Use it to get past a gate, enter a party or escape pursuers.
+- **Party disguise (5th):** Change a willing ally's face too. With the surge, the disguise lasts a full day of infiltration.
+- **Full impersonation (13th):** Changing your voice too lets you talk through a door or from behind a curtain and pass voice checks.
+- *GM note:* until 13th your body and voice stay yours, so close contacts can spot the mismatch.
 
 ### Shapeshift
 
@@ -301,6 +453,12 @@ From Earth Wind and Fire · **Price:** you turn into objects only, and you can't
 - **13:** Become a cart or small boat that up to four allies can ride; you move it at your Speed. As a living tool your damage bonus is +4. A creature your stand's lunge hits is off-guard for 1 round.
 - **17:** Become a Large object.
 
+**Outside combat**
+- **Hide in plain sight:** 1 action to become a Small object, such as a vase or a coin purse. Anyone looking for you must beat your stand DC with Perception. Use it to wait out a search or to be "carried" into a vault.
+- **Living tool:** Become a tool in an ally's hand, such as a crowbar, a key or a lockpick, and give a circumstance bonus at the GM's call.
+- **Living vehicle (13th):** Become a cart or small boat that carries up to four allies at your Speed, for travel or a river crossing.
+- *GM note:* you can't move or attack while in object form, so someone must carry you.
+
 ### Soften
 
 From Spice Girl · **Price:** touch only; softened things become rubber, and that can include your footing.
@@ -310,6 +468,11 @@ From Spice Girl · **Price:** touch only; softened things become rubber, and tha
 - **9:** Your surge can soften both a creature's weapon and its armor at once.
 - **13:** Soften a 20-ft area of wall or floor: difficult terrain, and you can push through it like water. A creature that fails against your softened armor or hide is off-guard for 1 minute.
 - **17:** Soften a creature's body (Fortitude): clumsy 2 and it can squeeze, but it also can't hold anything for 1 round.
+
+**Outside combat**
+- **Rubber lockpick:** Your stand softens a lock, bar, hinge or grate it touches (1 action, Hardness 0), so you can bend it open or squeeze something through. This could replace a Thievery check, or give a +2 circumstance bonus to Force Open.
+- **Safety net:** You soften the ground under a fall or a jump-off point so creatures land without damage. At 5th, softened ground already negates falling damage.
+- **Wall passage (13th):** You soften a 20-ft area of wall, then push through it like water to bypass a locked room. GM note: the wall is still difficult terrain, and anyone can follow you through.
 
 ### Disassemble
 
@@ -321,6 +484,11 @@ From Baby Face · **Price:** it needs a target to have touched you or your stand
 - **13:** Blocks repair an ally: heal D.
 - **17:** Your stand can rebuild a destroyed object fully.
 
+**Outside combat**
+- **Instant scaffolding:** Your stand breaks crates, furniture or rubble into blocks and rebuilds them as a 5-ft ladder or barrier, so you can climb a ledge or block a doorway without a check. This is the 1st-level Strike effect, used on objects.
+- **Hidden cache:** You break an object into blocks and rebuild it into a hollow piece of furniture or wall that hides small items. Searching it needs a Perception check against your class DC.
+- **Restoration (17th):** You fully rebuild a destroyed object, such as a broken bridge plank, a smashed cart wheel or a shattered heirloom. GM note: this can't restore magic.
+
 ### Invisible Dead
 
 From Limp Bizkit · **Price:** you need corpses nearby, and the zombies are weak.
@@ -330,6 +498,11 @@ From Limp Bizkit · **Price:** you need corpses nearby, and the zombies are weak
 - **9:** Three zombies.
 - **13:** Four zombies.
 - **17:** A zombie raised from a creature that died this fight takes that creature's size, Speeds and Strikes (with their reach and traits), using the zombie's attack bonus and damage. It gains none of the creature's spells or other abilities.
+
+**Outside combat**
+- **Unseen porter:** You raise an invisible zombie (2 actions, lasts 1 minute) to carry a load, pull a lever, or set off a suspected trap from a distance. Each command costs 1 action.
+- **Haunting:** A zombie moves objects unseen, so things seem to float. Use it for a Deception or Intimidation check to stage a haunting, or to scare off superstitious locals.
+- **Dead man talking:** You keep a corpse moving so it seems alive for a moment, for a Deception check to fool onlookers. GM note: the zombie is weak and lasts 1 minute, so it can't hold up to close inspection.
 
 ### Flesh Spray
 
@@ -341,6 +514,11 @@ From Cream Starter · **Price:** the spray can heal or harm, but your healing sp
 - **13:** Disguise a creature's face with flesh, as Disguise. A creature that fails against your tearing spray is also blinded for 1 round.
 - **17:** Seal a creature's breathing: suffocating for 1 round (Fortitude negates).
 
+**Outside combat**
+- **Field medic:** Between fights, you spend your own HP to heal allies (1 action, lose up to D HP, the ally heals twice that). Then you rest or Treat Wounds on yourself. Your party ends up with more total healing.
+- **Gag a guard:** You seal a sentry's mouth (Reflex negates) so it can't raise an alarm while you slip past or tie it up. At 5th, a critical failure seals it for 1 minute.
+- **Flesh mask (13th):** You disguise a creature's face, as Disguise, for impersonation or for smuggling a wanted ally past guards.
+
 ### Slide
 
 From Smooth Operators · **Price:** only markings and shallow wounds, moved by touch.
@@ -351,6 +529,11 @@ From Smooth Operators · **Price:** only markings and shallow wounds, moved by t
 - **13:** Slide conditions of value 2, and the surge can split the slid condition between two adjacent enemies (each attempts its own Will save). A slid wound's bleed is 2d6.
 - **17:** Slide a creature's features off: it's stupefied 2 and can't be recognized for 1 minute (Will negates).
 
+**Outside combat**
+- **Forgery:** Your stand slides a seal, signature, photo or label from one document onto another (1 action). This gives a +2 circumstance bonus to Forgery or Deception, or lets you skip the check for a simple swap. It is the 1st-level marking slide.
+- **Borrowed print:** You slide a fingerprint, wax seal or painted rune marking onto a reader or door to pass a check that only looks at the mark. GM note: this moves a mark only. It doesn't copy the magic behind one.
+- **Bleed to a spoon (5th):** You move an ally's persistent bleed onto an object so you can treat them in peace.
+
 ### Inflate
 
 From 200 Balloons · **Price:** touch only, and balloons are fragile.
@@ -360,6 +543,11 @@ From 200 Balloons · **Price:** touch only, and balloons are fragile.
 - **9:** Inflate a creature's held weapon: it's harmless for 1 round (Reflex negates).
 - **13:** Inflate a willing ally to float (fly Speed 15 ft) for 1 minute. The bloating Strike's bruise is 2d6.
 - **17:** The reaction works against any physical projectile within 30 ft.
+
+**Outside combat**
+- **Balloon lift:** You inflate a Bulk 1 object into a balloon to lift a Small creature slowly. Use it to reach a ledge, cross a chasm, or float cargo over water. Lifting heavier loads needs several balloons.
+- **Pop the lock:** You inflate part of a lock or door so it bursts out of its frame. This could replace a Force Open or Thievery check. GM note: it's loud and destroys the lock.
+- **Float the party (13th):** You inflate a willing ally to fly at 15 ft for 1 minute, for climbing or scouting.
 
 ## Force and Energy
 
@@ -373,6 +561,11 @@ From Killer Queen · Turn what your stand touches into a bomb.
 - **13:** Your bursts are now 15 ft, and a creature that succeeds at its Fortitude save against the creature bomb is still armed with a weaker charge: half the damage when it detonates. Surge: release a seeking bomb (a minion with 20 ft Speed) that moves to the hottest creature within 60 ft and explodes.
 - **17:** Detonating one bomb detonates all of them, and a creature caught in several bursts takes the damage once plus 1d6 per extra burst.
 
+**Outside combat**
+- **No evidence:** You arm an unattended object (a letter, a dropped weapon, a corpse treated as an object) and detonate it to destroy it completely.
+- **Booby-trapped door:** You arm a door handle or chest as you pass (part of a Stride) and leave it as a tripwire. You detonate it when someone else handles it, so this needs line of sight and an action. GM note: you can only keep one bomb armed (two at 9th).
+- **Demolition:** You blow a hole in a wall or collapse a doorway to make or block a path. Damage applies to the object's Hardness.
+
 ### Flame
 
 From Magician's Red · **Price:** Full power needs the target in your stand's line of sight within 30 ft of your stand; all of your Flame's ranges and areas are measured from your stand, not from you.
@@ -382,6 +575,11 @@ From Magician's Red · **Price:** Full power needs the target in your stand's li
 - **9:** Imprecise heat sense 50 ft (senses breathing, warm creatures and stands, even invisible ones).
 - **13:** Surge, 1 action: ankhs at up to 6 creatures, each S/2 fire (basic Reflex).
 - **17:** Persistent fire from your Flame rises to 2d6, the ankh action fires at up to 3 creatures, and the cone or burst surge deals S plus half S fire.
+
+**Outside combat**
+- **Controlled fire:** Your stand lights campfires, torches or fuses, or burns through ropes and nets within 30 ft. It can choose what it burns, using the ankh against an object's HP.
+- **Life detector (9th):** Your 50-ft imprecise heat sense finds hidden or invisible creatures behind doors, under rubble or in the dark. Use it before entering a room, or to Seek survivors. GM note: it's imprecise, so you know a creature is there but not its exact square.
+- **Fire rescue:** Because your bursts and cones spare chosen creatures, you can burn a path through brambles or webs around allies without hurting them.
 
 ### Lightning
 
@@ -393,6 +591,11 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 - **13:** The discharge hits every creature touching the same metal or water.
 - **17:** Your stand can travel through power lines or rivers up to 1 mile.
 
+**Outside combat**
+- **Wire scout:** Your stand enters pipes, chains, rails or a stream and moves through them at double Speed to scout the far side of a wall or locked room. GM note: it still has its normal leash range.
+- **Drain the source (9th):** You touch a charged item, a lightning trap or a storm-powered device and drain it, which may disable it (GM call). This uses the existing drain action.
+- **River courier (17th):** Your stand travels up to a mile through a river or line to scout or deliver a small message.
+
 ### Weather
 
 From Weather Report · **Price:** it needs open sky for anything beyond fog, except the oxygen overdose, which needs an enclosed space.
@@ -402,6 +605,11 @@ From Weather Report · **Price:** it needs open sky for anything beyond fog, exc
 - **9:** 1 action: pull moisture from a creature's surroundings: it's sickened 2 (sickened 3 on a critical failure; Fortitude negates), once per creature per day. Oxygen Overdose, 2 actions, only in an enclosed space (walls and a ceiling): flood a 10-foot burst within 30 feet with oxygen; each creature in it attempts a Fortitude save. Failure: sickened 1 and slowed 1 for 1 round. Critical failure: sickened 2 and slowed 1 for 1 round.
 - **13:** The lightning strike forks to up to 3 creatures, and you can pull moisture from up to 3 creatures with one action.
 - **17:** Once per day, outdoors: heavy weather for 1 minute: every non-ally creature in 60 ft attempts a Will save each round with a –2 penalty; on a failure it's stupefied 2 and slowed 1, and on a critical failure it's stupefied 2 and slowed 2. The lightning strike forks to up to 5 creatures.
+
+**Outside combat**
+- **Cover of fog:** You raise a 15-ft fog (2 actions, 1 minute) to hide while you sneak, swap places or cover a getaway. This counts as concealment for Hide and Sneak.
+- **Calm sailing:** You calm the wind to steady a boat, a flight or a delicate climb. At 5th, outdoors, you can raise rain or wind to put out fires or slow pursuers.
+- **Drying out (9th):** You pull moisture out of a damp cellar, wet gear or a flooded trench. GM note: on creatures this is still an attack, limited to once per day per creature.
 
 ### Spin
 
@@ -413,6 +621,11 @@ From Tusk, Ball Breaker · **Price:** limited ammo (your fingernails or steel ba
 - **13:** Nail shots range 60 ft and home around one cover.
 - **17:** Surge, once per day: infinite spin: the target takes S each round for 3 rounds (no save); it keeps chasing the target.
 
+**Outside combat**
+- **Bore a hole:** Your stand fires a nail into a wall, lock or tree to make a hole and see or pass through it. You can thread a rope through it, or punch a peephole to spy. Each shot uses one nail from your 10 per day.
+- **Climbing pitons:** You fire nails into a cliff as handholds, giving a +2 circumstance bonus to Climb (GM call).
+- **Trick shot (13th):** A homing nail goes around one cover to cut a rope, ring a bell or knock a key off a hook out of sight.
+
 ### Gravity Flip
 
 From C-Moon · **Price:** gravity points away from you, so it pushes allies near you too.
@@ -422,6 +635,11 @@ From C-Moon · **Price:** gravity points away from you, so it pushes allies near
 - **9:** Push 10 ft, and a creature that critically fails the push falls prone; you can walk on walls.
 - **13:** Emanation 20 ft. A target that fails the inside-out save is stunned 1 instead of sickened 1, and stunned 2 instead of stunned 1 on a critical failure.
 - **17:** Surge: reverse gravity in a 30-ft emanation for 1 round. Creatures you choose there (Reflex negates) fall upward 20 ft, then fall back, taking falling damage and landing prone; on a critical failure they're also stunned 1.
+
+**Outside combat**
+- **Clear the room:** You push loose objects within 10 ft away from you (1 action). Use it to sweep away debris, smoke-bombs or caltrops, or to knock items off a shelf. GM note: it also pushes allies, so warn them first.
+- **Wall walker (9th):** You walk on walls to reach a high window or cross a chasm without a Climb check.
+- **Toss and catch:** You flip a willing creature's or an object's gravity within 30 ft to lift it briefly, for example to knock fruit from a tree or toss a rope over a beam. GM note: creatures still take the D damage unless they succeed at the save.
 
 ### Magnetism
 
@@ -433,6 +651,11 @@ From Bastet · **Price:** the target must touch your trap first.
 - **13:** Magnetize up to 3 creatures your stand hits with one action.
 - **17:** A magnetized creature is immobilized against metal surfaces.
 
+**Outside combat**
+- **Sentry trap:** You spend 10 minutes planting a magnet trap at a door or path while you rest. Anyone who touches it gets metal stuck to them, which slows and marks them. GM note: it needs the creature to touch it first.
+- **Metal finder:** You magnetize a willing ally, or later use the 5th-level pull, to drag loose metal objects within 30 ft into view. This finds dropped keys, hidden coins or a weapon in murky water.
+- **Lodestone lure:** A magnetized creature has metal stick to it, so you can tag a target for tracking. This gives a +2 circumstance bonus to Track for 1 minute (GM call).
+
 ### Ice
 
 From Horus · **Price:** it needs moisture in the air (not in deserts or dry places).
@@ -442,6 +665,11 @@ From Horus · **Price:** it needs moisture in the air (not in deserts or dry pla
 - **9:** The ice spears' burst is 15 ft, and a creature that fails against them is immobilized for 1 round.
 - **13:** A creature that fails against a shard is immobilized for 1 round.
 - **17:** Freeze a creature in ice (Fortitude, incapacitation): restrained for 1 minute (Escape against your stand DC); paralyzed for 1 round as well on a critical failure.
+
+**Outside combat**
+- **Ice bridge (5th):** You raise the 20-ft wall of ice and lay it flat to bridge a gap. Or you stand it up to block a corridor during a retreat or seal a river crossing for 1 minute.
+- **Cold storage:** Your stand freezes food, a corpse or a wound bandage to preserve it. You can also chill a drink as social flair. GM note: it needs moisture in the air.
+- **Frozen footing:** You fire an ice shard into water or mud to freeze a small stepping stone for crossing, or to jam a mechanism shut.
 
 ### Ice Armor
 
@@ -453,6 +681,11 @@ From White Album · **Price:** the wearer can't swim while wearing it, and it me
 - **13:** Reaction: freeze an incoming projectile so it shatters (the attack misses), once per round. A creature that critically fails against freeze the air is slowed 1 for 1 minute.
 - **17:** Absolute cold: creatures that start their turn adjacent to you are slowed 1 (Fortitude negates).
 
+**Outside combat**
+- **Skate the waterways (5th):** Use the surge's skating to cross rivers, canals or a flooded street, with +10 ft Speed. The ice melts after 1 minute, so pursuers can't follow your path for long.
+- **Chill and preserve:** Use your cold Strikes or touch to frost a lock until it's brittle, chill food, or cool a feverish patient.
+- *GM note:* the armor melts in heat and you can't swim in it, so this won't help in a desert or underwater.
+
 ### Air Shots
 
 From Stray Cat · **Price:** it needs sunlight.
@@ -462,6 +695,12 @@ From Stray Cat · **Price:** it needs sunlight.
 - **9:** Surge: an air bubble wall, a 30-ft line within 30 ft, for 1 minute: creatures on your side of it get standard cover (+2 circumstance to AC and to Reflex saves) against ranged attacks and areas from the other side.
 - **13:** The surge fires 5 bubbles.
 - **17:** Reaction, once per round: a bubble shield gives you or an adjacent ally +2 circumstance AC against one ranged attack.
+
+**Outside combat**
+- **Silent distraction:** In sunlight, pop a bubble against a far object (1 action) to knock a vase over or rattle a shutter. Guards look the wrong way: Create a Diversion, or a +2 circumstance bonus to your next Stealth check. The bubble is invisible and nobody sees where it came from.
+- **Bubble alarm (5th):** Leave a waiting bubble in a doorway as a 1-minute trap. If someone walks into it, you know.
+- **Hold it shut (9th):** Use the bubble wall to block a window or corridor for 1 minute.
+- *GM note:* none of this works at night or underground.
 
 ### Meteor Call
 
@@ -473,6 +712,11 @@ From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it 
 - **13:** Burst 15 ft.
 - **17:** Two meteors per surge; the second is a fragment that deals half the first's damage (both on one save).
 
+**Outside combat**
+- **Demolition:** Call a meteor onto a rubble pile, a rotten bridge or a boarded-up wall to clear it or knock it down. It takes 1–2 rounds and needs open sky. Indoors it already punches through the roof or a wall.
+- **Sky check:** If a call fails, you know you are underground or that the sky above you is sealed. That's a crude way to test whether you're below the surface.
+- *GM note:* impacts are loud and leave craters. Don't let this replace a stealthy approach.
+
 ### Pressure
 
 From Ozon Baby · **Price:** it only works through openings or wounds. An opening is a gap in a barrier (a door, window, vent, grate, chimney, or crack in a wall, floor or ceiling), and the area must be on the far side of it; a creature's mouth or nose doesn't count. A wound is a creature your stand damaged this round.
@@ -482,6 +726,11 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 - **9:** Pressure can seal a door for 1 minute (Athletics against your stand DC to open).
 - **13:** Through a wound: slowed 1 for 1 minute. Your pressure areas grow to 20 ft.
 - **17:** A creature that leaves an area you pressurized this round gets decompression sickness: D persistent bleed (basic Fortitude) and sickened 1 on a failure.
+
+**Outside combat**
+- **Room clearer:** Pressurize a room through its door crack or vent (1 action, within 30 ft). People inside feel ill and tend to leave, or come out sickened, without a fight.
+- **Seal a door (9th):** Hold a door shut for 1 minute (Athletics vs your stand DC to open it). Use it to cover a retreat, trap someone for questioning, or keep a crowd out.
+- **Ambush room (17th):** Pressurize a room and wait. Anyone who rushes out takes decompression bleed, which makes guarding an exit simple.
 
 ## Affliction
 
@@ -495,6 +744,13 @@ From Little Feet · Your stand's blows shrink whatever they hit.
 - **13:** Shrinking now lasts 1 minute and stacks once more on a later hit (up to two sizes): a failure makes the target enfeebled 2. Crushing blows deal 3d6.
 - **17:** A creature that fails while already shrunk becomes Tiny and enfeebled 3 for 1 minute (incapacitation).
 
+**Outside combat**
+- **Pack the unpackable:** Your stand Strikes an unattended object (a statue, a chest, a cart, a cask). The object attempts its Fortitude save like a creature, and on a critical failure it shrinks one size for 1 minute; from 13th, a later hit can take it down a second size. Keep hitting until it crits, or use a natural 1. A shrunken crate fits in a backpack, a cart fits through a door, and a statue can leave a room under a cloak. Everything regrows when the minute ends, so time the trip or carry it out in stages.
+- **Clear the way:** Shrink a boulder in a tunnel, a fallen beam or a barred door's bar so it can be moved or slipped past, then let it regrow behind you as a barrier.
+- **Infiltrate (5th):** Surge to turn yourself and your stand Tiny for 10 minutes: +2 Stealth, and you can squeeze through any gap such as a keyhole, a vent or under a door. At 9th, bring one willing adjacent ally.
+- **Conceal a creature:** A creature that critically fails is one size smaller for 1 minute (two sizes from 13th). That's enough to hide a guard dog or a persistent tail in a crate or bag for a short time.
+- *GM note:* an attended object (one a creature holds or wears) uses its holder's Fortitude (GM's call). Size changes Bulk at the GM's call; a simple rule follows PF2e's item sizes (Large items are double Bulk, Tiny items half), so each size step down roughly halves its Bulk, and a Bulk 8 statue shrunk two sizes is about Bulk 2. Shrinking ends after 1 minute, so it hides things for a scene, not for good.
+
 ### Aging
 
 From The Grateful Dead · **Price:** weaker against cold creatures, and it stops on anyone who chills themselves. A cold creature (one with the cold trait, immunity to cold, or a body that isn't warm: cold-blooded animals, most undead, constructs) gets a +2 circumstance bonus to saves against Aging and takes half its damage. A creature chills itself by being in ice, snow or cold water, by taking cold damage, or by spending 1 action (Interact) to cool itself with ice or cold water it holds; while chilled (until the start of its next turn, or as long as it stays in the cold source), Aging has no effect on it. Severe cold or worse (GM Core pg. 95, 12°F or colder) chills every creature in it.
@@ -504,6 +760,10 @@ From The Grateful Dead · **Price:** weaker against cold creatures, and it stops
 - **9:** Aura 30 ft, and the aura's maximum drained is 4.
 - **13:** The touch deals drained 2.
 - **17:** Creatures that critically fail the aura save are also slowed 1.
+
+**Outside combat**
+- **Flush them out:** Run the 1-minute aura in a coach, a ship's hold or a hall. Warm-blooded people start to tire and wither, and anyone hiding gives themselves away by reaching for ice or water. You can spot them with Perception.
+- *GM note:* the aura hits bystanders, so expect a panic and legal consequences.
 
 ### Virus
 
@@ -515,6 +775,11 @@ From Purple Haze · **Price:** the virus hits allies and you too.
 - **13:** 1 action: kill your virus in one burst, ending its persistent damage on everyone there (the virus also dies in direct sunlight). The virus has adapted: a failure leaves a creature sickened 2, a critical failure sickened 3.
 - **17:** A failure also makes the creature drained 1, and a critical failure drained 2.
 
+**Outside combat**
+- **Sterilize:** Break a capsule on rotting food, a vermin nest or a mold patch. At 13th, kill the virus with 1 action so you can enter afterward.
+- **Deterrence:** Show a capsule (Intimidation). Everyone, you included, knows what it does.
+- *GM note:* the Price hits you too. Lean toward intimidation over actual use, and make the area unsafe until sunlight clears it.
+
 ### Iron Blood
 
 From Metallica · **Price:** fails on creatures without blood (constructs, most undead).
@@ -524,6 +789,11 @@ From Metallica · **Price:** fails on creatures without blood (constructs, most 
 - **9:** Your surge can target two creatures within 30 ft.
 - **13:** Iron camouflage: you can Hide against metal or stone walls without cover, with +2 circumstance to Stealth. A creature that fails Iron Blood's save is also clumsy 1 for 1 round.
 - **17:** Target that critically fails is also drained 1.
+
+**Outside combat**
+- **Blend into walls (13th):** Hide against metal or stone walls without cover (+2 Stealth). This is good for stakeouts, ambush points or slipping past guards in a stone corridor.
+- **Blood test:** Use 1 action on a creature within 30 ft. If nothing happens, it has no blood, so it's a construct or undead in disguise. That could unmask a golem or vampire posing as a person.
+- *GM note:* this deals damage, so it's hostile on anyone who does bleed. Use it only when you're nearly sure.
 
 ### Mold
 
@@ -535,6 +805,11 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 - **13:** Allies are immune to your mold.
 - **17:** Creatures in the mold that are already infected are slowed 1 while they keep low.
 
+**Outside combat**
+- **Hold the high ground:** Release mold (1 minute, 30 ft) around a stairwell or cellar door. Anyone who goes down gets infected, which deters people from coming down after you or leaving a basement.
+- **Spot the movers:** Persistent damage only triggers on downward movement, so you learn who crouched, ducked or dropped prone to hide.
+- *GM note:* the mold doesn't affect allies until 13th, so mark the area for your party first.
+
 ### Rage Field
 
 From Survivor · **Price:** it can make allies fight each other too.
@@ -544,6 +819,11 @@ From Survivor · **Price:** it can make allies fight each other too.
 - **9:** The area is 30 ft.
 - **13:** Allies get +2 to the save. Your goad can target up to three creatures, and a creature that fails against it must also Strike the nearest creature on its next turn.
 - **17:** Creatures that fail also continue fighting for 1 minute.
+
+**Outside combat**
+- **Start a brawl:** Use the goad (1 action, 30 ft) on a guard or tavern patron. A critical failure makes it Strike the nearest creature, which gives you a diversion to sneak past (Create a Diversion or Stealth).
+- **Soften them up:** In the field, creatures take –1 to Will saves against fear and emotion. Use it before an Intimidation or Coerce attempt on a group.
+- *GM note:* it deals mental damage and can hit allies. Bystanders may see it as an attack.
 
 ### Devouring Flesh
 
@@ -555,6 +835,11 @@ From Yellow Temperance · **Price:** the slime eats anything that touches it, so
 - **13:** The slime lash splits: it can target up to two creatures within 20 ft, and its persistent acid is 3d6.
 - **17:** The resistance applies to all damage.
 
+**Outside combat**
+- **Slime disguise (5th):** Shape the slime into a disguise to Impersonate someone. The GM can grant a +2 circumstance bonus or let it replace a disguise kit.
+- **Dissolve obstacles:** Use the lash's acid on ropes, locks or wooden bars to eat through them over a few rounds. The slime eats anything that touches it.
+- *GM note:* the slime armor is always on, so allies can't carry, hug or shake hands with you safely.
+
 ### Parasite
 
 From Empress · **Price:** it needs a touch to the target's blood (an open wound).
@@ -564,6 +849,11 @@ From Empress · **Price:** it needs a touch to the target's blood (an open wound
 - **9:** Cutting it out takes –2 to the Medicine check, and the host takes D piercing when it's cut out.
 - **13:** Two parasites at once. The parasites have grown: a failure makes the target sickened 2 (sickened 3 on a critical failure), it can't reduce it below 2 while the parasite lives, and the parasite also makes it enfeebled 2.
 - **17:** Surge: the parasite controls one of the host's actions (see Defaults).
+
+**Outside combat**
+- **Leverage:** A host must find a Medicine check against your stand DC to remove the parasite. Use the parasite as a bargaining chip in negotiations.
+- **Mark a liar (5th):** The talking face gives its host –2 to Deception and Stealth. Plant it on a suspect before questioning, or on someone you need to tail.
+- *GM note:* the target must already be wounded, and it's clearly an assault. Social use of this power is coercion.
 
 ### Pain Link
 
@@ -575,6 +865,11 @@ From Lovers · **Price:** you have to take damage for it to work; the host only 
 - **13:** Link three creatures.
 - **17:** The first time each round a host takes damage through the link, it's also stunned 1.
 
+**Outside combat**
+- **Hostage insurance:** Link a captive or a bodyguard (touch, 1 minute). Anyone who hurts you hurts them too, which discourages attacks during a parley or exchange.
+- **Spot the link:** The host flinches when you take damage (clumsy at 5th). Prick your own finger to confirm a link or to send a crude "now" signal.
+- *GM note:* you take all the damage yourself, and the link lasts only 1 minute.
+
 ### Internal Attack
 
 From Aqua Necklace · **Price:** the target must drink or breathe your stand's water or vapor.
@@ -584,6 +879,11 @@ From Aqua Necklace · **Price:** the target must drink or breathe your stand's w
 - **9:** The creature can't eat or drink while infected.
 - **13:** Fog area 20 ft.
 - **17:** A critical failure leaves it slowed 1 for 1 minute.
+
+**Outside combat**
+- **Spiked drink:** Your stand waits as water in a cup, canteen or kettle. When the target drinks it, use the 1-action entry (Fortitude negates) to leave them sickened for 1 minute. That's enough to cut a feast short, ruin a rival's speech, or send a guard off to be sick."
+- **Leverage (9th):** An infected creature can't eat or drink until you call your stand back, which gives you pressure in Intimidation or a negotiation.
+- *GM note:* the infection lasts only 1 minute and can be retched out, so this is a short squeeze, not ongoing torture.
 
 ### Melting Dart
 
@@ -595,6 +895,11 @@ From Ratt · **Price:** your stand must stay still to fire (it can't move in a t
 - **13:** The melting acid eats through armor: while a creature has your persistent acid on it, it takes a −1 status penalty to AC.
 - **17:** The persistent acid is 3d6, and darts ignore resistance to acid.
 
+**Outside combat**
+- **Lock-melter:** Fire darts at a padlock, chain, hinge or bars within 30 ft. Roll acid damage against the object's Hardness, then let the persistent acid keep eating at it. You can open a gate quietly from cover.
+- **Sentry nest:** An automatic stand fires at anything that moves, so set it to watch a hallway or camp entrance while the party rests. The first dart hit tells you something came through.
+- *GM note:* an automatic stand can't tell friend from foe, so allies have to stay out of its lane.
+
 ### Dinosaurify
 
 From Scary Monsters · **Price:** it needs a wound from your stand first.
@@ -604,6 +909,11 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
 - **9:** Raptor minion: 2 actions: turn a Tiny animal within your stand's reach into a raptor minion with the Velociraptor's stats and the elite adjustments from GM Core (Creature 2) for 1 minute. It has the minion trait and takes 2 actions when you spend 1 action to command it. One raptor minion at a time.
 - **13:** When you Act Together, your stand can give one action of its turn to command a dinosaurified creature to Stride or Strike (it can attempt a Will save each time to refuse). You can keep two raptor minions.
 - **17:** A dinosaurified creature that critically fails stays a dinosaur for 10 minutes.
+
+**Outside combat**
+- **Raptor tracker:** Raptor form has imprecise scent 30 ft, low-light vision and Speed 40 ft. Use it to sniff out a hidden creature, scout at night, or follow a fresh trail (Survival to Track, with scent as support). The form has no Price on its own.
+- **Rough-ground runner:** Leaping Charge's Stride ignores difficult terrain, so the raptor can cross rubble or scree fast to carry a message or check ahead.
+- **Borrowed hound (9th):** Turn a rat or bird into a raptor minion for 1 minute. It can sniff a room or squeeze through a gap you can't.
 
 ## Mind and Sense
 
@@ -617,6 +927,12 @@ From Echoes · Stick written sounds onto things, and they become real.
 - **13:** HEAVY's slowed lasts 1 minute. BIG BOOM marks up to three creatures.
 - **17:** Surge, FREEZE: one creature or moving object within 30 ft stops dead; Fortitude, paralyzed for 1 round on a failure (incapacitation).
 
+**Outside combat**
+- **Distraction:** Put a BOOM mark on a far wall that goes off at your next turn. The noise gives you a Create a Diversion or lets you slip past guards while they go to look.
+- **Tripwire alarm:** Put BOOM on a door or SLIP on a camp path. Whoever touches or enters it sets it off or falls, and you hear it.
+- **Gap jump:** With the GM's approval, a willing ally steps onto BOING and gets pushed 10 ft across a gap or up toward a ledge.
+- *GM note:* BOING doesn't say which way it pushes, so the GM decides the direction.
+
 ### Memory Discs
 
 From Whitesnake · Pull a disc of memory, skill or will out of a creature.
@@ -626,6 +942,11 @@ From Whitesnake · Pull a disc of memory, skill or will out of a creature.
 - **9:** Your command discs can hold any command the command spell allows, and you can insert one into a creature you pulled a disc from this fight without touching it again (within 30 ft).
 - **13:** Surge: pull a spell disc and cast one spell the target knows of rank 4 or lower, once, before your next daily preparations. Your command disc surge can target two creatures.
 - **17:** Surge, soul disc (Will, incapacitation): critical failure leaves the target unconscious until the disc is put back.
+
+**Outside combat**
+- **Lent expertise:** Insert a skill disc so an ally is trained in a skill you know for 10 minutes. They can pick a lock, read a forgery, or treat wounds while you stay out of sight.
+- **Captive reading (5th):** Pull a disc from a captive (D mental, basic Will) and read it for one free Recall Knowledge result about them. This verifies identity or exposes a weakness.
+- **Planted order (9th):** A command disc is the *command* spell outside combat: "Leave," "Drop it," "Flee."
 
 ### Book Pages
 
@@ -637,6 +958,12 @@ From Heaven's Door · **Price:** the target must see your drawing or your stand'
 - **13:** Tear a page: the creature forgets the last 10 minutes.
 - **17:** Your commands can be anything the command spell can do (outside a fight, lasting 1 hour; incapacitation).
 
+**Outside combat**
+- **Interrogation:** Show a captive or witness your drawing. On a failed Will save you read a fact: something they know or remember, like a password or who hired them. Each fact is a true answer, so this beats Sense Motive.
+- **Translator (9th):** Write "speaks this language" on an ally for 1 minute to get through a tense exchange.
+- **Witness cleanup (13th):** Tear a page so the target forgets the last 10 minutes.
+- *GM note:* the damage and Will save still apply, so using this on innocents is an assault.
+
 ### Replay
 
 From Moody Blues · **Price:** it only replays the past, and while it does your stand can't fight.
@@ -646,6 +973,11 @@ From Moody Blues · **Price:** it only replays the past, and while it does your 
 - **9:** The replayed action shows its next one too: the 5th-level surge's bonus applies against every creature that acted alongside it.
 - **13:** Replay a week.
 - **17:** Replay a creature's fight: you know its strongest ability before it uses it.
+
+**Outside combat**
+- **Crime scene:** Spend 10 minutes replaying a 30-ft area from the last day (a week from 13th). You see who came and went, what they carried, and any code or combination they entered.
+- **Borrowed face (5th):** Take the form of someone you replayed for +4 to Impersonate, to get past a door guard or fool a lookout.
+- *GM note:* your stand can't fight while replaying, so a replay leaves you open. Learning a skill this way (like flying a plane) would need GM approval.
 
 ### Mirror World
 
@@ -657,6 +989,12 @@ From Man in the Mirror · **Price:** you need a mirror or reflective surface.
 - **13:** You can bring allies in. The surge can pull in two creatures.
 - **17:** A creature in the mirror world takes –2 to all checks against your stand.
 
+**Outside combat**
+- **Glass scout:** Send your stand into a mirror, window or still puddle and have it move through the mirror world to look around, out of reach of anyone in the real world.
+- **Bolt-hole (13th):** Bring allies into the mirror world to escape pursuers or cross a guarded room unseen.
+- **Confiscation (9th):** When you pull in a creature you're arresting, leave its weapons behind.
+- *GM note:* the text doesn't say how long allies can stay inside. Set a limit.
+
 ### Dream Realm
 
 From Death Thirteen · **Price:** it needs a sleeping target.
@@ -666,6 +1004,11 @@ From Death Thirteen · **Price:** it needs a sleeping target.
 - **9:** Make the dream feel real: the creature wakes up frightened 2 (frightened 1 if it succeeded at its save against the dream attack).
 - **13:** Bring an ally into the dream.
 - **17:** The creature forgets the dream unless it succeeds at a Will save.
+
+**Outside combat**
+- **Dream visit:** Enter a sleeping creature's dream within 30 ft and talk. You can question it, pass a secret message, or use Diplomacy while its guard is down.
+- **Sleepy sentry:** The surge puts a creature to sleep for 1 minute on a critical failure (Will, incapacitation), which is long enough to sneak past.
+- **Unremembered talk (17th):** On a failed Will save, it forgets the dream visit.
 
 ### Fog Puppets
 
@@ -677,6 +1020,11 @@ From Justice · **Price:** only creatures with an open wound.
 - **13:** The fog can make illusions of buildings or crowds.
 - **17:** The fog's penalty to attack rolls is –2.
 
+**Outside combat**
+- **Ghost town (13th):** Use the fog to make illusory buildings or a crowd. You can disguise a camp as ruins, make a fake inn, or fill a street to cover an escape. The Price limits only the puppet control, so the illusion itself works on anyone.
+- **Wounded hand (5th):** Control a wounded captive's next action, for example to make it drop a hidden blade or open its fist (Will, incapacitation).
+- *GM note:* you control only one action per surge. That isn't enough to make someone sign a confession.
+
 ### Illusion Maze
 
 From Tenore Sax · **Price:** the illusion breaks if a creature touches the walls to test them.
@@ -686,6 +1034,11 @@ From Tenore Sax · **Price:** the illusion breaks if a creature touches the wall
 - **9:** Disbelieving takes a Recall Knowledge or Seek check vs your DC.
 - **13:** The lost surge's range is 60 ft.
 - **17:** 10 minutes: hold the maze as a lasting illusion over a whole building or a 60-ft area for 1 hour, with endless hallways and false rooms; touching a wall still breaks it for that creature only.
+
+**Outside combat**
+- **False wall:** Spend 2 actions to make a 10-ft corridor illusion that hides a doorway, an alcove where the party is hiding, or a side passage, or that leads pursuers down the wrong way. Anyone who touches it breaks it.
+- **Warded rest (17th):** Spend 10 minutes to cover a building or a 60-ft area with endless hallways for 1 hour. This protects a rest or delays a search party.
+- *GM note:* the illusion has no smell, so scent-trackers aren't fooled.
 
 ### Guilt Lock
 
@@ -697,6 +1050,11 @@ From The Lock · **Price:** the target must have harmed you or an ally.
 - **13:** It can't take reactions for 1 round while locked.
 - **17:** At the end of each of its turns while locked, the creature attempts a new Will save; on a failure its enfeebled value rises by 1 (maximum 4). Helping the creature it hurt ends the lock.
 
+**Outside combat**
+- **Post-fight interrogation:** Lock an attacker at the end of a fight. While it is frightened, its Deception and Will DC drop, so Coerce or Sense Motive works better on it.
+- **Make amends (17th):** The lock ends when the creature helps the one it hurt. Use this to push a captured thug into giving back stolen goods or treating a wounded ally.
+- *GM note:* frightened goes down every turn, and the Price requires harm "this fight," so this is a short window, not ongoing control.
+
 ### Mimic Puppet
 
 From Surface · **Price:** the target mirrors the puppet's moves only while it can see the puppet.
@@ -706,6 +1064,11 @@ From Surface · **Price:** the target mirrors the puppet's moves only while it c
 - **9:** The puppet can Impersonate the target, and a target that fails against the surge is off-guard to the puppet until the start of your next turn.
 - **13:** Your puppet knows what its creature knows. Once per 10 minutes, ask it one question it answers truthfully.
 - **17:** The target mirrors two actions.
+
+**Outside combat**
+- **Body double:** Spend 10 minutes carving a copy of someone you touched and leave it at a guard post, in a bed, or at a window to fool watchers from a distance.
+- **Impostor (9th):** The puppet Impersonates the target, so it can attend a meeting or answer a door in their place.
+- **Ask the copy (13th):** Once per 10 minutes, the puppet truthfully answers one question about what its creature knows.
 
 ### Paper Seal
 
@@ -717,6 +1080,12 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 2 o
 - **13:** Seal up to three creatures.
 - **17:** Sealing lasts 1 minute.
 
+**Outside combat**
+- **Pocket storage:** Seal an unattended object in your stand's reach (1 action) and carry it as a folded sheet: a crate of food, a lantern's flame, a pot of boiling water kept hot. It stays sealed until you unfold it, so it fits the current text with no new rules.
+- **Smuggling and concealment:** A sealed object is just paper, so contraband or evidence passes a search unless the searcher knows to unfold it (Deception vs. Perception if questioned).
+- **Hazard removal:** Fold up a campfire, a spreading blaze or a falling stone before it hurts anyone, and save it for later.
+- *GM note:* only unattended objects at 1st level. Sealing a creature (5th) still needs it to be frightened, so you can't use it to kidnap a calm person. Note that Unfold always targets a creature, so you need a GM ruling to release an object harmlessly.
+
 ### Back Rider
 
 From Cheap Trick · **Price:** your stand must touch the target's back.
@@ -726,6 +1095,11 @@ From Cheap Trick · **Price:** your stand must touch the target's back.
 - **9:** It can't see your stand at all. 1 action: the stand makes it drop prone (Fortitude negates).
 - **13:** While the stand rides, the creature can't reduce its frightened value below 1.
 - **17:** Attacks against your stand while it rides a creature also hit that creature: it takes the same damage.
+
+**Outside combat**
+- **Eavesdropping passenger:** Put your stand on a willing ally's or an unaware NPC's back and hear what they hear while they walk into a meeting you can't attend. This uses the existing "you hear what it hears."
+- **Whispered prompting:** A rider at an ally's ear can feed lines during a negotiation: Aid on Diplomacy or Deception, with no visible helper.
+- *GM note:* leaping onto a creature's back makes an attack, and a hostile NPC will notice the damage. To spy on an NPC, have the stand ride without hitting it (a GM call) or pick a willing ally.
 
 ### Lie Curse
 
@@ -737,6 +1111,11 @@ From Talking Head · **Price:** your stand must touch the target's tongue (an op
 - **13:** You know the truth of what it says, and it hears its own lies: a creature that fails its save against the curse or the surge is frightened 1 (frightened 2 on a critical failure). The curse and its surge can each target up to two creatures.
 - **17:** The curse lasts 1 day.
 
+**Outside combat**
+- **Lie detector by inversion:** A cursed creature can only lie, so every statement it makes points to the truth. A Society or Perception check (DC set by the GM) turns its answers back into facts. With the 13th-level step you simply know the truth.
+- **Silencing a witness:** A cursed informant can't give a straight report to the guards for 1 minute (1 hour from 9th, 1 day from 17th).
+- *GM note:* you still have to touch the tongue, so you need a bite, a kiss, or someone who is eating or asleep. Also, the curse deals damage, so it is never subtle.
+
 ### Storybook
 
 From Bohemian Rhapsody · **Price:** the target must know the story.
@@ -746,6 +1125,12 @@ From Bohemian Rhapsody · **Price:** the target must know the story.
 - **9:** Three characters.
 - **13:** Your characters gain resistance to physical damage equal to half your level.
 - **17:** Lasts 1 minute.
+
+**Outside combat**
+- **Living performance:** Pull a well-known fairy-tale character out of a book (1 action) to put on a show for 1 minute: +2 circumstance to Performance, or use it to Create a Diversion.
+- **Small helper:** A Small minion character can carry a message, keep watch, or squeeze into a vent, as any minion can.
+- **Story trance (5th):** Use the surge to make a crowd that knows a story stand fascinated in their roles for 1 round. That gives you time to slip past them.
+- *GM note:* the target has to know the story, so you pick tales the locals know.
 
 ### Scent Tracking
 
@@ -757,6 +1142,11 @@ From King Nothing · **Price:** you need an item the target touched.
 - **13:** You can track through teleportation.
 - **17:** You know its location within 10 miles.
 
+**Outside combat**
+- **Missing-person search:** Get an item the target touched (their pillow, a letter) and Track with +2 Survival. From 5th you know where they are within 1 mile, and from 17th within 10 miles.
+- **Who handled this? (9th):** Use the surge on the scent of a thief's dropped tool to learn where the thief was 1 hour ago. That gives you an alibi check or a lead on their hideout.
+- **Teleport trail (13th):** Follow a culprit who teleported out of a locked room.
+
 ### Face Blindness
 
 From Paper Moon King · **Price:** it only affects a creature that touches your paper.
@@ -766,6 +1156,11 @@ From Paper Moon King · **Price:** it only affects a creature that touches your 
 - **9:** While a creature can't recognize faces, it can't tell allies from enemies: it can't Aid and doesn't benefit from its allies' auras or flanking.
 - **13:** The surge affects every creature in a 20-ft burst that touched your paper.
 - **17:** Not recognizing faces lasts 1 hour.
+
+**Outside combat**
+- **Origami calling card:** Leave a folded gift on a desk. Whoever picks it up can't recognize faces for 1 minute (5th, surge), so they won't recognize you as you slip past, and a doorman waves the "regular" in.
+- **Lost witness (17th):** A witness who touched your paper can't identify anyone for 1 hour, which ruins a lineup or a sketch.
+- *GM note:* the paper deals mental damage, so a target who resists may notice something odd. Treat it as hostile magic.
 
 ### Puppet Marks
 
@@ -777,6 +1172,11 @@ From Fun Fun Fun · **Price:** a mark must be placed on the limb first.
 - **13:** Surge: you choose where the creature goes on its next Stride. Surge: control one of its actions (see Defaults).
 - **17:** A creature with four limbs marked is controlled for 1 round (see Defaults; incapacitation), once per minute.
 
+**Outside combat**
+- **Forced handover (5th):** On a willing or restrained creature, the surge makes it drop a held item, such as a key or a weapon you want to disarm peacefully.
+- **Steering a sleepwalker (13th):** Choose where a marked creature goes on its next Stride. You can lead a dazed drunk or a captive out of a building without dragging them.
+- *GM note:* marks need a Strike hit or a surge grab, and they end with the encounter, so this only works in a scene that has become hostile. The victim can still talk.
+
 ### Web Control
 
 From Spiderweb Stand · **Price:** it only works through existing spiderwebs.
@@ -786,6 +1186,12 @@ From Spiderweb Stand · **Price:** it only works through existing spiderwebs.
 - **9:** Move a creature's limbs through webs: it drops an item.
 - **13:** Block speech through a web: the creature can't speak. The webs gag and wrap it: the 5th-level bind lasts 1 minute on a failure, and on a critical failure it's also restrained for 1 round.
 - **17:** A creature that critically fails against your web bind is also restrained for 1 round.
+
+**Outside combat**
+- **Web alarm network:** You sense through any web within 60 ft. Webbed attics, caves and ruins act as tripwires: you notice anything moving through them, and you get +2 to Perception to notice creatures that cross them (GM call).
+- **Barricade:** Spin a 10-ft square of difficult terrain (1 action, 1 minute) across a doorway to slow pursuers or a stampede.
+- **Quiet captive (13th):** Gag a bound prisoner through a web so they can't shout for help.
+- *GM note:* you can only sense through webs that already exist. Old buildings and caves have plenty; a clean palace has none.
 
 ## Fate
 
@@ -799,6 +1205,11 @@ From Wonder of U · **Price:** it only hits creatures that pursue you, and its p
 - **13:** Allies are never targeted.
 - **17:** A critical failure also leaves the creature immobilized for 1 round.
 
+**Outside combat**
+- **Untouchable pursuit-breaker:** Anyone who chases, follows or Seeks you suffers small accidents. A bounty hunter or a tail who tracks you down a street trips and stumbles, which gives you room to Sneak away.
+- **Deterring an investigator:** Socially, a dogged official who tries to target you keeps having bad luck. That supports Intimidation or Deception to make them drop the case.
+- *GM note:* this is passive and indiscriminate before 13th, so friendly guards walking up to you get hurt too.
+
 ### Redirect Misfortune
 
 From D4C Love Train · **Price:** you must stand in a shaft of light and it only redirects, never prevents.
@@ -808,6 +1219,11 @@ From D4C Love Train · **Price:** you must stand in a shaft of light and it only
 - **9:** You can also redirect one condition you would gain from the same effect.
 - **13:** Range 60 ft.
 - **17:** Redirect to two creatures.
+
+**Outside combat**
+- **Safe passage:** While you stand in a shaft of light (a window, a skylight, a clearing at noon), you can test a known trap or cross a crumbling bridge. If it hurts you, half the damage goes to a creature within 30 ft (all of it from 5th on a failed save).
+- **Shedding a curse (9th):** If a poison, disease or curse effect would give you a condition, push one condition onto a nearby foe.
+- *GM note:* the target must be a creature within range, and the redirection never prevents the misfortune. Don't let players use it to dump bad luck onto random bystanders for free outside a fight.
 
 ### Doom Mark
 
@@ -819,6 +1235,10 @@ From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it 
 - **13:** Two marks (each mark takes its own action).
 - **17:** The weakness equals half your level + 3.
 
+**Outside combat**
+- **Demolition aid:** The mark gives "weakness to all damage," so a GM could let you mark an animated door or a construct guardian to break through it faster during exploration.
+- *GM note:* the mark targets creatures only, so plain doors and walls aren't valid. Canon fortune-telling (seeing who is fated to die) isn't in the text, so don't add it without new rules.
+
 ### Prophecy
 
 From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always comes true.
@@ -828,6 +1248,12 @@ From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always come
 - **9:** The GM reveals one enemy plan.
 - **13:** Two allies reroll.
 - **17:** Once per day, you and every ally reroll a check.
+
+**Outside combat**
+- **Route reading:** At a fork, a locked door or a city with no map, spend the 10 minutes to ask "Will the left tunnel get us to the vault within the hour?" It's a plain yes-or-no about the next hour, so it fits as written.
+- **Pack the right thing:** Before setting out, ask "Will we need a light source / rope / the antidote?" The answer is vague but true.
+- **Misread omen:** The GM can answer truthfully while leaving out the context, as the Price allows.
+- *GM note:* one question per 10 minutes. Don't let players chain questions into a full scouting report.
 
 ### Soul Wager
 
@@ -839,6 +1265,11 @@ From Osiris · **Price:** the target must agree to the bet.
 - **13:** You can bet on a fight's outcome; it's settled when the fight ends.
 - **17:** You can bet with up to three creatures.
 
+**Outside combat**
+- **Gambling-den hustle:** Spend 1 minute to challenge a mark to cards or dice, settled by an opposed Deception, Games Lore or Thievery check you both agree on. The loser takes –1 to checks against you for a day, so its Perception against your lies and its Diplomacy against you both suffer.
+- **Create a debt:** A lost wager makes the target a valid debtor for Debt Collector, so the bet works as setup for a later collection.
+- *GM note:* the stakes the two of you name are only enforced in roleplay. The ability itself grants only the –1, and the soul coin at 9th level.
+
 ### Shared Fate
 
 From Highway to Hell · **Price:** you take the damage too.
@@ -848,6 +1279,11 @@ From Highway to Hell · **Price:** you take the damage too.
 - **9:** Range 60 ft. Twice per day, when you share damage you take only half of it. The wound share's cap is half S, and it can hit two creatures.
 - **13:** The reaction can share with two creatures.
 - **17:** You take half the damage you share, four times per day. The wound share's cap is S.
+
+**Outside combat**
+- **Captor's deterrent:** If you're captured or interrogated, anyone within 30 ft who hurts you takes the same damage. The reaction costs no Stand Point, so torture costs your captors as much as it costs you. Show it once and you get circumstance bonuses to Intimidate or Coerce.
+- **Hostage standoff:** Hold a blade to your own throat and threaten a guard or kidnapper within range. Coerce or Make an Impression gets real weight, because the threat is real.
+- *GM note:* the damage hits you too. This is leverage, not a free attack. At 9th level the range grows to 60 ft, which lets the threat cover a whole room.
 
 ### Debt Collector
 
@@ -859,6 +1295,12 @@ From Marilyn Manson · **Price:** only on a creature that lost a wager or owes y
 - **13:** Two creatures.
 - **17:** Take a debtor's soul: unconscious for 1 minute (Will negates, incapacitation).
 
+**Outside combat**
+- **Recover stolen goods:** A pickpocket or thief "took your money," so it counts as a debtor. Demand payment and choose the stolen item, or take D damage plus frightened 1 if it refuses.
+- **Contract enforcer:** A merchant, fence or noble who "agreed to a debt" with you can't stall. It's a strong threat for Intimidation, and you can carry it out in 1 action.
+- **Bet payout:** Pair it with Soul Wager. The loser of a tavern bet pays you on the spot.
+- *GM note:* the GM decides who counts as owing you. A handshake deal agreed under false pretences might not count.
+
 ### Fortune Directions
 
 From Dragon's Dream · **Price:** it tells luck for both sides, so enemies can benefit too.
@@ -868,6 +1310,11 @@ From Dragon's Dream · **Price:** it tells luck for both sides, so enemies can b
 - **9:** Once per round, while you stand in a lucky square, a critical hit against you becomes a normal hit.
 - **13:** Your and your stand's Strikes against a creature in an unlucky square deal one extra weapon damage die.
 - **17:** +2 status for luck.
+
+**Outside combat**
+- **Trap-wary step:** Before you open a suspicious chest or cross a trapped hall, use the 1 action. You and allies within 30 ft gain +1 to saves, including Reflex against the trap, until the start of your next turn.
+- **Fortune-teller cover:** The stand gives real, if odd, readings, such as lucky colours and directions. That's good for a fortune-teller disguise, or as flavour for Performance and Deception checks.
+- *GM note:* the reading is neutral. If an NPC or rival is nearby and asks, the GM can let them benefit too.
 
 ### Lucky Break
 
@@ -879,6 +1326,12 @@ From Ticket to Ride · **Price:** a Saint's Corpse part or blessed item must be 
 - **13:** An ally within 30 ft.
 - **17:** Turn a critical failure into a critical success once per day. Strange luck grows: +2 status bonus.
 
+**Outside combat**
+- **Strange-luck save:** At 5th level and up, spend a surge to turn a failed climb, balance, lockpick or escape check into a success. The GM describes it as a coincidence, such as a branch catching you or the lock falling apart.
+- **Always-on charm:** While you carry the relic, its +1 to saves helps against traps, poison and hazards while exploring.
+- **Shake a pursuer:** In a chase, jinx the lead pursuer. At 9th level, a critical failure on its save knocks it prone.
+- *GM note:* the relic itself is a plot hook. Losing it or being hunted for it fits the Price.
+
 ### Cursed Wealth
 
 From Milagroman · **Price:** the coin must stay on the target; a creature that spends an Interact action to throw it away ends the curse.
@@ -888,3 +1341,9 @@ From Milagroman · **Price:** the coin must stay on the target; a creature that 
 - **9:** A creature that accepted the coin willingly gets no save.
 - **13:** The curse spreads to anyone the creature passes money to.
 - **17:** The surge makes it enfeebled 3 and slowed 1 for 1 round.
+
+**Outside combat**
+- **Bribe that backfires:** Hand a guard, rival or judge a coin "as a tip." If it fails the Will save, its checks and DCs take –1 for 1 minute, making it easier to sneak past (Perception DC) or out-argue. At 9th level, a coin accepted willingly allows no save.
+- **Weighed-down courier:** At 5th level, the surge leaves a fleeing messenger or thief enfeebled 2 under the piling money, so it's slower to carry loads or climb.
+- **Gang-wide hex:** At 13th level, curse a boss who pays his crew, and the curse spreads with the wages.
+- *GM note:* anyone who notices the coin can throw it away with an Interact action and end the curse.
