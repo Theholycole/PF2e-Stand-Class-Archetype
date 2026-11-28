@@ -12,7 +12,7 @@ From King Crimson · Erase a moment; you alone move through it.
 - **5:** At the start of each combat, glimpse the future: roll initiative twice and take the higher. Surge, 1 action: erase the next moment, and your stand Strikes through it. The Strike deals S damage instead of its normal damage; the target can't use reactions against it and is off-guard to it. Once per 10 minutes, when a hazard or hidden creature you haven't noticed would target you, your stand shows it to you a moment early, and you can use Time Skip against it as if you could see it.
 - **9:** After a skip, the next creature you or your stand Strike this turn is off-guard to you.
 - **13:** Skip moves you up to your full Speed and can carry one adjacent ally.
-- **17:** Once per day, after an enemy rolls a d20, it rerolls and uses the lower result.
+- **17:** Once per day, after an enemy rolls a d20, it rerolls and uses the lower result. Your erased-moment Strike deals S plus D.
 
 Time stays the rarest theme. Each Time ability is limited use rather than conditional, like the time stop model.
 
@@ -75,7 +75,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **5:** Surge, 2 actions: plant a second bomb before your next rest, in the same or another willing ally (only one bomb at a time); the second bomb deals no damage, it only rewinds. When the bomb goes off, everyone within 30 ft except you returns to the space they held at the start of the round.
 - **9:** You can choose whether the bomb triggers when it's set off.
 - **13:** The ally can reroll one save or check against the triggering creature's effect, keeping the better result. Once per day, outside combat, the rewind can instead turn back up to 10 minutes for everyone within 30 ft, and only the bomb's host remembers what happened.
-- **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn, and it starts its next turn slowed 1. A creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
+- **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn. A creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
 
 **Outside combat**
 - **Secret keeper:** Plant the bomb in a willing ally who carries a secret or is going into a dangerous meeting. The first enemy who targets them takes S damage, which deters interrogation that turns violent.
@@ -150,8 +150,8 @@ From D4C · **Price:** you must be pressed between two objects, such as a door a
 From Diver Down · **Price:** the stand has to dive into an object first, and the blow only lands when someone touches it.
 
 - **1:** 1 action: your stand dives into an object or surface and stores one Strike for up to 1 hour. The next creature that touches it takes the Strike's damage (no attack roll needed; basic Reflex for half). If the stand dives into the ground, wall or gear a creature within its range is touching, the blow lands on that creature at once.
-- **5:** The stored blow can be released from up to 10 ft through the object instead. Surge: store S damage instead of a Strike. A creature that fails its save against a stored blow is thrown off its footing: it's off-guard until the end of your next turn. With 1 minute, your stand can dive into an unattended non-magical object of Bulk 1 or less and rearrange its insides without changing its size: move an opening, set a spring, or work a lock from within.
-- **9:** Reaction, once per round: when an ally within your stand's reach is hit by a Strike, your stand dives into it. Reduce the damage by half your level, and if the attacker is adjacent to that ally, your stored blow lands on the attacker (no attack roll; basic Reflex for half).
+- **5:** The stored blow can be released from up to 10 ft through the object instead. Surge: store S damage instead of a Strike. A creature that critically fails its save against a stored blow is thrown off its footing: it's off-guard until the end of your next turn. With 1 minute, your stand can dive into an unattended non-magical object of Bulk 1 or less and rearrange its insides without changing its size: move an opening, set a spring, or work a lock from within.
+- **9:** Reaction, once per round: when an ally within your stand's reach is hit by a Strike, your stand dives into it. Reduce the damage by half your level.
 - **13:** Store two blows in two objects. With 10 minutes, your stand can dive into a willing creature and reshape its face and build to resemble a creature you know for 1 hour, which counts as a disguise kit for Impersonate.
 - **17:** A creature hit by a stored blow is also immobilized by the object's shape for 1 round (Fortitude negates).
 
@@ -288,7 +288,7 @@ From Space Trucking · **Price:** you need your deck, and it can be taken.
 From Schott Key No.1 · **Price:** touch only, and only from your left hand to your right.
 
 - **1:** 1 action: anything your left hand touches (Bulk 1 or less, unattended) moves to your right hand. Your stand's hands can serve as your left and right hands. 1 action: your stand's left hand touches a creature and moves a scrap of it into its right hand: D damage (basic Fortitude).
-- **5:** Attended objects (Reflex negates), letting you Disarm with a touch. Surge: tear a larger piece out of a creature your stand touches: S damage (basic Fortitude), and on a failure it's clumsy 1 for 1 round. A wire, rope or set of manacles you transfer can reform around a creature adjacent to your right hand (Reflex negates): it's grabbed, or restrained on a critical failure, until it Escapes against your stand DC.
+- **5:** Attended objects (Reflex negates), letting you Disarm with a touch. Surge: tear a larger piece out of a creature your stand touches: S damage (basic Fortitude), and on a critical failure it's clumsy 1 for 1 round. A wire, rope or set of manacles you transfer can reform around a creature adjacent to your right hand (Reflex negates): it's grabbed, or restrained on a critical failure, for 1 round.
 - **9:** Surge: move a creature's held weapon into your hand (Reflex negates), or remove a 5-ft section of wall you touch, leaving a hole.
 - **13:** Move a Small creature your left hand touches to any space within 10 ft of you (Fortitude negates).
 - **17:** Move a Medium creature.
@@ -353,7 +353,7 @@ From Gold Experience · Pour life into objects and too much life into foes.
 From Soft & Wet · **Price:** a slow bubble that must touch the target.
 
 - **1:** 1 action: release a bubble that floats in a straight line up to 30 ft. It pops on the first creature or object in that line and steals one property for 1 round: friction (it's off-guard for 1 round, Reflex negates; on a critical failure it falls prone and is off-guard for 1 minute), sound (silenced) or water (sickened 1, sickened 2 on a critical failure, Fortitude negates; the sickened lasts until it drinks or retches, as normal). A stolen sound or smell stays in its bubble for up to 1 minute, and you can pop the bubble anywhere within its float range to release it there, letting you Create a Diversion from that spot.
-- **5:** Bubbles float 40 ft and you release two bubbles per action at different creatures. You can steal sight (dazzled for 1 round on a failure, blinded for 1 round on a critical failure, Fortitude negates). Surge: a single bubble whose stolen property lasts 1 minute; stolen water leaves it sickened 2 (sickened 3 on a critical failure). You can also steal heat or flame from an object, putting out a torch, campfire or burning door for 1 round (1 minute with a surge).
+- **5:** Bubbles float 40 ft and you release two bubbles per action at different creatures. You can steal sight (dazzled for 1 round on a failure, blinded for 1 round on a critical failure, Fortitude negates). Surge: a single bubble whose stolen property lasts 1 minute; stolen sight leaves it dazzled (blinded on a critical failure); stolen water leaves it sickened 2 (sickened 3 on a critical failure). You can also steal heat or flame from an object, putting out a torch, campfire or burning door for 1 round (1 minute with a surge).
 - **9:** A surge bubble can steal two properties at once.
 - **13:** Your bubbles pass through walls and cover up to 1 ft thick, and ignore cover.
 - **17:** Steal the air: the creature is suffocating for 1 round (Fortitude negates).
@@ -493,8 +493,8 @@ From Baby Face · **Price:** it needs a target to have touched you or your stand
 
 From Limp Bizkit · **Price:** you need corpses nearby, and the zombies are weak.
 
-- **1:** 2 actions: raise one invisible zombie from a corpse within 30 ft (minion, 1 action to command, lasts 1 minute). Limp Bizkit remembers the dead: a corpse your stand has touched in the last day counts as within 30 ft for raising, so you can start a fight with bodies ready (a graveyard, a battlefield, victims you prepared). **Rise** (reaction, once per round): when a creature dies within 30 ft of your stand, raise it as a zombie, and it makes a Strike as it rises, if you have fewer zombies than your limit. You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.
-- **5:** Two zombies. Surge: zombies deal D extra damage each (at most 2D in all per command), and a creature they critically hit is grabbed.
+- **1:** 2 actions: raise one invisible zombie from a corpse within 30 ft (minion, 1 action to command, lasts 1 minute). Limp Bizkit remembers the dead: a corpse your stand has touched in the last day counts as within 30 ft for raising, so you can start a fight with bodies ready (a graveyard, a battlefield, victims you prepared). **Rise** (reaction, once per round): when a creature dies within 30 ft of your stand, raise it as a zombie if you have fewer zombies than your limit. You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.
+- **5:** Two zombies. Surge: your zombies deal D extra damage in all on that command, and a creature they critically hit is grabbed. A zombie you raise with Rise makes a Strike as it rises.
 - **9:** Three zombies.
 - **13:** Four zombies.
 - **17:** A zombie raised from a creature that died this fight takes that creature's size, Speeds and Strikes (with their reach and traits), using the zombie's attack bonus and damage. It gains none of the creature's spells or other abilities.
@@ -585,10 +585,10 @@ From Magician's Red · **Price:** Full power needs the target in your stand's li
 
 From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or water.
 
-- **1:** Your stand can enter a wire, metal object or water within range and move through it at double Speed. A Strike from inside deals D extra electricity.
+- **1:** Your stand can enter a wire, metal object or water within range and move through it at double Speed. The first Strike your stand makes from inside each turn deals D extra electricity.
 - **5:** Surge: discharge into a creature touching connected metal or water: S electricity (basic Fortitude). Your stand can carry one item of light Bulk or less with it as it moves through wire, metal or water, and set it down where it comes out.
 - **9:** Drain power: touch a power source or charged object to gain a +2 status bonus to stand Strike damage for 1 minute.
-- **13:** The discharge hits every creature touching the same metal or water.
+- **13:** The discharge hits every creature touching the same metal or water within 10 ft of the target.
 - **17:** Your stand can travel through power lines or rivers up to 1 mile. Surge: your stand drags a creature it has grabbed that is touching connected metal or water into it, carrying the creature along with it for up to 1 round and dealing S electricity (basic Fortitude; it isn't dragged in on a success).
 
 **Outside combat**
@@ -771,8 +771,8 @@ From Purple Haze · **Price:** the virus hits allies and you too.
 
 - **1:** 1 action: break a capsule in a 10-ft burst: persistent poison damage equal to D, and D poison at once as the virus bites (Fortitude negates); a failure also leaves the creature sickened 1, a critical failure sickened 2; including allies and you. Or, 1 action: your stand's fist breaks a capsule on one creature it hits or touches, so only that creature is exposed: the bite's D poison is a basic Fortitude save, and a failure brings the persistent damage and sickened as above.
 - **5:** Persistent damage equals half S. The virus's bite at once deals half S. Surge: three capsules at once, each in a different burst.
-- **9:** Capsule bursts are 15 ft.
-- **13:** 1 action: kill your virus in one burst, ending its persistent damage on everyone there (the virus also dies in direct sunlight). The virus has adapted: a failure leaves a creature sickened 2, a critical failure sickened 3.
+- **9:** Capsule bursts are 15 ft. The virus has adapted: a failure leaves a creature sickened 2, a critical failure sickened 3.
+- **13:** 1 action: kill your virus in one burst, ending its persistent damage on everyone there (the virus also dies in direct sunlight).
 - **17:** A failure also makes the creature drained 1, and a critical failure drained 2.
 
 **Outside combat**
@@ -800,8 +800,8 @@ From Metallica · **Price:** fails on creatures without blood (constructs, most 
 From Green Day · **Price:** it only triggers on creatures that move downward.
 
 - **1:** 1 action: release mold in a 30-ft emanation for 1 minute. A creature that moves to a lower position (stepping down, falling, going prone) takes D persistent poison. The mold also rots the footing: an enemy that starts its turn in the mold attempts a Reflex save; on a failure it slips downward (triggering the mold), and on a critical failure it also falls prone.
-- **5:** Prone counts as moving down, so the mold triggers when creatures fall prone. An enemy that fails its Reflex save against the rotten footing falls prone. Surge: the emanation is 60 ft, and persistent damage equals S/2.
-- **9:** Enemies take a –2 circumstance penalty to Reflex saves against the rotten footing.
+- **5:** Prone counts as moving down, so the mold triggers when creatures fall prone. Surge: the emanation is 60 ft.
+- **9:** An enemy that fails its Reflex save against the rotten footing falls prone, and enemies take a –1 circumstance penalty to Reflex saves against it.
 - **13:** Allies are immune to your mold. Surge: for 1 minute, one of your hands can detach and move on its own up to 20 ft away from you, held to you by mold (Tiny, Speed 10 ft, it can Interact but not Strike), and it reattaches when the minute ends.
 - **17:** Creatures in the mold that are already infected are slowed 1 while they keep low.
 
@@ -814,8 +814,8 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 
 From Survivor · **Price:** it can make allies fight each other too.
 
-- **1:** 1 action: spread water in a 20-ft burst within 30 ft for 1 minute. Creatures in it see each other's strength and take –1 to Will saves against fear and emotion. An enemy that starts its turn in it is frightened 1, or frightened 2 on a critical failure (Will negates). Also, 1 action: goad a creature within 30 ft with its rival's strength: D mental damage (basic Will); on a failure it's frightened 1; on a critical failure frightened 2 and it must Strike the nearest creature on its next turn.
-- **5:** Surge: enemies in the area make a Will save or must Strike the nearest creature on their turn (incapacitation): 1 round on a failure, 1 minute on a critical failure. Allies who fail must save too. Your goad can target up to two creatures and deals half S mental damage. An enemy that fails its save against the field is frightened 2 (frightened 3 on a critical failure).
+- **1:** 1 action: spread water in a 20-ft burst within 30 ft for 1 minute. Creatures in it see each other's strength and take –1 to Will saves against fear and emotion. An enemy that starts its turn in it is frightened 1, or frightened 2 on a critical failure (Will negates). Also, 1 action: goad up to two creatures within 30 ft with its rival's strength: D mental damage (basic Will); on a failure it's frightened 1; on a critical failure frightened 2 and it must Strike the nearest creature on its next turn.
+- **5:** Surge: enemies in the area make a Will save or must Strike the nearest creature on their turn (incapacitation): 1 round on a failure, 1 minute on a critical failure. Allies who fail must save too. Your goad deals half S mental damage. An enemy that fails its save against the field is frightened 2 (frightened 3 on a critical failure).
 - **9:** The area is 30 ft.
 - **13:** Allies get +2 to the save. Your goad can target up to three creatures, and a creature that fails against it must also Strike the nearest creature on its next turn.
 - **17:** Creatures that fail also continue fighting for 1 minute.
@@ -1014,7 +1014,7 @@ From Death Thirteen · **Price:** it needs a sleeping target.
 
 From Justice · **Price:** only creatures with an open wound.
 
-- **1:** 1 action: fog in a 20-ft area within 30 ft for 1 minute: wounded creatures in it take –1 status to attack rolls (and to AC from 9th; they can't see the blows coming through the fog).
+- **1:** 1 action: fog in a 20-ft area within 30 ft for 1 minute: wounded creatures in it take –1 status to attack rolls (and to AC from 13th; they can't see the blows coming through the fog).
 - **5:** Surge: control a wounded creature's next action (Will, incapacitation).
 - **9:** Fog area 30 ft. Control two creatures.
 - **13:** The fog can make illusions of buildings or crowds. The fog can work up to six corpses in it like puppets for 1 hour: they walk, carry and say lines you give them, passing for living people (your Deception against Perception), but they can't attack.
@@ -1275,8 +1275,8 @@ From Osiris · **Price:** the target must agree to the bet.
 From Highway to Hell · **Price:** you take the damage too.
 
 - **1:** Reaction, once per round: when you take damage, a creature within 30 ft takes the same damage (basic Will). This costs no Stand Point. Also, 1 action: share your wounds with a creature within 30 ft: it takes force damage equal to the Hit Points you're missing, up to D (basic Will); on a critical failure it also shares your sickness: sickened 1.
-- **5:** Surge: you share your conditions too. A creature that took damage you shared stays linked for 1 minute at any distance.
-- **9:** Range 60 ft. Twice per day, when you share damage you take only half of it. The wound share's cap is half S, and it can hit two creatures.
+- **5:** Surge: you share your conditions too. The wound share's cap is half S. A creature that took damage you shared stays linked for 1 minute at any distance.
+- **9:** Range 60 ft. Twice per day, when you share damage you take only half of it. The wound share can hit two creatures.
 - **13:** The reaction can share with two creatures.
 - **17:** You take half the damage you share, four times per day. The wound share's cap is S.
 
@@ -1289,9 +1289,9 @@ From Highway to Hell · **Price:** you take the damage too.
 
 From Marilyn Manson · **Price:** only on a creature that lost a wager or owes you.
 
-- **1:** 1 action: demand payment: a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes D damage with no save and is frightened 1 by the collection. You know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
+- **1:** 1 action: demand payment: a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes D damage with no save. You know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
 - **5:** Surge: take a debt from a creature that lost a bet: drained 1. When you demand payment, you learn what valuables the debtor carries and one place it keeps more.
-- **9:** Take an organ: drained 2.
+- **9:** Take an organ: drained 2. A creature that pays in damage is also frightened 1 by the collection.
 - **13:** Two creatures.
 - **17:** Take a debtor's soul: unconscious for 1 minute (Will negates, incapacitation).
 
@@ -1306,7 +1306,7 @@ From Marilyn Manson · **Price:** only on a creature that lost a wager or owes y
 From Dragon's Dream · **Price:** it tells luck for both sides, so enemies can benefit too.
 
 - **1:** 1 action: learn your lucky direction: you, your stand and allies within 30 ft gain +1 status bonus to attack rolls and saves until the start of your next turn.
-- **5:** Surge: you know which squares within 30 ft are unlucky for enemies (–2 status to their attacks from them). Lucky and unlucky areas last 1 minute.
+- **5:** Surge: you know which squares within 30 ft are unlucky for enemies (–1 status to their attacks from them). Lucky and unlucky areas last 1 minute.
 - **9:** Once per round, while you stand in a lucky square, a critical hit against you becomes a normal hit.
 - **13:** Your and your stand's Strikes against a creature in an unlucky square deal one extra weapon damage die.
 - **17:** +2 status for luck.
