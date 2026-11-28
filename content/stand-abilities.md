@@ -75,7 +75,7 @@ From The Hand · **Price:** the right hand only, by swipe range.
 
 - **1:** 1 action: your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward it (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand. Once per turn, your stand's Strike can be an erasing swipe: it ignores the target's item bonus to AC.
 - **5:** Surge: a swipe Strike deals S force damage instead of normal damage and ignores the target's item bonus to AC; a hit erases a chunk of the target: drained 1. On a miss you lose the Stand Point anyway.
-- **9:** (20-ft pulls now come at 1st.)
+- **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
 - **13:** The swipe can erase a non-magical object up to 5 ft across, or a projectile aimed at an ally within reach (reaction).
 - **17:** On a critical hit with the surge Strike, the target is also drained 2.
 
@@ -216,7 +216,7 @@ From West End Girl · **Price:** your stand can only attack from a gap between t
 From Crazy Diamond · Fix what is broken, but never yourself.
 
 - **1:** 1 action: stand repairs an object it touches (as a success on Repair, no tools), or mends a creature's wound it touches, healing D. Surge, 2 actions: heal a creature 2d8 + your key attribute, +1d8 per 2 levels. Can't target you or your stand. Reassemble: when your stand restores a broken object (1 action), it can fuse a creature it touches into it (Reflex): immobilized on a failure, restrained on a critical failure, for 1 round, and either way off-guard for 1 minute (its joints fused wrong). Once per turn your stand can Reassemble the creature it hits as part of a Strike (1 action), breaking and fixing it in one blow; that Strike deals one extra weapon damage die.
-- **5:** (Reassemble's off-guard for 1 minute now comes at 1st.)
+- **5:** Homing repair: your stand touches a piece of a creature (a drop of its blood, a shard of its armor). For 1 minute you know the creature's direction, and once you can spend 1 action to let the piece fly home: a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft.
 - **9:** Healing also ends one of persistent damage, enfeebled, clumsy or drained 1. Your surge heal takes 1 action.
 - **13:** Surge heals two creatures. Mending a wound heals 2D.
 - **17:** Once per day, restore a creature that died since your last turn to 1 HP, if its body is intact and your stand can touch it.
@@ -268,7 +268,7 @@ From Kraft Work · **Price:** touch only, and anything you fix also stops your s
 - **1:** 1 action: an object your stand touches stops in place (it can't move, even in the air) until you release it as a free action or for 1 minute. Or your stand fixes a limb of a creature it touches (Fortitude): off-guard and immobilized for 1 round on a failure; immobilized for 1 round and off-guard for 1 minute on a critical failure. Once per turn your stand can do this as part of a Strike (1 action) against the creature it hits. Stopped objects keep stored momentum: 1 action, release a stopped object at a creature within 30 ft of your stand for 2D force damage (basic Reflex).
 - **5:** Reaction: stop a projectile that would hit you or an ally within 30 ft of your stand (Interact); the ranged Strike misses. Surge: a creature your stand hits is immobilized and off-guard for 1 round (Fortitude negates).
 - **9:** Your surge can fix up to two creatures your stand hits this turn (one save each).
-- **13:** (Releasing a stopped object for 2D now comes at 1st.)
+- **13:** Fix yourself: 1 action: your stand fixes your clothing in place relative to the space you're in, so you can stand on air, and you can't be moved, Shoved, Tripped or knocked prone against your will until you move again.
 - **17:** Immobilize for 1 minute on a critical failure.
 
 ### Wish Golems
@@ -277,8 +277,8 @@ From Judgement · **Price:** the golem takes the shape of what the target wishes
 
 - **1:** 2 actions: shape a clay minion from earth or mud (Small, 1 action to command, lasts 1 minute). A golem's Strike that hits leaves its target off-guard until the start of your next turn: it looks like something the creature trusts.
 - **5:** Surge: build a golem of what a creature wants; it attacks that creature, which is off-guard to it (Will negates the off-guard). Two golems; golems are Medium and use your stand's Strike.
-- **9:** (Two golems now come at 5th.)
-- **13:** (Medium golems with your stand's Strike now come at 5th.)
+- **9:** A golem shaped like a person its target knows has that person's voice and memories: while the target is adjacent to that golem, it takes a −1 circumstance penalty to Will saves and is off-guard to your stand.
+- **13:** Three golems, and one of them can be Large (reach 10 ft).
 - **17:** A creature facing its golem is also fascinated for 1 round (Will negates).
 
 ### Disguise
@@ -592,7 +592,7 @@ From Ratt · **Price:** your stand must stay still to fire (it can't move in a t
 - **1:** 1 action: dart, range 30 ft: half S acid (attack roll), and 1d6 persistent acid on a hit. Darts melt a creature's flesh: on any hit it's clumsy 1 and enfeebled 1 until the end of your next turn (1 minute on a critical hit), and the melting acid doesn't end with a flat check: the creature must spend 2 actions scraping it off (taking the persistent damage once more) or be healed with magic. An automatic stand instead fires at anything moving, and doesn't need to stay still.
 - **5:** Surge (1 action): three darts at different targets, each half S.
 - **9:** The persistent acid is 2d6.
-- **13:** (Clumsy on any hit now comes at 1st.)
+- **13:** The melting acid eats through armor: while a creature has your persistent acid on it, it takes a −1 status penalty to AC.
 - **17:** The persistent acid is 3d6, and darts ignore resistance to acid.
 
 ### Dinosaurify
