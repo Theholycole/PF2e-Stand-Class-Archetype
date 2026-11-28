@@ -9,7 +9,7 @@ Source of the compendium. Each ## is a theme, each ### an ability. Built by tool
 From King Crimson · Erase a moment; you alone move through it.
 
 - **1:** Reaction: when an attack or effect targets you, Stride up to half your Speed; the attack resolves against your old space and misses. Creatures don't see you move. Only works against attacks you can see, and you can't attack or take reactions until your next turn. Your first three skips each combat cost no Stand Point; after that, Time Skip is a surge.
-- **5:** At the start of each combat, glimpse the future: roll initiative twice and take the higher. Surge, 1 action: erase the next moment, and your stand Strikes through it. The Strike deals S damage instead of its normal damage; the target can't use reactions against it and is off-guard to it.
+- **5:** At the start of each combat, glimpse the future: roll initiative twice and take the higher. Surge, 1 action: erase the next moment, and your stand Strikes through it. The Strike deals S damage instead of its normal damage; the target can't use reactions against it and is off-guard to it. Once per 10 minutes, when a hazard or hidden creature you haven't noticed would target you, your stand shows it to you a moment early, and you can use Time Skip against it as if you could see it.
 - **9:** After a skip, the next creature you or your stand Strike this turn is off-guard to you.
 - **13:** Skip moves you up to your full Speed and can carry one adjacent ally.
 - **17:** Once per day, after an enemy rolls a d20, it rerolls and uses the lower result.
@@ -75,7 +75,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **5:** Surge, 2 actions: plant a second bomb before your next rest, in the same or another willing ally (only one bomb at a time); the second bomb deals no damage, it only rewinds. When the bomb goes off, everyone within 30 ft except you returns to the space they held at the start of the round.
 - **9:** You can choose whether the bomb triggers when it's set off.
 - **13:** The ally can reroll one save or check against the triggering creature's effect, keeping the better result. Once per day, outside combat, the rewind can instead turn back up to 10 minutes for everyone within 30 ft, and only the bomb's host remembers what happened.
-- **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn, and it starts its next turn slowed 1.
+- **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn, and it starts its next turn slowed 1. A creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
 
 **Outside combat**
 - **Secret keeper:** Plant the bomb in a willing ally who carries a secret or is going into a dangerous meeting. The first enemy who targets them takes S damage, which deters interrogation that turns violent.
@@ -89,7 +89,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 From Sticky Fingers · Put a zipper on anything and open it.
 
 - **1:** 1 action: stand places a zipper on a surface up to 5 ft thick and opens a passage through it until your next turn; you can also hide a light item inside a zippered surface. When your stand hits, the target attempts Fortitude: failure, it drops one held item.
-- **5:** 2 actions: zip yourself along a surface, moving up to 30 ft without triggering reactions. Surge, 1 action: your stand Strikes and zips the target apart; on a hit, the Strike deals S slashing damage instead of its normal damage, and the target attempts the Fortitude save against dropping a held item. Your stand can unzip its arm and send the hand up to 15 ft beyond its reach to Interact (grab a key ring, pull a lever).
+- **5:** 2 actions: zip yourself along a surface, moving up to 30 ft without triggering reactions. Surge, 1 action: your stand Strikes and zips the target apart; on a hit, the Strike deals S slashing damage instead of its normal damage, and the target attempts the Fortitude save against dropping a held item. Your stand can unzip its arm and send the hand up to 15 ft beyond its reach to Interact (grab a key ring, pull a lever). A zippered surface can be your own body or a willing creature's, and with 1 action you can zip yourself inside a willing or unconscious Large or larger creature or a hollowable object your size or bigger, staying hidden until you unzip.
 - **9:** Reaction (once per round): when a melee attack would hit you, unzip your body so it misses. Your first two uses each combat cost no Stand Point; after that it's a surge.
 - **13:** Passages work through walls up to 20 ft thick and last 1 minute.
 - **17:** Critical failure on the hit save also detaches a limb: clumsy 2 and it can't use one hand for 1 minute.
@@ -178,9 +178,9 @@ From Hanged Man · **Price:** you need a reflective surface, such as a mirror, w
 
 From Atom Heart Father · **Price:** you need a photo or drawing of the target.
 
-- **1:** 10 minutes: make a picture of a creature. While you hold it, you know the direction to that creature within 1 mile. In combat, your stand can instead snap a quick picture of a creature it can see within 30 ft as part of any Photo Prison action; a quick picture fades after 1 minute. 1 action: snap a quick picture and pin the creature to that instant (Will negates): on a failure it's off-guard until the end of your next turn, and on a critical failure it's also immobilized until the end of your next turn. Or 1 action: tear a corner of a quick picture: its creature takes D damage (basic Will) and, on a failure or critical failure, is pinned as above.
+- **1:** 10 minutes: make a picture of a creature. While you hold it, you know the direction to that creature within 1 mile. In combat, your stand can instead snap a quick picture of a creature it can see within 30 ft as part of any Photo Prison action; a quick picture fades after 1 minute. 1 action: snap a quick picture and pin the creature to that instant (Will negates): on a failure it's off-guard until the start of your next turn, and on a critical failure it's off-guard and immobilized until the end of your next turn. Or 1 action: tear a corner of a quick picture: its creature takes D damage (basic Will).
 - **5:** Surge, 2 actions: tear part of the picture; the creature takes S damage (basic Will), once per day per picture.
-- **9:** Surge: trap a creature in its picture (Will, incapacitation): on a failure it is immobilized for 1 round, on a critical failure for 1 minute.
+- **9:** Surge: trap a creature in its picture (Will, incapacitation): on a critical failure it is immobilized for 1 minute. Once per day, a picture of a place (made in 10 minutes) can seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.
 - **13:** Picture range 5 miles. You can trap a picture of up to two creatures at once. Your surge tear takes 1 action, and tearing a corner affects up to two creatures in the same picture.
 - **17:** You can trap a whole picture of up to four creatures at once.
 
@@ -225,8 +225,8 @@ From Mr. President · **Price:** you need a small object to hold the room, and i
 
 From Burning Down the House · **Price:** only objects that were destroyed or lost.
 
-- **1:** 1 action: summon the ghost of a destroyed or lost object for 1 minute. It must be an object you know specifically: you saw it, or you have a reliable description of that exact object. The ghost has only the object's mundane form (no magic, runes or activations), and its item level can't be higher than your level. Only you, your stand and creatures you touch can use or interact with it. Surge: ghost walls close around a creature (Reflex negates): it's restrained for 1 round.
-- **5:** Ghost objects can be up to Large (a cart, a door, a bridge). The ghost walls hold a creature that critically fails its Reflex save for 1 minute (it can Escape against your stand DC).
+- **1:** 1 action: summon the ghost of a destroyed or lost object for 1 minute. It must be an object you know specifically: you saw it, or you have a reliable description of that exact object. The ghost has only the object's mundane form (no magic, runes or activations), and its item level can't be higher than your level. Only you, your stand and creatures you touch can use or interact with it.
+- **5:** Ghost objects can be up to Large (a cart, a door, a bridge). Surge: ghost walls close around a creature (Reflex negates): it's restrained for 1 round, or for 1 minute on a critical failure (it can Escape against your stand DC).
 - **9:** 1 minute: open the ghost of a destroyed or lost room you know behind a crack in a wall. Only stand users can see the entrance. Up to 4 creatures can rest inside; it lasts until you leave or 8 hours pass.
 - **13:** A ghost weapon uses the lost weapon's base stats and has the ghost touch property. Your stand can wield one: its first Strike with it each turn deals one extra weapon damage die.
 - **17:** Ghost objects last 10 minutes.
@@ -272,9 +272,9 @@ From Chocolate Disco · **Price:** only inside a grid you drew beforehand.
 From Space Trucking · **Price:** you need your deck, and it can be taken.
 
 - **1:** 1 action: store an object of Bulk 1 or less between two cards, or pull one out. 1 action: your stand flicks a card at a creature within its range and a stored object (a rock, a knife, a brick) bursts out at it: D bludgeoning damage (basic Reflex).
-- **5:** Store a Small or smaller creature (willing, or Reflex negates) for up to 1 minute. Surge, 1 action: your stand presses a card to a Medium or smaller creature and stores it (Reflex negates): it's stored until the end of your next turn, or for 1 minute on a critical failure.
-- **9:** Surge: throw a card at a creature; a stored object bursts out for S damage (basic Reflex).
-- **13:** Store a Medium creature (it counts as sealed, see Defaults).
+- **5:** Store a Small or smaller creature for up to 1 minute: a willing one with 1 action, an unwilling one only with a surge (1 action, Reflex negates), for 1 round on a failure or 1 minute on a critical failure. Surge, 1 action: your stand presses a card to a Medium or smaller creature and stores it (Reflex negates): it's stored until the end of your next turn, or for 1 minute on a critical failure.
+- **9:** When a creature succeeds at its Reflex save against your storing surge, you can store just its feet or hands instead: it's immobilized, or can't use its hands, until the end of your next turn.
+- **13:** Store a Medium creature (it counts as sealed, see Defaults). Surge: throw a card at a creature; a stored object bursts out for S damage (basic Reflex).
 - **17:** Store creatures up to Large.
 
 **Outside combat**
@@ -288,7 +288,7 @@ From Space Trucking · **Price:** you need your deck, and it can be taken.
 From Schott Key No.1 · **Price:** touch only, and only from your left hand to your right.
 
 - **1:** 1 action: anything your left hand touches (Bulk 1 or less, unattended) moves to your right hand. Your stand's hands can serve as your left and right hands. 1 action: your stand's left hand touches a creature and moves a scrap of it into its right hand: D damage (basic Fortitude).
-- **5:** Attended objects (Reflex negates), letting you Disarm with a touch. Surge: tear a larger piece out of a creature your stand touches: S damage (basic Fortitude), and on a failure it's clumsy 1 for 1 round.
+- **5:** Attended objects (Reflex negates), letting you Disarm with a touch. Surge: tear a larger piece out of a creature your stand touches: S damage (basic Fortitude), and on a failure it's clumsy 1 for 1 round. A wire, rope or set of manacles you transfer can reform around a creature adjacent to your right hand (Reflex negates): it's grabbed, or restrained on a critical failure, until it Escapes against your stand DC.
 - **9:** Surge: move a creature's held weapon into your hand (Reflex negates), or remove a 5-ft section of wall you touch, leaving a hole.
 - **13:** Move a Small creature your left hand touches to any space within 10 ft of you (Fortitude negates).
 - **17:** Move a Medium creature.
@@ -321,7 +321,7 @@ From West End Girl · **Price:** your stand can only attack from a gap between t
 From Crazy Diamond · Fix what is broken, but never yourself.
 
 - **1:** 1 action: stand repairs an object it touches (as a success on Repair, no tools), or mends a creature's wound it touches, healing D. Surge, 2 actions: heal a creature 2d8 + your key attribute, +1d8 per 2 levels. Can't target you or your stand. Reassemble: when your stand restores a broken object (1 action), it can fuse a creature it touches into it (Reflex): immobilized on a failure, restrained on a critical failure, for 1 round, and off-guard (its joints fused wrong) for 1 round on a failure or 1 minute on a critical failure. Once per turn your stand can Reassemble the creature it hits as part of a Strike (1 action), breaking and fixing it in one blow; that Strike deals one extra weapon damage die. When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
-- **5:** Homing repair: your stand touches a piece of a creature (a drop of its blood, a shard of its armor). For 1 minute you know the creature's direction, and once you can spend 1 action to let the piece fly home: a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft.
+- **5:** Homing repair: your stand touches a piece of a creature (a drop of its blood, a shard of its armor). For 1 minute you know the creature's direction, and once you can spend 1 action to let the piece fly home: a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft. When your stand restores a broken object, a willing creature holding one of its pieces, you included, can be pulled up to 30 ft toward the rest as it reassembles.
 - **9:** Healing also ends one of persistent damage, enfeebled, clumsy or drained 1. Your surge heal takes 1 action.
 - **13:** Surge heals two creatures. Mending a wound heals 2D.
 - **17:** Once per day, restore a creature that died since your last turn to 1 HP, if its body is intact and your stand can touch it.
@@ -338,8 +338,8 @@ From Gold Experience · Pour life into objects and too much life into foes.
 
 - **1:** 2 actions: stand turns an unattended object into a Tiny animal minion (1 action to command, lasts 1 minute, one at a time). When your stand critically hits, the target is stupefied 1 until the end of its next turn. Or your stand turns an unattended object into a plant that grows up to 20 ft of vine or trunk in a round, which can be climbed or tied like rope, and withers after 1 minute.
 - **5:** Surge, 2 actions: grow a living patch onto a wound, healing 2d8 + your key attribute, +1d8 per 2 levels (can target you).
-- **9:** Keep two animals. **Leap In** (reaction, once per 10 minutes): when an ally adjacent to one of your animals is hit by a Strike, the animal leaps in the way: it and the ally each take half the damage (the animal's half isn't reflected). Out of combat, your surge heal can also replace a lost finger, eye or limb with one grown from an object you hold.
-- **13:** Your animal minions can be Small or Medium and gain your stand's Strike. A creature that damages one of your animals takes half that damage back.
+- **9:** Keep two animals. Out of combat, your surge heal can also replace a lost finger, eye or limb with one grown from an object you hold.
+- **13:** Your animal minions can be Small or Medium and gain your stand's Strike. A creature that damages one of your animals takes half that damage back. **Leap In** (reaction, once per 10 minutes): when an ally adjacent to one of your animals is hit by a Strike, the animal leaps in the way: it and the ally each take half the damage (the animal's half isn't reflected).
 - **17:** Surge: your stand's next hit overloads the target's senses (Will): slowed 1 and stupefied 2 for 1 round, slowed 2 on a critical failure (incapacitation).
 
 **Outside combat**
@@ -368,7 +368,7 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target.
 
 From Kiss · **Price:** a sticker your stand must place by touch; the damage only comes when it's removed.
 
-- **1:** 1 action: stick on an object to split it into two; removing the sticker slams them back together. Once per turn, when your stand Strikes a creature, it can place a sticker as part of that Strike, with no extra action: on a hit, the split body snaps back when the sticker comes off at the start of your next turn, dealing D damage, no save. A creature with one of your stickers is clumsy 1 until it comes off.
+- **1:** 1 action: stick on an object to split it into two; removing the sticker slams them back together. Once per turn, when your stand Strikes a creature, it can place a sticker as part of that Strike, with no extra action: on a hit, the split body snaps back when the sticker comes off at the start of your next turn, dealing D damage, no save. A creature with one of your stickers is clumsy 1 until it comes off. When a sticker comes off, a willing creature holding or tied to one half can ride it to the other half in a straight line, up to 60 ft (120 ft at 9th), taking no damage; to set the destination, throw or shoot one half, such as a crossbow bolt, a harpoon or a grappling hook. Your stand can stick a sticker on you or a willing creature to grow a copy of a hand, nose or mouth: an extra hand for Interact only, or a second nose or mouth to breathe or speak through; removing it deals that creature D damage.
 - **5:** Surge, 1 action: your stand Strikes, and as part of that Strike sticks on the creature it hits a sticker that splits off a duplicate body; removing it (1 action, or at your next turn) deals S damage instead of D, no save.
 - **9:** Two stickers.
 - **13:** Your surge sticker also splits the creature's weapon or limb: it's enfeebled 1 until the start of your next turn.
@@ -385,7 +385,7 @@ From Kiss · **Price:** a sticker your stand must place by touch; the damage onl
 From Stone Free · **Price:** your body becomes the string, so damage to the string is damage to you.
 
 - **1:** Your body unravels: reach 15 ft for Interact and Grapple, and you can squeeze through any gap. 1 action: string trap on a creature within your string's reach: it's grabbed for 1 round (Reflex negates). 1 action: lash up to two creatures within your string's reach with taut string: D slashing damage (basic Reflex); on a failure the string tangles it, off-guard until the end of your next turn, and on a critical failure it's grabbed until the end of your next turn. Once per turn, your stand can bind a creature it hits with your string as part of a Strike (1 action): the string cuts for 1d6 extra slashing damage (2d6 at 5th, 3d6 at 13th), and it's grabbed until the end of your next turn (Reflex negates); on a failed save the string bites in, 1d6 persistent bleed damage. You can hear and speak through the far end of your string as if you stood there.
-- **5:** The string trap restrains for 1 round on a critical failure, and the binding restrains until the end of your next turn on a critical failure. Surge: string net, 15-ft burst: restrained for 1 round (Reflex negates).
+- **5:** The string trap restrains for 1 round on a critical failure, and the binding restrains until the end of your next turn on a critical failure. Surge: string net, 15-ft burst: restrained for 1 round (Reflex negates). Spend 1 minute stringing a web across an area within your string's reach: until you leave it, you sense any creature that touches the web, including invisible ones (they're hidden to you, not undetected). 1 action: anchor your string to a point within its reach and swing or pull yourself there, ignoring gaps and difficult terrain.
 - **9:** The surge string net is a 20-ft burst.
 - **13:** String reach 30 ft. Your surge net takes 1 action.
 - **17:** You can sew wounds closed: allies heal D each turn while touched (once per round, max 1 minute).
@@ -447,7 +447,7 @@ From Khnum · **Price:** only faces; voice and body stay yours.
 
 From Earth Wind and Fire · **Price:** you turn into objects only, and you can't attack in object form.
 
-- **1:** 1 action: become a Small object. You can't move or attack; Perception DC = your stand DC to spot you; you get resistance to all damage equal to half your level while shaped. Or become a weapon, shield or tool in an adjacent ally's hand (1 action): it gets +2 circumstance to AC and +2 circumstance to damage for 1 minute while it holds you. While you're shaped or held, once per turn your stand can lunge out from beside you (1 action): a Strike, and the target is off-guard against it.
+- **1:** 1 action: become a Small object. You can't move or attack; Perception DC = your stand DC to spot you; you get resistance to all damage equal to half your level while shaped. Or become a weapon, shield or tool in an adjacent ally's hand (1 action): it gets +2 circumstance to AC and +2 circumstance to damage for 1 minute while it holds you. While you're shaped or held, once per turn your stand can lunge out from beside you (1 action): a Strike, and the target is off-guard against it. Or become footwear on an adjacent ally (1 action): it gets a +10-ft status bonus to its Speed for 1 minute while it wears you.
 - **5:** Become a Medium object; your resistance while shaped equals your level. Your stand's lunge deals one extra weapon damage die. Surge: leave object form with a free Strike by your stand against an adjacent creature, which is off-guard.
 - **9:** Your surge's free Strike deals one extra weapon damage die.
 - **13:** Become a cart or small boat that up to four allies can ride; you move it at your Speed. As a living tool your damage bonus is +4. A creature your stand's lunge hits is off-guard for 1 round.
@@ -463,10 +463,10 @@ From Earth Wind and Fire · **Price:** you turn into objects only, and you can't
 
 From Spice Girl · **Price:** touch only; softened things become rubber, and that can include your footing.
 
-- **1:** 1 action: your stand softens an object it touches; it's rubbery, Hardness 0, and bounces. Or it softens the armor or hide of a creature it touches (Fortitude negates): it's off-guard for 1 round, or for 1 minute on a critical failure. Once per turn your stand can soften the creature it hits as part of a Strike (1 action).
-- **5:** Softened ground: creatures falling onto it take no damage, and a creature knocked onto it bounces 10 ft. 1 action: soften the ground under a creature your stand touches: it sinks and snaps back up, taking D bludgeoning damage (basic Reflex), and falls prone on a failure. Surge: soften a creature's weapon or armor: weapon damage is halved, or AC –2 for 1 minute (Fortitude negates).
-- **9:** Your surge can soften both a creature's weapon and its armor at once.
-- **13:** Soften a 20-ft area of wall or floor: difficult terrain, and you can push through it like water. A creature that fails against your softened armor or hide is off-guard for 1 minute.
+- **1:** 1 action: your stand softens an object it touches; it's rubbery, Hardness 0, and bounces. Or it softens the armor or hide of a creature it touches (Fortitude): on a critical failure it's off-guard for 1 minute. Once per turn your stand can soften the creature it hits as part of a Strike (1 action).
+- **5:** Softened ground: creatures falling onto it take no damage, and a creature knocked onto it bounces 10 ft. 1 action: soften the ground under a creature your stand touches: it sinks and snaps back up, taking D bludgeoning damage (basic Reflex), and falls prone on a critical failure. Surge: soften a creature's weapon or armor: weapon damage is halved, or AC –1 for 1 minute (Fortitude negates). A softened object or willing creature can't be broken or take damage from a fall or blunt impact while it stays soft.
+- **9:** Your surge can soften both a creature's weapon and its armor at once. Reaction, surge: soften a physical projectile that would hit you or an adjacent ally; it flattens and the Strike misses.
+- **13:** Soften a 20-ft area of wall or floor: difficult terrain, and you can push through it like water.
 - **17:** Soften a creature's body (Fortitude): clumsy 2 and it can squeeze, but it also can't hold anything for 1 round.
 
 **Outside combat**
@@ -559,7 +559,7 @@ From Killer Queen · Turn what your stand touches into a bomb.
 - **5:** Surge: arm a creature your stand hits (Fortitude negates). Detonating it deals the damage to that creature with no save, double damage if it critically failed. Your bursts are now 10 ft. Out of combat, you can detonate an armed unattended object or a corpse silently, vaporizing it completely without harming anything around it and leaving no trace.
 - **9:** Keep two bombs armed.
 - **13:** Your bursts are now 15 ft, and a creature that succeeds at its Fortitude save against the creature bomb is still armed with a weaker charge: half the damage when it detonates. Surge: release a seeking bomb (a minion with 20 ft Speed) that moves to the hottest creature within 60 ft and explodes.
-- **17:** Detonating one bomb detonates all of them, and a creature caught in several bursts takes the damage once plus 1d6 per extra burst.
+- **17:** Detonating one bomb detonates all of them, and a creature caught in several bursts takes the damage once plus 1d6 per extra burst. Once per day, you can hide a bomb in a willing creature for 1 day; the first creature that learns your identity from it is armed with your creature bomb (no save), which you can detonate as normal.
 
 **Outside combat**
 - **No evidence:** You arm an unattended object (a letter, a dropped weapon, a corpse treated as an object) and detonate it to destroy it completely.
@@ -570,7 +570,7 @@ From Killer Queen · Turn what your stand touches into a bomb.
 
 From Magician's Red · **Price:** Full power needs the target in your stand's line of sight within 30 ft of your stand; all of your Flame's ranges and areas are measured from your stand, not from you.
 
-- **1:** 1 action: your stand throws a fire ankh at a creature within 30 ft: D fire (basic Reflex); on a failure it takes 1d6 persistent fire.
+- **1:** 1 action: your stand throws a fire ankh at a creature within 30 ft: D fire (basic Reflex); on a failure it takes 1d6 persistent fire. Your stand can instead play its fire on an unattended object within 30 ft (a rope, chain, lock, bars, a rail) to cut or melt it, dealing the ankh's damage to that object alone without spreading to things around it.
 - **5:** Surge, 2 actions: a 30-ft cone of S fire (basic Reflex) from your stand's space, or a 15-ft burst of S fire within 30 ft (Cross Fire Hurricane); either spares creatures you choose; a creature that fails takes the ankh's persistent fire. Twin ankhs: each ankh action fires an ankh at up to 2 creatures within 30 ft (each D fire, basic Reflex). Burning binding: a creature that fails against an ankh or the surge is also grabbed by flame ropes for 1 round.
 - **9:** Imprecise heat sense 50 ft (senses breathing, warm creatures and stands, even invisible ones).
 - **13:** Surge, 1 action: ankhs at up to 6 creatures, each S/2 fire (basic Reflex).
@@ -589,7 +589,7 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 - **5:** Surge: discharge into a creature touching connected metal or water: S electricity (basic Fortitude). Your stand can carry one item of light Bulk or less with it as it moves through wire, metal or water, and set it down where it comes out.
 - **9:** Drain power: touch a power source or charged object to gain a +2 status bonus to stand Strike damage for 1 minute.
 - **13:** The discharge hits every creature touching the same metal or water.
-- **17:** Your stand can travel through power lines or rivers up to 1 mile.
+- **17:** Your stand can travel through power lines or rivers up to 1 mile. Surge: your stand drags a creature it has grabbed that is touching connected metal or water into it, carrying the creature along with it for up to 1 round and dealing S electricity (basic Fortitude; it isn't dragged in on a success).
 
 **Outside combat**
 - **Wire scout:** Your stand enters pipes, chains, rails or a stream and moves through them at double Speed to scout the far side of a wall or locked room. GM note: it still has its normal leash range.
@@ -617,7 +617,7 @@ From Tusk, Ball Breaker · **Price:** limited ammo (your fingernails or steel ba
 
 - **1:** 1 action: spinning nail shot, range 30 ft: half S piercing, attack with your stand's modifier. Uses one nail. A hit leaves a hole: 1d6 persistent bleed (2d6 from 13th), and the target is off-guard until the start of your next turn; you can move through the hole with your stand, ignoring cover from that target. Surge, free action: regrow 5 nails at once.
 - **5:** Surge: golden spin shot: S piercing, ignores resistance; on a hit the target is slowed 1 for 1 round (1 minute on a critical hit), and the hole's bleed is doubled.
-- **9:** A golden spin shot that hits also knocks the target prone.
+- **9:** A golden spin shot that hits also knocks the target prone. Surge: fire a nail into yourself (taking 1d6 piercing, uses one nail) and slip into the hole, then reappear in an unoccupied space within 30 ft next to a spot one of your nails hit this round.
 - **13:** Nail shots range 60 ft and home around one cover.
 - **17:** Surge, once per day: infinite spin: the target takes S each round for 3 rounds (no save); it keeps chasing the target.
 
@@ -661,7 +661,7 @@ From Bastet · **Price:** the target must touch your trap first.
 From Horus · **Price:** it needs moisture in the air (not in deserts or dry places).
 
 - **1:** 1 action: ice shard, range 30 ft, D cold (basic Reflex); on a failure the target takes a –10-ft status penalty to Speed until the start of your next turn.
-- **5:** Surge, 2 actions: wall of ice, 20 ft long, Hardness 5, 20 HP per 5 ft, lasts 1 minute; or ice spears in a 10-ft burst under creatures you choose: S cold (basic Reflex).
+- **5:** Surge, 2 actions: wall of ice, 20 ft long, Hardness 5, 20 HP per 5 ft, lasts 1 minute; or ice spears in a 10-ft burst under creatures you choose: S cold (basic Reflex). 1 action: freeze a wound on yourself, your stand or an adjacent willing creature, ending its persistent bleed damage.
 - **9:** The ice spears' burst is 15 ft, and a creature that fails against them is immobilized for 1 round.
 - **13:** A creature that fails against a shard is immobilized for 1 round.
 - **17:** Freeze a creature in ice (Fortitude, incapacitation): restrained for 1 minute (Escape against your stand DC); paralyzed for 1 round as well on a critical failure.
@@ -676,7 +676,7 @@ From Horus · **Price:** it needs moisture in the air (not in deserts or dry pla
 From White Album · **Price:** the wearer can't swim while wearing it, and it melts in heat.
 
 - **1:** Ice armor forms as your stand manifests and stays while it does (no action): +1 circumstance bonus to AC (+2 from 5th) and resistance 2 to physical damage, and creatures that hit you with a melee Strike take cold damage equal to your level. While you wear it, your Strikes deal 1d6 extra cold damage (2d6 from 9th, 3d6 from 17th). An integrated stand armors you; any other stand wears the ice itself (the AC, cold Strikes, aura and skating apply to the stand).
-- **5:** Surge: freeze the air in a 10-ft emanation: S cold (basic Fortitude); slowed 1 for 1 round on a failure. You skate: +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water surfaces; the ice melts after 1 minute.
+- **5:** Surge: freeze the air in a 10-ft emanation: S cold (basic Fortitude); slowed 1 for 1 round on a failure. You skate: +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water surfaces; the ice melts after 1 minute. 1 action: freeze liquid you or your stand touch in a 10-ft burst solid for 1 minute, making a floor you can walk on, a plug in a pipe or a block around an object (a swimming creature in it is immobilized, Escape against your stand DC).
 - **9:** The armor's resistance to physical damage is 3 (5 from 17th).
 - **13:** Reaction: freeze an incoming projectile so it shatters (the attack misses), once per round. A creature that critically fails against freeze the air is slowed 1 for 1 minute.
 - **17:** Absolute cold: creatures that start their turn adjacent to you are slowed 1 (Fortitude negates).
@@ -692,7 +692,7 @@ From Stray Cat · **Price:** it needs sunlight.
 
 - **1:** 1 action in sunlight: invisible air bubble, range 30 ft: half S bludgeoning (attack roll); the target doesn't see where it came from: it's off-guard until the start of your next turn and frightened 1. Stray Cat can also fire a bubble itself as its Strike (1 action, the stand's attack modifier): half S bludgeoning, and on a hit the target is off-guard and frightened 1.
 - **5:** Bubbles can wait in place as traps for 1 minute. Surge: 3 bubbles at different targets, each S/2.
-- **9:** Surge: an air bubble wall, a 30-ft line within 30 ft, for 1 minute: creatures on your side of it get standard cover (+2 circumstance to AC and to Reflex saves) against ranged attacks and areas from the other side.
+- **9:** Surge: an air bubble wall, a 30-ft line within 30 ft, for 1 minute: creatures on your side of it get standard cover (+2 circumstance to AC and to Reflex saves) against ranged attacks and areas from the other side. 2 actions in sunlight: shape bubbles into cuffs around a creature within 30 ft (Reflex negates), grabbing it for 1 round, or hold an unattended object of up to 1 Bulk floating in place for 1 minute.
 - **13:** The surge fires 5 bubbles.
 - **17:** Reaction, once per round: a bubble shield gives you or an adjacent ally +2 circumstance AC against one ranged attack.
 
@@ -706,7 +706,7 @@ From Stray Cat · **Price:** it needs sunlight.
 
 From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it can't reach underground.
 
-- **1:** 2 actions: call a meteorite on a 5-ft square within 60 ft; it lands at the start of your next turn: D bludgeoning + D fire (basic Reflex). Indoors, it must punch through the roof or a wall first: it lands at the start of your turn after next, and its square or area becomes difficult terrain from the rubble. It can't reach underground.
+- **1:** 2 actions: call a meteorite on a 5-ft square within 60 ft; it lands at the start of your next turn: D bludgeoning + D fire (basic Reflex). Indoors, it must punch through the roof or a wall first: it lands at the start of your turn after next, and its square or area becomes difficult terrain from the rubble. It can't reach underground. Your meteors burn up harmlessly just before they would hit you, unless something solid between you and the meteor takes the impact first.
 - **5:** Surge: the meteor lands in a 10-ft burst within 60 ft that spares creatures you choose: S (half bludgeoning, half fire); prone on a critical failure.
 - **9:** The meteor can follow a creature you marked (it lands on its new space).
 - **13:** Burst 15 ft.
@@ -723,7 +723,7 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 
 - **1:** 1 action: change air pressure through an opening within 30 ft; creatures you choose in a 10-ft area behind it are sickened 1 (sickened 2 on a critical failure; Fortitude negates). Through a wound: a creature your stand damaged this round attempts Fortitude or is slowed 1 for 1 round.
 - **5:** Surge: pressure blast through an opening: S bludgeoning (basic Fortitude) to creatures you choose in a 10-ft area; sickened 1 on a failure (2 on a critical failure).
-- **9:** Pressure can seal a door for 1 minute (Athletics against your stand DC to open).
+- **9:** Pressure can seal a door for 1 minute (Athletics against your stand DC to open). 10 minutes, through an opening: pressurize one closed building or set of rooms for 1 hour; hollow containers inside crumple, and each creature that stays inside for 10 minutes becomes sickened 1 until it leaves (Fortitude negates, once per creature per hour).
 - **13:** Through a wound: slowed 1 for 1 minute. Your pressure areas grow to 20 ft.
 - **17:** A creature that leaves an area you pressurized this round gets decompression sickness: D persistent bleed (basic Fortitude) and sickened 1 on a failure.
 
@@ -785,7 +785,7 @@ From Purple Haze · **Price:** the virus hits allies and you too.
 From Metallica · **Price:** fails on creatures without blood (constructs, most undead).
 
 - **1:** 1 action: pull iron from a creature's blood within 30 ft as razors: D slashing (basic Fortitude); on a critical failure it also takes 1d6 persistent bleed. Each time a creature fails a save against Iron Blood, its iron loss increases by 1 (2 on a critical failure). Iron loss 1: sickened 1. Iron loss 2: also slowed 1, as its blood can't carry air. Iron loss 3: it's suffocating; it can't recover from sickened or slowed, and at the end of each of its turns it attempts a Fortitude save against your stand DC or falls unconscious until it regains Hit Points. Iron loss decreases by 1 at the end of each minute, and ends when the creature is healed with magic.
-- **5:** Surge: S slashing, sickened 2 on a failure.
+- **5:** Surge: S slashing, sickened 2 on a failure. 1 action: draw iron from the ground, stone or nearby metal to form a simple iron item of light Bulk (a scalpel, needles, staples, a key blank, a short length of wire) that lasts 1 hour.
 - **9:** Your surge can target two creatures within 30 ft.
 - **13:** Iron camouflage: you can Hide against metal or stone walls without cover, with +2 circumstance to Stealth. A creature that fails Iron Blood's save is also clumsy 1 for 1 round.
 - **17:** Target that critically fails is also drained 1.
@@ -802,7 +802,7 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 - **1:** 1 action: release mold in a 30-ft emanation for 1 minute. A creature that moves to a lower position (stepping down, falling, going prone) takes D persistent poison. The mold also rots the footing: an enemy that starts its turn in the mold attempts a Reflex save; on a failure it slips downward (triggering the mold), and on a critical failure it also falls prone.
 - **5:** Prone counts as moving down, so the mold triggers when creatures fall prone. An enemy that fails its Reflex save against the rotten footing falls prone. Surge: the emanation is 60 ft, and persistent damage equals S/2.
 - **9:** Enemies take a –2 circumstance penalty to Reflex saves against the rotten footing.
-- **13:** Allies are immune to your mold.
+- **13:** Allies are immune to your mold. Surge: for 1 minute, one of your hands can detach and move on its own up to 20 ft away from you, held to you by mold (Tiny, Speed 10 ft, it can Interact but not Strike), and it reattaches when the minute ends.
 - **17:** Creatures in the mold that are already infected are slowed 1 while they keep low.
 
 **Outside combat**
@@ -845,7 +845,7 @@ From Yellow Temperance · **Price:** the slime eats anything that touches it, so
 From Empress · **Price:** it needs a touch to the target's blood (an open wound).
 
 - **1:** 1 action: plant a parasite in a wounded creature: it bites as it burrows in for D piercing damage (basic Fortitude), and on a failure it takes hold. It's sickened 1 (sickened 2 on a critical failure) for 1 minute and can't reduce it below 1 while the parasite lives, and the parasite feeds: D persistent bleed damage; a Medicine check against your stand DC (2 actions) cuts it out.
-- **5:** The parasite grows into a talking face: the target takes –2 to Deception and Stealth and is enfeebled 1 while it lives. The parasite's feeding bleed equals half S. Surge: the parasite attacks: S piercing (basic Fortitude), and the target can't Recover from sickened.
+- **5:** The parasite grows into a talking face: the target takes –2 to Deception and Stealth and is enfeebled 1 while it lives. The parasite's feeding bleed equals half S. Surge: the parasite attacks: S piercing (basic Fortitude), and the target can't Recover from sickened. You hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).
 - **9:** Cutting it out takes –2 to the Medicine check, and the host takes D piercing when it's cut out.
 - **13:** Two parasites at once. The parasites have grown: a failure makes the target sickened 2 (sickened 3 on a critical failure), it can't reduce it below 2 while the parasite lives, and the parasite also makes it enfeebled 2.
 - **17:** Surge: the parasite controls one of the host's actions (see Defaults).
@@ -860,7 +860,7 @@ From Empress · **Price:** it needs a touch to the target's blood (an open wound
 From Lovers · **Price:** you have to take damage for it to work; the host only hurts when you do, and you still take all of it.
 
 - **1:** 1 action: link with a creature by touch for 1 minute: the link tears into its nerves for D mental damage (basic Will); on a failure it's linked. When you take damage, it takes half that much (no save). The host is off-guard to you and your stand while linked.
-- **5:** The host is also clumsy 1 while linked, flinching with your pain. Link two creatures. Surge: you transfer one condition from you to the host (Will negates).
+- **5:** The host is also clumsy 1 while linked, flinching with your pain. Link two creatures. Surge: you transfer one condition from you to the host (Will negates). Out of combat, you can link a willing, restrained or unconscious creature for 1 hour instead, and the link holds at any distance.
 - **9:** A host takes the full damage you take.
 - **13:** Link three creatures.
 - **17:** The first time each round a host takes damage through the link, it's also stunned 1.
@@ -876,7 +876,7 @@ From Aqua Necklace · **Price:** the target must drink or breathe your stand's w
 
 - **1:** 1 action: your stand enters a creature that drinks your water or breathes your vapor (a 10-ft burst within 30 ft; your stand enters only the creatures you choose): sickened 1 for 1 minute (Fortitude negates); on a critical failure, sickened 2 and D bludgeoning as it thrashes inside. Your stand stays inside for 1 minute or until you call it back (free action), and it can't act elsewhere meanwhile. The creature can spend 2 actions to retch it out (Fortitude save against your stand DC; it's expelled on a success), or an adjacent ally can do so with a Medicine check against your stand DC. A creature can attempt to retch your stand out only once per infection. When your stand is expelled or called back, a creature holding a sealable container (a bottle, a glove) can Interact to trap it; your stand can't manifest until you spend 1 action and succeed at an Athletics check against the trapper's Fortitude DC.
 - **5:** Surge (1 action): attack from inside: S bludgeoning (basic Fortitude); on a failure it's also slowed 1 for 1 round.
-- **9:** The creature can't eat or drink while infected.
+- **9:** The creature can't eat or drink while infected. While inside a creature, your stand can speak with its mouth, and if the creature or anyone else tries to retch it out or attack you, you can make the creature attempt its Fortitude save against the attack from inside as a reaction.
 - **13:** Fog area 20 ft.
 - **17:** A critical failure leaves it slowed 1 for 1 minute.
 
@@ -891,7 +891,7 @@ From Ratt · **Price:** your stand must stay still to fire (it can't move in a t
 
 - **1:** 1 action: dart, range 30 ft: half S acid (attack roll), and 1d6 persistent acid on a hit. Darts melt a creature's flesh: on any hit it's clumsy 1 and enfeebled 1 until the end of your next turn (1 minute on a critical hit), and the melting acid doesn't end with a flat check: the creature must spend 2 actions scraping it off (taking the persistent damage once more) or be healed with magic. An automatic stand instead fires at anything moving, and doesn't need to stay still.
 - **5:** Surge (1 action): three darts at different targets, each half S.
-- **9:** The persistent acid is 2d6.
+- **9:** The persistent acid is 2d6. Your darts' range is 60 ft, and a dart can bank off one hard surface to reach a target you can see but have no straight line to (ignoring its cover from that surface).
 - **13:** The melting acid eats through armor: while a creature has your persistent acid on it, it takes a −1 status penalty to AC.
 - **17:** The persistent acid is 3d6, and darts ignore resistance to acid.
 
@@ -904,10 +904,10 @@ From Ratt · **Price:** your stand must stay still to fire (it can't move in a t
 
 From Scary Monsters · **Price:** it needs a wound from your stand first.
 
-- **1:** Raptor form: 1 action: your stand becomes a raptor until you spend 1 action to change back. It uses its own stand stats with these changes, based on the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915): Speed 40 ft, low-light vision and imprecise scent 30 ft; its primary attack becomes jaws (finesse) and its secondary becomes talon (agile, finesse), with their normal dice; it can use **Leaping Charge** (1 action: Stride up to 10 ft ignoring difficult terrain, then a jaws Strike with +2 circumstance to hit). In raptor form its Strikes tear: 2d6 extra damage on a hit (3d6 from 5th, 4d6 from 13th), and a creature it critically hits turns partly dinosaur for 1 round: confused and stupefied 2. In raptor form it can't Interact or use any Stand Ability other than Dinosaurify. An integrated stand turns you into the raptor instead.
+- **1:** Raptor form: 1 action: your stand becomes a raptor until you spend 1 action to change back. It uses its own stand stats with these changes, based on the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915): Speed 40 ft, low-light vision and imprecise scent 30 ft; its primary attack becomes jaws (finesse) and its secondary becomes talon (agile, finesse), with their normal dice; it can use **Leaping Charge** (1 action: Stride up to 10 ft ignoring difficult terrain, then a jaws Strike with +2 circumstance to hit). In raptor form its Strikes tear: 2d6 extra damage on a hit (3d6 from 5th, 4d6 from 13th), and a creature it critically hits turns partly dinosaur for 1 round: confused and stupefied 2. In raptor form it can't Interact or use any Stand Ability other than Dinosaurify. An integrated stand turns you into the raptor instead. In raptor form your stand's vision tracks motion: it gets +1 circumstance to Perception against creatures that moved this turn but can't Seek a creature that hasn't moved since your last turn by sight.
 - **5:** Dinosaurified creature: Surge, 1 action: a creature your stand damaged this turn attempts a Will save (incapacitation). Failure: it becomes a dinosaur for 2 rounds; critical failure: 1 minute. A dinosaur keeps its level, HP, AC, saves and Perception, but it drops held items, can't cast spells or use manipulate actions, and its only Strikes are jaws (its best Strike's attack bonus and damage, finesse) and talon (same bonus, damage dice one size smaller, agile). Its Speed becomes 40 ft and it's stupefied 2 from its animal mind. It attacks the nearest creature, including its own allies.
 - **9:** Raptor minion: 2 actions: turn a Tiny animal within your stand's reach into a raptor minion with the Velociraptor's stats and the elite adjustments from GM Core (Creature 2) for 1 minute. It has the minion trait and takes 2 actions when you spend 1 action to command it. One raptor minion at a time.
-- **13:** When you Act Together, your stand can give one action of its turn to command a dinosaurified creature to Stride or Strike (it can attempt a Will save each time to refuse). You can keep two raptor minions.
+- **13:** When you Act Together, your stand can give one action of its turn to command a dinosaurified creature to Stride or Strike (it can attempt a Will save each time to refuse). You can keep two raptor minions. Your raptor minion can instead be a willing Large animal (such as your horse) that becomes a raptor you can ride for 1 hour, with Speed 40 ft and a climb Speed 20 ft.
 - **17:** A dinosaurified creature that critically fails stays a dinosaur for 10 minutes.
 
 **Outside combat**
@@ -921,7 +921,7 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
 
 From Echoes · Stick written sounds onto things, and they become real.
 
-- **1:** 1 action: place a mark on a surface or creature within 30 ft. Pick one: BOOM (D sonic when touched or at your next turn; on a creature, basic Reflex), SLIP (difficult terrain, Acrobatics DC or fall prone), BOING (creature entering is pushed 10 ft). A mark can instead make any harmless sound you write (a voice, a knock, a bell, a howl of wind) when touched or at your next turn.
+- **1:** 1 action: place a mark on a surface or creature within 30 ft. Pick one: BOOM (D sonic when touched or at your next turn; on a creature, basic Reflex), SLIP (difficult terrain, Acrobatics DC or fall prone), BOING (creature entering is pushed 10 ft). A mark can instead make any harmless sound you write (a voice, a knock, a bell, a howl of wind) when touched or at your next turn. A mark can instead be a word or short phrase that the creature keeps hearing for 1 minute; you gain a +1 circumstance bonus to Diplomacy or Intimidation checks against it that match the phrase. A creature that falls onto a BOING mark takes no falling damage and bounces up to 10 ft.
 - **5:** Keep two marks, and place both with the same action (on up to two creatures within 30 ft); add SIZZLE (fire instead of sonic, persistent 1d6 fire). Surge, BIG BOOM: up to two creatures within 30 ft get a mark that goes off at once, S sonic (basic Reflex), off-guard until the start of your next turn on a failure.
 - **9:** A creature with a mark is deafened while it lasts. Surge, HEAVY: a creature with a mark (Fortitude) is slowed 1 and can't fly for 1 round; on a critical failure it's also immobilized for 1 round.
 - **13:** HEAVY's slowed lasts 1 minute. BIG BOOM marks up to three creatures.
@@ -939,7 +939,7 @@ From Whitesnake · Pull a disc of memory, skill or will out of a creature.
 
 - **1:** 1 action: stand touches a creature and tears out a disc: D mental (basic Will). Failure: it forgets one action of your choice it has used this fight and can't use it for 1 round; critical failure, 1 minute. You can also insert a skill disc into an ally, making them trained in one skill you know for 10 minutes.
 - **5:** Reading a disc you pulled gives you one Recall Knowledge result about that creature, with no roll. Surge: rip a disc out and push a command disc into a creature in its place: S mental (basic Will), and on a failure it obeys one short command as the command spell. Outside a fight, a disc you pull on a failure can instead hold one memory of your choice (an event of up to 1 hour); the creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.
-- **9:** Your command discs can hold any command the command spell allows, and you can insert one into a creature you pulled a disc from this fight without touching it again (within 30 ft).
+- **9:** Your command discs can hold any command the command spell allows, and you can insert one into a creature you pulled a disc from this fight without touching it again (within 30 ft). Surge, outside a fight: a creature you touch (Will, incapacitation, sleep) falls asleep for 1 minute into an illusion you shape; it may attempt a Perception check against your DC each round to notice what's wrong and wake.
 - **13:** Surge: pull a spell disc and cast one spell the target knows of rank 4 or lower, once, before your next daily preparations. Your command disc surge can target two creatures.
 - **17:** Surge, soul disc (Will, incapacitation): critical failure leaves the target unconscious until the disc is put back.
 
@@ -955,7 +955,7 @@ From Heaven's Door · **Price:** the target must see your drawing or your stand'
 - **1:** 1 action: a creature that can see your stand (Will) turns into a book, its pages torn open: D mental (basic Will). Failure: you read one fact and can write a minor command in it for 1 round (see 5th); critical failure: three facts and the command. Each fact is the true answer to one question you ask about the creature: what a Recall Knowledge success would tell you (a weakness, a resistance, its best or worst save, an ability), or something it personally knows or remembers.
 - **5:** Your minor commands can be any short order ("can't Strike you", "can't speak", "drop to the ground"), still for 1 round. Surge (incapacitation): rip a page as you write, half S mental (basic Will); on a failure the command lasts 1 round, and on a critical failure it lasts 1 minute and the creature is stunned 1.
 - **9:** 1 action: write one short order on yourself or a willing ally your stand touches, lasting 1 minute (e.g. "can't be frightened", "acts quickly" for +2 initiative, "speaks this language").
-- **13:** Tear a page: the creature forgets the last 10 minutes.
+- **13:** Tear a page: the creature forgets the last 10 minutes. Outside a fight, the order 'can't attack you' lasts 1 hour (incapacitation) and ends if you or an ally harm the creature.
 - **17:** Your commands can be anything the command spell can do (outside a fight, lasting 1 hour; incapacitation).
 
 **Outside combat**
@@ -1078,7 +1078,7 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 2 o
 - **5:** Surge: fold up to two frightened creatures within 30 ft into paper (Will, incapacitation). Failure: stunned 1 as the paper half-closes on it. Critical failure: sealed for 1 round. A sealed creature is folded into the paper: it can't act, perceive, or be targeted or harmed, and when the sealing ends it reappears where the paper is.
 - **9:** Frightened 1 is enough to seal. Unfold's persistent damage is 2d6. Outside a fight, you can fold yourself into a sheet of paper (1 action; unfold as 1 action): you can drift 10 ft with each Stride, slip under doors, and pass as an ordinary paper (Deception or Stealth against Perception).
 - **13:** Seal up to three creatures.
-- **17:** Sealing lasts 1 minute.
+- **17:** Sealing lasts 1 minute. Outside a fight, a sealed creature stays sealed until someone unfolds the paper.
 
 **Outside combat**
 - **Pocket storage:** Seal an unattended object in your stand's reach (1 action) and carry it as a folded sheet: a crate of food, a lantern's flame, a pot of boiling water kept hot. It stays sealed until you unfold it, so it fits the current text with no new rules.
@@ -1091,9 +1091,9 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 2 o
 From Cheap Trick · **Price:** your stand must touch the target's back.
 
 - **1:** 1 action: your stand leaps onto a creature's back unseen (Reflex) and rides it on a failure; you hear what it hears, the creature takes –2 to attack rolls against your stand while it rides, and it can't turn to face what's on its back: off-guard until the start of your next turn. On a critical failure it stays off-guard for as long as the stand rides and is frightened 1 by the voice at its ear.
-- **5:** Surge: the stand screams into its ear (Will): S mental (basic Will), and frightened 1 on a failure, frightened 2 on a critical failure.
+- **5:** Surge: the stand screams into its ear (Will): S mental (basic Will), and frightened 1 on a failure, frightened 2 on a critical failure. While your stand rides a creature, it can speak in any language in a voice others take for its host's, and animals understand it.
 - **9:** It can't see your stand at all. 1 action: the stand makes it drop prone (Fortitude negates).
-- **13:** While the stand rides, the creature can't reduce its frightened value below 1.
+- **13:** While the stand rides, the creature can't reduce its frightened value below 1. If another creature sees the back of the creature your stand rides, you can move your stand onto its back instead (no save).
 - **17:** Attacks against your stand while it rides a creature also hit that creature: it takes the same damage.
 
 **Outside combat**
@@ -1151,9 +1151,9 @@ From King Nothing · **Price:** you need an item the target touched.
 
 From Paper Moon King · **Price:** it only affects a creature that touches your paper.
 
-- **1:** Gift (1 action): fold a paper into a small gift and hand, leave or toss it to a creature within 30 ft; taking or picking it up touches your paper. Slap (once per turn): your stand slaps a paper onto a creature it hit with a Strike this turn, which counts as touching your paper. A creature that touches your paper takes D mental damage (basic Will) as the faces around it swim; on a failure it can't tell who struck it and is off-guard until the start of your next turn.
+- **1:** Gift (1 action): fold a paper into a small gift and hand, leave or toss it to a creature within 30 ft; taking or picking it up touches your paper. Slap (once per turn): your stand slaps a paper onto a creature it hit with a Strike this turn, which counts as touching your paper. A creature that touches your paper takes D mental damage (basic Will) as the faces around it swim; on a failure it can't tell who struck it and is off-guard until the start of your next turn. 1 minute: fold a Tiny paper animal or object that moves and works like what it shows for 10 minutes (a frog hops, a bird flies 30 ft and back, a peel makes a 5-ft square slick); it can't attack.
 - **5:** Surge: a creature that touched your paper this round sees every face melt into a stranger's: S mental (basic Will); on a failure it can't recognize faces for 1 minute, and while this lasts it's off-guard and frightened 1.
-- **9:** While a creature can't recognize faces, it can't tell allies from enemies: it can't Aid and doesn't benefit from its allies' auras or flanking.
+- **9:** While a creature can't recognize faces, it can't tell allies from enemies: it can't Aid and doesn't benefit from its allies' auras or flanking. A creature that can't recognize faces also mistakes one object or creature you choose for another of similar size, and reads every writing as one sentence you choose.
 - **13:** The surge affects every creature in a 20-ft burst that touched your paper.
 - **17:** Not recognizing faces lasts 1 hour.
 
@@ -1167,7 +1167,7 @@ From Paper Moon King · **Price:** it only affects a creature that touches your 
 From Fun Fun Fun · **Price:** a mark must be placed on the limb first.
 
 - **1:** Once per turn, when your stand hits a creature with a Strike, it marks one of its limbs. Marks last until the end of the encounter. Wrench (1 action), at a marked creature within 30 ft: 2D bludgeoning (basic Fortitude). On a failure it falls prone, and it's off-guard until the start of your next turn; on a critical failure it's also stunned 1.
-- **5:** Surge: your stand grabs a creature within 15 ft and marks two of its limbs (no mark needed first, whatever the save), then wrenches them: S bludgeoning (basic Fortitude); on a failure the creature drops an item or falls prone, and its marked limbs keep jerking: off-guard for 1 minute.
+- **5:** Surge: your stand grabs a creature within 15 ft and marks two of its limbs (no mark needed first, whatever the save), then wrenches them: S bludgeoning (basic Fortitude); on a failure the creature drops an item or falls prone, and its marked limbs keep jerking: off-guard for 1 minute. Outside a fight, your stand can mark a limb by touch (the creature notices only with a Perception check against your DC), and those marks last 1 hour.
 - **9:** Mark two limbs.
 - **13:** Surge: you choose where the creature goes on its next Stride. Surge: control one of its actions (see Defaults).
 - **17:** A creature with four limbs marked is controlled for 1 round (see Defaults; incapacitation), once per minute.
@@ -1183,7 +1183,7 @@ From Spiderweb Stand · **Price:** it only works through existing spiderwebs.
 
 - **1:** You sense through any web within 60 ft. 1 action: your stand spins a web over a 10-ft square within 30 ft (difficult terrain for 1 minute); each creature you choose in the square is cut by the tightening strands, D slashing (basic Reflex), and stuck fast on a failure: off-guard and immobilized until the start of your next turn; on a critical failure off-guard for 1 minute and immobilized for 1 round.
 - **5:** Surge: webs snap shut over creatures you choose in a 15-ft burst within 30 ft: D slashing (basic Reflex); on a failure immobilized and off-guard for 1 round, on a critical failure for 1 minute.
-- **9:** Move a creature's limbs through webs: it drops an item.
+- **9:** Move a creature's limbs through webs: it drops an item or uses one hand to Interact (open a latch, pull a lever, hand over what it holds).
 - **13:** Block speech through a web: the creature can't speak. The webs gag and wrap it: the 5th-level bind lasts 1 minute on a failure, and on a critical failure it's also restrained for 1 round.
 - **17:** A creature that critically fails against your web bind is also restrained for 1 round.
 
@@ -1275,7 +1275,7 @@ From Osiris · **Price:** the target must agree to the bet.
 From Highway to Hell · **Price:** you take the damage too.
 
 - **1:** Reaction, once per round: when you take damage, a creature within 30 ft takes the same damage (basic Will). This costs no Stand Point. Also, 1 action: share your wounds with a creature within 30 ft: it takes force damage equal to the Hit Points you're missing, up to D (basic Will); on a critical failure it also shares your sickness: sickened 1.
-- **5:** Surge: you share your conditions too.
+- **5:** Surge: you share your conditions too. A creature that took damage you shared stays linked for 1 minute at any distance.
 - **9:** Range 60 ft. Twice per day, when you share damage you take only half of it. The wound share's cap is half S, and it can hit two creatures.
 - **13:** The reaction can share with two creatures.
 - **17:** You take half the damage you share, four times per day. The wound share's cap is S.
