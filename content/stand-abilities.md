@@ -749,7 +749,7 @@ From Little Feet · Your stand's blows shrink whatever they hit.
 - **Clear the way:** Shrink a boulder in a tunnel, a fallen beam or a barred door's bar so it can be moved or slipped past, then let it regrow behind you as a barrier.
 - **Infiltrate (5th):** Surge to turn yourself and your stand Tiny for 10 minutes: +2 Stealth, and you can squeeze through any gap such as a keyhole, a vent or under a door. At 9th, bring one willing adjacent ally.
 - **Conceal a creature:** A creature that critically fails is one size smaller for 1 minute (two sizes from 13th). That's enough to hide a guard dog or a persistent tail in a crate or bag for a short time.
-- *GM note:* an attended object (one a creature holds or wears) uses its holder's Fortitude (GM's call). Size changes Bulk at the GM's call; a simple rule follows PF2e's item sizes (Large items are double Bulk, Tiny items half), so each size step down roughly halves its Bulk, and a Bulk 8 statue shrunk two sizes is about Bulk 2. Shrinking ends after 1 minute, so it hides things for a scene, not for good.
+- *GM note:* an attended object (one a creature holds or wears) uses its holder's save. Size changes Bulk at the GM's call; a simple rule follows PF2e's item sizes (Large items are double Bulk, Tiny items half), so each size step down roughly halves its Bulk, and a Bulk 8 statue shrunk two sizes is about Bulk 2. Shrinking ends after 1 minute, so it hides things for a scene, not for good.
 
 ### Aging
 
