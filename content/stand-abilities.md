@@ -242,7 +242,7 @@ From Burning Down the House · **Price:** only objects that were destroyed or lo
 From Green, Green Grass of Home · **Price:** only inside a zone you marked beforehand.
 
 - **1:** 1 minute: mark a 20-foot burst as your zone. Inside it, you and your stand move double your Speed. In combat, you can instead make your zone a 10-foot emanation around your stand with 1 action; it lasts 1 minute. Once per turn, 1 action: your stand folds the distance to a creature in a zone, Striding up to its Speed and making a Strike; the creature is off-guard against that Strike.
-- **5:** Enemies inside the zone treat it as difficult terrain. Surge: fold the zone shut on a creature in it: S bludgeoning damage (basic Fortitude).
+- **5:** Enemies inside the zone treat it as difficult terrain. Surge: fold the zone shut on a creature in it: S bludgeoning damage (basic Fortitude). A willing creature in your zone can shrink as it nears your stand, becoming Tiny with its gear within 10 ft of the stand and regrowing as it moves away, so it can fit through a tiny opening near your stand.
 - **9:** Surge: shrink a creature's distance to you: a creature inside the zone is pulled adjacent to your stand (Fortitude negates).
 - **13:** Your marked zone is a 40-foot burst.
 - **17:** Enemies inside the zone treat it as greater difficult terrain.
