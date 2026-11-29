@@ -672,7 +672,7 @@ From Love Love Deluxe · **Price:** hair sprouts only from a creature or from th
 - **17:** Surge: the hair of every creature you choose in a 20-ft burst within 60 ft grows and knots them together (Reflex): restrained for 1 round on a failure or a critical failure.
 
 **Outside combat**
-- **Read the touch (9th):** Grow fine hair on a lock, keyboard or tiled floor to learn which parts were touched in the last day and in what order. That gives you a combination, a melody or a safe path.
+- **Read the touch (9th):** Grow fine hair on a lock, an instrument's keys or a tiled floor to learn which parts were touched in the last day and in what order. That gives you a combination, a melody or a safe path.
 - **Tag an object (13th):** Grow a creature's hair into the object in its hand, and you know that object's direction while it's within 250 ft.
 - **Rope and restyle:** Grow a 30-ft rope of hair to climb (5th), or spend 10 minutes restyling a willing ally's hair and beard for +2 to Impersonate (13th).
 - *GM note:* the hair needs a creature or something it touched in the last hour, and it falls out once the creature is more than 250 ft from your stand.
@@ -1220,7 +1220,7 @@ From Highway Star · **Price:** touch only, and while your stand is split up it 
 - **1:** 1 action: your stand touches a creature within its reach and drinks from it: D damage (basic Fortitude), and you regain Hit Points equal to half the damage dealt. Once per turn, your stand can drain the creature it hits with a Strike instead (1 action): 1d6 extra damage, and you regain that much.
 - **5:** Surge: a deep drain on a creature your stand touches: half S damage, or S from 17th (basic Fortitude), and you regain Hit Points equal to half the damage dealt (all of it if the creature has a stand). On a critical failure it's fatigued, slowed 1 for 1 round and can't use Stand Abilities for 1 round. From 17th, it's also fatigued on a failure.
 - **9:** 1 action: your stand splits into many flat footprints, or pulls back together. While split, it has resistance to physical damage equal to half your level, it can move through any gap 1 inch wide, and it counts as flanking any creature it's adjacent to. While split, it can only Stride toward and drain the creature whose scent it holds.
-- **13:** 10 minutes: raise an illusory room in a doorway, tunnel or alley. Each creature that sees it is shown a scene that draws it in (Will to disbelieve, as Illusion Maze at 9th level). Your stand learns the scent of each creature that steps inside, and a creature inside is off-guard to your stand's first drain.
+- **13:** 10 minutes: raise an illusory room in a doorway, tunnel or alley. Each creature that sees it is shown a scene that draws it in (Will to disbelieve). Your stand learns the scent of each creature that steps inside, and a creature inside is off-guard to your stand's first drain.
 - **17:** Once your stand holds a creature's scent (it entered your room, or your stand drained it), your stand can, once per 10 minutes, unmanifest and reappear within 30 ft of that creature as long as it's within 1 mile (1 action).
 
 **Outside combat**
