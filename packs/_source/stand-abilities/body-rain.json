@@ -1,0 +1,67 @@
+{
+  "_id": "xt5Rw3fpVCFa6JMU",
+  "_key": "!items!xt5Rw3fpVCFa6JMU",
+  "name": "Body Rain",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "body-rain",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-force-and-energy"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From November Rain · <strong>Price:</strong> your rain forms only within 10 ft of your body, falls from your head toward your feet, and loses its power the moment it lands in open water.</em></p>\n<p><strong>Theme</strong> Force and Energy</p><hr />\n<ul><li><strong>1:</strong> 1 action: heavy rain falls on creatures you choose within 10 ft of you, indoors or out: @Damage[(ceil(@actor.level/2))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}); on a failure the creature is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}. You can make the drops gentle instead, soaking and putting out ordinary fires in the area. 1 action: guide a single drop at a creature or object within 30 ft that you can see or know is there, such as a stand, parasite or swallowed thing inside a willing host: @Damage[(ceil(@actor.level/2))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}), and it harms nothing else on the way. From 5th the drop deals @Damage[(2*ceil(@actor.level/2))d6[piercing]] damage. From 13th you can guide a drop at each of up to 2 creatures or objects within 30 ft.</li><li><strong>5:</strong> Surge: piercing downpour on creatures you choose within 10 ft of you: @Damage[(2*ceil(@actor.level/2))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}).</li><li><strong>9:</strong> Reaction, once per round: when a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft, a curtain of dense rain gives +2 circumstance AC against it. The first use each round costs no action if you are already raining.</li><li><strong>13:</strong> Lie down or lean out and the rain falls sideways: your 1st-level heavy rain and your surge can instead fill a @Template[line|distance:30]{30-ft line} from you. Each use leaves you @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} unless you spend 1 action to Stand afterward.</li><li><strong>17:</strong> Your rain keeps its power after a splash: a drop of your rain that hit a surface this round can strike a creature up to 30 ft beyond your 10-ft zone (the 1st-level rain at one such creature). Your surge also breaks a 10-ft square of floor or roof under the rain into difficult terrain.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Put out fires:</strong> Make your rain gentle to soak the area within 10 ft of you and put out ordinary fires.</li><li><strong>Precise drop:</strong> Guide a single drop at a stand, parasite or swallowed thing inside a willing host. It harms nothing else on the way.</li><li><em>GM note:</em> this ability is built for fights, and your rain loses its power the moment it lands in open water.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Force and Energy"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

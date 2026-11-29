@@ -1,0 +1,67 @@
+{
+  "_id": "Cvx3sfAeuf6JXBtn",
+  "_key": "!items!Cvx3sfAeuf6JXBtn",
+  "name": "Slow Shot",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "slow-shot",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-time"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Glory Days · <strong>Price:</strong> only ammunition you shoot from a mundane bow, crossbow or sling you wield, and @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} shots fly only in a straight line.</em></p>\n<p><strong>Theme</strong> Time</p><hr />\n<ul><li><strong>1:</strong> 1 action: make a ranged Strike with your weapon and slow the shot. Roll the attack now but apply the result at the start of your next turn, if the target is still in the shot's straight line (it can move out of the line). The target is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against it and can't use reactions against it, and unless it succeeds at a Perception check against your stand DC it doesn't notice the shot until it lands. Out of combat, your @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} shots leave no trace of where they came from, and your stand gathers up the spent ammunition.</li><li><strong>5:</strong> Surge, 2 actions: loose several @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} shots from different angles that land together at the start of your next turn on one creature: @Damage[(2*ceil(@actor.level/2))d6[force]] plus @Damage[(1+floor((@actor.level - 1)/4))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}), and it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of that turn. It must stay in the area it occupied to be hit; a creature that moves more than 10 ft before then halves the damage.</li><li><strong>9:</strong> Hanging guard: 1 action, leave up to two @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} shots hanging in the air in squares adjacent to you for 1 minute. When a creature enters one of those squares, the shot hits it: @Damage[(1+floor((@actor.level - 1)/4))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}), and the shot is spent.</li><li><strong>13:</strong> Your hanging shots can wait anywhere within 30 ft along a straight line from you (in a corridor, a doorway, a stair), for up to 10 minutes, and a creature that critically fails against one is also @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of its turn. Your surge volley deals @Damage[(2*ceil(@actor.level/2))d6[force]] plus 2D.</li><li><strong>17:</strong> You can split your surge volley between two creatures within 10 ft of each other; each takes half of @Damage[(2*ceil(@actor.level/2))d6[force]] plus @Damage[(1+floor((@actor.level - 1)/4))d6[force]] (round the dice up).</li></ul>\n<p>Slow Shot's Strike uses the user's own weapon attack, not the stand's numbers, so the user doesn't outfight a weapon specialist.</p>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Traceless shot:</strong> Your @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} shots leave no trace of where they came from, and your stand gathers up the spent ammunition afterward.</li><li><strong>Hanging guard (13th):</strong> Leave shots hanging along a straight line within 30 ft, in a corridor, doorway or stair, for up to 10 minutes. They hit the first creatures to walk into them.</li><li><em>GM note:</em> this ability is built for fights. It works only with a mundane bow, crossbow or sling you wield.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Time"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

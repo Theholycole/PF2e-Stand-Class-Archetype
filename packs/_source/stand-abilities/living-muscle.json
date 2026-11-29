@@ -1,0 +1,67 @@
+{
+  "_id": "xDrI7cIgaGsKUBYL",
+  "_key": "!items!xDrI7cIgaGsKUBYL",
+  "name": "Living Muscle",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-muscle",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-matter-and-life"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From The Hustle, Walking Heart · <strong>Price:</strong> your muscles grip and shake only what touches your skin, so everything is touch range. An integrated stand works through your body; any other stand works through its own body instead.</em></p>\n<p><strong>Theme</strong> Matter and Life</p><hr />\n<ul><li><strong>1:</strong> Your skin grips: you can Interact with an object that's touching your body even when your hands are full (take a dagger off a table you're leaning on, catch a coin in your sleeve), and you gain a climb Speed equal to half your Speed on rough surfaces. Reaction, once per round: when a melee Strike hits you, your muscles clamp onto the weapon or limb and crush it: @Damage[(2*ceil(@actor.level/2))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}), and on a failure or critical failure the attacker is @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} by you until the end of its next turn. Surge: your stand's fist vibrates into a creature it hits: @Damage[(2*ceil(@actor.level/2))d6[force]] plus @Damage[(1+floor((@actor.level - 1)/4))d6[bludgeoning]] instead of the Strike's normal damage, and on a hit the target attempts @Check[fortitude|against:stand]{Fortitude} or is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} for 1 round.</li><li><strong>5:</strong> 1 action: vibrate a blade or edge you hold against something tied or wrapped around you or an adjacent ally; you or the ally can then Escape with a +2 circumstance bonus, and an ordinary rope, wire or string is cut.</li><li><strong>9:</strong> 1 action: send the vibration through a creature you or your stand are touching, or through an object it holds: its muscles convulse, dealing @Damage[(1+floor((@actor.level - 1)/4))d6[bludgeoning]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}); on a failure or critical failure one of its arms seizes and it can't use that hand for 1 round, and it's @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} for 1 round.</li><li><strong>13:</strong> Your muscles turn to stone: a creature that hits you with an unarmed attack, bite or claw takes @Damage[(2*ceil(@actor.level/2))d6[bludgeoning]] damage (once per round per creature).</li><li><strong>17:</strong> Reaction: when an ally adjacent to you or your stand takes physical damage, bulge its muscles to brace it, reducing the damage by your level.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Hands-free grip:</strong> Interact with anything touching your body while your hands are full, such as lifting a key off a desk you lean on or palming a coin into your sleeve. You also climb rough walls at half your Speed.</li><li><strong>Cut loose (5th):</strong> Vibrate an edge you hold against your bonds or an adjacent ally's. The rope, wire or string is cut, and the Escape gets a +2 circumstance bonus.</li><li><em>GM note:</em> everything is touch range.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Matter and Life"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

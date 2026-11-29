@@ -1,0 +1,67 @@
+{
+  "_id": "axhOi7iRBQ14csYX",
+  "_key": "!items!axhOi7iRBQ14csYX",
+  "name": "Possessing Blade",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "possessing-blade",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-mind-and-sense"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Anubis · <strong>Price:</strong> the blade's power only works in a hand that grips it, and its possession ends at once if the hilt breaks or the host lets go.</em></p>\n<p><strong>Theme</strong> Mind and Sense</p><hr />\n<ul><li><strong>1:</strong> Once per turn, a blade Strike by your stand (or by a blade your stand inhabits) can pass through a barrier up to 1 ft thick to hit a creature on the far side whose position you know. The barrier doesn't block the Strike and gives no cover against it, and nothing the blade passes through is harmed. The target is still hidden or @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} to you if you can't see it. Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.</li><li><strong>5:</strong> Surge, 1 action: your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind (@Check[will|against:stand|traits:incapacitation]{Will}, incapacitation). On a failure, the blade controls it for 2 rounds (see Defaults), and a stand it has is controlled too. On a critical failure, the blade controls it for 1 minute, and a stand it has is controlled too. It drops the blade when the control ends. The blade remembers: when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +1 circumstance bonus to AC and saves against that same Strike or ability from that creature for the rest of the fight.</li><li><strong>9:</strong> The blade remembers better: the circumstance bonus from its memory is +2.</li><li><strong>13:</strong> Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +6), until the fight ends.</li><li><strong>17:</strong> Your surge can hold two hosts at once (one save each). If your stand's blade is broken or destroyed, the largest remaining piece keeps working: your stand stays manifested in it, and its Strikes deal one fewer damage die until you rest for 10 minutes.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Cut through, harm nothing:</strong> Your stand's blade passes through a barrier up to 1 ft thick to strike a creature on the far side whose position you know, and the barrier isn't harmed.</li><li><strong>Sword trap (5th):</strong> Leave the blade where someone will pick it up or draw it. Whoever does so must resist its voice or fall under its control.</li><li><em>GM note:</em> this ability is built for fights. The possession ends at once if the hilt breaks or the host lets go.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Mind and Sense"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

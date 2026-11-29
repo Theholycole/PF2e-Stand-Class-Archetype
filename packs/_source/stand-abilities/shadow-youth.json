@@ -1,0 +1,67 @@
+{
+  "_id": "Or3Bzsm4E6MjbVFc",
+  "_key": "!items!Or3Bzsm4E6MjbVFc",
+  "name": "Shadow Youth",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shadow-youth",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-affliction"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Sethan · <strong>Price:</strong> only a creature standing in your shadow (you need light to cast one), and if you're knocked out, every regression ends at once.</em></p>\n<p><strong>Theme</strong> Affliction</p><hr />\n<ul><li><strong>1:</strong> Your stand is your shadow. 1 action: your shadow stretches along the ground to a creature within 30 ft, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn.</li><li><strong>5:</strong> Surge, 1 action: a creature in your shadow grows younger: @Damage[(ceil(@actor.level/2))d6[force]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}). On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} and @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 2} for 1 minute, its body a child's. On a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 3} and @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 2} for 1 minute and shrinks one size (minimum Small). A creature that stays in your shadow at the start of its next turn attempts the save again, and its values rise by 1 on a failure (maximum @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 3}).</li><li><strong>9:</strong> The mind follows the body. A creature that fails against your surge is also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 1} and can't Recall Knowledge. On a critical failure, it also can't use reactions for 1 round.</li><li><strong>13:</strong> A creature that critically fails against your surge is regressed to before it had its powers. For 1 round it can't Cast a Spell or use Stand Abilities, and a stand it has unmanifests.</li><li><strong>17:</strong> Your shadow moves on its own. It can stay anywhere within 30 ft of you and rise from a wall or floor to make its Strike there. A creature that ends its turn in your shadow attempts the 5th-level save without you spending a Stand Point, once per creature per round.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>The threat of youth:</strong> A creature caught in your shadow can be made a child in body for a minute (5th), and at 13th stripped of its powers for a moment. Shown once, that threat gives weight to Intimidation.</li><li><em>GM note:</em> this ability is built for fights and has little use outside one. It needs light to cast your shadow.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Affliction"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

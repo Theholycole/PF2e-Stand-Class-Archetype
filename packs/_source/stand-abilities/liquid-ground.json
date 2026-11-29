@@ -1,0 +1,67 @@
+{
+  "_id": "RUB0mm3IBKAp1XcI",
+  "_key": "!items!RUB0mm3IBKAp1XcI",
+  "name": "Liquid Ground",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "liquid-ground",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-matter-and-life"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Oasis · <strong>Price:</strong> you or your stand must keep touching the ground you liquefy. The moment contact breaks, the whole area hardens again, and anything in it is held fast in the stone (@UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} until it Escapes against your stand DC). While under the ground, you can't see.</em></p>\n<p><strong>Theme</strong> Matter and Life</p><hr />\n<ul><li><strong>1:</strong> 1 action: liquefy earth or stone in a @Template[burst|distance:10]{10-ft burst} that touches you or your stand. It lasts 1 minute while contact holds and is difficult terrain for creatures you don't choose. A creature that starts its turn in it attempts a @Check[reflex|against:stand]{Reflex} save. On a failure it sinks to the knees and is @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} and @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until it Escapes (your stand DC) or the area hardens. Rebound punch: once per turn, a melee Strike by your stand (or by you, while merged) made while standing on your liquid ground gains a +1 circumstance bonus to damage per weapon damage die, as the fist bounces back off the ground.</li><li><strong>5:</strong> You can swim through your liquid ground: burrow Speed 15 ft within it (hold your breath, as for burrowing). While under, you're @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} to creatures above ground and you can't see, but you hear creatures on or in the liquid ground within 30 ft as an imprecise sense. Surge, 2 actions: spit liquid ground that hardens into spikes, as a @Template[cone|distance:15]{15-ft cone} or a hail falling in a @Template[burst|distance:10]{10-ft burst} within 60 ft, sparing you, your stand and your allies: @Damage[(2*ceil(@actor.level/2))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}).</li><li><strong>9:</strong> At the start of its turn, a creature @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} in your liquid ground is squeezed for @Damage[(1+floor((@actor.level - 1)/4))d6[bludgeoning]] damage (no save). 1 minute: sink an unattended structure up to 10 ft across (a stair, a cart, a gate) into the ground.</li><li><strong>13:</strong> Surge, 2 actions: punch the liquid ground and send a shockwave through it. Creatures you choose on it within 10 ft take @Damage[(2*ceil(@actor.level/2))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}) and fall @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} on a critical failure. Reaction: a lump of hardened ground rises to block a ranged Strike against you, giving +2 circumstance bonus to AC against it.</li><li><strong>17:</strong> Your burrow Speed is 25 ft.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Swim through stone (5th):</strong> Burrow through earth or stone @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} by anyone above, listening to the creatures on the ground within 30 ft.</li><li><strong>Sink a structure (9th):</strong> In 1 minute, sink a gate, stair or cart up to 10 ft across into the ground.</li><li><strong>Hardened trap:</strong> Liquefy the ground under trespassers, then break contact: the area hardens and holds them fast in the stone until they Escape.</li><li><em>GM note:</em> you can't see while under the ground, so you need someone above or your own hearing to guide you.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Matter and Life"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

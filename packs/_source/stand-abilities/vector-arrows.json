@@ -1,0 +1,67 @@
+{
+  "_id": "UZ9l0neM3ej3BMKa",
+  "_key": "!items!UZ9l0neM3ej3BMKa",
+  "name": "Vector Arrows",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vector-arrows",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-force-and-energy"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Awaking III Leaves · <strong>Price:</strong> an arrow works only where your stand places it by touch, and it can be knocked loose or turned back against you.</em></p>\n<p><strong>Theme</strong> Force and Energy</p><hr />\n<ul><li><strong>1:</strong> 1 action: your stand places an arrow on an unattended object of up to 2 Bulk and sends it flying up to 30 ft in a straight line; an object that strikes a creature deals @Damage[(1+floor((@actor.level - 1)/4))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}). Or it places an arrow on a creature it touches: the creature is pushed 10 ft in the arrow's direction (@Check[fortitude|against:stand]{Fortitude} negates), and it falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} on a critical failure. A splash of liquid or a loose object sent this way can douse a torch or knock over a lamp.</li><li><strong>5:</strong> 1 action: place an upward arrow on yourself or a willing creature your stand touches. Until the end of its next turn it has a fly Speed equal to half its Speed and doesn't fall. Surge: your stand fires a cluster of arrowed debris at a creature within 30 ft: @Damage[(2*ceil(@actor.level/2))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}), and it's pushed 10 ft on a failure; on a critical failure it's also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</li><li><strong>9:</strong> Expel: 1 action, your stand places an outward arrow on you or a willing creature it touches. One foreign thing inside it is pushed out: a poison or disease that a stand gave it gets a new save with a +2 circumstance bonus, and a stand, parasite or swallowed object inside it is expelled.</li><li><strong>13:</strong> Reaction, surge: when a ranged Strike or physical projectile would hit you or an adjacent ally, set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point. Stack arrows: your object throw and your push can use two arrows in the same direction, which doubles the distance (60 ft throw, 20-ft push) and makes the throw deal 2D.</li><li><strong>17:</strong> Surge, 2 actions: your stand sets three arrows around a @Template[burst|distance:15]{15-ft burst} within 30 ft. Each creature you choose inside takes @Damage[(2*ceil(@actor.level/2))d6[bludgeoning]] damage as its momentum leaves by the shortest route (@Check[fortitude|against:stand|basic]{basic Fortitude}), and on a failure it's pushed out of the area that way. Until the start of your next turn, any ranged Strike made into or out of the area takes a –2 circumstance penalty. Out of combat, the three arrows can carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Arrow lift (5th):</strong> Place an upward arrow on yourself or a willing ally for a short flight at half Speed, up a cliff or across a gap.</li><li><strong>Throw and douse:</strong> Send an object of up to 2 Bulk flying 30 ft, or a splash of liquid to douse a torch or knock over a lamp.</li><li><strong>Expel (9th):</strong> An outward arrow pushes a parasite, a stand or a swallowed object out of a willing creature.</li><li><em>GM note:</em> your stand must place each arrow by touch.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Force and Energy"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

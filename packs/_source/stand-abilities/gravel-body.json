@@ -1,0 +1,67 @@
+{
+  "_id": "kcmsuVTPj0mc5rFa",
+  "_key": "!items!kcmsuVTPj0mc5rFa",
+  "name": "Gravel Body",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "gravel-body",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-matter-and-life"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Doctor Wu · <strong>Price:</strong> while scattered you can't Strike, speak or Interact, and a closed container or sudden barrier can trap your gravel.</em></p>\n<p><strong>Theme</strong> Matter and Life</p><hr />\n<ul><li><strong>1:</strong> 2 actions: you scatter into drifting gravel until you spend 2 actions to reassemble. While scattered you take up your space but can squeeze through any gap a pebble fits, you gain resistance to physical damage equal to your level, and you can drift with a fly Speed of 15 ft that must end each turn within 5 ft of a surface. A creature that seals you in a container (Interact, then a successful @Check[athletics|against:stand] check against your stand DC) traps you until you succeed at an Athletics check against its @Check[fortitude|against:stand]{Fortitude} DC (1 action). 1 action, while scattered or by scattering one hand: your gravel gets into the breathing of a creature within 30 ft. It takes @Damage[(ceil(@actor.level/2))d6[bludgeoning]] damage as it coughs (@Check[fortitude|against:stand|basic]{basic Fortitude}), and it's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1} on a failure.</li><li><strong>5:</strong> Surge: fill a @Template[burst|distance:10]{10-ft burst} around you with gravel: @Damage[(2*ceil(@actor.level/2))d6[bludgeoning]] damage to creatures you choose (@Check[fortitude|against:stand|basic]{basic Fortitude}), @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1} on a failure.</li><li><strong>9:</strong> Your gravel can carry one dose of an inhaled or ingested poison you hold (or a sleeping draught). The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your 5th-level surge can deliver it to every creature that fails.</li><li><strong>13:</strong> Surge (incapacitation): your gravel enters a creature that's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened} by it and fuses with its bones (@Check[fortitude|against:stand]{Fortitude}): @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} and @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round on a failure; @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{paralyzed} for 1 round on a critical failure. While you're inside, you share its space and can't be targeted separately; you leave when it ends or when it succeeds at a @Check[fortitude|against:stand]{Fortitude} save at the end of its turn.</li><li><strong>17:</strong> While your gravel is fused in a creature, surge: control one of its actions on its next turn (see Defaults). The action can be one taken through its own stand or companion.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Through any gap:</strong> Scatter into gravel and squeeze through any gap a pebble fits, such as a keyhole, a grate or a crack under a door, drifting 15 ft a turn close to a surface.</li><li><strong>Sleeping draught (9th):</strong> Carry a sleeping draught in your gravel. The next creature that fails its save against it breathes it in, which puts a guard to sleep without a fight.</li><li><em>GM note:</em> a closed container or a sudden barrier can trap your gravel, and while scattered you can't speak or Interact.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Matter and Life"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

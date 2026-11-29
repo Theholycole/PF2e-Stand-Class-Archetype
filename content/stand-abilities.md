@@ -82,6 +82,23 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **Undo a bad scene (5th):** The rewind bomb returns everyone within 30 ft to where they stood at the start of the round. You can use it to reset a fumbled ambush or a doorway that went wrong.
 - *GM note:* it only rewinds positions, not words or knowledge.
 
+### Slow Shot
+
+From Glory Days · **Price:** only ammunition you shoot from a mundane bow, crossbow or sling you wield, and slowed shots fly only in a straight line.
+
+- **1:** 1 action: make a ranged Strike with your weapon and slow the shot. Roll the attack now but apply the result at the start of your next turn, if the target is still in the shot's straight line (it can move out of the line). The target is off-guard against it and can't use reactions against it, and unless it succeeds at a Perception check against your stand DC it doesn't notice the shot until it lands. Out of combat, your slowed shots leave no trace of where they came from, and your stand gathers up the spent ammunition.
+- **5:** Surge, 2 actions: loose several slowed shots from different angles that land together at the start of your next turn on one creature: S plus D piercing damage (basic Reflex), and it's off-guard until the end of that turn. It must stay in the area it occupied to be hit; a creature that moves more than 10 ft before then halves the damage.
+- **9:** Hanging guard: 1 action, leave up to two slowed shots hanging in the air in squares adjacent to you for 1 minute. When a creature enters one of those squares, the shot hits it: D piercing damage (basic Reflex), and the shot is spent.
+- **13:** Your hanging shots can wait anywhere within 30 ft along a straight line from you (in a corridor, a doorway, a stair), for up to 10 minutes, and a creature that critically fails against one is also off-guard until the end of its turn. Your surge volley deals S plus 2D.
+- **17:** You can split your surge volley between two creatures within 10 ft of each other; each takes half of S plus D (round the dice up).
+
+Slow Shot's Strike uses the user's own weapon attack, not the stand's numbers, so the user doesn't outfight a weapon specialist.
+
+**Outside combat**
+- **Traceless shot:** Your slowed shots leave no trace of where they came from, and your stand gathers up the spent ammunition afterward.
+- **Hanging guard (13th):** Leave shots hanging along a straight line within 30 ft, in a corridor, doorway or stair, for up to 10 minutes. They hit the first creatures to walk into them.
+- *GM note:* this ability is built for fights. It works only with a mundane bow, crossbow or sling you wield.
+
 ## Space
 
 ### Zippers
@@ -313,6 +330,38 @@ From West End Girl · **Price:** your stand can only attack from a gap between t
 - **Intimidation through the gap (5th):** A threat whispered from a gap, followed by a crushing surge on a nearby object, can back up Coerce or Demoralize. Only the visible gap gives you away.
 - **Gap demolition:** Use the crush on objects next to a gap to jam a door or pop a lock housing open, using Strike damage against the object's Hardness.
 - *GM note:* the stand is defenseless on open surfaces, so scouting in open rooms is risky.
+
+### Shadow Pull
+
+From Black Sabbath · **Price:** your stand lives in shadows. It can move and act only inside a shadow (dim light, darkness, or the shadow a creature or object casts), and every Shadow Pull action must start from one. While it's in bright light outside a shadow, it's enfeebled 2 and can't use Shadow Pull until it Strides back into a shadow.
+
+- **1:** As part of a Stride, your stand can sink into a shadow within its range and come out of any other shadow within 30 ft as if the two were adjacent. While it's in a shadow, it's concealed from creatures that aren't looking at that shadow. Soul Pull, 1 action: your stand grabs the shadow of a creature within its reach (every creature casts one unless it stands in darkness) and pulls at its soul: D spirit damage (basic Will). On a failure the soul hangs half out of the body: stupefied 1 and off-guard until the start of your next turn. On a critical failure it's also slowed 1 for 1 round. Your stand can carry one object of light Bulk in its mouth, and the object travels through shadows with it.
+- **5:** Surge, 2 actions: tear a soul out through its shadow: S spirit damage (basic Will). Failure: stupefied 1 for 1 round. Critical failure: unconscious for 1 round while its soul lies beside its body (incapacitation). Shadows feed your stand: while it's in darkness, it gains a +10-ft status bonus to Speed.
+- **9:** Your stand can ride a small moving shadow (a bird's, a cart's, a creature's) through bright light, and the Price doesn't apply while it stays inside that shadow. Shadow jumps reach 60 ft. Your Soul Pull deals 2D spirit damage instead of D.
+- **13:** If a creature whose shadow you Soul Pull has a manifested stand, companion or minion, you can pull that instead of its soul. On a failure, that stand, companion or minion is dragged adjacent to your stand and can't act until the end of the creature's next turn.
+- **17:** Once per day, spend 1 minute to set your stand in a flame you light (a candle, lamp or campfire) for 1 day. If the flame goes out and is relit, your stand appears in the new flame's shadows and uses Soul Pull, at no Stand Point cost, on each creature within 30 ft that saw it relit (each saves separately). The unconsciousness from your Soul Pull surge lasts 1 minute.
+
+**Outside combat**
+- **Shadow courier:** Your stand jumps from shadow to shadow within 30 ft (60 ft at 9th) with an object of light Bulk in its mouth. It can pass a key, a note or a stolen item across a room or a street.
+- **Lurk in the dark:** In a shadow your stand is concealed from anyone not looking at it, and from 5th it moves faster in darkness. That makes it a quiet scout at night.
+- **Flame trap (17th):** Set your stand in a flame you light for a day. Whoever relights it after it goes out meets your Soul Pull.
+- *GM note:* bright light with no shadow shuts the ability down, so a well-lit hall is safe ground against it.
+
+### Phantom Line
+
+From Beach Boy, Wired · **Price:** you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed. Reeling uses your own Athletics, not your stand's strength.
+
+- **1:** 1 action: cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier. It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (your stand DC). Reel, 1 action: attempt an Athletics check against a hooked creature's Fortitude DC. Success: pull it 10 ft toward you (20 ft on a critical success). The line feels life: while it's out, you sense living creatures within 10 ft of the hook by their heartbeats, as an imprecise sense that passes through walls.
+- **5:** Surge, 1 action: the hook phases into a hooked creature and cuts from inside: half S slashing damage (basic Fortitude), plus 1d6 persistent bleed damage on a failure (2d6 from 9th). Damage runs down the line: when a creature Strikes the line (AC = your stand's AC), the line isn't cut, and the hooked creature takes the damage instead.
+- **9:** The line reads the catch: a hooked creature can't be hidden or undetected to you, and you know each action it takes as it takes it (where it steps, which hand it moves). When the hook passes into a room, you learn how many living creatures are inside.
+- **13:** 1 minute: hide the hook in an object within 60 ft. The first creature that picks up or touches that object is hooked (Reflex negates). Cast range and line length become 60 ft.
+- **17:** An effect that targets the line (a spell, another stand's ability) affects the hooked creature instead, and the hooked creature attempts any save itself. You can keep two hooks out, on two different creatures.
+
+**Outside combat**
+- **Fish through walls:** Cast the hook through a wall or door up to 1 ft thick and feel for heartbeats within 10 ft of it. At 9th, you learn how many living creatures are in the room.
+- **Reel them in:** Hook a creature and reel it toward you with Athletics, out of a pit, off a ledge or out from behind a door.
+- **Baited object (13th):** Hide the hook in an object within 60 ft. The first creature that picks it up or touches it is hooked.
+- *GM note:* you must keep the rod in your hands; let go and anything hooked goes free.
 
 ## Matter and Life
 
@@ -549,6 +598,117 @@ From 200 Balloons · **Price:** touch only, and balloons are fragile.
 - **Pop the lock:** You inflate part of a lock or door so it bursts out of its frame. This could replace a Force Open or Thievery check. GM note: it's loud and destroys the lock.
 - **Float the party (13th):** You inflate a willing ally to fly at 15 ft for 1 minute, for climbing or scouting.
 
+### Sand Shaping
+
+From The Fool · **Price:** it can only shape loose sand, dust or dry soil within 30 ft of your stand, and its shapes are crude: they can't do fine work such as picking a lock or writing.
+
+- **1:** 1 action: thicken the sand under a creature within 30 ft that stands on loose ground (Reflex). On a critical failure it's immobilized until the start of your next turn. Your stand can also pack sand around an unattended object of up to 1 Bulk, holding it in place until you release it.
+- **5:** Scatter (reaction, once per round): when a Strike hits your stand, it bursts into sand and reforms in its space. You take none of the damage your stand would share with you from that Strike. Your first use each combat costs no Stand Point. After that it's a surge.
+- **9:** 2 actions: raise a sand dome over a 10-ft burst within 30 ft until the start of your next turn. Creatures inside gain a +2 circumstance bonus to AC against attacks from outside. With a surge, it lasts 1 minute.
+- **13:** Surge, 2 actions: shape a Medium sand double of a creature you've seen, with matching colors, within 30 ft, for 1 minute. It moves when your stand moves and can't attack. A creature that sees it must succeed at a Perception check against your stand DC to notice the fake. A Strike against it only scatters it, and it reforms at the start of your next turn. While your double of yourself stands within 10 ft of you, creatures that haven't seen through it treat you as concealed.
+- **17:** 1 action: your sand forms a glider that carries you and up to three adjacent allies for 1 minute. It has a fly Speed of 25 ft, but it must end each turn lower than it started or land. Creatures on it take no falling damage.
+
+**Outside combat**
+- **Sand shelter (9th):** Raise a dome of sand over a 10-ft burst. With a surge it stands for 1 minute and shields the creatures inside from attacks from outside.
+- **Sand double (13th):** Shape a double of a creature you've seen as a decoy. Anyone who sees it needs a Perception check against your stand DC to spot the fake.
+- **Glider (17th):** Your sand carries you and three allies down from a height for 1 minute, with no falling damage.
+- *GM note:* it needs loose sand, dust or dry soil within 30 ft, and the shapes are too crude for fine work.
+
+### Living Vehicle
+
+From Wheel of Fortune, Strength · **Price:** your stand does nothing without a vehicle to possess, and its fire takes two steps: the oil first, then the spark.
+
+- **1:** 1 minute: your stand sinks into a cart, wagon, carriage, sled or boat you touch, Huge or smaller, whose item level is no higher than yours (a bound stand makes it its vessel). The vehicle moves under its own power without animals, rowers or wind, at its own Speed or your stand's, whichever is higher. You pilot it from anywhere aboard with a +2 circumstance bonus to piloting checks. Its Hardness rises by half your level. When it uses Run Over, its collision damage is 4D bludgeoning against your stand DC (basic Reflex), against each creature in a 10-ft burst of its path within 60 ft. If the vehicle is destroyed, your stand unmanifests.
+- **5:** 1 action: the vehicle sprays a scatter of lamp oil in a 15-ft burst within 60 ft: D bludgeoning damage (basic Reflex), and each creature that fails is soaked in oil for 1 minute or until it spends 2 actions wiping it off. Surge, 1 action: sparks fly from the vehicle's frame. Each soaked creature within 60 ft takes S fire damage (basic Reflex) and 1d6 persistent fire damage on a failure, and the oil burns away.
+- **9:** 1 action: reshape the vehicle to fit the ground until you change it again. Flatten it to pass through a gap half its width, turn its wheels to drive up and between walls, or grow spikes to climb a cliff or steep slope at half Speed.
+- **13:** 10 minutes: your stand repairs the vehicle, restoring Hit Points equal to 5 × your level, which removes the broken condition once its Hit Points are above the Broken Threshold. Out of combat, your voice can come from any other vehicle within 1 mile that you know of, and you hear what is said aboard it.
+- **17:** Surge, 1 action: the vehicle grows spikes, tubes and a fanged front for 1 minute. Its Run Over collision damage becomes S, and a creature that fails its save against Run Over is also grabbed in its jaws until the start of your next turn.
+
+**Outside combat**
+- **Self-driving vehicle:** Your stand moves a cart, sled or boat with no animals, rowers or wind, and you pilot it with a +2 circumstance bonus. That helps with travel, chases and getaways.
+- **Reshape for the road (9th):** Flatten the vehicle through a narrow gap, or drive it up walls and cliffs.
+- **Repair and listen (13th):** Spend 10 minutes to repair the vehicle. Your voice can come from any vehicle you know of within 1 mile, and you hear what is said aboard it.
+- *GM note:* without a vehicle to possess, your stand does nothing.
+
+### Liquid Ground
+
+From Oasis · **Price:** you or your stand must keep touching the ground you liquefy. The moment contact breaks, the whole area hardens again, and anything in it is held fast in the stone (immobilized until it Escapes against your stand DC). While under the ground, you can't see.
+
+- **1:** 1 action: liquefy earth or stone in a 10-ft burst that touches you or your stand. It lasts 1 minute while contact holds and is difficult terrain for creatures you don't choose. A creature that starts its turn in it attempts a Reflex save. On a failure it sinks to the knees and is immobilized and off-guard until it Escapes (your stand DC) or the area hardens. Rebound punch: once per turn, a melee Strike by your stand (or by you, while merged) made while standing on your liquid ground gains a +1 circumstance bonus to damage per weapon damage die, as the fist bounces back off the ground.
+- **5:** You can swim through your liquid ground: burrow Speed 15 ft within it (hold your breath, as for burrowing). While under, you're undetected to creatures above ground and you can't see, but you hear creatures on or in the liquid ground within 30 ft as an imprecise sense. Surge, 2 actions: spit liquid ground that hardens into spikes, as a 15-ft cone or a hail falling in a 10-ft burst within 60 ft, sparing you, your stand and your allies: S piercing damage (basic Reflex).
+- **9:** At the start of its turn, a creature immobilized in your liquid ground is squeezed for D bludgeoning damage (no save). 1 minute: sink an unattended structure up to 10 ft across (a stair, a cart, a gate) into the ground.
+- **13:** Surge, 2 actions: punch the liquid ground and send a shockwave through it. Creatures you choose on it within 10 ft take S bludgeoning damage (basic Reflex) and fall prone on a critical failure. Reaction: a lump of hardened ground rises to block a ranged Strike against you, giving +2 circumstance bonus to AC against it.
+- **17:** Your burrow Speed is 25 ft.
+
+**Outside combat**
+- **Swim through stone (5th):** Burrow through earth or stone undetected by anyone above, listening to the creatures on the ground within 30 ft.
+- **Sink a structure (9th):** In 1 minute, sink a gate, stair or cart up to 10 ft across into the ground.
+- **Hardened trap:** Liquefy the ground under trespassers, then break contact: the area hardens and holds them fast in the stone until they Escape.
+- *GM note:* you can't see while under the ground, so you need someone above or your own hearing to guide you.
+
+### Gravel Body
+
+From Doctor Wu · **Price:** while scattered you can't Strike, speak or Interact, and a closed container or sudden barrier can trap your gravel.
+
+- **1:** 2 actions: you scatter into drifting gravel until you spend 2 actions to reassemble. While scattered you take up your space but can squeeze through any gap a pebble fits, you gain resistance to physical damage equal to your level, and you can drift with a fly Speed of 15 ft that must end each turn within 5 ft of a surface. A creature that seals you in a container (Interact, then a successful Athletics check against your stand DC) traps you until you succeed at an Athletics check against its Fortitude DC (1 action). 1 action, while scattered or by scattering one hand: your gravel gets into the breathing of a creature within 30 ft. It takes half S bludgeoning damage as it coughs (basic Fortitude), and it's sickened 1 on a failure.
+- **5:** Surge: fill a 10-ft burst around you with gravel: S bludgeoning damage to creatures you choose (basic Fortitude), sickened 1 on a failure.
+- **9:** Your gravel can carry one dose of an inhaled or ingested poison you hold (or a sleeping draught). The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your 5th-level surge can deliver it to every creature that fails.
+- **13:** Surge (incapacitation): your gravel enters a creature that's sickened by it and fuses with its bones (Fortitude): immobilized and off-guard for 1 round on a failure; paralyzed for 1 round on a critical failure. While you're inside, you share its space and can't be targeted separately; you leave when it ends or when it succeeds at a Fortitude save at the end of its turn.
+- **17:** While your gravel is fused in a creature, surge: control one of its actions on its next turn (see Defaults). The action can be one taken through its own stand or companion.
+
+**Outside combat**
+- **Through any gap:** Scatter into gravel and squeeze through any gap a pebble fits, such as a keyhole, a grate or a crack under a door, drifting 15 ft a turn close to a surface.
+- **Sleeping draught (9th):** Carry a sleeping draught in your gravel. The next creature that fails its save against it breathes it in, which puts a guard to sleep without a fight.
+- *GM note:* a closed container or a sudden barrier can trap your gravel, and while scattered you can't speak or Interact.
+
+### Hair Growth
+
+From Love Love Deluxe · **Price:** hair sprouts only from a creature or from things it touched in the last hour, and all of it falls out once the creature is more than 250 ft from your stand.
+
+- **1:** 1 action: grow the hair of a creature within 60 ft over its eyes and around its limbs (Reflex): dazzled for 1 round on a success; dazzled and grabbed for 1 round on a failure; dazzled and restrained for 1 minute on a critical failure (Escape against your stand DC). A creature with no hair is unaffected by this ability.
+- **5:** 1 action: grow a rope of hair from a surface a creature touched to that creature, up to 30 ft long. It counts as a rope for climbing and for your Hair Growth actions. Surge: light the rope from any open flame within reach of its far end, and the fire runs along it: S plus half S fire to the creature it reaches (basic Reflex), and D persistent fire on a failure.
+- **9:** 1 minute: grow fine hair on a surface to read how it was touched. You learn which parts were touched in the last day and in what order (a lock's tumblers, the keys of an instrument, the tiles of a floor), and you can tell whether one creature touched it twice.
+- **13:** 1 action: grow hair from a creature's own skin into an object it is touching, such as the cup, coin or sword in its hand: until it spends 2 actions to tear free, it can't drop or let go of that object, and you know the object's direction while it's within 250 ft. Out of combat, 10 minutes: restyle, recolor or grow a willing creature's hair and beard, giving +2 circumstance to Deception to Impersonate.
+- **17:** Surge: the hair of every creature you choose in a 20-ft burst within 60 ft grows and knots them together (Reflex): restrained for 1 round on a failure or a critical failure.
+
+**Outside combat**
+- **Read the touch (9th):** Grow fine hair on a lock, keyboard or tiled floor to learn which parts were touched in the last day and in what order. That gives you a combination, a melody or a safe path.
+- **Tag an object (13th):** Grow a creature's hair into the object in its hand, and you know that object's direction while it's within 250 ft.
+- **Rope and restyle:** Grow a 30-ft rope of hair to climb (5th), or spend 10 minutes restyling a willing ally's hair and beard for +2 to Impersonate (13th).
+- *GM note:* the hair needs a creature or something it touched in the last hour, and it falls out once the creature is more than 250 ft from your stand.
+
+### Living Muscle
+
+From The Hustle, Walking Heart · **Price:** your muscles grip and shake only what touches your skin, so everything is touch range. An integrated stand works through your body; any other stand works through its own body instead.
+
+- **1:** Your skin grips: you can Interact with an object that's touching your body even when your hands are full (take a dagger off a table you're leaning on, catch a coin in your sleeve), and you gain a climb Speed equal to half your Speed on rough surfaces. Reaction, once per round: when a melee Strike hits you, your muscles clamp onto the weapon or limb and crush it: S bludgeoning damage (basic Reflex), and on a failure or critical failure the attacker is restrained by you until the end of its next turn. Surge: your stand's fist vibrates into a creature it hits: S plus D bludgeoning instead of the Strike's normal damage, and on a hit the target attempts Fortitude or is enfeebled 2 for 1 round.
+- **5:** 1 action: vibrate a blade or edge you hold against something tied or wrapped around you or an adjacent ally; you or the ally can then Escape with a +2 circumstance bonus, and an ordinary rope, wire or string is cut.
+- **9:** 1 action: send the vibration through a creature you or your stand are touching, or through an object it holds: its muscles convulse, dealing D bludgeoning damage (basic Fortitude); on a failure or critical failure one of its arms seizes and it can't use that hand for 1 round, and it's immobilized for 1 round.
+- **13:** Your muscles turn to stone: a creature that hits you with an unarmed attack, bite or claw takes S bludgeoning damage (once per round per creature).
+- **17:** Reaction: when an ally adjacent to you or your stand takes physical damage, bulge its muscles to brace it, reducing the damage by your level.
+
+**Outside combat**
+- **Hands-free grip:** Interact with anything touching your body while your hands are full, such as lifting a key off a desk you lean on or palming a coin into your sleeve. You also climb rough walls at half your Speed.
+- **Cut loose (5th):** Vibrate an edge you hold against your bonds or an adjacent ally's. The rope, wire or string is cut, and the Escape gets a +2 circumstance bonus.
+- *GM note:* everything is touch range.
+
+### Sand Skin
+
+From Big Mouth Strikes Again · **Price:** your skin takes 8 rounds (about 45 seconds) to harden before any of this works, and lasts 10 minutes once hard; your illusions break on touch and feel like sand.
+
+- **1:** 10 minutes, or 2 actions once your skin is hard: shape your whole body to look like a Medium creature you've seen, down to its fingerprints and build (+4 status to Deception to Impersonate it; your voice stays yours). Or 1 action: dress an unattended object you touch of up to 1 Bulk to look like another object of similar size. Anyone who touches the illusion notices the fake.
+- **5:** 1 action: camouflage one of your arms or your stand's arm into the background: the next Strike made with it before the end of your next turn is against a target that's off-guard to it. Surge: camouflage your whole body for 1 minute: you can Hide and Sneak without cover, with +2 circumstance to Stealth, until you attack. Surge: your skin pours over a creature adjacent to you or your stand and hardens (Reflex): restrained for 1 round on a failure, 1 minute on a critical failure (Escape against your stand DC).
+- **9:** Reaction, once per round: when a Strike would hit you, crumble the struck part apart and gain +2 circumstance AC against it. The first two uses each combat cost no Stand Point; after that it's a surge.
+- **13:** 1 action: send one of your eyes off as drifting grit, up to 60 ft (Speed 20 ft, it can squeeze through any gap). You see through it, and it can enter a willing or unconscious creature's mouth to look inside. It comes back as a free action; while it's away you're dazzled.
+- **17:** Your skin prison also restrains for 1 minute on a failure. You can drag a restrained creature 10 ft as you Stride.
+
+**Outside combat**
+- **Full impersonation:** Shape your whole body into a Medium creature you've seen, down to its fingerprints, for +4 to Impersonate it. Your voice stays your own.
+- **Disguise an object:** Make an unattended object of up to 1 Bulk look like another object of similar size, such as a forged letter for a real one or a fake key for the true one.
+- **Blend in (5th):** Camouflage your whole body for 1 minute and Hide or Sneak without cover.
+- **Scouting eye (13th):** Send an eye up to 60 ft as drifting grit, through any gap, to look into a room.
+- *GM note:* anyone who touches the illusion notices the fake.
+
 ## Force and Energy
 
 ### Bomb Touch
@@ -732,6 +892,130 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 - **Seal a door (9th):** Hold a door shut for 1 minute (Athletics vs your stand DC to open it). Use it to cover a retreat, trap someone for questioning, or keep a crowd out.
 - **Ambush room (17th):** Pressurize a room and wait. Anyone who rushes out takes decompression bleed, which makes guarding an exit simple.
 
+### Shed Armor
+
+From Silver Chariot · **Price:** your stand sees only what you see (if you're blinded, it's blinded too), stripping its armor leaves it exposed, and it has only one blade.
+
+- **1:** Your stand wears plate armor. While armored, it has resistance to fire equal to half your level (minimum 1). 1 action: shed the armor, or put it back on. While shed, your stand gains a +10-ft status bonus to its Speed, loses the fire resistance and takes a –1 circumstance penalty to AC. The shed armor lies in a heap where it fell until you put it back on. 1 action: your stand launches its blade at a creature within 60 ft: a ranged Strike with your stand's attack modifier that deals half S plus D piercing damage instead of its normal damage. Until your stand spends 1 action (Interact) to pick the blade up, or you Manifest it again, it can't Strike with its blade, and it can use only an unarmed Strike (bludgeoning).
+- **5:** Surge, 1 action: your stand launches its blade at a creature within 60 ft: a ranged Strike with your stand's attack modifier that deals S piercing damage instead of its normal damage. The blade can ricochet off one hard surface on the way, which ignores cover from that surface. Until your stand spends 1 action (Interact) to pick the blade up, or you Manifest it again, it can't Strike with its blade, and it can use only an unarmed Strike (bludgeoning). 1 action: your stand thrusts through a 15-ft line. Make one Strike and compare the result to the AC of each creature in the line, and it deals D piercing damage in addition to the Strike's damage. It counts as one attack for the multiple attack penalty. The thrust can also skewer up to three projectiles or small loose objects in the line out of the air.
+- **9:** Afterimages: while its armor is shed, your stand is concealed (DC 5 flat check) against the first attack made against it each round.
+- **13:** Your stand's blade cuts through stone and steel in an instant. Its blade Strikes ignore Hardness up to your level and ignore up to half your level of resistance to slashing and piercing. Reaction, once per round: when a ranged Strike or thrown object would hit you or an ally adjacent to your stand, your stand slices it apart and the attack deals half damage. Out of combat, your stand cuts a door-sized opening through a stone or wooden wall in 1 minute.
+- **17:** Vacuum cut, reaction, once per round: when an area effect of fire, smoke, gas or wind would include you or an ally within 30 ft of your stand, cut a vacuum through it. Either exclude up to two creatures from the area, or move the area up to 10 ft in a direction you choose (an ally's fire can be steered this way too). While its armor is shed, your stand's afterimages also let it count as occupying a second space within 10 ft of it for flanking.
+
+**Outside combat**
+- **Fireproof armor:** While armored, your stand has fire resistance equal to half your level (minimum 1), which helps around fire hazards and burning rooms.
+- **Skewer (5th):** The thrust can pluck up to three projectiles or small loose objects out of the air along a 15-ft line.
+- **Clear the air (17th):** The vacuum cut moves an area of smoke, gas or wind up to 10 ft, or keeps up to two creatures out of it.
+- *GM note:* this ability is built for fights. Your stand sees only what you see, so it can't scout for you.
+
+### Whirlpool
+
+From Dark Blue Moon, Geb · **Price:** away from water your power fades. Everything except the razor scales needs a body of water at least 10 ft across (a pond, river, sea, flooded hold or cistern) within 30 ft of your stand.
+
+- **1:** 1 action: your stand throws razor scales at up to two creatures within 30 ft: D slashing damage (basic Reflex). This works on land too.
+- **5:** Surge: spin a whirlpool in a 15-ft burst of water within 30 ft for 1 minute. Each creature in it takes S bludgeoning damage when it forms (basic Reflex). The whirlpool is greater difficult terrain for swimmers, and like a current, it pulls each creature in it 10 ft toward its center at the end of that creature's turn.
+- **9:** Once per turn, when your stand hits a creature with a Strike, it can fix a barnacle on it (Fortitude negates). The creature is enfeebled 1 while the barnacle stays on, and once per turn, 1 action, you can tug the barnacled limb to pull the creature 5 ft toward the nearest water. Pulling it off takes 2 actions (Interact) and deals D piercing damage to the creature.
+- **13:** In or under water, your stand has a swim Speed equal to twice its Speed, you can hold your breath ten times as long as normal, and a creature in the water is off-guard to your stand's Strikes unless it has a swim Speed.
+- **17:** Antlion pit: your whirlpool fills with your scales. A creature that starts its turn in the whirlpool, or enters it, takes D slashing damage (basic Reflex), and a creature that fails can't move out of the whirlpool that turn.
+
+**Outside combat**
+- **Whirlpool trap (5th):** Spin a whirlpool in a pond, river or flooded hold. It drags swimmers and small boats toward its center every turn for 1 minute.
+- **Marine adaptation (13th):** Your stand swims at twice its Speed, and you hold your breath ten times as long as normal.
+- *GM note:* everything but the razor scales needs a body of water at least 10 ft across within 30 ft of your stand.
+
+### False Sun
+
+From Sun · **Price:** in a fight, the sun's heat and rays harm only your foes, and solid cover blocks the rays.
+
+- **1:** 1 action: your stand rises as a small sun 20 ft above its space and burns for 1 minute (concentrate to keep it up each round). Each enemy that ends its turn within a 20-ft emanation of the point under the sun takes 1d4 fire damage per 2 levels you have, minimum 1d4 (basic Fortitude). A creature in shade (standard cover from above) takes none. Out of combat, 10 minutes of burning makes a 100-ft emanation incredible heat (140°F or warmer) for up to 1 hour, so it deals moderate fire damage every minute to everyone without shade or protection there.
+- **5:** Surge: the sun fires rays in all directions. Every enemy within 30 ft of the sun's point that isn't behind cover takes S fire damage (basic Reflex).
+- **9:** 1 action: the sun fires one ray at a creature or a held object within 60 ft: D fire damage (basic Reflex), or, at a held object, the holder attempts Reflex and drops it on a critical failure while the object takes D fire damage.
+- **13:** The sun sheds bright light like midday in a 120-ft emanation, and that light counts as sunlight for anything that needs or fears sunlight.
+- **17:** The sun hangs out of reach. Creatures without a fly Speed or reach of at least 20 ft can't make melee Strikes against your stand while it is the sun, and the emanation and ray ranges double.
+
+**Outside combat**
+- **Heat siege:** After 10 minutes of burning, a 100-ft emanation is incredible heat for up to 1 hour. Anyone without shade or protection there takes fire damage every minute.
+- **Burn it out of a hand (9th):** Fire a ray at a held object within 60 ft. It takes fire damage, and the holder drops it on a critical failure.
+- **Artificial daylight (13th):** The sun sheds midday light in a 120-ft emanation, and it counts as sunlight for anything that needs or fears it.
+- *GM note:* outside a fight, the heat siege hurts everyone without shade or protection, your side included.
+
+### Zero Gravity
+
+From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you) must spit on the target within 15 ft. The vacuum it makes spares you and your allies.
+
+- **1:** 1 action: spit on a creature within 15 ft: D bludgeoning damage (basic Reflex; an unattended object gets no save). On a failure the creature is weightless until the end of your next turn. It's off-guard and can't Step. It can move only by pushing off a solid surface it touches, at half its Speed. A Shove against it moves it twice as far. It also drifts off the floor and is immobilized for 1 round unless it holds on to something fixed. An object spat on floats in place. 1 action: make yourself weightless until you end it (free action). While weightless, you can Climb walls and ceilings at your Speed and take no falling damage.
+- **5:** Weightlessness spreads: a creature or unattended object that a weightless creature touches or grabs becomes weightless too (Reflex negates for a creature). Surge, 1 action: draw the air away from a weightless creature, making a vacuum in a 10-ft emanation around it for 1 round. Each enemy in it takes S damage as its blood boils (basic Fortitude); you and your allies are spared. On a failure it's also sickened 2 and can't speak for 1 round.
+- **9:** Free action: end or restart weightlessness on any creature or object within 60 ft that you made weightless in the last minute. 1 action: an air-filled object (a wineskin, a barrel, a bladder) inside your vacuum bursts, dealing D piercing damage to each creature within 10 ft (basic Reflex).
+- **13:** Weightlessness on a creature lasts up to 1 minute, but from its second turn on it attempts a Reflex save at the end of each of its turns to end it. Your vacuum is a 20-ft emanation.
+- **17:** A creature that critically fails its save against your vacuum is suffocating for 1 round.
+
+**Outside combat**
+- **Wall-walker:** Make yourself weightless to Climb walls and ceilings at your Speed, and take no falling damage while it lasts.
+- **Float the cargo:** Spit on an unattended object and it floats in place, so a heavy crate or a statue can be pushed along. From 9th, you can end or restart its weightlessness from 60 ft away to set it down or lift it again.
+- *GM note:* you must spit on the target from within 15 ft.
+
+### Still Rain
+
+From Catch the Rainbow · **Price:** it works only in falling rain, or in falling water as heavy as rain such as a waterfall's spray. Without rain, this Stand Ability does nothing.
+
+- **1:** 1 action: stop the rain in a 10-ft burst within 30 ft for 1 minute (one held area at a time). The held drops are solid to you, and you can walk on them as on ground, up to the top of the area. A creature you didn't choose that moves into or within the held rain is cut by it: half S slashing damage (basic Reflex), or S slashing damage from 5th level, once per turn. 1 action: plug your wounds with held drops, ending your persistent bleed damage. It's only a stopgap: you can't regain Hit Points from healing until the end of your next turn.
+- **5:** Reaction: held drops catch a ranged Strike against you or an adjacent ally, granting +2 circumstance bonus to AC against it (as standard cover). Surge, 1 action: shape held drops into blades and fling them at up to two creatures in the rain within 30 ft, each taking S slashing damage (basic Reflex). Rain passes through you. Reaction, once per round: when a melee Strike would hit you, holes open where it lands, and you gain resistance to its physical damage equal to your level.
+- **9:** 1 action: send a hand or your mouth out as rain up to 30 ft away, to Interact or speak there until the end of your turn.
+- **13:** 2 actions: merge with the rain for 1 minute. You're concealed, gain resistance to physical damage equal to half your level, and move at double your Speed through the rain, across gaps and up through the air within it. While merged you can't Strike or use other Stand Abilities, and ending the merge takes 1 action.
+- **17:** Your held area is a 20-ft burst. Once per day, while merged, you travel up to 1 mile through unbroken rain in 1 minute.
+
+**Outside combat**
+- **Rain stairs:** Stop the rain in an area and walk up the held drops as on ground, to reach a balcony, a rooftop or the top of a wall.
+- **Remote hand (9th):** Send a hand or your mouth out as rain up to 30 ft to Interact or speak there, such as turning a key or whispering to someone across a courtyard.
+- **Rain road (17th):** Once per day, while merged, travel up to 1 mile through unbroken rain in 1 minute.
+- *GM note:* without falling rain, or water falling as heavily, it does nothing.
+
+### Stored Heat
+
+From Speed King · **Price:** touch only, and stored heat burns whoever touches the point first, friend or foe.
+
+- **1:** 1 action: your stand touches a creature and stores heat in a spot on its body: D fire damage (basic Fortitude); on a critical failure the spot keeps burning, 1d6 persistent fire. Once per turn your stand can store the heat as part of a Strike (1 action) against the creature it hits: the target attempts a Fortitude save, and on a failure the spot keeps burning, 1d6 persistent fire. You can keep only one heated spot at a time.
+- **5:** The heat stays however far it goes: 1 action, your stand stores heat in one point on an unattended object (a coin, a page, a handle) for up to 1 day; the first creature that touches the point, wherever the object is by then, takes D fire (basic Reflex) and carries the heated spot. Surge: release all the heat in a spot a creature carries, at any distance: half S fire damage (basic Fortitude), and it's sickened 1 on a failure (sickened 2 on a critical failure).
+- **9:** 1 action: your stand heats an object it touches, of up to 1 Bulk. A creature holding it takes D fire and drops it (Reflex negates the drop). Out of combat the heat can melt wax or lead, dry and cook, soften a seal, or light tinder.
+- **13:** Surge: the heat rises to the temples of a creature carrying your spot: S fire (basic Fortitude); dazzled for 1 minute on a failure, blinded for 1 round and dazzled for 1 minute on a critical failure.
+- **17:** Surge (incapacitation): boil the blood of a creature carrying your spot: S fire (basic Fortitude); slowed 1 for 1 round on a failure, unconscious for 1 round on a critical failure (it wakes if it takes damage).
+
+**Outside combat**
+- **Heat trap (5th):** Store heat in a coin, page or handle for up to a day. The first creature to touch it, wherever it has gone by then, is burned and carries the heated spot.
+- **Hot hands (9th):** Heat an object of up to 1 Bulk to melt wax or lead, dry or cook, soften a seal, or light tinder.
+- *GM note:* the stored heat burns whoever touches the point first, friend or foe.
+
+### Vector Arrows
+
+From Awaking III Leaves · **Price:** an arrow works only where your stand places it by touch, and it can be knocked loose or turned back against you.
+
+- **1:** 1 action: your stand places an arrow on an unattended object of up to 2 Bulk and sends it flying up to 30 ft in a straight line; an object that strikes a creature deals D bludgeoning damage (basic Reflex). Or it places an arrow on a creature it touches: the creature is pushed 10 ft in the arrow's direction (Fortitude negates), and it falls prone on a critical failure. A splash of liquid or a loose object sent this way can douse a torch or knock over a lamp.
+- **5:** 1 action: place an upward arrow on yourself or a willing creature your stand touches. Until the end of its next turn it has a fly Speed equal to half its Speed and doesn't fall. Surge: your stand fires a cluster of arrowed debris at a creature within 30 ft: S bludgeoning damage (basic Reflex), and it's pushed 10 ft on a failure; on a critical failure it's also knocked prone.
+- **9:** Expel: 1 action, your stand places an outward arrow on you or a willing creature it touches. One foreign thing inside it is pushed out: a poison or disease that a stand gave it gets a new save with a +2 circumstance bonus, and a stand, parasite or swallowed object inside it is expelled.
+- **13:** Reaction, surge: when a ranged Strike or physical projectile would hit you or an adjacent ally, set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point. Stack arrows: your object throw and your push can use two arrows in the same direction, which doubles the distance (60 ft throw, 20-ft push) and makes the throw deal 2D.
+- **17:** Surge, 2 actions: your stand sets three arrows around a 15-ft burst within 30 ft. Each creature you choose inside takes S bludgeoning damage as its momentum leaves by the shortest route (basic Fortitude), and on a failure it's pushed out of the area that way. Until the start of your next turn, any ranged Strike made into or out of the area takes a –2 circumstance penalty. Out of combat, the three arrows can carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.
+
+**Outside combat**
+- **Arrow lift (5th):** Place an upward arrow on yourself or a willing ally for a short flight at half Speed, up a cliff or across a gap.
+- **Throw and douse:** Send an object of up to 2 Bulk flying 30 ft, or a splash of liquid to douse a torch or knock over a lamp.
+- **Expel (9th):** An outward arrow pushes a parasite, a stand or a swallowed object out of a willing creature.
+- *GM note:* your stand must place each arrow by touch.
+
+### Body Rain
+
+From November Rain · **Price:** your rain forms only within 10 ft of your body, falls from your head toward your feet, and loses its power the moment it lands in open water.
+
+- **1:** 1 action: heavy rain falls on creatures you choose within 10 ft of you, indoors or out: half S bludgeoning damage (basic Reflex); on a failure the creature is knocked prone. You can make the drops gentle instead, soaking and putting out ordinary fires in the area. 1 action: guide a single drop at a creature or object within 30 ft that you can see or know is there, such as a stand, parasite or swallowed thing inside a willing host: half S piercing damage (basic Reflex), and it harms nothing else on the way. From 5th the drop deals S piercing damage. From 13th you can guide a drop at each of up to 2 creatures or objects within 30 ft.
+- **5:** Surge: piercing downpour on creatures you choose within 10 ft of you: S piercing damage (basic Reflex).
+- **9:** Reaction, once per round: when a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft, a curtain of dense rain gives +2 circumstance AC against it. The first use each round costs no action if you are already raining.
+- **13:** Lie down or lean out and the rain falls sideways: your 1st-level heavy rain and your surge can instead fill a 30-ft line from you. Each use leaves you prone unless you spend 1 action to Stand afterward.
+- **17:** Your rain keeps its power after a splash: a drop of your rain that hit a surface this round can strike a creature up to 30 ft beyond your 10-ft zone (the 1st-level rain at one such creature). Your surge also breaks a 10-ft square of floor or roof under the rain into difficult terrain.
+
+**Outside combat**
+- **Put out fires:** Make your rain gentle to soak the area within 10 ft of you and put out ordinary fires.
+- **Precise drop:** Guide a single drop at a stand, parasite or swallowed thing inside a willing host. It harms nothing else on the way.
+- *GM note:* this ability is built for fights, and your rain loses its power the moment it lands in open water.
+
 ## Affliction
 
 ### Shrink
@@ -914,6 +1198,51 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
 - **Raptor tracker:** Raptor form has imprecise scent 30 ft, low-light vision and Speed 40 ft. Use it to sniff out a hidden creature, scout at night, or follow a fresh trail (Survival to Track, with scent as support). The form has no Price on its own.
 - **Rough-ground runner:** Leaping Charge's Stride ignores difficult terrain, so the raptor can cross rubble or scree fast to carry a message or check ahead.
 - **Borrowed hound (9th):** Turn a rat or bird into a raptor minion for 1 minute. It can sniff a room or squeeze through a gap you can't.
+
+### Shadow Youth
+
+From Sethan · **Price:** only a creature standing in your shadow (you need light to cast one), and if you're knocked out, every regression ends at once.
+
+- **1:** Your stand is your shadow. 1 action: your shadow stretches along the ground to a creature within 30 ft, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn.
+- **5:** Surge, 1 action: a creature in your shadow grows younger: half S damage (basic Fortitude). On a failure it's enfeebled 2 and clumsy 2 for 1 minute, its body a child's. On a critical failure it's enfeebled 3 and clumsy 2 for 1 minute and shrinks one size (minimum Small). A creature that stays in your shadow at the start of its next turn attempts the save again, and its values rise by 1 on a failure (maximum enfeebled 3).
+- **9:** The mind follows the body. A creature that fails against your surge is also stupefied 1 and can't Recall Knowledge. On a critical failure, it also can't use reactions for 1 round.
+- **13:** A creature that critically fails against your surge is regressed to before it had its powers. For 1 round it can't Cast a Spell or use Stand Abilities, and a stand it has unmanifests.
+- **17:** Your shadow moves on its own. It can stay anywhere within 30 ft of you and rise from a wall or floor to make its Strike there. A creature that ends its turn in your shadow attempts the 5th-level save without you spending a Stand Point, once per creature per round.
+
+**Outside combat**
+- **The threat of youth:** A creature caught in your shadow can be made a child in body for a minute (5th), and at 13th stripped of its powers for a moment. Shown once, that threat gives weight to Intimidation.
+- *GM note:* this ability is built for fights and has little use outside one. It needs light to cast your shadow.
+
+### Nutrient Drain
+
+From Highway Star · **Price:** touch only, and while your stand is split up it follows the scent mindlessly, so a creature can lure it away with its own worn clothes or a trail.
+
+- **1:** 1 action: your stand touches a creature within its reach and drinks from it: D damage (basic Fortitude), and you regain Hit Points equal to half the damage dealt. Once per turn, your stand can drain the creature it hits with a Strike instead (1 action): 1d6 extra damage, and you regain that much.
+- **5:** Surge: a deep drain on a creature your stand touches: half S damage, or S from 17th (basic Fortitude), and you regain Hit Points equal to half the damage dealt (all of it if the creature has a stand). On a critical failure it's fatigued, slowed 1 for 1 round and can't use Stand Abilities for 1 round. From 17th, it's also fatigued on a failure.
+- **9:** 1 action: your stand splits into many flat footprints, or pulls back together. While split, it has resistance to physical damage equal to half your level, it can move through any gap 1 inch wide, and it counts as flanking any creature it's adjacent to. While split, it can only Stride toward and drain the creature whose scent it holds.
+- **13:** 10 minutes: raise an illusory room in a doorway, tunnel or alley. Each creature that sees it is shown a scene that draws it in (Will to disbelieve, as Illusion Maze at 9th level). Your stand learns the scent of each creature that steps inside, and a creature inside is off-guard to your stand's first drain.
+- **17:** Once your stand holds a creature's scent (it entered your room, or your stand drained it), your stand can, once per 10 minutes, unmanifest and reappear within 30 ft of that creature as long as it's within 1 mile (1 action).
+
+**Outside combat**
+- **Split through gaps (9th):** Your stand splits into flat footprints and passes through any gap 1 inch wide, following the scent it holds.
+- **Lure room (13th):** Raise an illusory room in a doorway, tunnel or alley. Your stand learns the scent of each creature that steps inside.
+- **Scent jump (17th):** Once per 10 minutes, your stand reappears within 30 ft of a creature whose scent it holds, anywhere within 1 mile.
+- *GM note:* while split, your stand follows the scent mindlessly, so a creature's worn clothes or a false trail can lure it away.
+
+### Heat Theft
+
+From Sky High · **Price:** your stand steers a swarm of tiny heat-eating flyers, and it obeys only while you watch it. Every target must be in your line of sight. If you're frightened 2 or more, confused or stunned, every flyer freezes in place until the start of your next turn and none of this ability works.
+
+- **1:** 1 action (concentrate): your stand sends flyers at a creature within 30 ft that you can see, to steal the heat from one body part: D cold damage (basic Fortitude), plus the part's effect. Eyelids: dazzled for 1 round on a failure, blinded for 1 round on a critical failure. Ankles: –10-ft status penalty to Speed for 1 round on a failure, and it also falls prone on a critical failure.
+- **5:** Surge: rob its muscles: half S cold damage (basic Fortitude), or S cold damage from 17th level. Failure: enfeebled 2 for 1 round. Critical failure: it also can't speak or use linguistic actions for 1 round. 1 action: numb your own nerves for 1 minute, gaining temporary Hit Points equal to your level and a +2 status bonus to saves against being stunned.
+- **9:** New body part, Hypothalamus: on a failure it sees the world a moment late, so every creature is concealed to it for 1 round (1 minute on a critical failure).
+- **13:** Surge: work its muscles. On a failed Fortitude save, you control one of its next actions (see Defaults), limited to dropping an item, speaking a short phrase you choose, or a gesture. Range becomes 60 ft, but targets beyond 30 ft get a +1 circumstance bonus to their saves, because precision drops with distance.
+- **17:** Surge, once per day, 2 actions: the flyers mass at a creature's brain stem (Fortitude, incapacitation). Success: stunned 1. Failure: stunned 2. Critical failure: unconscious for 1 minute.
+
+**Outside combat**
+- **Numb the pain (5th):** Numb your own nerves for 1 minute to gain temporary Hit Points equal to your level, to push through a hazard or an interrogation.
+- **Forced slip (13th):** On a failed Fortitude save, a creature drops an item, speaks a short phrase you choose or makes a gesture, such as letting go of a key or saying a password aloud.
+- *GM note:* this ability is built for fights. The flyers obey only while you watch them, so every target must be in your line of sight.
 
 ## Mind and Sense
 
@@ -1192,6 +1521,53 @@ From Spiderweb Stand · **Price:** it only works through existing spiderwebs.
 - **Barricade:** Spin a 10-ft square of difficult terrain (1 action, 1 minute) across a doorway to slow pursuers or a stampede.
 - **Quiet captive (13th):** Gag a bound prisoner through a web so they can't shout for help.
 - *GM note:* you can only sense through webs that already exist. Old buildings and caves have plenty; a clean palace has none.
+
+### Vine Divination
+
+From Hermit Purple · **Price:** each spirit picture ruins its medium, and a creature far stronger than you can blur the vision or turn it back on you.
+
+- **1:** 1 minute: thorny vines from your hands strike a medium (a sheet of paper, a pane of glass, a still bowl of water, dust on the ground) and draw a spirit picture of one creature, place or object you name. You see it as it is at this moment, and you learn its rough direction and distance up to 1 mile. The medium cracks, scorches or scatters and can't be used again. A creature of higher level than you can attempt a Will save against your stand DC when you picture it. On a success the picture is only a blur. On a critical success it also sees your face, and the vision lashes back: you take D mental damage. In combat, 1 action: your stand's vines lash a creature within 15 ft and read it as they bite: half S piercing damage (basic Reflex). On a failure, you learn which of its saves is lowest.
+- **5:** Surge, 1 action: your vines touch a creature within 15 ft and spell out its thoughts on a medium you hold (Will negates). On a failure, you learn what it means to do on its next turn, and you and allies within 30 ft gain a +1 circumstance bonus to AC and saves against the first action it takes. Outside a fight, on a failure you can instead ask one question it knows the answer to, and the medium spells out the true answer. 1 action: your vines draw what is in your own mind on a medium for every creature that can see it, so allies see a place, face or map exactly as you remember it.
+- **9:** Your vines can work a mechanism within 15 ft of your stand from the inside (a lock, clockwork, a trap's trigger, a cart's brake, a ship's rudder). You can Pick a Lock or Disable a Device through them without tools and with a +2 circumstance bonus. With 1 action, your vines steady a runaway vehicle: its pilot gets a +2 circumstance bonus to its next piloting check this round (Drive).
+- **13:** Your life force runs down the vines. On a critical failure against your vine lash, the target is grabbed until the start of your next turn. Reaction, once per round: when a Strike hits you, wrap yourself in vines and gain resistance to its physical damage equal to your level.
+- **17:** Your vine lash deals half S plus D instead of half S. A spirit picture can be a live window for up to 1 minute. You see and hear the place through it at any distance on the same plane, and you can use your 5th-level thought reading on a creature you see through the window (it still gets its Will save).
+
+**Outside combat**
+- **Spirit picture:** Spend 1 minute and a medium to see any creature, place or object you name as it is right now, with its rough direction and distance up to 1 mile. That finds a fugitive, a lost heirloom or the room where a hostage is held.
+- **Read and share (5th):** On a failed Will save, a creature's thoughts spell out the true answer to one question it knows. Your vines can also draw a place, face or map from your memory for your allies.
+- **Work a mechanism (9th):** Pick a Lock or Disable a Device through your vines without tools and with a +2 circumstance bonus, or steady a runaway vehicle.
+- **Live window (17th):** A spirit picture becomes a window you see and hear through for up to 1 minute, anywhere on the same plane.
+- *GM note:* each picture ruins its medium, and a creature of higher level than you can blur it with a Will save.
+
+### Possessing Blade
+
+From Anubis · **Price:** the blade's power only works in a hand that grips it, and its possession ends at once if the hilt breaks or the host lets go.
+
+- **1:** Once per turn, a blade Strike by your stand (or by a blade your stand inhabits) can pass through a barrier up to 1 ft thick to hit a creature on the far side whose position you know. The barrier doesn't block the Strike and gives no cover against it, and nothing the blade passes through is harmed. The target is still hidden or undetected to you if you can't see it. Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.
+- **5:** Surge, 1 action: your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind (Will, incapacitation). On a failure, the blade controls it for 2 rounds (see Defaults), and a stand it has is controlled too. On a critical failure, the blade controls it for 1 minute, and a stand it has is controlled too. It drops the blade when the control ends. The blade remembers: when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +1 circumstance bonus to AC and saves against that same Strike or ability from that creature for the rest of the fight.
+- **9:** The blade remembers better: the circumstance bonus from its memory is +2.
+- **13:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +6), until the fight ends.
+- **17:** Your surge can hold two hosts at once (one save each). If your stand's blade is broken or destroyed, the largest remaining piece keeps working: your stand stays manifested in it, and its Strikes deal one fewer damage die until you rest for 10 minutes.
+
+**Outside combat**
+- **Cut through, harm nothing:** Your stand's blade passes through a barrier up to 1 ft thick to strike a creature on the far side whose position you know, and the barrier isn't harmed.
+- **Sword trap (5th):** Leave the blade where someone will pick it up or draw it. Whoever does so must resist its voice or fall under its control.
+- *GM note:* this ability is built for fights. The possession ends at once if the hilt breaks or the host lets go.
+
+### Ground Memory
+
+From Under World · **Price:** only what really happened on this ground, and nothing in a memory can be changed. Your stand must keep digging: each effect lasts only while you Sustain it (concentrate), and it ends at once if your stand is moved, grabbed or knocked prone, or you're stunned.
+
+- **1:** 10 minutes: dig up one event from the last day on a 30-ft area of ground, replayed by earth figures that everyone can see. While you Sustain it, you learn what happened, and you can ask the figures of the people in it up to three questions, which they answer as they would have then. In a fight, 1 action: dig up a blow. Choose a space within 30 ft where a creature was damaged by a Strike earlier in this fight. The earth replays the blow at a creature in or adjacent to that space now: half S damage of that Strike's type (basic Reflex), or S damage from 17th level.
+- **5:** Surge, 2 actions: trap a creature within 30 ft in its own last turn (Will negates). On a failure, on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure it's also off-guard to your stand during that turn.
+- **9:** You can dig up events up to 1 year old. Stray pieces of a violent memory strike the living: each creature that ends its turn inside a reenactment of a violent event you Sustain takes D damage (basic Reflex) from a falling beam, a stray arrow or the like.
+- **13:** 1 minute: open a cavern of earth memory beneath the area, entered through an object you choose (a spoon, a doorframe, a cup). It holds up to 8 creatures and collapses into a shallow hole when you end it. Your trap surge can catch two creatures.
+- **17:** Once per day, surge, 2 actions: trap a creature in a disaster this ground remembers (the GM says what happened here: a collapse, a fire, a flood). Will save (incapacitation). Failure: S damage of the disaster's kind and stunned 1. Critical failure: it's caught in the memory for 1 minute, taking S damage of that kind at the start of each of its turns, and its only possible action is to look for a way out. A successful Perception check against your stand DC finds a spot where no one died and frees it.
+
+**Outside combat**
+- **Dig up the past:** Spend 10 minutes to replay an event from the last day (the last year from 9th) on a 30-ft area of ground, with earth figures everyone can see. You can ask the figures up to three questions, which makes a crime scene or a ruin give up its story.
+- **Memory cavern (13th):** Open a cavern beneath the area through a spoon, a doorframe or a cup, and hide up to 8 creatures inside it.
+- *GM note:* only what really happened on this ground, and nothing in the memory can be changed.
 
 ## Fate
 

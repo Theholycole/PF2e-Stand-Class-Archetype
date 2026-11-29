@@ -1,0 +1,67 @@
+{
+  "_id": "Dlvhode9GqFc40o0",
+  "_key": "!items!Dlvhode9GqFc40o0",
+  "name": "Sand Shaping",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-shaping",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-matter-and-life"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From The Fool · <strong>Price:</strong> it can only shape loose sand, dust or dry soil within 30 ft of your stand, and its shapes are crude: they can't do fine work such as picking a lock or writing.</em></p>\n<p><strong>Theme</strong> Matter and Life</p><hr />\n<ul><li><strong>1:</strong> 1 action: thicken the sand under a creature within 30 ft that stands on loose ground (@Check[reflex|against:stand]{Reflex}). On a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} until the start of your next turn. Your stand can also pack sand around an unattended object of up to 1 Bulk, holding it in place until you release it.</li><li><strong>5:</strong> Scatter (reaction, once per round): when a Strike hits your stand, it bursts into sand and reforms in its space. You take none of the damage your stand would share with you from that Strike. Your first use each combat costs no Stand Point. After that it's a surge.</li><li><strong>9:</strong> 2 actions: raise a sand dome over a @Template[burst|distance:10]{10-ft burst} within 30 ft until the start of your next turn. Creatures inside gain a +2 circumstance bonus to AC against attacks from outside. With a surge, it lasts 1 minute.</li><li><strong>13:</strong> Surge, 2 actions: shape a Medium sand double of a creature you've seen, with matching colors, within 30 ft, for 1 minute. It moves when your stand moves and can't attack. A creature that sees it must succeed at a Perception check against your stand DC to notice the fake. A Strike against it only scatters it, and it reforms at the start of your next turn. While your double of yourself stands within 10 ft of you, creatures that haven't seen through it treat you as @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed}.</li><li><strong>17:</strong> 1 action: your sand forms a glider that carries you and up to three adjacent allies for 1 minute. It has a fly Speed of 25 ft, but it must end each turn lower than it started or land. Creatures on it take no falling damage.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Sand shelter (9th):</strong> Raise a dome of sand over a @Template[burst|distance:10]{10-ft burst}. With a surge it stands for 1 minute and shields the creatures inside from attacks from outside.</li><li><strong>Sand double (13th):</strong> Shape a double of a creature you've seen as a decoy. Anyone who sees it needs a Perception check against your stand DC to spot the fake.</li><li><strong>Glider (17th):</strong> Your sand carries you and three allies down from a height for 1 minute, with no falling damage.</li><li><em>GM note:</em> it needs loose sand, dust or dry soil within 30 ft, and the shapes are too crude for fine work.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Matter and Life"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

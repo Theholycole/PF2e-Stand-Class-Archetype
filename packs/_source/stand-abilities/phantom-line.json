@@ -1,0 +1,67 @@
+{
+  "_id": "7JGf973GfU8lngjs",
+  "_key": "!items!7JGf973GfU8lngjs",
+  "name": "Phantom Line",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "phantom-line",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-space"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Beach Boy, Wired · <strong>Price:</strong> you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed. Reeling uses your own Athletics, not your stand's strength.</em></p>\n<p><strong>Theme</strong> Space</p><hr />\n<ul><li><strong>1:</strong> 1 action: cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier. It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (your stand DC). Reel, 1 action: attempt an Athletics check against a hooked creature's @Check[fortitude|against:stand]{Fortitude} DC. Success: pull it 10 ft toward you (20 ft on a critical success). The line feels life: while it's out, you sense living creatures within 10 ft of the hook by their heartbeats, as an imprecise sense that passes through walls.</li><li><strong>5:</strong> Surge, 1 action: the hook phases into a hooked creature and cuts from inside: @Damage[(ceil(@actor.level/2))d6[slashing]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}), plus 1d6 persistent bleed damage on a failure (2d6 from 9th). Damage runs down the line: when a creature Strikes the line (AC = your stand's AC), the line isn't cut, and the hooked creature takes the damage instead.</li><li><strong>9:</strong> The line reads the catch: a hooked creature can't be hidden or @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} to you, and you know each action it takes as it takes it (where it steps, which hand it moves). When the hook passes into a room, you learn how many living creatures are inside.</li><li><strong>13:</strong> 1 minute: hide the hook in an object within 60 ft. The first creature that picks up or touches that object is hooked (@Check[reflex|against:stand]{Reflex} negates). Cast range and line length become 60 ft.</li><li><strong>17:</strong> An effect that targets the line (a spell, another stand's ability) affects the hooked creature instead, and the hooked creature attempts any save itself. You can keep two hooks out, on two different creatures.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Fish through walls:</strong> Cast the hook through a wall or door up to 1 ft thick and feel for heartbeats within 10 ft of it. At 9th, you learn how many living creatures are in the room.</li><li><strong>Reel them in:</strong> Hook a creature and reel it toward you with Athletics, out of a pit, off a ledge or out from behind a door.</li><li><strong>Baited object (13th):</strong> Hide the hook in an object within 60 ft. The first creature that picks it up or touches it is hooked.</li><li><em>GM note:</em> you must keep the rod in your hands; let go and anything hooked goes free.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Space"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "xJhZhPKLvl5GJ7Lg",
+  "_key": "!items!xJhZhPKLvl5GJ7Lg",
+  "name": "Heat Theft",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "heat-theft",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-affliction"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Sky High · <strong>Price:</strong> your stand steers a swarm of tiny heat-eating flyers, and it obeys only while you watch it. Every target must be in your line of sight. If you're @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} or more, @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{confused} or @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned}, every flyer freezes in place until the start of your next turn and none of this ability works.</em></p>\n<p><strong>Theme</strong> Affliction</p><hr />\n<ul><li><strong>1:</strong> 1 action (concentrate): your stand sends flyers at a creature within 30 ft that you can see, to steal the heat from one body part: @Damage[(1+floor((@actor.level - 1)/4))d6[cold]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}), plus the part's effect. Eyelids: @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} for 1 round on a failure, @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded} for 1 round on a critical failure. Ankles: –10-ft status penalty to Speed for 1 round on a failure, and it also falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} on a critical failure.</li><li><strong>5:</strong> Surge: rob its muscles: @Damage[(ceil(@actor.level/2))d6[cold]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}), or @Damage[(2*ceil(@actor.level/2))d6[cold]] damage from 17th level. Failure: @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} for 1 round. Critical failure: it also can't speak or use linguistic actions for 1 round. 1 action: numb your own nerves for 1 minute, gaining temporary Hit Points equal to your level and a +2 status bonus to saves against being @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned}.</li><li><strong>9:</strong> New body part, Hypothalamus: on a failure it sees the world a moment late, so every creature is @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed} to it for 1 round (1 minute on a critical failure).</li><li><strong>13:</strong> Surge: work its muscles. On a failed @Check[fortitude|against:stand]{Fortitude} save, you control one of its next actions (see Defaults), limited to dropping an item, speaking a short phrase you choose, or a gesture. Range becomes 60 ft, but targets beyond 30 ft get a +1 circumstance bonus to their saves, because precision drops with distance.</li><li><strong>17:</strong> Surge, once per day, 2 actions: the flyers mass at a creature's brain stem (@Check[fortitude|against:stand|traits:incapacitation]{Fortitude}, incapacitation). Success: @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}. Failure: @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 2}. Critical failure: @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} for 1 minute.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Numb the pain (5th):</strong> Numb your own nerves for 1 minute to gain temporary Hit Points equal to your level, to push through a hazard or an interrogation.</li><li><strong>Forced slip (13th):</strong> On a failed @Check[fortitude|against:stand]{Fortitude} save, a creature drops an item, speaks a short phrase you choose or makes a gesture, such as letting go of a key or saying a password aloud.</li><li><em>GM note:</em> this ability is built for fights. The flyers obey only while you watch them, so every target must be in your line of sight.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Affliction"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

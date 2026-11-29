@@ -1,0 +1,67 @@
+{
+  "_id": "3VD4bIL9BhUUryhh",
+  "_key": "!items!3VD4bIL9BhUUryhh",
+  "name": "Still Rain",
+  "type": "feat",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain",
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-ability",
+        "stand-theme-force-and-energy"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>From Catch the Rainbow · <strong>Price:</strong> it works only in falling rain, or in falling water as heavy as rain such as a waterfall's spray. Without rain, this Stand Ability does nothing.</em></p>\n<p><strong>Theme</strong> Force and Energy</p><hr />\n<ul><li><strong>1:</strong> 1 action: stop the rain in a @Template[burst|distance:10]{10-ft burst} within 30 ft for 1 minute (one held area at a time). The held drops are solid to you, and you can walk on them as on ground, up to the top of the area. A creature you didn't choose that moves into or within the held rain is cut by it: @Damage[(ceil(@actor.level/2))d6[slashing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}), or @Damage[(2*ceil(@actor.level/2))d6[slashing]] damage from 5th level, once per turn. 1 action: plug your wounds with held drops, ending your persistent bleed damage. It's only a stopgap: you can't regain Hit Points from healing until the end of your next turn.</li><li><strong>5:</strong> Reaction: held drops catch a ranged Strike against you or an adjacent ally, granting +2 circumstance bonus to AC against it (as standard cover). Surge, 1 action: shape held drops into blades and fling them at up to two creatures in the rain within 30 ft, each taking @Damage[(2*ceil(@actor.level/2))d6[slashing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}). Rain passes through you. Reaction, once per round: when a melee Strike would hit you, holes open where it lands, and you gain resistance to its physical damage equal to your level.</li><li><strong>9:</strong> 1 action: send a hand or your mouth out as rain up to 30 ft away, to Interact or speak there until the end of your turn.</li><li><strong>13:</strong> 2 actions: merge with the rain for 1 minute. You're @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed}, gain resistance to physical damage equal to half your level, and move at double your Speed through the rain, across gaps and up through the air within it. While merged you can't Strike or use other Stand Abilities, and ending the merge takes 1 action.</li><li><strong>17:</strong> Your held area is a @Template[burst|distance:20]{20-ft burst}. Once per day, while merged, you travel up to 1 mile through unbroken rain in 1 minute.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Rain stairs:</strong> Stop the rain in an area and walk up the held drops as on ground, to reach a balcony, a rooftop or the top of a wall.</li><li><strong>Remote hand (9th):</strong> Send a hand or your mouth out as rain up to 30 ft to Interact or speak there, such as turning a key or whispering to someone across a courtyard.</li><li><strong>Rain road (17th):</strong> Once per day, while merged, travel up to 1 mile through unbroken rain in 1 minute.</li><li><em>GM note:</em> without falling rain, or water falling as heavily, it does nothing.</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "theme": "Force and Energy"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}
