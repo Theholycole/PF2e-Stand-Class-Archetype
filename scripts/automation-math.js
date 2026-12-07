@@ -273,3 +273,98 @@ export function minionStats(kind, lv, stand = null) {
             return null;
     }
 }
+
+/* ---------- 0.5.3 ---------- */
+
+/** The squares a token's top-left corner passes through going from a to b (a straight line, both ends included). */
+export function pathSquares(a, b) {
+    const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+        const p = { x: Math.round(a.x + ((b.x - a.x) * i) / (n || 1)), y: Math.round(a.y + ((b.y - a.y) * i) / (n || 1)) };
+        if (!out.some((q) => q.x === p.x && q.y === p.y)) out.push(p);
+    }
+    return out;
+}
+/** Does a token (squares x, y, w, h) cover square p? */
+export const covers = (t, p) => p.x >= t.x && p.x < t.x + (t.w ?? 1) && p.y >= t.y && p.y < t.y + (t.h ?? 1);
+/** Did a token moving from a to b (top-left squares, size w×h) enter square p? Starting in it doesn't count. */
+export function entered(a, b, p, w = 1, h = 1) {
+    if (covers({ ...a, w, h }, p)) return false;
+    return pathSquares(a, b).some((c) => covers({ ...c, w, h }, p));
+}
+
+/** Slow Shot's hanging guard: how many shots, how long, where. */
+export const hangingGuard = (lv) => (lv >= 13 ? { max: 2, seconds: 600, range: 30, offGuard: true } : lv >= 9 ? { max: 2, seconds: 60, range: 5, offGuard: false } : null);
+
+/** Bomb Touch's seeking bomb (13th surge): your bomb's dice +1d6. */
+export const seekingBombDice = (lv) => bomb(lv).dice + 1;
+
+/** Shared Fate: "take only half" uses per day (twice from 9th, four times from 17th). */
+export const sharedFateHalves = (lv) => (lv >= 17 ? 4 : lv >= 9 ? 2 : 0);
+
+/** Meteor aura: allies' resistance against each of your meteors. */
+export const meteorAura = (lv) => Math.floor(1.5 * lv);
+
+/** Ice Armor's freeze the air (5th surge): half S cold, basic Fortitude; slowed 1 on a critical failure (1 round; 1 minute from 13th). */
+export const freezeAir = (lv) => (lv >= 5 ? { dice: dice.halfS(lv), radius: 10, slowedFor: lv >= 13 ? "minute" : "round" } : null);
+
+/** Text after a bracket that opens at s[i] ("["), to its matching "]". */
+function bracketed(s, i) {
+    let depth = 0;
+    for (let j = i; j < s.length; j++) {
+        if (s[j] === "[") depth++;
+        else if (s[j] === "]" && --depth === 0) return { body: s.slice(i + 1, j), end: j + 1 };
+    }
+    return null;
+}
+
+/**
+ * Read an ability's description for the generic "Resolve on targets" dialog: the level lines (<li><strong>N:</strong>) at or
+ * below the actor's level (the whole text when there are none), and in them the saves (@Check), damage (@Damage) and conditions.
+ */
+export function parseAbility(html, level) {
+    html = String(html ?? "");
+    const items = [...html.matchAll(/<li><strong>(\d+):<\/strong>([\s\S]*?)<\/li>/g)];
+    const lines = items.length ? items.filter((m) => Number(m[1]) <= level).map((m) => ({ level: Number(m[1]), text: m[2] })) : [{ level: 0, text: html }];
+    const checks = [], damage = [], conditions = [];
+    for (const { level: at, text } of lines) {
+        for (let i = text.indexOf("@Check["); i >= 0; i = text.indexOf("@Check[", i + 1)) {
+            const b = bracketed(text, i + 6);
+            if (!b) continue;
+            const [save, ...opts] = b.body.split("|");
+            if (!["fortitude", "reflex", "will"].includes(save)) continue;
+            const c = { save, basic: opts.includes("basic"), level: at };
+            if (!checks.some((x) => x.save === c.save && x.basic === c.basic)) checks.push(c);
+        }
+        for (let i = text.indexOf("@Damage["); i >= 0; i = text.indexOf("@Damage[", i + 1)) {
+            const b = bracketed(text, i + 7);
+            if (!b) continue;
+            const label = text.slice(b.end).match(/^\{([^}]*)\}/)?.[1] ?? null;
+            if (/\[healing\]/.test(b.body)) continue;
+            damage.push({ formula: b.body, label, level: at });
+        }
+        for (const m of text.matchAll(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.(\w+)\]\{([^}]*)\}(\s*(\d+))?/g)) {
+            const label = m[2].trim();
+            const value = Number(label.match(/(\d+)$/)?.[1] ?? m[4] ?? 1);
+            const slug = label.replace(/\s*\d+$/, "").toLowerCase().replace(/\s+/g, "-");
+            if (!conditions.some((x) => x.slug === slug && x.value === value)) conditions.push({ id: m[1], slug, value, level: at });
+        }
+    }
+    return { checks, damage, conditions };
+}
+/** Damage parts of an @Damage body: "A[type],B[persistent,fire]" → [{ formula, type }]. */
+export function damageParts(body) {
+    const out = [];
+    let depth = 0, cur = "";
+    for (const ch of body) {
+        if ("([{".includes(ch)) depth++;
+        if (")]}".includes(ch)) depth--;
+        if (ch === "," && depth === 0) { out.push(cur); cur = ""; } else cur += ch;
+    }
+    if (cur) out.push(cur);
+    return out.map((p) => {
+        const m = p.match(/^(.*)\[([^\[\]]*)\]$/);
+        return m ? { formula: m[1], type: m[2] } : { formula: p, type: "untyped" };
+    });
+}

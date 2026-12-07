@@ -89,3 +89,33 @@ test("minions: level − 2 Low numbers, limits from the text", () => {
     assert.deepEqual([1, 9, 17].map(M.stickerCap), [2, 3, 4]);
     assert.deepEqual(M.limbSticker("legs", 13), { speed: -20 });
 });
+
+test("0.5.3: hanging shots, seeking bomb, Shared Fate halves, meteor aura, freeze the air", () => {
+    assert.equal(M.hangingGuard(5), null);
+    assert.deepEqual(M.hangingGuard(9), { max: 2, seconds: 60, range: 5, offGuard: false });
+    assert.equal(M.hangingGuard(13).seconds, 600);
+    assert.deepEqual([13, 17, 20].map(M.seekingBombDice), [6, 7, 8]);
+    assert.deepEqual([5, 9, 17].map(M.sharedFateHalves), [0, 2, 4]);
+    assert.equal(M.meteorAura(13), 19);
+    assert.equal(M.freezeAir(1), null);
+    assert.equal(M.freezeAir(13).slowedFor, "minute");
+    assert.equal(M.freezeAir(9).dice, M.dice.halfS(9));
+});
+
+test("0.5.3: entering a square along a move", () => {
+    assert.equal(M.entered({ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 2, y: 0 }), true); // passed through
+    assert.equal(M.entered({ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 2, y: 1 }), false);
+    assert.equal(M.entered({ x: 2, y: 0 }, { x: 4, y: 0 }, { x: 2, y: 0 }), false); // started there
+    assert.equal(M.entered({ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 1 }, 2, 2), true); // a large token's footprint
+});
+
+test("0.5.3: reading an ability for the resolve dialog", () => {
+    const html = `<p>intro @Check[will|against:stand]{Will}</p><ul><li><strong>1:</strong> 2 actions: @Damage[(1+floor((@actor.level - 1)/4))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}); @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} on a failure, @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</li><li><strong>9:</strong> @Damage[2d6[bludgeoning],2d6[fire]] @Check[fortitude|against:stand]{Fortitude} @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} 1</li><li><strong>13:</strong> @Check[will|against:stand]{Will}</li></ul>`;
+    const r = M.parseAbility(html, 9);
+    assert.deepEqual(r.checks.map((c) => `${c.save}${c.basic ? "*" : ""}`), ["reflex*", "fortitude"]);
+    assert.deepEqual(r.damage.map((d) => d.formula), ["(1+floor((@actor.level - 1)/4))d6[piercing]", "2d6[bludgeoning],2d6[fire]"]);
+    assert.deepEqual(r.conditions.map((c) => `${c.slug} ${c.value}`), ["frightened 1", "prone 1", "slowed 1"]);
+    assert.deepEqual(M.damageParts("2d6[bludgeoning],(1+floor(3/2))d6[persistent,fire]"), [{ formula: "2d6", type: "bludgeoning" }, { formula: "(1+floor(3/2))d6", type: "persistent,fire" }]);
+    assert.equal(M.parseAbility(html, 1).checks.length, 1);
+    assert.equal(M.parseAbility("<p>@Check[will|against:stand|basic]{basic Will}</p>", 5).checks[0].basic, true); // no level lines: the whole text
+});

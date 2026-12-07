@@ -69,18 +69,25 @@ Stand Ability chat cards get buttons for the abilities that need the most tracki
 
 GMs can run any of these from a macro: `game.modules.get("pf2e-stand-class-archetype").api.automation(op, { actorUuid, ... })`.
 
+### More automation (0.5.3)
+
+- **Condition timers:** conditions the module puts on that last "for 1 round", "until the start of your next turn", "until the end of its turn" or "until the end of your next turn" come off by themselves (Wrench, the slow volley, Phase Store, the meteor surge's dazzled, Iron Blood's clumsy, a held Slow Shot's off-guard).
+- **Meteor aura:** allies within 30 ft of your stand resist 1½ × your level against each meteor (meteorite and splash together); a meteor taken to 0 brings no conditions.
+- **Slow Shot's hanging guard (9th, 13th):** click up to two squares. The first creature that walks into one (ally or foe), or a foe that starts its turn in one, is hit; the shot is spent. They last 1 minute (10 minutes from 13th) and work out of combat.
+- **Bomb Touch's seeking bomb (13th):** the GM targets the hottest creature and presses the button.
+- **Passing conditions:** Redirect Misfortune (9th) and Pain Link's surge (5th) move a condition you pick; Shared Fate's surge (5th) shares the ones you tick, and its "take only half" (9th, 17th) gives you the half back and counts the uses until your next night's rest. From 13th the reaction can share with two targets.
+- **Ice Armor:** freeze the air (5th surge) spares allies, and you and your stand, unless they critically fail; absolute cold (17th) rolls for each creature that starts its turn beside the wearer.
+- **Stand Guard:** the guard turns on and off as your stand moves next to you or away.
+- **Resolve on targets…:** every Stand Ability card with a save or damage in the levels you've reached gets this button. Pick the save, the damage and the conditions in the dialog; it rolls for every targeted creature and applies the result.
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:
 - Movement the ability leaves to you (Time Skip's Stride, the Strides in stopped time), taking over a creature's actions, and anything that edits the map.
-- Conditions that end "at the start of your next turn" or "for 1 round" (the cards say how long): remove them when they end. Aging's end-of-turn conditions are the exception.
-- Meteor Call's meteor aura: heal allies the resistance the card names if the meteor hit them. Bomb Touch's seeking bomb (13th) and the 17th-level hidden bomb.
-- Shared Fate's and Redirect Misfortune's conditions (5th, 9th), and Shared Fate's 9th/17th "take only half".
-- Ice Armor's freeze the air: allies (and you, if inside) are affected only on a critical failure; absolute cold spares you and your stand.
-- Slow Shot's hanging guard (9th, 13th), the 17th-level split volley, and the damage of a held shot (roll it from the held Strike's card).
+- Who an area really hits: target only them before **Resolve on targets…** (foes only, spared allies, cover).
+- Bomb Touch's 17th-level hidden bomb, Slow Shot's 17th-level split volley, and the damage of a held shot (roll it from the held Strike's card).
 - Friendly fire: areas that hit allies are rolled for every creature in them; the text names who is spared.
-- Adjacency for the guard: toggle Stand Guard when the stand moves away.
-- The Summoner's own **Manifest Eidolon** action stays on the sheet from the Eidolon feature: use **Manifest Stand**.
+- The Summoner's own **Manifest Eidolon** action is taken off a Stand Eidolon's sheet (0.5.3): use **Manifest Stand**.
 
 ## Development
 
