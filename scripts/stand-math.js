@@ -13,28 +13,31 @@ export const TYPES = {
     "close-range-power-stand": {
         label: "Close-range power", attrs: { con: 2, int: -1, wis: 1, cha: 1 }, skills: ["athletics", "intimidation"], senses: ["low-light-vision"],
         sizes: ["med", "sm"], attacks: [["Fist", "bludgeoning"], ["Kick", "bludgeoning"]],
-        rule: "Power or Speed must take the A. Range can't be A or B.",
+        rule: "Power or Speed must take the A. Range can't be A or B. (Beyond 10 ft of you, Power counts one step lower.)",
         check: (g) => (g.power === "A" || g.speed === "A") && !["A", "B"].includes(g.range),
     },
     "long-range-stand": {
         label: "Long-range", attrs: { con: 0, int: 1, wis: 2, cha: 0 }, skills: ["stealth", "survival"], senses: ["darkvision"],
         sizes: ["med", "sm"], attacks: [["Tendril", "bludgeoning"], ["Whip", "slashing"]],
         // (2026-11-27: two As — Range and Precision, "commanded with good precision" (jojowiki Stand Types, Long-Range Stands).)
-        spread: ["A", "A", "C", "C", "D", "E"],
+        // (2026-12-07 book: spread A, A, C, C, C, E; Durability rises to B at 17th)
+        spread: ["A", "A", "C", "C", "C", "E"],
         rule: "Range and Precision are both A. Power can't be above C.",
         check: (g) => g.range === "A" && g.precision === "A" && ["C", "D", "E"].includes(g.power),
     },
     "automatic-stand": {
         label: "Automatic", attrs: { con: 3, int: -2, wis: 1, cha: 1 }, skills: ["athletics", "stealth"], senses: [],
         sizes: ["sm", "tiny"], attacks: [["Ram", "bludgeoning"], ["Bite", "piercing"]],
-        rule: "Durability must be A or B. Precision must be D.",
-        check: (g) => ["A", "B"].includes(g.durability) && g.precision === "D",
+        // (2026-12-07 book: Durability B, Precision E (D from 13th); no Single-Minded)
+        rule: "Durability must be B. Precision must be E (it rises to D at 13th).",
+        check: (g) => g.durability === "B" && g.precision === "E",
     },
     "colony-stand": {
         label: "Colony", attrs: { con: 1, int: 0, wis: 1, cha: 1 }, skills: ["acrobatics", "thievery"], senses: ["low-light-vision"],
         sizes: ["med"], attacks: [["Many Hands", "bludgeoning"], ["Tiny Weapons", "piercing"]],
-        rule: "Precision or Speed must take the A. Power can't be A.",
-        check: (g) => (g.precision === "A" || g.speed === "A") && g.power !== "A",
+        // (2026-12-07 book: Speed takes the A; Power D or lower, C from 11th)
+        rule: "Speed must take the A. Power can't be above D (C from 11th level).",
+        check: (g) => g.speed === "A" && ["D", "E"].includes(g.power),
     },
     "bound-stand": {
         label: "Bound", attrs: { con: 2, int: 0, wis: 1, cha: 0 }, skills: ["crafting", "thievery"], senses: ["low-light-vision"],
@@ -45,13 +48,16 @@ export const TYPES = {
     "integrated-stand": {
         label: "Integrated", attrs: { con: 2, int: 0, wis: 0, cha: 1 }, skills: ["acrobatics", "athletics"], senses: [],
         sizes: ["user"], attacks: [["Fist", "bludgeoning"], ["Body Weapon", "piercing"]],
-        rule: "Range must be E. Durability can't be E. Power can't be A.",
-        check: (g) => g.range === "E" && g.durability !== "E" && g.power !== "A",
+        rule: "Range must be E. Durability can't be E.",
+        check: (g) => g.range === "E" && g.durability !== "E",
     },
     "evolving-stand": {
         label: "Evolving", attrs: { con: 1, int: 1, wis: 1, cha: 0 }, skills: ["occultism"], senses: ["low-light-vision"],
         sizes: ["med", "sm"], attacks: [["Fist", "bludgeoning"], ["Tail", "bludgeoning"]],
-        rule: "Any spread.",
+        // (2026-12-07 book: a fixed start; each Act can use its own spread with the same letters)
+        fixed: { precision: "B", power: "D", durability: "D", speed: "C", range: "E", potential: "A" },
+        spread: ["A", "B", "C", "D", "D", "E"],
+        rule: "Fixed start: Precision B, Power D, Durability D, Speed C, Range E, Potential A (each Act can use its own spread with the same letters).",
         check: () => true,
     },
 };
@@ -71,6 +77,9 @@ const SPEED_FEET = { A: 10, B: 5, C: 0, D: 0, E: 0 };
 // Precision: A +1, E -1. B and D round toward C (+0), as the simulator does.
 const PRECISION = { A: 1, B: 0, C: 0, D: 0, E: -1 };
 const GUARD = { A: 2, B: 1 };
+// (2026-12-07 book, Stand Grade Rules) Durability: the stand's own AC and its ghostly resistance bonus.
+const DUR_AC = { A: 2, B: 1, C: 0, D: -1, E: -2 };
+const DUR_RESIST = { A: 2, B: 1 };
 // Potential: bonus evolution feats [at 1st, at 11th].
 const POTENTIAL = { A: [2, 0], B: [1, 1], C: [1, 0], D: [0, 1], E: [0, 0] };
 
@@ -120,16 +129,20 @@ export const defaultBoosts = (key) => [key, key === "str" ? "dex" : "str", "con"
 /** Every number the stand actor needs. */
 export function standStats(b) {
     const lv = b.level;
-    // (2026-11-27: an evolving stand's Acts raise its grades — Act Two (5th) Power A and Durability one step, Act Three (11th) Durability one
-    // more step.)
+    // (2026-12-07 book) grade changes by level: evolving Act Two (7th) Power A, Act Three (15th) Durability one step and +1 to Strikes;
+    // automatic Precision D from 13th; long-range Durability B from 17th.
     const g = { ...b.grades };
-    if (b.type === "evolving-stand" && lv >= 5) {
-        const up = (grade, steps) => GRADES[Math.max(0, GRADES.indexOf(grade) - steps)] ?? grade;
-        g.power = "A";
-        g.durability = up(g.durability, lv >= 11 ? 2 : 1);
+    const up = (grade, steps) => GRADES[Math.max(0, GRADES.indexOf(grade) - steps)] ?? grade;
+    let actBonus = 0;
+    if (b.type === "evolving-stand") {
+        if (lv >= 7) g.power = "A";
+        if (lv >= 15) { g.durability = up(g.durability, 1); actBonus = 1; }
     }
+    if (b.type === "automatic-stand" && lv >= 13 && g.precision === "E") g.precision = "D";
+    if (b.type === "long-range-stand" && lv >= 17 && GRADES.indexOf(g.durability) > 1) g.durability = "B";
     const a = attributes(b);
-    const unarmed = PROF[rank(lv, [[1, 1], [5, 2], [13, 3]])];
+    // (2026-12-07 core cut C) stand unarmed attacks: expert at 7th, master at 15th (an eidolon's are 5th and 13th)
+    const unarmed = PROF[rank(lv, [[1, 1], [7, 2], [15, 3]])];
     const defense = PROF[rank(lv, [[1, 1], [11, 2], [19, 3]])];
     const prec = PRECISION[g.precision] ?? 0;
     const spec = lv >= 15 ? 6 : lv >= 13 ? 3 : lv >= 7 ? 2 : 0;
@@ -138,20 +151,21 @@ export function standStats(b) {
     const p = PRIMARY[b.primary.form] ?? PRIMARY.maneuver;
     const shift = g.power === "A" ? 1 : ["D", "E"].includes(g.power) ? -1 : 0;
     const dice = [4, 6, 8, 10, 12];
-    // (2026-11-27, Single-Minded: an automatic stand's primary attack uses a d10 die and its Strikes gain +1 status to attack rolls.)
-    const auto = b.type === "automatic-stand";
-    const die = auto ? 10 : dice[Math.max(0, Math.min(dice.length - 1, dice.indexOf(p.die) + shift))];
+    const die = dice[Math.max(0, Math.min(dice.length - 1, dice.indexOf(p.die) + shift))];
     const strike = (name, die, traits, damageType) => {
         const finesse = traits.includes("finesse");
         const attr = finesse ? Math.max(a.str, a.dex) : a.str;
         const bonus = a.str + spec;
-        return { name, bonus: lv + unarmed + attr + prec + (auto ? 1 : 0), damage: `1d${die}${bonus ? (bonus > 0 ? "+" : "") + bonus : ""}`, damageType, traits: ["unarmed", ...traits] };
+        return { name, bonus: lv + unarmed + attr + prec + actBonus, damage: `1d${die}${bonus ? (bonus > 0 ? "+" : "") + bonus : ""}`, damageType, traits: ["unarmed", ...traits] };
     };
     const primaryTraits = [...p.traits, ...(b.primary.form === "maneuver" ? [b.primary.maneuver ?? "shove"] : [])];
     return {
         level: lv,
         attributes: a,
-        ac: 10 + lv + defense + Math.min(a.dex, cap) + itemAC,
+        // (2026-12-07 core cut C: 1 lower than an eidolon's at every level; Durability A +2 … E −2)
+        ac: 10 + lv + defense + Math.min(a.dex, cap) + itemAC - 1 + (DUR_AC[g.durability] ?? 0),
+        resistance: Math.max(1, Math.floor(lv / 2)) + (DUR_RESIST[g.durability] ?? 0),
+        grades: g,
         saves: {
             fortitude: lv + PROF[rank(lv, [[1, 2], [11, 3]])] + a.con,
             reflex: lv + PROF[rank(lv, [[1, 1], [9, 2]])] + a.dex,

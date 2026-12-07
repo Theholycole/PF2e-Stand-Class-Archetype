@@ -11,18 +11,26 @@ test("grade spread and type limits", () => {
     assert.match(gradeProblems("close-range-power-stand", { ...close, range: "A", power: "C" }).join(), /Close-range/);
     assert.match(gradeProblems("close-range-power-stand", { ...close, potential: "A" }).join(), /exactly one A/);
     assert.match(gradeProblems("long-range-stand", close).join(), /Long-range/);
-    assert.deepEqual(gradeProblems("long-range-stand", { power: "C", speed: "C", range: "A", durability: "D", precision: "A", potential: "E" }), []);  // (two As: Range and Precision)
-    assert.match(gradeProblems("long-range-stand", { power: "C", speed: "B", range: "A", durability: "C", precision: "D", potential: "E" }).join(), /A, A, C, C, D, E/);
-    assert.match(gradeProblems("integrated-stand", { power: "A", speed: "B", range: "E", durability: "C", precision: "C", potential: "D" }).join(), /Power can't be A/);
-    assert.equal(standStats({ ...base, type: "evolving-stand", level: 11, grades: { power: "B", speed: "C", range: "D", durability: "C", precision: "A", potential: "E" } }).user.guard, 2);  // (Acts: Durability C → A)
-    assert.equal(standStats({ ...base, type: "automatic-stand", level: 1, grades: { power: "B", speed: "C", range: "C", durability: "A", precision: "D", potential: "E" } }).strikes[0].damage.startsWith("1d10"), true);
+    assert.deepEqual(gradeProblems("long-range-stand", { power: "C", speed: "C", range: "A", durability: "C", precision: "A", potential: "E" }), []);  // (two As: Range and Precision)
+    assert.match(gradeProblems("long-range-stand", { power: "C", speed: "B", range: "A", durability: "C", precision: "D", potential: "E" }).join(), /A, A, C, C, C, E/);
+    assert.deepEqual(gradeProblems("integrated-stand", { power: "A", speed: "B", range: "E", durability: "C", precision: "C", potential: "D" }), []);  // (no Power limit now)
+    assert.match(gradeProblems("automatic-stand", { power: "B", speed: "C", range: "C", durability: "A", precision: "D", potential: "E" }).join(), /Automatic/);
+    assert.match(gradeProblems("colony-stand", { power: "C", speed: "A", range: "C", durability: "B", precision: "E", potential: "D" }).join(), /Colony/);
+    const evo = { precision: "B", power: "D", durability: "D", speed: "C", range: "E", potential: "A" };
+    assert.deepEqual(gradeProblems("evolving-stand", evo), []);
+    const e7 = standStats({ ...base, type: "evolving-stand", level: 7, grades: evo }), e15 = standStats({ ...base, type: "evolving-stand", level: 15, grades: evo });
+    assert.equal(e7.grades.power, "A"); assert.equal(e15.grades.durability, "C"); assert.equal(e15.strikes[0].bonus - standStats({ ...base, type: "evolving-stand", level: 14, grades: evo }).strikes[0].bonus, 1 + 2 + 1);  // level +1, master +2, Act Three +1
+    const auto = { power: "B", speed: "C", range: "C", durability: "B", precision: "E", potential: "D" };
+    assert.equal(standStats({ ...base, type: "automatic-stand", level: 1, grades: auto }).strikes[0].damage.startsWith("1d8"), true);  // no Single-Minded d10
+    assert.equal(standStats({ ...base, type: "automatic-stand", level: 13, grades: auto }).grades.precision, "D");
     for (const t of Object.keys(TYPES)) assert.ok(TYPES[t].check, t);
 });
 
 test("1st-level close-range stand", () => {
     const s = standStats({ ...base, level: 1 });
     assert.deepEqual(s.attributes, { str: 4, dex: 2, con: 2, int: -1, wis: 1, cha: 1 });
-    assert.equal(s.ac, 10 + 1 + 2 + 2 + 2); // trained unarmored, Dex 2 (cap 3), +2 item (Str key)
+    assert.equal(s.ac, 10 + 1 + 2 + 2 + 2 - 1); // trained unarmored, Dex 2 (cap 3), +2 item (Str key), −1 (stand), Durability C
+    assert.equal(s.resistance, 1);
     assert.equal(s.saves.fortitude, 1 + 4 + 2); // expert
     assert.equal(s.saves.reflex, 1 + 2 + 2); // trained
     assert.equal(s.saves.will, 1 + 4 + 1); // expert
@@ -39,7 +47,8 @@ test("1st-level close-range stand", () => {
 test("boosts, specialization and proficiency steps", () => {
     const s7 = standStats({ ...base, level: 7 });
     assert.equal(s7.attributes.str, 4); // a boost at +4 is only half a step
-    assert.equal(s7.strikes[0].bonus, 7 + 4 + 4); // expert at 5th
+    assert.equal(s7.strikes[0].bonus, 7 + 4 + 4); // expert at 7th
+    assert.equal(standStats({ ...base, level: 6 }).strikes[0].bonus, 6 + 2 + 4); // still trained at 6th
     assert.equal(s7.strikes[0].damage, "1d10+6"); // +2 specialization at 7th
     const s10 = attributes({ ...base, level: 10 });
     assert.equal(s10.str, 5);
@@ -51,7 +60,8 @@ test("boosts, specialization and proficiency steps", () => {
 
 test("Dex key, finesse attack, Power E and the user's effects", () => {
     const s = standStats({ ...base, type: "colony-stand", key: "dex", level: 1, grades: { power: "E", speed: "A", range: "C", durability: "B", precision: "C", potential: "D" }, primary: { form: "deadly", name: "Hands", damageType: "bludgeoning" } });
-    assert.equal(s.ac, 10 + 1 + 2 + 4 + 1); // Dex 4 (cap 4), +1 item
+    assert.equal(s.ac, 10 + 1 + 2 + 4 + 1 - 1 + 1); // Dex 4 (cap 4), +1 item, −1 (stand), Durability B +1
+    assert.equal(s.resistance, 1 + 1);
     assert.equal(s.strikes[0].bonus, 1 + 2 + 4); // finesse uses Dex
     assert.equal(s.strikes[0].damage, "1d4+2"); // d6 down to d4, Str 2 damage
     assert.deepEqual(s.user, { initiative: 2, guard: 1, standDC: 0 });

@@ -49,7 +49,7 @@
         "key": "SpecialResource",
         "slug": "time-stop",
         "label": "Time Stop charges",
-        "max": "ternary(gte(@actor.level,17),3,ternary(gte(@actor.level,9),2,1))"
+        "max": "ternary(gte(@actor.level,5),3,1)"
       },
       {
         "key": "FlatModifier",

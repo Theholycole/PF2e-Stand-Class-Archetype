@@ -21,6 +21,10 @@ const DEFS = [
         duration: UNLIMITED,
         rules: [
             { key: "FlatModifier", selector: "athletics", type: "status", value: 1, predicate: [{ gte: ["self:level", 7] }], label: "Second Skin" },
+            // (2026-12-07 book) one body: the guard counts as adjacent, your AC is 1 lower, and you share the stand's ghostly resistance
+            { key: "RollOption", domain: "all", option: "worn-stand" },
+            { key: "FlatModifier", selector: "ac", value: -1, label: "One body with your stand" },
+            { key: "Resistance", type: "all-damage", value: "ternary(gte(@actor.level,17),floor(@actor.level*3/4),max(1,floor(@actor.level/2)))", exceptions: ["force", "ghost-touch", "spirit"] },
         ],
     },
     {

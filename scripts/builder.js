@@ -237,7 +237,10 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     const system = {
         details: { level: { value: stats.level }, publicNotes: notes(b, stats) },
         abilities: Object.fromEntries(ATTRS.map((a) => [a, { mod: stats.attributes[a] }])),
-        attributes: { ac: { value: stats.ac }, hp: { value: hp.value, max: hp.max }, speed: { value: stats.speed } },
+        // (2026-12-07 book: ghostly resistance half your level + Durability A +2 / B +1; the highest resistance applies, so this one wins
+        // over the Ghostly Stand Body's base value)
+        attributes: { ac: { value: stats.ac }, hp: { value: hp.value, max: hp.max }, speed: { value: stats.speed },
+            resistances: [{ type: "all-damage", value: stats.resistance, exceptions: ["force", "ghost-touch", "spirit"] }] },
         perception: { mod: stats.perception, senses },
         saves: { fortitude: { value: stats.saves.fortitude }, reflex: { value: stats.saves.reflex }, will: { value: stats.saves.will } },
         skills: skills(user, stats, b.type),
@@ -306,7 +309,14 @@ async function userEffect(user, b, stats) {
     if (stats.user.initiative) rules.push({ key: "FlatModifier", selector: "initiative", value: stats.user.initiative, label: `Stand Speed ${b.grades.speed}` });
     if (stats.user.guard) {
         rules.push({ key: "RollOption", domain: "all", option: "stand-guard", toggleable: true, value: true, label: "Stand adjacent (guard)" });
-        rules.push({ key: "FlatModifier", selector: "ac", type: "circumstance", value: stats.user.guard, predicate: ["stand-guard"], label: `Stand Durability ${b.grades.durability}` });
+        rules.push({ key: "FlatModifier", selector: "ac", type: "circumstance", value: stats.user.guard, predicate: [{ or: ["stand-guard", "worn-stand"] }], label: `Stand Durability ${stats.grades.durability}` });
+    }
+    // (2026-12-07 book) Stand Armor (8th, integrated): while merged, +2 (Durability A) or +1 (B) status bonus to AC and resistance to
+    // physical damage equal to your level (A) or half your level, minimum 1 (B).
+    if (b.type === "integrated-stand" && stats.user.guard && user.items.some((i) => i.slug === "stand-armor")) {
+        const A = stats.grades.durability === "A";
+        rules.push({ key: "FlatModifier", selector: "ac", type: "status", value: A ? 2 : 1, predicate: ["worn-stand"], label: "Stand Armor" });
+        rules.push({ key: "Resistance", type: "physical", value: A ? "@actor.level" : "max(1,floor(@actor.level/2))", predicate: ["worn-stand"] });
     }
     if (stats.user.standDC) rules.push({ key: "FlatModifier", selector: "stand", value: stats.user.standDC, label: `Stand Precision ${b.grades.precision}` });
     const desc = `<p>From your stand's grades: ${STATS.map((s) => `${STAT_LABELS[s]} ${b.grades[s]}`).join(", ")}. Tether ${stats.tether}.</p>`;

@@ -44,12 +44,7 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [
-      {
-        "key": "GrantItem",
-        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MAzaiX8k4s1NebyC"
-      }
-    ],
+    "rules": [],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

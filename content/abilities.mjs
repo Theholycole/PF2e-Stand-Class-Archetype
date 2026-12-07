@@ -32,13 +32,14 @@ const EFFECTS = {
 
 /** Always-on rule elements on the ability itself. */
 const RULES = {
-    Accelerate: [{ key: "FlatModifier", selector: "all-speeds", type: "status", value: 5, label: "Accelerate" }],
+    Accelerate: [{ key: "FlatModifier", selector: "all-speeds", type: "status", value: 10, label: "Accelerate" }],
     "Time Stop": [
         {
             key: "SpecialResource",
             slug: "time-stop",
             label: "Time Stop charges",
-            max: "ternary(gte(@actor.level,17),3,ternary(gte(@actor.level,9),2,1))",
+            // (2026-12-07 book: 1 charge, 3 from 5th; charges don't cost Stand Points)
+            max: "ternary(gte(@actor.level,5),3,1)",
         },
         { key: "FlatModifier", selector: "initiative", type: "status", value: 1, predicate: [{ gte: ["self:level", 5] }], label: "Time Stop" },
     ],
@@ -48,30 +49,11 @@ const RULES = {
 
 /** Reactions an ability grants as their own action items (2026-11-27: Invisible Dead's Rise). */
 const REACTIONS = {
-    "Life-Giving": [
-        {
-            name: "Leap In",
-            traits: ["stand"],
-            category: "defensive",
-            frequency: { max: 1, per: "PT10M" },
-            description:
-                "<p><strong>Frequency</strong> once per 10 minutes</p><p><strong>Trigger</strong> An ally adjacent to one of your Life-Giving animals is hit by a Strike.</p><hr /><p><strong>Requirements</strong> You're 9th level or higher.</p><p><strong>Effect</strong> The animal leaps in the way. It and the ally each take half the damage. (The animal's half isn't reflected.)</p>",
-        },
-    ],
-    "Invisible Dead": [
-        {
-            name: "Rise",
-            traits: ["concentrate", "occult", "stand"],
-            category: "offensive",
-            frequency: { max: 1, per: "round" },
-            description:
-                "<p><strong>Frequency</strong> once per round</p><p><strong>Trigger</strong> A creature dies within 30 feet of your stand.</p><hr /><p><strong>Requirements</strong> You have fewer zombies from Invisible Dead than your limit.</p><p><strong>Effect</strong> You raise the creature as an invisible zombie from Invisible Dead (minion, 1 action to command, lasts 1 minute), and it makes a Strike as it rises.</p>",
-        },
-    ],
+    // (2026-12-07: Life-Giving's Leap In and Invisible Dead's Rise are no longer in the final texts.)
 };
 
 /** Damage type for D and S when the step doesn't name one. */
-const DAMAGE_TYPE = { Flame: "fire", Ice: "cold", "Air Shots": "bludgeoning", "Melting Dart": "acid", Spin: "piercing", Lightning: "electricity", "Iron Blood": "slashing", Virus: "poison", "Dream Realm": "mental" };
+const DAMAGE_TYPE = { Flame: "fire", Ice: "cold", "Air Shots": "bludgeoning", "Melting Dart": "acid", Spin: "piercing", Lightning: "electricity", "Iron Blood": "slashing", Virus: "poison", };
 
 /** Abilities only one stand type can take (Cole's pick). */
 const LOCKED = {

@@ -49,7 +49,7 @@
         "key": "FlatModifier",
         "selector": "all-speeds",
         "type": "status",
-        "value": 5,
+        "value": 10,
         "label": "Accelerate"
       }
     ],
