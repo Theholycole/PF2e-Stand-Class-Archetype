@@ -42,7 +42,7 @@ export function standUserClass() {
         system: {
             slug: "summoner",
             description: {
-                value: "<p><em>Summoner class archetype.</em> A summoner whose eidolon is a Stand: a visible spirit of your own will with one unique power. Pick this class instead of Summoner. At 1st level you choose your stand type and Stand Ability, then the stand builder makes your stand. You don't get an eidolon, summoner spellcasting, a spell repertoire, signature spells or Instant Manifestation; everything else is the summoner's.</p><p>@UUID[{uuid}]{Stand User}</p>".replace("{uuid}", uuidFor(P, "stand-user")),
+                value: "<p><em>Summoner class archetype.</em> A summoner whose eidolon is a Stand: a visible spirit of your own will with one unique power. Older path, kept so existing characters keep working: new characters pick the normal Summoner class and choose Stand Eidolon on its Eidolon choice. At 1st level you choose your stand type and Stand Ability, then the stand builder makes your stand. You don't get an eidolon, summoner spellcasting, a spell repertoire, signature spells or Instant Manifestation; everything else is the summoner's.</p><p>@UUID[{uuid}]{Stand User}</p>".replace("{uuid}", uuidFor(P, "stand-user")),
                 gm: "",
             },
             publication: { title: "PF2e Stand Class Archetype (homebrew)", authors: "TheHolyCole", license: "ORC", remaster: true },

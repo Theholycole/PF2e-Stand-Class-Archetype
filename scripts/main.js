@@ -188,7 +188,7 @@ async function buildFromSocket({ userUuid, build }) {
 
 // When the Stand User feature lands on a character, offer the builder to the player who added it.
 Hooks.on("createItem", (item, options, userId) => {
-    if (userId !== game.user.id || item.system?.slug !== "stand-user" || item.actor?.type !== "character") return;
+    if (userId !== game.user.id || !["stand-user", "stand-eidolon"].includes(item.system?.slug) || item.actor?.type !== "character") return;
     const actor = item.actor;
     setTimeout(async () => {
         const go = await foundry.applications.api.DialogV2.confirm({
