@@ -28,7 +28,7 @@ From The World, Star Platinum · **Price:** limited charges; attacks you make in
 - **Charges:** you have 1 Time Stop charge, and 3 at 5th level. All spent charges come back when you rest for 10 minutes (Refocusing counts). Charges don't cost Stand Points.
 - **1:** Free action (once per turn), 1 charge: stop time and take 1 extra action at once while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are off-guard against them.
 - **5:** Stopped time lasts 2 actions (at 5th–8th both are Strikes or thrown objects; from 9th one can be a Stride). You can use a charge as a reaction when a creature you can see starts an action; your stopped-time actions happen before its action resolves. You also gain +1 status bonus to initiative. Surge, free action: stop time without spending a charge. When your stopped-time Strikes hit a creature, the blows land all at once: it's frightened 1 (frightened 2 on a critical hit; from 17th, frightened 2, or 3 on a critical hit).
-- **9:** —
+- **9:** Out of combat, spend a charge to take your stopped-time actions as a glance at the world: read a page, check what's in an open pocket or count the coins on a table, and no one notices you looked.
 - **13:** You can move through enemies' spaces in stopped time, and a frozen creature can't take reactions against what you did there.
 - **17:** Stopped time lasts 3 actions, but no more than 2 of them can be Strikes or thrown objects.
 
@@ -214,6 +214,7 @@ From Achtung Baby · **Price:** only you, your stand and objects you touch; you 
 - **1:** 2 actions: you become invisible until you attack or for 1 minute. Concentrate. Surge, 2 actions: your stand becomes invisible for 1 minute or until it attacks. A creature is off-guard to you and to your stand while it can't see you (the invisible condition: you're hidden from it, DC 11 flat check to target you). With 2 actions, you can instead make an unattended object you touch, of up to Bulk 5, invisible for 1 minute.
 - **5:** Sneak attack: your Strikes and your stand's against a creature you're hidden from or undetected by deal 2d6 extra precision damage. Surge, 2 actions (Isolation): one creature within 30 feet becomes invisible to its own allies for 3 rounds (Will save; a critical success negates): its allies can't flank with it, and it gains no flanking. Source: Isolation.
 - **9:** Your stand's surge invisibility doesn't end when it attacks and lasts 1 minute, but you must Sustain it: 1 action at the start of each of your turns, or it ends.
+- **13:** Out of combat, you can touch a willing ally to make it invisible for 1 minute; this ends at once if it acts hostilely or when initiative is rolled. Objects you make invisible can be up to Bulk 10 and stay invisible for 1 hour while unattended.
 - **17:** Invisibility lasts 10 minutes. You and your stand leave no tracks while you stay invisible.
 
 **Outside combat**
@@ -406,7 +407,7 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target. *Friendl
 
 - **1:** 1 action: release a bubble that floats in a straight line up to 30 ft. It pops on the first creature or object in that line and steals one property for 1 round: friction (it falls prone and is off-guard for 1 round, Reflex negates; on a critical failure it falls prone and is off-guard for 1 minute), sound (silenced) or water (sickened 1, sickened 2 on a critical failure, Fortitude negates; the sickened lasts until it drinks or retches, as normal). A stolen sound or smell stays in its bubble for up to 1 minute, and you can pop the bubble anywhere within its float range to release it there, letting you Create a Diversion from that spot.
 - **5:** Bubbles float 40 ft and you release two bubbles per action at different creatures. You can steal sight (blinded for 1 round on a failure or critical failure, Fortitude negates). Surge: a single bubble whose stolen property lasts 1 minute; stolen sight leaves it blinded for 1 round, then dazzled for the rest of the minute (blinded for the whole minute on a critical failure); stolen water leaves it sickened 2 (sickened 3 on a critical failure). You can also steal heat or flame from an object, putting out a torch, campfire or burning door for 1 round (1 minute with a surge).
-- **9:** —
+- **9:** Steal scent: a bubble can steal the smell of a creature or object for 1 hour (an unwilling creature attempts a Fortitude save to negate); anything tracking by scent loses its trail. You can keep up to three stolen sounds or smells in their bubbles for 1 hour and release them later.
 - **13:** Your bubbles pass through walls and cover up to 1 ft thick, and ignore cover. A surge bubble can steal two properties at once. You release three bubbles per action.
 - **17:** Steal the air: on a critical failure against your Fortitude save, the creature is suffocating for 1 round.
 
@@ -628,7 +629,7 @@ From The Fool · **Price:** it can only shape loose sand, dust or dry soil withi
 From Wheel of Fortune, Strength · **Price:** your stand does nothing without a vehicle to possess (except hurl a small rolling object), and its fire takes two steps: the oil first, then the spark. *Friendly fire:* the vehicle runs down anyone in its path, and its oil and sparks burn allies too.
 
 - **1:** 1 minute: your stand sinks into a cart, wagon, carriage, sled or boat you touch, Huge or smaller, whose item level is no higher than yours (a bound stand makes it its vessel). The vehicle moves under its own power without animals, rowers or wind, at its own Speed or your stand's, whichever is higher. You pilot it from anywhere aboard with a +2 circumstance bonus to piloting checks. Its Hardness rises by half your level. When it uses Run Over, its collision damage is C bludgeoning against your stand DC (basic Reflex), against each creature in a 10-ft burst of its path within 30 ft; a creature that critically fails is knocked prone. Your stand absorbs the jolt: the vehicle takes no collision damage from its own Run Over, though you still take the ram's damage as normal. 1 action: the vehicle sprays a scatter of lamp oil in a 15-ft burst within 30 ft: C bludgeoning damage (basic Reflex), and each creature that fails is soaked in oil for 1 minute or until it spends 2 actions wiping it off. Surge, 1 action: sparks fly from the vehicle's frame. Each soaked creature within 60 ft takes S fire damage (basic Reflex) and 1d6 persistent fire damage on a failure, and the oil burns away. **Hurled wheel,** 1 action: with no vehicle, your stand briefly possesses a small rolling object (a barrel, a loose wheel) and sends it at a creature within 30 ft: half C bludgeoning (basic Reflex), and it's knocked prone only on a critical failure. If the vehicle is destroyed, your stand unmanifests.
-- **5:** —
+- **5:** Your stand keeps the vehicle steady and tireless: it needs no fuel, rest or repair from ordinary travel, and passengers aboard can write, read and rest as if on solid ground. While you're within 1 mile of a vehicle you possessed today, you know whether it's moving and whether anyone is aboard.
 - **9:** 1 action: reshape the vehicle to fit the ground until you change it again. Flatten it to pass through a gap half its width, turn its wheels to drive up and between walls, or grow spikes to climb a cliff or steep slope at half Speed.
 - **13:** 10 minutes: your stand repairs the vehicle, restoring Hit Points equal to 5 × your level, which removes the broken condition once its Hit Points are above the Broken Threshold. Out of combat, your voice can come from any other vehicle within 1 mile that you know of, and you hear what is said aboard it.
 - **17:** Surge, 1 action: the vehicle grows spikes, tubes and a fanged front for 1 minute. Its Run Over collision damage becomes S, and a creature that critically fails its save against Run Over is also grabbed in its jaws until the start of your next turn.
@@ -707,7 +708,7 @@ From Big Mouth Strikes Again · **Price:** your skin takes 8 rounds (about 45 se
 
 - **1:** 10 minutes, or 2 actions once your skin is hard: shape your whole body to look like a Medium creature you've seen, down to its fingerprints and build (+4 status to Deception to Impersonate it; your voice stays yours). Or 1 action: dress an unattended object you touch of up to 1 Bulk to look like another object of similar size. Anyone who touches the illusion notices the fake.
 - **5:** 1 action: camouflage one of your arms or your stand's arm into the background: the next Strike made with it before the end of your next turn is against a target that's off-guard to it. Surge: camouflage your whole body for 1 minute: you can Hide and Sneak without cover, with +2 circumstance to Stealth, until you attack. Surge (incapacitation): your skin pours over a creature adjacent to you or your stand and hardens (Reflex): restrained for 1 round on a failure, 1 minute on a critical failure (Escape against your stand DC). Reaction, once per round: when a Strike would hit your stand, it crumbles the struck part apart and gains a +1 circumstance bonus to AC against it. The first use each combat costs no Stand Point; after that it's a surge.
-- **9:** —
+- **9:** Borrowed voice: once you've heard a creature speak for 1 minute, your shaped body can copy its voice too, so your voice no longer gives an impersonation away. A disguised object keeps its look for up to 1 day if no one touches it.
 - **13:** 1 action: send one of your eyes off as drifting grit, up to 60 ft (Speed 20 ft, it can squeeze through any gap). You see through it, and it can enter a willing or unconscious creature's mouth to look inside. It comes back as a free action; while it's away you're dazzled.
 - **17:** You can drag a restrained creature 10 ft as you Stride.
 
@@ -786,7 +787,7 @@ From Weather Report · **Price:** it needs open sky for anything beyond fog and 
 From Tusk, Ball Breaker · **Price:** limited ammo (your fingernails or steel balls regrow at 10 per day).
 
 - **1:** 1 action: spinning nail shot, range 30 ft: half C (rounded up) piercing, attack with your stand's modifier. Uses one nail. A hit leaves a hole: 1d6 persistent bleed, and the target is off-guard until the start of your next turn (and frightened 1 on a critical hit); you can move through the hole with your stand, ignoring cover from that target. Surge, free action: regrow 5 nails at once.
-- **5:** —
+- **5:** Spin sense: set a nail spinning against a wall, floor or chest and feel the vibration: you get a +2 circumstance bonus to Seek hidden doors, hollow spaces and secret compartments in that surface, and you learn whether it's thin enough for a nail to bore through.
 - **9:** Surge, 2 actions: golden spin shot: half S plus D piercing, ignores resistance; on a hit the target is slowed 1 for 1 round (1 minute on a critical hit), and the hole's bleed is doubled. A golden spin shot that critically hits also knocks the target prone. Surge, 1 action: fire a nail into yourself (taking 1d6 piercing, uses one nail) and slip into the hole with your stand, then reappear beside a creature within 30 ft that one of your nails hit this round, without triggering reactions; your stand Strikes it, and the creature is off-guard against that Strike.
 - **13:** Nail shots range 60 ft and home around one cover.
 - **17:** Surge, 2 actions, once per day: infinite spin: the target takes half S each round for 3 rounds (no save); it keeps chasing the target.
@@ -912,7 +913,7 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 - **5:** Surge, 1 action: pressure blast through an opening: S plus D bludgeoning (basic Fortitude) to creatures you choose in a 10-ft burst; sickened 2 on a failure (3 on a critical failure). A creature that leaves an area you pressurized this round gets decompression sickness: D persistent bleed (basic Fortitude) and sickened 1 on a failure.
 - **9:** Pressure can seal a door for 1 minute (Athletics against your stand DC to open). 10 minutes, through an opening: pressurize one closed building or set of rooms for 1 hour; hollow containers inside crumple, and each creature that stays inside for 10 minutes becomes sickened 1 until it leaves (Fortitude negates, once per creature per hour).
 - **13:** Through a wound: on a critical failure the slow lasts 1 minute.
-- **17:** —
+- **17:** 10 minutes: seal a room or vehicle airtight for 1 hour, keeping out smoke, gas and water. Or hold steady pressure around you and up to five willing allies for 1 hour: you breathe normally at high altitude and in thin air, and take no harm from depth down to 300 ft underwater.
 
 **Pressure damage** (bludgeoning, basic Fortitude):
 
@@ -1105,7 +1106,7 @@ From The Grateful Dead · **Price:** weaker against cold creatures, and it stops
 - **1:** 1 action: aura of gas, 20-ft emanation, for 1 minute (concentrate): non-allies that start their turn in it attempt a Fortitude save. On a failure, a creature is fatigued and enfeebled 1 until the end of its turn, and its drained value increases by 1 (maximum drained 3); on a critical failure, drained increases by 2 instead. Allies are affected only on a critical failure. Or, 1 action: your stand grips a creature within reach and withers it: D damage (basic Fortitude); from 5th, enfeebled 1 for 1 minute on a failure; enfeebled 2 for 1 minute on a critical failure. You can spend 1 action to age your own body by decades or undo it; while aged, you have no other penalty and can Impersonate an elderly person without a disguise kit.
 - **5:** Surge, 1 action: your stand's touch ages a creature rapidly: S damage rolled with d4s instead of d6s (basic Fortitude); on a failure it's also drained 1 and slowed 1 for 1 round; on a critical failure it's drained 1 and slowed 1 for 1 minute.
 - **9:** Aura 30 ft.
-- **13:** —
+- **13:** 10 minutes: age a nonmagical object of up to Bulk 2 by decades: rust a lock until it gives, rot a rope, ripen or spoil food, or yellow paper and ink so a document passes as old (+2 circumstance bonus to Deception or Society checks to pass off a forgery as old). By touch, you know a creature's true age.
 - **17:** Creatures that critically fail the aura save are also slowed 1.
 
 **Outside combat**
@@ -1117,7 +1118,7 @@ From The Grateful Dead · **Price:** weaker against cold creatures, and it stops
 From Purple Haze · **Price:** the virus hits allies and you too.
 
 - **1:** 1 action: break a capsule in a 20-ft burst: persistent poison damage equal to D, and D poison at once as the virus bites (Fortitude negates); a critical failure also leaves the creature sickened 2; including allies and you. **Lingering virus:** each burst leaves its virus in an area of the burst's size for 1 minute, until you kill it (13th) or it's exposed to sunlight. A creature that moves through the area takes the bite: D poison (basic Fortitude), and on a critical failure it's sickened (2, or 3 once the virus has adapted). It affects every creature, you and your allies included. Or, 1 action: your stand's fist breaks a capsule on one creature it hits or touches, so only that creature is exposed: the bite's D poison is a basic Fortitude save, and a failure brings the persistent damage and sickened as above. Your virus's damage that equals D (the bite at once from a capsule, the surge or your fist; the persistent poison; and the lingering virus's bite) rolls fewer dice but hits harder: 1d6 at 1st, 1d6+2 at 5th, 2d6+2 at 9th, 2d6+4 at 13th, 3d6+4 at 17th.
-- **5:** —
+- **5:** You know where each of your lingering virus areas is and how long it has left. By looking at a creature or object within 10 ft, you can tell whether it carries a disease or poison, and you get a +2 circumstance bonus to Medicine checks to identify it.
 - **9:** Capsule bursts are 25 ft. Surge: three capsules at once, each in a different burst.
 - **13:** The virus has adapted: a critical failure leaves a creature sickened 3, and a failure against a capsule's bite (burst, surge or fist) leaves it sickened 1 for 1 round. 1 action: kill your virus in one burst, ending its persistent damage on everyone there (the virus also dies in direct sunlight).
 - **17:** A critical failure also makes the creature drained 2. Capsule bursts are 30 ft.
@@ -1134,7 +1135,7 @@ From Metallica · **Price:** fails on creatures without blood (constructs, most 
 
 - **1:** 1 action: pull iron from a creature's blood within 30 ft as razors: D slashing (basic Fortitude); on a critical failure it also takes 1d6 persistent bleed. Each time a creature fails a save against Iron Blood, its iron loss increases by 1. Iron loss 1: sickened 1. Iron loss 2: also slowed 1, as its blood can't carry air. Iron loss 3: it's suffocating; it can't recover from sickened or slowed, and at the end of each of its turns it attempts a Fortitude save against your stand DC or falls unconscious until it regains Hit Points. Iron loss decreases by 1 at the end of each minute, and ends when the creature is healed with magic. At the start of each of your turns, you gain 3 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
 - **5:** Surge: half S slashing, sickened 2 on a failure. 1 action: draw iron from the ground, stone or nearby metal to form a simple iron item of light Bulk (a scalpel, needles, staples, a key blank, a short length of wire) that lasts 1 hour.
-- **9:** —
+- **9:** The iron items you form can be up to 1 Bulk (a crowbar, manacles, a grappling hook, a set of picks that counts as a thieves' toolkit) and last 1 day.
 - **13:** Your surge can target two creatures within 30 ft. Iron camouflage: you can Hide against metal or stone walls without cover, with +2 circumstance to Stealth. A creature that fails Iron Blood's save is also clumsy 1 for 1 round.
 - **17:** Target that critically fails is also drained 1.
 
@@ -1331,7 +1332,7 @@ From Echoes · Stick written sounds onto things, and they become real. **Price:*
 - **1:** 1 action (2 actions from 9th): place a mark on a surface or creature within 30 ft. Pick one: BOOM (D sonic when touched or at your next turn; on a creature, basic Reflex), SLIP (difficult terrain, Acrobatics DC or fall prone), BOING (creature entering is pushed 20 ft). A SLIP or BOING floor mark that goes off deals D sonic (basic Reflex) to the creature that set it off. A mark can instead make any harmless sound you write (a voice, a knock, a bell, a howl of wind) when touched or at your next turn. A mark can instead be a word or short phrase that the creature keeps hearing for 1 minute; you gain a +1 circumstance bonus to Diplomacy or Intimidation checks against it that match the phrase. A creature that falls onto a BOING mark takes no falling damage and bounces up to 10 ft.
 - **5:** Keep two marks; one mark activity can place SLIP or BOING floor marks under up to two creatures within 30 ft (one each); add SIZZLE (fire instead of sonic, persistent 1d6 fire). Surge, BIG BOOM: up to two creatures within 30 ft get a mark that goes off at once, half S sonic (basic Reflex), off-guard until the start of your next turn on a critical failure.
 - **9:** Placing a mark, including SIZZLE and floor marks, now takes 2 actions; the surges are unchanged. A creature with a mark is deafened while it lasts, and a floor mark that goes off deafens the creature that set it off.
-- **13:** —
+- **13:** A mark can record the sounds around it for up to 1 hour and replay them when touched or at a time you choose within 1 day. Outside a fight, your marks last up to 1 day.
 - **17:** One mark activity can place marks on two creatures. BIG BOOM marks up to three creatures.
 
 **Outside combat**
@@ -1471,7 +1472,7 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 2 o
 - **1:** Seal (1 action): fold a paper around an unattended object or a hazard within your stand's reach (a fire, boiling water, a falling stone); it stays sealed until you unfold it. Unfold (1 action): open a sealed paper at a creature within 30 ft, and what it held bursts out: half D damage of that kind (half the dice, rounded up; basic Reflex; fire if unsure); on a failure, also frightened 1; on a critical failure, also 1d6 persistent damage of that kind and frightened 2. Anyone can unfold a sealed paper, and unfolding it gently (1 action) sets what it held down beside the paper, unharmed and unharming. From 5th to 8th level, you can unfold only once per turn.
 - **5:** Unfold hits creatures you choose in a 10-ft burst within 30 ft. Surge: fold up to two frightened creatures within 30 ft into paper (Will, incapacitation). Failure: stunned 1 as the paper half-closes on it. Critical failure: sealed for 1 round. A sealed creature is folded into the paper: it can't act, perceive, or be targeted or harmed, and when the sealing ends it reappears where the paper is.
 - **9:** Frightened 1 is enough to seal. Outside a fight, you can fold yourself into a sheet of paper (1 action; unfold as 1 action): you can drift 10 ft with each Stride, slip under doors, and pass as an ordinary paper (Deception or Stealth against Perception).
-- **13:** —
+- **13:** Outside a fight, you can seal a willing creature without frightening it (1 minute). It can stay sealed for up to 8 hours, needs no air or food while sealed, and doesn't age. Each sealed paper can hold up to Bulk 10.
 - **17:** Seal up to three creatures. Outside a fight, a sealed creature stays sealed until someone unfolds the paper. Unfold frightens only on a critical failure (frightened 2).
 
 **Outside combat**
@@ -1563,6 +1564,7 @@ From Fun Fun Fun · **Price:** a mark must be placed on the limb first.
 - **1:** Once per turn, when your stand hits a creature with a Strike, it marks one of its limbs. Marks last until the end of the encounter. Wrench (1 action), at a marked creature within 30 ft: 2D bludgeoning (basic Fortitude). On a failure it falls prone, and it's off-guard until the start of your next turn; on a critical failure it's also stunned 1.
 - **5:** Surge, 2 actions: your stand grabs a creature within 15 ft and marks two of its limbs (no mark needed first, whatever the save), then wrenches them: half S bludgeoning (S from 9th, 16d6 from 17th; basic Fortitude); on a failure the creature drops an item or falls prone, and its marked limbs keep jerking: off-guard for 1 minute (from 17th, the fall and the off-guard only on a critical failure). Outside a fight, your stand can mark a limb by touch (the creature notices only with a Perception check against your DC), and those marks last 1 hour.
 - **9:** Mark two limbs.
+- **13:** Outside a fight, choose where a creature with a marked limb goes on its next Stride; an unaware creature doesn't resist, an aware one attempts a Will save to negate. You can lead a dazed drunk or a captive out of a building without dragging them.
 - **17:** Surge, 1 action: a marked creature within 30 ft attempts a Will save. On a failure it loses its first action on its next turn (stunned 1); on a critical failure it's controlled for 1 round (see Defaults). A creature with four limbs marked is controlled for 1 round (see Defaults; incapacitation), once per minute.
 
 **Outside combat**
@@ -1610,7 +1612,7 @@ From Anubis · **Price:** the blade's power only works in a hand that grips it, 
 
 - **1:** Once per turn, a blade Strike by your stand (or by a blade your stand inhabits) can pass through a barrier up to 1 ft thick to hit a creature on the far side whose position you know. The barrier doesn't block the Strike and gives no cover against it, and nothing the blade passes through is harmed. The target is still hidden or undetected to you if you can't see it. Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.
 - **5:** Surge, 1 action: your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind (Will, incapacitation). On a failure, the blade controls it for 1 round (see Defaults), and a stand it has is controlled too. On a critical failure, the blade controls it for 1 minute, and a stand it has is controlled too. It drops the blade when the control ends. The blade remembers: when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +1 circumstance bonus to AC and saves against that same Strike or ability from that creature for the rest of the fight.
-- **9:** —
+- **9:** Blade memory: touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day). The blade can speak into the mind of whoever holds it, in any language you know.
 - **13:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +4), until the fight ends.
 - **17:** Your surge can hold two hosts at once (one save each) once per fight; your other surges hold one host. If your stand's blade is broken or destroyed, the largest remaining piece keeps working: your stand stays manifested in it, and its Strikes deal one fewer damage die until you rest for 10 minutes.
 
@@ -1672,7 +1674,7 @@ From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it 
 
 - **1:** 1 action: mark a creature within 30 ft (Will). It gains weakness to all damage equal to half your level + 1 (minimum 4): until the start of your next turn on a success, for 1 minute on a failure; a critical success negates. On a failure or critical failure it also glimpses its fate and is frightened 2. 10 minutes: your stand's stone reveals whether a creature you can see is fated to die within a day, and its shape hints how (the GM answers truly).
 - **5:** Surge, 1 action: the mark lasts 1 minute even on a success.
-- **9:** —
+- **9:** Once per day, 10 minutes: your stand's stone answers one yes-or-no question about a creature's fate within the next week. The GM answers truly, but the stone's shape is often cryptic.
 - **13:** A marked creature that critically failed its save is also off-guard to your stand. Two marks (each mark takes its own action).
 - **17:** The weakness equals half your level + 2.
 
@@ -1702,9 +1704,9 @@ From Osiris · **Price:** the target must agree to the bet.
 
 - **1:** 1 minute: propose a bet, settled by an opposed check you both agree on. If the target agrees and loses, it takes –1 to checks against you for 1 day. In combat, 1 action: challenge a creature within 30 ft; if it refuses, it is off-guard to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (Perception against its Thievery or Deception DC) loses the bet. At the start of each of your turns, you gain 4 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
 - **5:** Surge: if the target loses, it's stunned 1.
-- **9:** —
+- **9:** Your stand holds the stakes: an item put up in a bet sits in it, unharmed and out of reach, until the bet is settled. You get a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
 - **13:** The loser's soul goes into a coin: unconscious for 1 minute (Will negates, incapacitation). A creature that refuses your challenge also can't use reactions against you or your stand until the start of your next turn. You can bet on a fight's outcome; it's settled when the fight ends. Outside a fight, a creature that bet its soul and lost stays in the coin until it wins a bet against you or you free it (incapacitation).
-- **17:** —
+- **17:** A soul held in your coin can be questioned: up to three questions a day, each answered truly unless it succeeds at a Will save against your stand DC.
 
 **Outside combat**
 - **Gambling-den hustle:** Spend 1 minute to challenge a mark to cards or dice, settled by an opposed Deception, Games Lore or Thievery check you both agree on. The loser takes –1 to checks against you for a day, so its Perception against your lies and its Diplomacy against you both suffer.
@@ -1732,7 +1734,7 @@ From Marilyn Manson · **Price:** only on a creature that lost a wager or owes y
 
 - **1:** 1 action: demand payment: a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes D damage rolled with d4s, with no save. You know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
 - **5:** Surge: take a debt from a creature that lost a bet: drained 1. When you demand payment, you learn what valuables the debtor carries and one place it keeps more.
-- **9:** —
+- **9:** Ledger: you know exactly what each debtor owes you, and while the debt stands you know the direction and rough distance to the debtor if it's within 1 mile.
 - **13:** Take an organ: drained 2. A creature that pays in damage is also frightened 1 by the collection. Two creatures.
 - **17:** Take a debtor's soul (Will, incapacitation): stunned 1 on a failure; on a critical failure, unconscious for 1 minute.
 
