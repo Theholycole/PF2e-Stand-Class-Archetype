@@ -133,16 +133,6 @@
       },
       {
         "key": "GrantItem",
-        "uuid": "Compendium.pf2e.actionspf2e.Item.2KV87ponbWXgGIhZ",
-        "allowDuplicate": false
-      },
-      {
-        "key": "GrantItem",
-        "uuid": "Compendium.pf2e.actionspf2e.Item.3ZzoI9MTtJFd1Kjl",
-        "allowDuplicate": false
-      },
-      {
-        "key": "GrantItem",
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-features.Item.FHN6mdHpdAi4Kyl0",
         "predicate": [
           {

@@ -281,7 +281,7 @@ export function standFeatures() {
     });
     items.push(transcendence, instinct);
 
-    const standRules = () => [
+    const standRules = (eidolon = false) => [
             { key: "SpecialStatistic", slug: "stand", label: "Stand DC", type: "check", extends: "base-spellcasting", attribute: "cha" },
             { key: "ActiveEffectLike", mode: "upgrade", path: "system.proficiencies.spellcasting.rank", value: 2, predicate: [{ gte: ["self:level", 9] }] },
             { key: "ActiveEffectLike", mode: "upgrade", path: "system.proficiencies.spellcasting.rank", value: 3, predicate: [{ gte: ["self:level", 17] }] },
@@ -292,8 +292,8 @@ export function standFeatures() {
             { key: "ChoiceSet", flag: "standAbility", prompt: "Choose your Stand Ability", choices: { itemType: "feat", filter: ["item:tag:stand-ability"] }, adjustName: false, allowNoSelection: true },
             { key: "GrantItem", uuid: "{item|flags.system.rulesSelections.standAbility}" },
             grantAtLevel(uuidFor(P, "manifest-stand"), 1),
-            grantAtLevel(PF2E.actTogether, 1, { allowDuplicate: false }),
-            grantAtLevel(PF2E.shareSenses, 1, { allowDuplicate: false }),
+            ...(eidolon ? [] : [grantAtLevel(PF2E.actTogether, 1, { allowDuplicate: false })]),  // (the Eidolon feature grants it on the eidolon path)
+            ...(eidolon ? [] : [grantAtLevel(PF2E.shareSenses, 1, { allowDuplicate: false })]),  // (the Eidolon feature grants it on the eidolon path)
             grantAtLevel(uuidFor(P, "stand-transcendence"), 17),
             grantAtLevel(uuidFor(P, "stand-instinct"), 19),
             // (Shared HP 9 + Con a level: 1 less than the summoner's 10.)
@@ -344,7 +344,7 @@ export function standFeatures() {
             ),
             `<p>Granted: ${link(P, "manifest-stand", "Manifest Stand")}, @UUID[${PF2E.actTogether}]{Act Together}, @UUID[${PF2E.shareSenses}]{Share Senses}, ${link(P, "stand-transcendence", "Stand Transcendence")} (17th), ${link(P, "stand-instinct", "Stand Instinct")} (19th).</p>`,
         ].join("\n"),
-        rules: standRules(),
+        rules: standRules(true),
     });
     items.push(standUser, standEidolon);
     return items;
