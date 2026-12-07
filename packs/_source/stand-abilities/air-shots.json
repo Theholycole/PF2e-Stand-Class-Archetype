@@ -44,7 +44,13 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "Resistance",
+        "type": "physical",
+        "value": "ternary(gte(@actor.level,13),3,ternary(gte(@actor.level,5),2,1))"
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

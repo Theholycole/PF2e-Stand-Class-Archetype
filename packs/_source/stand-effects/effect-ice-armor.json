@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>+1 circumstance bonus to AC (+2 from 9th level). Creatures that hit you with a melee Strike take cold damage equal to your level. From 5th level you skate: +10-foot status bonus to Speed on flat ground. You can't swim while wearing it.</p><p><em>From Ice Armor.</em></p>"
+      "value": "<p>+1 circumstance bonus to AC and resistance 1 to physical damage (2 from 9th level). Creatures that hit you with a melee Strike take cold damage equal to a quarter of your level (minimum 1); the module offers it as a button when the hit's damage is rolled. Your Strikes deal 1d6 extra cold damage (2d6 from 13th). From 5th level you skate: +10-foot status bonus to Speed. You can't swim while wearing it. Put it on whoever wears the ice: you with an integrated stand, otherwise the stand.</p><p><em>From Ice Armor.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -48,7 +48,21 @@
         "key": "FlatModifier",
         "selector": "ac",
         "type": "circumstance",
+        "value": 1,
+        "label": "Ice Armor"
+      },
+      {
+        "key": "Resistance",
+        "type": "physical",
         "value": "ternary(gte(@actor.level,9),2,1)"
+      },
+      {
+        "key": "DamageDice",
+        "selector": "strike-damage",
+        "diceNumber": "ternary(gte(@actor.level,13),2,1)",
+        "dieSize": "d6",
+        "damageType": "cold",
+        "label": "Ice Armor"
       },
       {
         "key": "FlatModifier",

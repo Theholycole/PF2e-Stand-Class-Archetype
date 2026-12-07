@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>–1 status penalty to checks and DCs (–2 on a critical failure). 1 round on a success, 1 minute on a failure. Throwing the coin away (Interact) ends it.</p><p><em>From Cursed Wealth.</em></p>"
+      "value": "<p>–1 status penalty to checks and DCs for 1 minute (–2 on a critical failure); a success has no effect. From the curser's 5th-level surge you're also enfeebled 1 while the curse lasts (and slowed 1 on a critical failure; enfeebled 2 from its 17th level). Throwing the coin away (Interact) ends it.</p><p><em>From Cursed Wealth.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -31,7 +31,7 @@
     },
     "duration": {
       "value": 1,
-      "unit": "rounds",
+      "unit": "minutes",
       "expiry": "turn-end",
       "sustained": false
     },

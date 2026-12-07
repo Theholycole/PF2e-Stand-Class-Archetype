@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Resistance to physical damage equal to your level (to all damage from 17th). Creatures that hit you in melee take acid damage equal to your level.</p><p><em>From Devouring Flesh.</em></p>"
+      "value": "<p>Resistance to physical damage equal to half your level (to all damage from 17th). Creatures that hit you in melee take acid damage equal to half your level; the module offers it as a button when the hit's damage is rolled. Put it on whoever the slime coats: you with an integrated stand, otherwise the stand.</p><p><em>From Devouring Flesh.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -47,7 +47,7 @@
       {
         "key": "Resistance",
         "type": "physical",
-        "value": "@actor.level",
+        "value": "floor(@actor.level/2)",
         "predicate": [
           {
             "lt": [
@@ -60,7 +60,7 @@
       {
         "key": "Resistance",
         "type": "all-damage",
-        "value": "@actor.level",
+        "value": "floor(@actor.level/2)",
         "predicate": [
           {
             "gte": [

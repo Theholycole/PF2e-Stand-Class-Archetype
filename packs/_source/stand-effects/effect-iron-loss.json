@@ -1,0 +1,59 @@
+{
+  "_id": "UXL4btVkgfa78p6d",
+  "_key": "!items!UXL4btVkgfa78p6d",
+  "name": "Effect: Iron Loss",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-iron-loss",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>Iron loss (the badge). 1: sickened 1. 2: also slowed 1. 3: suffocating: it can't recover from sickened or slowed, and at the end of each of its turns it attempts a Fortitude save against the stand DC or falls unconscious until it regains Hit Points. Iron loss drops by 1 at the end of each minute and ends when the creature is healed with magic.</p><p><em>From Iron Blood.</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null,
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 1,
+      "max": 3,
+      "labels": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "_id": "2BfHKeZ15ctihTg6",
+  "_key": "!items!2BfHKeZ15ctihTg6",
+  "name": "Effect: Bad Luck",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-bad-luck",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>Each point of bad luck (the badge) is a –1 status penalty to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points. From the giver's 9th level, a creature with 3 or more bad luck that critically fails a saving throw falls prone (dazzled for 1 round if it's already prone).</p><p><em>From Lucky Break.</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": 1,
+      "unit": "minutes",
+      "expiry": "turn-end",
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 1,
+      "max": 4,
+      "labels": null
+    },
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": [
+          "attack",
+          "ac",
+          "saving-throw"
+        ],
+        "type": "status",
+        "value": "-1 * @item.badge.value",
+        "label": "Bad luck"
+      }
+    ]
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

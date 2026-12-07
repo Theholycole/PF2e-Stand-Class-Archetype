@@ -40,6 +40,7 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 - **Guard:** Durability A or B gives +2/+1 circumstance AC while the stand is adjacent; the Stand Guard toggle (or Worn Stand, for one body) turns it on. **Stand Armor** (integrated) raises Worn Stand by +2/+1 status AC.
 - **D**, **S** and **C** damage are inline rolls that read your level.
 - **Time Stop** charges are a special resource on the sheet (1, 3 from 5th).
+- **Effects fixed to the book (0.5.2):** Ice Armor (+1 AC, resistance 1/2, cold Strikes), Slime Armor (half your level), Doom Mark (half level + 1, minimum 4), Replayed Action (+1, or +2 AC from the surge) and Cursed Wealth (1 minute, nothing on a success).
 
 ### Rewinds
 
@@ -54,14 +55,29 @@ Conditions, spent actions and used resources stay as they are, except that a cre
 
 Still by hand: the 13th-level Loop rewind outside combat (up to 10 minutes), the 17th-level "takes that damage again when the same moment comes around", and the prone a creature got from falling unconscious (it stays, like other conditions).
 
+### Ability automation (0.5.2)
+
+Stand Ability chat cards get buttons for the abilities that need the most tracking. Target creatures first where a button says "target". Saves roll against your stand DC; damage is rolled once and applied to each creature by its degree of success through PF2e's own damage application, so resistances and weaknesses count. Each result is posted as a card. A player's click is sent to the GM, so a GM must be logged in. Zones, delayed hits and per-combat uses are tracked on the combat.
+
+- **Start of turn:** Air Shots heals 4 HP (yours only) and gives resistance to physical damage. Still Rain, Devouring Flesh, Ice Armor, Iron Blood and Rage Field (5th) give their temporary Hit Points, which refill rather than stack. **Ice Armor** and **Devouring Flesh** retaliation: when a melee hit's damage is rolled against the wearer, the GM gets an "Apply N cold/acid to the attacker" button.
+- **Delayed hits:** **Slow Shot** holds your last attack and lands it at the start of your next turn if the target is still in the line. Its volley (5th) hits the marked foes then, at half damage for any that moved more than 10 ft. **Meteor Call** marks the square or burst on the map and lands at the start of your next turn (indoors, the one after), with its splash. **Time Stop** spends charges, holds the Strikes you make in stopped time and lands them on "Time resumes", frightening hit targets from 5th. **Bomb Touch** arms squares (click) and creatures (surge), and detonates them, sparing allies. **Loop's bomb** in an ally goes off on the first enemy attack roll against them; from 9th you choose whether it goes off.
+- **Damage mirroring:** when you lose Hit Points, **Pain Link** hosts take half on their own, with the 17th-level stun. **Shared Fate** and **Redirect Misfortune** post a reaction card: target a creature and press it. Redirect's four free uses a combat are counted, and the redirected damage comes back to you. Shared Fate's wound share works out your missing HP.
+- **Counters and marks:** these are effects with a badge. **Iron Blood** tracks iron loss (sickened, slowed, the suffocation save at the end of each of the creature's turns, −1 a minute). **Lucky Break** tracks luck and bad luck as ± to attacks, AC and saves. **Puppet Marks** tracks marked limbs, with Wrench. **Duplicate** places stickers with their limb effects and runs the reunion at the end of your next turn. **Card Storage**'s deck, **Phase Store**'s blows and **Paper Seal**'s papers are kept on your character and fired from the card. The free uses of **Time Skip**, **Accelerate** and **Rage Field** (17th) are counted per combat, and a Stand Point is spent after that.
+- **Zones:** **Aging**, **Mold**, **Rage Field**, **Liquid Ground**, the lingering **Virus**, **False Sun** and **Fog Puppets** are drawn on the map. The aura kinds follow your stand. Each creature that starts or ends its turn inside (or, for the virus, moves through) gets its save rolled: NPCs at once, while a player's character gets a button. Failed saves apply their conditions, and Aging's fatigued and enfeebled come off at the end of that creature's turn. Mold also catches creatures falling prone in it. Liquid Ground squeezes immobilized creatures from 9th. Fog Puppets gives wounded creatures in the fog its −1. Zones end after 1 minute or from the card.
+- **Minions:** **Wish Golems**, **Invisible Dead**, **Storybook** and **Life-Giving** place a minion next to your stand. It's built at your level − 2 with GM Core's Low numbers (zombies get Moderate attack and damage), or with your stand's Strike where the ability says so. Each one keeps its own Hit Points, and it's removed after 1 minute. The limit per level is checked.
+- **Forced movement:** **Erasure** pulls the target toward your stand on a failed Fortitude save (a willing ally from 9th, or yourself). **Gravity Flip** pushes everyone around you, allies included, on a failed save (prone on a critical failure from 9th).
+
+GMs can run any of these from a macro: `game.modules.get("pf2e-stand-class-archetype").api.automation(op, { actorUuid, ... })`.
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:
-- Movement, rewinds, redirects, taking over a creature's actions, and anything that edits the map.
-- Conditions an ability inflicts (frightened from Time Stop's stopped-time hits, Accelerate's Strike riders, Meteor Call's frightened): apply them from the chat card.
-- Meteor Call's size choice (pick the row of the table) and its meteor aura (allies' resistance against your own meteors).
+- Movement the ability leaves to you (Time Skip's Stride, the Strides in stopped time), taking over a creature's actions, and anything that edits the map.
+- Conditions that end "at the start of your next turn" or "for 1 round" (the cards say how long): remove them when they end. Aging's end-of-turn conditions are the exception.
+- Meteor Call's meteor aura: heal allies the resistance the card names if the meteor hit them. Bomb Touch's seeking bomb (13th) and the 17th-level hidden bomb.
+- Shared Fate's and Redirect Misfortune's conditions (5th, 9th), and Shared Fate's 9th/17th "take only half".
 - Ice Armor's freeze the air: allies (and you, if inside) are affected only on a critical failure; absolute cold spares you and your stand.
-- Air Shots' air cushion heals only you, 4 HP; roll it by hand.
+- Slow Shot's hanging guard (9th, 13th), the 17th-level split volley, and the damage of a held shot (roll it from the held Strike's card).
 - Friendly fire: areas that hit allies are rolled for every creature in them; the text names who is spared.
 - Adjacency for the guard: toggle Stand Guard when the stand moves away.
 - The Summoner's own **Manifest Eidolon** action stays on the sheet from the Eidolon feature: use **Manifest Stand**.

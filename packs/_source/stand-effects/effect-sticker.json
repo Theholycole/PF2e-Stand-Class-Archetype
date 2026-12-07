@@ -1,0 +1,54 @@
+{
+  "_id": "mpga9RsgajchrZsH",
+  "_key": "!items!mpga9RsgajchrZsH",
+  "name": "Effect: Sticker",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-sticker",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>A Duplicate sticker. On an enemy: off-guard until it comes off, plus the limb's effect. On you or a willing creature with a limb sticker: quickened (the extra action only to Strike or Stride). It comes off at the end of the sticker's owner's next turn: the copy flies back for the reunion damage (1d6 force, 2d6 from 9th, 3d6 from 17th; S for the duplicate-body sticker), no save, and from 9th an enemy falls prone.</p><p><em>From Duplicate.</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null,
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -44,7 +44,16 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "@actor.level",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        }
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

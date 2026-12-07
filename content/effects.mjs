@@ -77,23 +77,27 @@ const DEFS = [
         rules: [{ key: "FlatModifier", selector: "ac", type: "status", value: -2 }],
     },
     {
+        // (0.5.2) as the book has it: +1 AC, resistance 1 physical (2 from 9th), cold Strikes, skating from 5th
         name: "Effect: Ice Armor",
         from: "Ice Armor",
-        text: "+1 circumstance bonus to AC (+2 from 9th level). Creatures that hit you with a melee Strike take cold damage equal to your level. From 5th level you skate: +10-foot status bonus to Speed on flat ground. You can't swim while wearing it.",
+        text: "+1 circumstance bonus to AC and resistance 1 to physical damage (2 from 9th level). Creatures that hit you with a melee Strike take cold damage equal to a quarter of your level (minimum 1); the module offers it as a button when the hit's damage is rolled. Your Strikes deal 1d6 extra cold damage (2d6 from 13th). From 5th level you skate: +10-foot status bonus to Speed. You can't swim while wearing it. Put it on whoever wears the ice: you with an integrated stand, otherwise the stand.",
         duration: UNLIMITED,
         rules: [
-            { key: "FlatModifier", selector: "ac", type: "circumstance", value: "ternary(gte(@actor.level,9),2,1)" },
+            { key: "FlatModifier", selector: "ac", type: "circumstance", value: 1, label: "Ice Armor" },
+            { key: "Resistance", type: "physical", value: "ternary(gte(@actor.level,9),2,1)" },
+            { key: "DamageDice", selector: "strike-damage", diceNumber: "ternary(gte(@actor.level,13),2,1)", dieSize: "d6", damageType: "cold", label: "Ice Armor" },
             { key: "FlatModifier", selector: "land-speed", type: "status", value: 10, predicate: [{ gte: ["self:level", 5] }] },
         ],
     },
     {
+        // (0.5.2) as the book has it: half your level
         name: "Effect: Slime Armor",
         from: "Devouring Flesh",
-        text: "Resistance to physical damage equal to your level (to all damage from 17th). Creatures that hit you in melee take acid damage equal to your level.",
+        text: "Resistance to physical damage equal to half your level (to all damage from 17th). Creatures that hit you in melee take acid damage equal to half your level; the module offers it as a button when the hit's damage is rolled. Put it on whoever the slime coats: you with an integrated stand, otherwise the stand.",
         duration: UNLIMITED,
         rules: [
-            { key: "Resistance", type: "physical", value: "@actor.level", predicate: [{ lt: ["self:level", 17] }] },
-            { key: "Resistance", type: "all-damage", value: "@actor.level", predicate: [{ gte: ["self:level", 17] }] },
+            { key: "Resistance", type: "physical", value: "floor(@actor.level/2)", predicate: [{ lt: ["self:level", 17] }] },
+            { key: "Resistance", type: "all-damage", value: "floor(@actor.level/2)", predicate: [{ gte: ["self:level", 17] }] },
         ],
     },
     {
@@ -115,9 +119,10 @@ const DEFS = [
     {
         name: "Effect: Doom Mark",
         from: "Doom Mark",
-        text: "Weakness to all damage equal to half the marker's level (minimum 2), or the marker's level from 17th. Until the start of the marker's next turn on a success, 1 minute on a failure or when surged. From the marker's 9th level, you're also off-guard to its stand.",
+        // (0.5.2) as the book has it: half the marker's level + 1 (minimum 4), + 2 from 17th; frightened 2 on a failure
+        text: "Weakness to all damage equal to half the marker's level + 1 (minimum 4), or half its level + 2 from its 17th level. Until the start of the marker's next turn on a success, 1 minute on a failure or when surged; a critical success negates. On a failure or critical failure you're also frightened 2. From the marker's 13th level, a creature that critically failed is also off-guard to its stand.",
         rules: [
-            pick("weakness", "Doom Mark weakness (half the marker's level, minimum 2; its level from 17th)", [2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 18, 19, 20]),
+            pick("weakness", "Doom Mark weakness (half the marker's level + 1, minimum 4; + 2 from its 17th level)", [4, 5, 6, 7, 8, 9, 10, 11, 12]),
             { key: "Weakness", type: "all-damage", value: "@item.flags.system.rulesSelections.weakness" },
         ],
     },
@@ -140,7 +145,9 @@ const DEFS = [
     {
         name: "Effect: Cursed Wealth",
         from: "Cursed Wealth",
-        text: "–1 status penalty to checks and DCs (–2 on a critical failure). 1 round on a success, 1 minute on a failure. Throwing the coin away (Interact) ends it.",
+        // (0.5.2) as the book has it: no effect on a success; 1 minute on a failure
+        text: "–1 status penalty to checks and DCs for 1 minute (–2 on a critical failure); a success has no effect. From the curser's 5th-level surge you're also enfeebled 1 while the curse lasts (and slowed 1 on a critical failure; enfeebled 2 from its 17th level). Throwing the coin away (Interact) ends it.",
+        duration: MINUTE,
         rules: [
             pick("penalty", "Penalty (2 on a critical failure)", [1, 2]),
             { key: "FlatModifier", selector: "check", type: "status", value: "-@item.flags.system.rulesSelections.penalty" },
@@ -164,10 +171,13 @@ const DEFS = [
     {
         name: "Effect: Replayed Action",
         from: "Replay",
-        text: "+2 status bonus to AC and saves against the replayed creature, until the end of the replayer's next turn (1 minute from its 17th level).",
+        // (0.5.2) as the book has it: +1 AC and saves for 1 round; the 5th-level surge gives +2 AC and +1 saves (2 rounds from 9th)
+        text: "Against the replayed creature, for 1 round: +1 status bonus to AC and saves, or +2 to AC and +1 to saves from the replayer's 5th-level surge (it lasts 2 rounds from the replayer's 9th level and covers every creature that acted alongside it). The bonus counts only against that creature.",
+        duration: ROUND,
         rules: [
-            { key: "FlatModifier", selector: "ac", type: "status", value: 2 },
-            { key: "FlatModifier", selector: "saving-throw", type: "status", value: 2 },
+            pick("ac", "Replay (+1 AC) or its surge (+2 AC)", [1, 2]),
+            { key: "FlatModifier", selector: "ac", type: "status", value: "@item.flags.system.rulesSelections.ac" },
+            { key: "FlatModifier", selector: "saving-throw", type: "status", value: 1 },
         ],
     },
     {
@@ -197,6 +207,85 @@ const DEFS = [
         text: "You see every creature's strength: –1 status penalty to Will saves against fear and emotion effects.",
         rules: [{ key: "FlatModifier", selector: "will", type: "status", value: -1, predicate: [{ or: ["item:trait:fear", "item:trait:emotion"] }] }],
     },
+    // (0.5.2) effects the ability automation puts on creatures (scripts/automation.js)
+    {
+        name: "Effect: Armed (Bomb Touch)",
+        from: "Bomb Touch",
+        text: "This creature carries a creature bomb. When it's detonated it takes the bomb's damage with no save (double if it critically failed the Fortitude save, half if it succeeded). The Bomb Touch card's Detonate armed creature button does it.",
+        duration: UNLIMITED,
+        rules: [],
+    },
+    {
+        name: "Effect: Loop Bomb",
+        from: "Loop",
+        text: "A bomb hides in this ally. The first enemy that Strikes or targets them takes half S damage with no save (S from 9th); the module sets it off on the first attack roll an enemy makes against them.",
+        duration: UNLIMITED,
+        rules: [],
+    },
+    {
+        name: "Effect: Pain Link",
+        from: "Pain Link",
+        text: "Linked by Pain Link for 1 minute: whenever the linker takes damage, this creature takes half that much (no save; the module applies it). It's off-guard to the linker and their stand until the end of their next turn after the link. From the linker's 13th level it's clumsy 1 while linked; from 17th the first time each round it takes damage through the link it's stunned 1.",
+        duration: MINUTE,
+        rules: [],
+    },
+    {
+        name: "Effect: Iron Loss",
+        from: "Iron Blood",
+        text: "Iron loss (the badge). 1: sickened 1. 2: also slowed 1. 3: suffocating: it can't recover from sickened or slowed, and at the end of each of its turns it attempts a Fortitude save against the stand DC or falls unconscious until it regains Hit Points. Iron loss drops by 1 at the end of each minute and ends when the creature is healed with magic.",
+        duration: UNLIMITED,
+        badge: { type: "counter", value: 1, max: 3, labels: null },
+        rules: [],
+    },
+    {
+        name: "Effect: Luck",
+        from: "Lucky Break",
+        text: "Each point of luck (the badge) is a +1 status bonus to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points.",
+        duration: MINUTE,
+        badge: { type: "counter", value: 1, max: 4, labels: null },
+        rules: [
+            { key: "FlatModifier", selector: ["attack", "ac", "saving-throw"], type: "status", value: "@item.badge.value", label: "Luck" },
+        ],
+    },
+    {
+        name: "Effect: Bad Luck",
+        from: "Lucky Break",
+        text: "Each point of bad luck (the badge) is a –1 status penalty to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points. From the giver's 9th level, a creature with 3 or more bad luck that critically fails a saving throw falls prone (dazzled for 1 round if it's already prone).",
+        duration: MINUTE,
+        badge: { type: "counter", value: 1, max: 4, labels: null },
+        rules: [
+            { key: "FlatModifier", selector: ["attack", "ac", "saving-throw"], type: "status", value: "-1 * @item.badge.value", label: "Bad luck" },
+        ],
+    },
+    {
+        name: "Effect: Puppet Marks",
+        from: "Puppet Marks",
+        text: "Marked limbs (the badge), until the end of the encounter. Wrench needs a mark; four marked limbs lets the 17th-level surge control the creature for 1 round.",
+        duration: { value: -1, unit: "encounter", expiry: null, sustained: false },
+        badge: { type: "counter", value: 1, max: 4, labels: null },
+        rules: [],
+    },
+    {
+        name: "Effect: Sticker",
+        from: "Duplicate",
+        text: "A Duplicate sticker. On an enemy: off-guard until it comes off, plus the limb's effect. On you or a willing creature with a limb sticker: quickened (the extra action only to Strike or Stride). It comes off at the end of the sticker's owner's next turn: the copy flies back for the reunion damage (1d6 force, 2d6 from 9th, 3d6 from 17th; S for the duplicate-body sticker), no save, and from 9th an enemy falls prone.",
+        duration: UNLIMITED,
+        rules: [],
+    },
+    {
+        name: "Effect: Accelerated",
+        from: "Accelerate",
+        text: "Quickened for 1 minute; the extra action only to Stride, Step or Strike (any action from the user's 13th level).",
+        duration: MINUTE,
+        rules: [{ key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl", inMemoryOnly: true }],
+    },
+    {
+        name: "Effect: Puppet Fog",
+        from: "Fog Puppets",
+        text: "A wounded creature in the fog: –1 status penalty to attack rolls (and to AC from the fog's user's 17th level). The module adds and removes this as creatures come and go.",
+        duration: UNLIMITED,
+        rules: [{ key: "FlatModifier", selector: "attack", type: "status", value: -1, label: "Fog Puppets" }],
+    },
 ];
 
 export function standEffects() {
@@ -207,6 +296,7 @@ export function standEffects() {
             traits: ["stand"],
             description: `<p>${d.text}</p><p><em>From ${d.from}.</em></p>`,
             rules: d.rules,
+            badge: d.badge ?? null,
         }),
     );
 }

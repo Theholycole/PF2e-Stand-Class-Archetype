@@ -2,6 +2,7 @@
 // and links a stand actor to its user (Manifest Stand places or removes the stand's token; the two share Hit Points).
 import { applyBuild, openBuilder } from "./builder.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
+import { abilityButtons, autoButtons, autoFromSocket, run as runAuto } from "./automation.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -31,10 +32,13 @@ Hooks.once("ready", () => {
         if (data?.type === "toggle") toggleStand(data.userUuid).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
+        if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
     });
     game.modules.get(MODULE_ID).api = { linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
         // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
-        rewind: requestRewind };
+        rewind: requestRewind,
+        // (0.5.2) automation operations, e.g. automation("zone", { actorUuid, slug: "aging" }) (see scripts/automation.js)
+        automation: runAuto };
 });
 
 /* -------------------------------------------- */
@@ -123,6 +127,16 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         html.querySelector(".message-content")?.append(b);
         return;
     }
+    // (0.5.2) the automation's own cards carry their buttons as flags
+    if (message.getFlag(MODULE_ID, "auto")?.length) {
+        html.querySelectorAll(".stand-buttons").forEach((el) => el.remove());
+        const row = document.createElement("div");
+        row.className = "stand-buttons";
+        row.style.cssText = "display:flex;gap:4px;margin-top:4px;flex-wrap:wrap";
+        for (const el of autoButtons(message, button)) row.append(el);
+        if (row.children.length) html.querySelector(".message-content")?.append(row);
+        return;
+    }
     const item = message.item;
     const actor = message.actor;
     if (!item || !actor || !item.system?.traits?.value?.includes("stand")) return;
@@ -147,6 +161,7 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         } else row.append(button("Build stand", () => buildStand(actor)));
     }
     if (owner) for (const el of rewindButtons(item, actor, button)) row.append(el);
+    if (owner) for (const el of abilityButtons(item, actor, button)) row.append(el);
     // (0.5.1) a re-render must not add a second row
     html.querySelectorAll(".stand-buttons").forEach((el) => el.remove());
     if (row.children.length) html.querySelector(".message-content")?.append(row);

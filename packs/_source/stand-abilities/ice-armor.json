@@ -44,7 +44,16 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "ternary(lt(@actor.level,5),3,7+floor(@actor.level/4))",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        }
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

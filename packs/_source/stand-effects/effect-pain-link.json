@@ -1,0 +1,54 @@
+{
+  "_id": "ho8ZnOk0OEfTDX9V",
+  "_key": "!items!ho8ZnOk0OEfTDX9V",
+  "name": "Effect: Pain Link",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-pain-link",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>Linked by Pain Link for 1 minute: whenever the linker takes damage, this creature takes half that much (no save; the module applies it). It's off-guard to the linker and their stand until the end of their next turn after the link. From the linker's 13th level it's clumsy 1 while linked; from 17th the first time each round it takes damage through the link it's stunned 1.</p><p><em>From Pain Link.</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": 1,
+      "unit": "minutes",
+      "expiry": "turn-end",
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

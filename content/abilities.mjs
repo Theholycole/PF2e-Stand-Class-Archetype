@@ -44,6 +44,16 @@ const RULES = {
         { key: "FlatModifier", selector: "initiative", type: "status", value: 1, predicate: [{ gte: ["self:level", 5] }], label: "Time Stop" },
     ],
     "Time Skip": [{ key: "RollTwice", selector: "initiative", keep: "higher", predicate: [{ gte: ["self:level", 5] }] }],
+    // (0.5.2) start-of-turn upkeep, as the book has it: temporary Hit Points that refill rather than stack (Air Shots' 4 HP of
+    // healing is applied by scripts/automation.js at the start of the user's turn, since PF2e's FastHealing only posts the roll)
+    "Air Shots": [
+        { key: "Resistance", type: "physical", value: "ternary(gte(@actor.level,13),3,ternary(gte(@actor.level,5),2,1))" },
+    ],
+    "Still Rain": [{ key: "TempHP", value: "@actor.level", events: { onCreate: true, onTurnStart: true } }],
+    "Devouring Flesh": [{ key: "TempHP", value: 8, events: { onCreate: true, onTurnStart: true } }],
+    "Ice Armor": [{ key: "TempHP", value: "ternary(lt(@actor.level,5),3,7+floor(@actor.level/4))", events: { onCreate: true, onTurnStart: true } }],
+    "Iron Blood": [{ key: "TempHP", value: 3, events: { onCreate: true, onTurnStart: true } }],
+    "Rage Field": [{ key: "TempHP", value: "ternary(gte(@actor.level,9),2,1)", events: { onCreate: true, onTurnStart: true }, predicate: [{ gte: ["self:level", 5] }] }],
     "Scent Tracking": [{ key: "FlatModifier", selector: "survival", type: "circumstance", value: 2, predicate: ["action:track"], label: "Scent Tracking" }],
 };
 

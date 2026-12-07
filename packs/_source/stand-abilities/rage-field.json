@@ -44,7 +44,24 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "TempHP",
+        "value": "ternary(gte(@actor.level,9),2,1)",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              5
+            ]
+          }
+        ]
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {
