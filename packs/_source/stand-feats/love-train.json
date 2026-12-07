@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p><strong>Cost</strong> 2 Mythic Points</p>\n<p>For 1 minute, damage and harmful conditions that would hit you go to a creature of your choice within 120 feet instead. Area effects still reach you, and the light ends if you leave the spot you used it on.</p>",
+      "value": "<p><strong>Cost</strong> 2 Mythic Points</p>\n<p>For 1 minute, damage and harmful conditions that would hit you or your stand go to a creature of your choice within 120 feet instead. Area effects still reach you and your stand. The light follows you as you move.</p>",
       "gm": ""
     },
     "publication": {

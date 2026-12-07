@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p><strong>Trigger</strong> An attack would hit you while your stand is adjacent to you.</p>\n<p>Your stand steps in front. You gain resistance to all damage equal to your level against that hit (@UUID[Compendium.pf2e-stand-class-archetype.stand-effects.Item.KekR1jE5tWI1kd0j]{Effect: Stand Guard}).</p>",
+      "value": "<p><strong>Trigger</strong> An attack would hit you while your stand is adjacent to you (a stand that shares your space as one body, merged or held, counts as adjacent).</p>\n<p>Your stand steps in front. You gain resistance to all damage equal to your level against that hit (@UUID[Compendium.pf2e-stand-class-archetype.stand-effects.Item.KekR1jE5tWI1kd0j]{Effect: Stand Guard}).</p>",
       "gm": ""
     },
     "publication": {

@@ -12,7 +12,13 @@ export const FORMULA = {
     D: "(1+floor((@actor.level - 1)/4))d6",
     S: "(2*ceil(@actor.level/2))d6",
     halfS: "(ceil(@actor.level/2))d6",
+    // (2026-12-07) C: 2d6, +1d6 per odd level after 1st (5d6 at 7th); half C rounds the dice up
+    C: "(1+ceil(@actor.level/2))d6",
+    halfC: "(ceil((1+ceil(@actor.level/2))/2))d6",
+    threeC: "(3*(1+ceil(@actor.level/2)))d6",
+    oneHalfC: "(ceil(1.5*(1+ceil(@actor.level/2))))d6",
 };
+const nD = (n) => `(${n}*(1+floor((@actor.level - 1)/4)))d6`;
 const DAMAGE_TYPES = "force|fire|cold|electricity|sonic|acid|poison|mental|piercing|slashing|bludgeoning|spirit|vitality|void";
 
 export function conditionLink(name, label) {
@@ -58,6 +64,17 @@ export function enrichLine(raw, opts = {}) {
     t = t.replace(/\bS \(half bludgeoning, half fire\)/g, () =>
         hold(`@Damage[${FORMULA.halfS}[bludgeoning],${FORMULA.halfS}[fire]]`),
     );
+    // (2026-12-07) C forms and multiples of D: "half C bludgeoning", "three times C", "one and a half times C slashing", "C bludgeoning", "2D"
+    const ty = (type) => (type ? type.trim() : (opts.type ?? "force"));
+    t = t.replace(new RegExp(`\\b(three times |one and a half times |half )?C( (?:${DAMAGE_TYPES}))?(?= damage|[ ,.;:)]|$)(?![-\\w])`, "g"), (m, mult, type, off, str) => {
+        // only damage uses: a multiplier, a damage type, or the word damage after it (grade letters like "Power C" are left alone)
+        const after = str.slice(off + m.length, off + m.length + 8);
+        if (!mult && !type && !/^ damage/.test(after) && !/^ (?:rounded|plus|\(basic)/.test(after)) return m;
+        const f = mult === "three times " ? FORMULA.threeC : mult === "one and a half times " ? FORMULA.oneHalfC : mult === "half " ? FORMULA.halfC : FORMULA.C;
+        return `${hold(`@Damage[${f}[${ty(type)}]]`)}`;
+    });
+    t = t.replace(/\b(heals?|regain) ([2-9])D\b(?![-\w])/g, (_m, verb, n) => `${verb} ${hold(`@Damage[${nD(n)}[healing]]`)}`);
+    t = t.replace(new RegExp(`\\b([2-9])D( (?:${DAMAGE_TYPES}))?\\b(?![-\\w])`, "g"), (_m, n, type) => hold(`@Damage[${nD(n)}[${ty(type)}]]`));
     // healing: "heal D", "allies heal D each turn"
     t = t.replace(/\b(heals?) ([DS])\b(?![-\w])/g, (_m, verb, l) => `${verb} ${hold(`@Damage[${FORMULA[l]}[healing]]`)}`);
     // "D extra electricity", "D fire", "half S", "S/2", "S fire", bare "D" / "S"
@@ -66,6 +83,8 @@ export function enrichLine(raw, opts = {}) {
         const ty = type ? type.trim() : (opts.type ?? "force");
         return `${hold(`@Damage[${f}[${ty}]]`)}${extra ? " extra" : ""}${type ? "" : ""}`;
     });
+
+    t = t.replace(new RegExp(`\\b(\\d+d\\d+(?: ?\\+ ?\\d+)?) (${DAMAGE_TYPES})\\b`, "g"), (_m, f, type) => hold(`@Damage[${f.replace(/ /g, "")}[${type}]]{${f} ${type}}`));
 
     // saves against the stand DC
     t = t.replace(/\b(basic )?(Fortitude|Reflex|Will)\b(,? incapacitation)?/g, (_m, basic, save, inc) => {

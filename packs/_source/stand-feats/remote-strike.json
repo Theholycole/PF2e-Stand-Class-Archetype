@@ -35,7 +35,7 @@
       ]
     },
     "description": {
-      "value": "<p>Your stand's Strikes have a reach of 60 feet (its tendrils lash out from its space). Beyond 60 feet, up to 120 feet, it can still Strike, but its damage die drops to d4.</p>",
+      "value": "<p>Your stand can make ranged Strikes with its tendrils against foes up to 60 feet away. Beyond 60 feet, up to 120 feet, it can still Strike, but its damage die drops to d4. A long-range stand gains this feat for free at 8th level.</p>",
       "gm": ""
     },
     "publication": {
