@@ -1,6 +1,7 @@
 // PF2e Stand Class Archetype: registers the Stand trait, adds a "Spend Stand Point" button to Stand Ability surges,
 // and links a stand actor to its user (Manifest Stand places or removes the stand's token; the two share Hit Points).
 import { applyBuild, openBuilder } from "./builder.js";
+import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -29,8 +30,11 @@ Hooks.once("ready", () => {
         if (game.user !== game.users.activeGM) return;
         if (data?.type === "toggle") toggleStand(data.userUuid).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
+        if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
     });
-    game.modules.get(MODULE_ID).api = { linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand };
+    game.modules.get(MODULE_ID).api = { linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
+        // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
+        rewind: requestRewind };
 });
 
 /* -------------------------------------------- */
@@ -113,6 +117,12 @@ async function toggleStand(userUuid) {
 /* -------------------------------------------- */
 
 Hooks.on("renderChatMessageHTML", (message, html) => {
+    // (0.5.1) the GM's rewind summary: an Undo button
+    if (message.getFlag(MODULE_ID, "rewindUndo") && game.user.isGM && game.combat?.getFlag(MODULE_ID, "rewind.undo")) {
+        const b = button("Undo this rewind", () => runRewind({ kind: "undo" }));
+        html.querySelector(".message-content")?.append(b);
+        return;
+    }
     const item = message.item;
     const actor = message.actor;
     if (!item || !actor || !item.system?.traits?.value?.includes("stand")) return;
@@ -136,6 +146,9 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
             row.append(button("Rebuild stand", () => buildStand(actor)));
         } else row.append(button("Build stand", () => buildStand(actor)));
     }
+    if (owner) for (const el of rewindButtons(item, actor, button)) row.append(el);
+    // (0.5.1) a re-render must not add a second row
+    html.querySelectorAll(".stand-buttons").forEach((el) => el.remove());
     if (row.children.length) html.querySelector(".message-content")?.append(row);
 });
 

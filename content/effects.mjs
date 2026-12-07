@@ -28,6 +28,14 @@ const DEFS = [
         ],
     },
     {
+        // (0.5.1) Rewind's 5th-level reaction: the rewind chat card's "+2 AC" buttons put this on the ally (or you, or your stand).
+        name: "Effect: Rewound Heartbeat",
+        from: "Rewind",
+        text: "+2 circumstance bonus to AC against the Strike that just hit (Rewind turned the watch back a heartbeat). Re-check that attack against the new AC, then remove this effect (it lasts at most 1 round).",
+        duration: ROUND,
+        rules: [{ key: "FlatModifier", selector: "ac", type: "circumstance", value: 2, label: "Rewind (a heartbeat back)" }],
+    },
+    {
         name: "Effect: Stand Cry",
         from: "Stand Cry",
         text: "+1 status bonus to attack rolls.",

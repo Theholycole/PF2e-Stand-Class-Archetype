@@ -41,6 +41,19 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 - **D**, **S** and **C** damage are inline rolls that read your level.
 - **Time Stop** charges are a special resource on the sheet (1, 3 from 5th).
 
+### Rewinds
+
+During a combat, the GM's Foundry saves every creature token on the combat's scene (position, elevation, HP, temp HP, dying, unconscious, wounded) at the start of each round and at the start of each turn. Loop's and Rewind's chat cards then have buttons that put things back:
+- **Loop (5th): Rewind the round.** Every creature returns to its space and HP from the start of the round. Once per combat, twice from 13th.
+- **Rewind (5th): +2 AC.** Gives the targeted ally (or you or your stand) the Rewound Heartbeat effect, +2 circumstance AC against the Strike that just hit; re-check the attack, then remove it. Each is once per combat.
+- **Rewind (9th): Undo targeted creature's last move.** The targeted creature goes back to where it was before its last move; the GM refunds the action.
+- **Rewind (17th): Rewind 6 seconds.** You, your stand and each ally within 30 ft return to your spaces and HP from the start of your last turn. Spends 2 Stand Points; once per day.
+- **Rerolls (1st):** right-click the check's chat message and choose Reroll, keeping the new result.
+
+Conditions, spent actions and used resources stay as they are, except that a creature brought back above 0 HP loses the dying and unconscious it gained since the snapshot, and its wounded goes back to the snapshot's value. Creatures that appeared after the snapshot are left alone; creatures that are gone are listed, not brought back. Each rewind whispers the GM a summary with an **Undo this rewind** button. A player's click is sent to the GM, so a GM must be logged in. GMs can also call `game.modules.get("pf2e-stand-class-archetype").api.rewind({ kind: "round" })` from a macro (`force: true` skips the use limits and costs).
+
+Still by hand: the 13th-level Loop rewind outside combat (up to 10 minutes), the 17th-level "takes that damage again when the same moment comes around", and the prone a creature got from falling unconscious (it stays, like other conditions).
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:
