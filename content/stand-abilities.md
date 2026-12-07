@@ -719,6 +719,22 @@ From Big Mouth Strikes Again · **Price:** your skin takes 8 rounds (about 45 se
 - **Scouting eye (13th):** Send an eye up to 60 ft as drifting grit, through any gap, to look into a room.
 - *GM note:* anyone who touches the illusion notices the fake.
 
+### Living Graffiti
+
+From the Magic Paintbrush (*Super Mario Sunshine*) · **Price:** water washes your paint away. A patch touched by rain, a splash (a gallon or more, *create water* or the like) or deep water is gone, and you can't paint in rain or underwater.
+
+- **1:** 1 action: your stand paints a patch of goop, a 10-ft burst within 30 ft of it, for 1 minute (one patch at a time; a new one ends the old one). The patch is difficult terrain. A creature you choose that's in it when you paint it, or that enters it or ends its turn there, takes D acid damage (basic Reflex, once per turn); on a failure it takes a –10-ft status penalty to its Speeds for 1 round, and on a critical failure it's immobilized for 1 round instead. Out of combat, your paint stays until it's washed off: signs, marks, or a disguise painted on your own face (+1 circumstance bonus to Deception checks to Impersonate the face you paint).
+- **5:** Surge: electric goop splashes a 10-ft burst within 60 ft: S electricity damage (basic Reflex); on a failure a creature is stunned 1, and on a critical failure stunned 2. Your patch moves there.
+- **9:** When you paint a patch, it can be burning goop: it deals fire damage instead of acid, and a creature that critically fails is flung into the air and falls prone instead of being immobilized.
+- **13:** You can keep two patches at once.
+- **17:** Once per day, with 1 minute of painting: two painted doorways on surfaces up to 1 mile apart are linked for 1 hour, and you and your allies can step through one and out of the other as a Stride. In a fight, 1 action instead: paint a doorway within 120 ft of your stand; until the end of your next turn, you and allies adjacent to your stand can Stride into a doorway beside your stand and out of the painted one.
+
+**Outside combat**
+- **Paint that stays:** Your paint lasts until it's washed off: signs, marks, false trail blazes, or a disguise painted on your own face (+1 circumstance bonus to Deception checks to Impersonate the face you paint).
+- **Sticky floor:** Paint a doorway or a corridor with goop for 1 minute to slow pursuers or a stampede (difficult terrain).
+- **Painted doorways (17th):** Once per day, with 1 minute of painting, link two painted doorways up to 1 mile apart for 1 hour.
+- *GM note:* rain, a splash of a gallon or more, or deep water washes any patch away.
+
 ## Force and Energy
 
 ### Bomb Touch

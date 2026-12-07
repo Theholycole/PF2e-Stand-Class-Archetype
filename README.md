@@ -17,7 +17,7 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 | Compendium | Contents |
 | --- | --- |
 | Stand User Class Features | **Stand Eidolon** (the Stand as an option on the Summoner's Eidolon choice), **Stand User** (the older standalone feature, kept for existing characters), Manifest Stand, the 7 stand types with their features, Mark, Feed the Program, Worn Stand, Switch Acts, Ghostly Stand Body, Stand Transcendence, Stand Instinct |
-| Stand Abilities | 110 Stand Abilities in 7 themes (Time, Space, Matter and Life, Force and Energy, Affliction, Mind and Sense, Fate) |
+| Stand Abilities | 111 Stand Abilities in 7 themes (Time, Space, Matter and Life, Force and Energy, Affliction, Mind and Sense, Fate) |
 | Stand Feats | Stand User Dedication, the class feats, Sub-Stand, and the Heaven Ascension mythic destiny |
 | Stand Effects | 22 effects the abilities and feats link to |
 
