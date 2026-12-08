@@ -131,6 +131,13 @@ Each stand has **Effect: Stand Power**, whose toggles the module sets for you (f
 - The linked stand actor gets a copy of each of these actions (Manifest Stand stays on the user), kept in step as the user's actions come and go.
 - A Saint's Corpse Part bearer gets the ability's actions 4 levels late (5th-level step at 9th, 9th at 13th, 13th at 17th) and never the 17th-level step's (roll option `corpse-bearer`). The ability's level-based passive rules (Time Stop's charges and initiative, Time Skip's initiative roll, temporary Hit Points and resistances that grow with level) are read 4 levels lower for a bearer too.
 
+### Reaction and free action reminders (0.5.21)
+When one of a character's Stand reactions or free actions could trigger, its owners get a private chat card: the action, its trigger, what just happened, and a **Use** button that posts the action. Nothing is spent or rolled for them; the player decides.
+- **What it watches:** attack rolls (hits, crits and targets, melee or ranged), saves and checks (with how much they failed by, so Lucky Streak only reminds on a miss by 2 or less), Hit Point loss, dropping to 0, a creature dying near the stand, token moves (into the stand's reach, toward you, next to you), turn and round starts, and the stand manifesting. Stand Duo reminds the user when the stand hits, so they can call the ally's Strike.
+- **Not shown:** an action whose daily uses are spent, or one that costs more Stand Points than are left. Triggers the table can't see (a fall, a creature looking at you, a broken House Rule, a creature starting an action, Vacuum Cut's areas) get no card. Free actions with no trigger (Stop Time, Numb Nerves and the like) get none either.
+- **Settings:** *Reaction and free action reminders* (world: player characters, player characters and NPCs, or off; NPC cards go to the GM) and *Show me reaction reminders* (each player can hide the cards on their own computer).
+- The active GM's client sends the cards, so a GM must be logged in.
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:

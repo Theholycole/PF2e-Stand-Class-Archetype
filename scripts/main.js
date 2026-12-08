@@ -4,6 +4,7 @@ import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
 import { abilityButtons, autoButtons, autoFromSocket, run as runAuto } from "./automation.js";
+import { registerReminderSettings } from "./reminders.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -35,6 +36,8 @@ Hooks.once("init", () => {
         type: Boolean,
         default: true,
     });
+    // (0.5.21, Cole 12-08) reaction and free action trigger reminders (scripts/reminders.js)
+    registerReminderSettings();
     // (0.5.16, Cole 12-08) the Stand Ability point calculator, for players and GMs designing their own stands (last, so a
     // failure here can't stop the settings above from registering)
     try {
