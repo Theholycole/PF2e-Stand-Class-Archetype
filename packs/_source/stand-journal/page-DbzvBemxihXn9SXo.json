@@ -1,0 +1,20 @@
+{
+  "_id": "DbzvBemxihXn9SXo",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.DbzvBemxihXn9SXo",
+  "name": "Blinding Speed",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Close-Range Power Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.JN3lU457fqju61gq]{Blinding Speed} · Action: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.NwbtrzD48LeH0AF8]{Blinding Speed}</p><hr />\n<p>Once per round, the stand can use a reaction to Strike a creature that enters its reach, while the stand is within 10 feet of you.</p><h3>The action</h3>\n<p><strong>Frequency</strong> once per round</p>\n<p><strong>Trigger</strong> A creature enters your stand's reach while the stand is within 10 feet of you.</p>\n<p>Your stand Strikes the triggering creature.</p>",
+    "format": 1
+  },
+  "sort": 1100,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

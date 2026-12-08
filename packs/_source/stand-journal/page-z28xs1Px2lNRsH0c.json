@@ -1,0 +1,20 @@
+{
+  "_id": "z28xs1Px2lNRsH0c",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.z28xs1Px2lNRsH0c",
+  "name": "Swarm Tide",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Colony Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.H11pYycRBNMxzZzm]{Swarm Tide}</p><hr />\n<p>Overwhelm's burst grows to 15 feet.</p>",
+    "format": 1
+  },
+  "sort": 2200,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

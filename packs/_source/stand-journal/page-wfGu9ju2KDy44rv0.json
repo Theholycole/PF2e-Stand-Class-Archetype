@@ -1,0 +1,20 @@
+{
+  "_id": "wfGu9ju2KDy44rv0",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.wfGu9ju2KDy44rv0",
+  "name": "Ghostly Stand Body",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Class action</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.Rl2Bf8aO7cwcFZeU]{Ghostly Stand Body}</p><hr />\n<p><em>Put this on your stand's actor, not on the Stand User.</em></p>\n<p>A stand is ghostly. It has resistance to all damage equal to half its level (minimum 1), except force, spirit and ghost touch damage, and its unarmed Strikes have the ghost touch property, so stands hurt each other and ghosts at full strength.</p>",
+    "format": 1
+  },
+  "sort": 600,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

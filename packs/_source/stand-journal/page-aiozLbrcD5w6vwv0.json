@@ -1,0 +1,20 @@
+{
+  "_id": "aiozLbrcD5w6vwv0",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.aiozLbrcD5w6vwv0",
+  "name": "Far Eyes",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Long-Range Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.Ais0FFKmBOgHMgDC]{Far Eyes}</p><hr />\n<p>Stand range doubles and you share its senses at any distance.</p>",
+    "format": 1
+  },
+  "sort": 1300,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

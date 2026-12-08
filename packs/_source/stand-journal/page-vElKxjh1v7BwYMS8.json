@@ -1,0 +1,20 @@
+{
+  "_id": "vElKxjh1v7BwYMS8",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.vElKxjh1v7BwYMS8",
+  "name": "Leave Host",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Suicidal Stand action</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.Cq8xUg1aJ75K74d0]{Leave Host}</p><hr />\n<p><strong>Requirements</strong> You are inside a host with Possession.</p>\n<p>You leave the host into an adjacent space.</p>",
+    "format": 1
+  },
+  "sort": 3700,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

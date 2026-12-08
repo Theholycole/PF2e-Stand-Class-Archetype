@@ -1,0 +1,20 @@
+{
+  "_id": "Bg9NqMfCSlxrOaV8",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.Bg9NqMfCSlxrOaV8",
+  "name": "Many Hands",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Colony Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.qB4z7DV2OFc9MNVq]{Many Hands}</p><hr />\n<p>The stand can share spaces with other creatures, flank from inside an enemy's space, and Interact twice with a single action as long as both are within its reach. It has weakness to area damage equal to half your level (minimum 1). From 7th level, Spread Thin: the stand's ghostly resistance against bludgeoning, piercing and slashing damage (area damage included) increases by a quarter of your level (minimum 1).</p>",
+    "format": 1
+  },
+  "sort": 2000,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "3vEWcA7kGS6Q164g",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.3vEWcA7kGS6Q164g",
+  "name": "Stand Instinct",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Class feature, 19th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.i6Pbq7bqHN8t1YGZ]{Stand Instinct}</p><hr />\n<p>When you roll initiative, you can Manifest your stand as a free action. Once per round, when you Act Together, the stand can Stride 10 feet as part of the first action. This replaces Instant Manifestation.</p>",
+    "format": 1
+  },
+  "sort": 800,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

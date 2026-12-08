@@ -1,0 +1,20 @@
+{
+  "_id": "w8JMkoxQWm9VjHAU",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.w8JMkoxQWm9VjHAU",
+  "name": "Act Two",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Evolving Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.ZSY01yrudSooIU5c]{Act Two}</p><hr />\n<p>A second Stand Ability from Act One's theme, with every step up to your level. Switching Acts takes 1 action. Each Act also strengthens the stand: Act Two raises its Power to A.</p>",
+    "format": 1
+  },
+  "sort": 3100,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

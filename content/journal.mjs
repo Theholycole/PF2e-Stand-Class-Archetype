@@ -108,4 +108,99 @@ function typesJournal() {
     return journal(E, "Stand Types", pages, 200);
 }
 
-export const standJournal = () => [...abilitiesJournal(), ...typesJournal()];
+
+// (0.5.12, Cole 12-08 "put all the stand class archetype features in the journal too and go over what the grades mean") The
+// "Stand User" journal: the class archetype from the book's Chapter 1 (content/book/ch1-extras.md, a copy of the book source),
+// a page on grades, and one page per class feature, type feature and type action. Feats are left out (Foundry searches them).
+function bookSections() {
+    const md = fs.readFileSync(new URL("./book/ch1-extras.md", import.meta.url), "utf8");
+    const out = new Map();
+    for (const block of md.split(/^(?=## )/m).slice(1)) out.set(block.match(/^## (.+)$/m)[1].trim(), block.replace(/^## .+\n/, "").trim());
+    return out;
+}
+const inline = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;br&gt;/g, "<br>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+/** Book markdown with tables, lists and bold headings → journal HTML. */
+function mdToHtml(md) {
+    const out = [];
+    let table = null, list = null;
+    const flush = () => {
+        if (table) out.push(`<table><thead><tr>${table[0].map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${table.slice(2).map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`), (table = null);
+        if (list) out.push(`<ul>${list.join("")}</ul>`), (list = null);
+    };
+    for (const line of md.split("\n")) {
+        const l = line.trim();
+        if (l.startsWith("|")) { if (list) flush(); (table ??= []).push(l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim())); continue; }
+        if (table) flush();
+        if (!l) { flush(); continue; }
+        const num = l.match(/^\d+\. (.*)$/);
+        if (l.startsWith("- ") || num) { (list ??= []).push(`<li>${inline(num ? num[1] : l.slice(2))}</li>`); continue; }
+        flush();
+        const h = l.match(/^\*\*([^*]+)\*\*$/);
+        out.push(h ? `<h3>${inline(h[1])}</h3>` : `<p>${inline(l)}</p>`);
+    }
+    flush();
+    return out.join("\n");
+}
+
+function standUserJournal() {
+    const E = "stand-user";
+    const book = bookSections();
+    const sec = (name) => `<h2>${name}</h2>\n${mdToHtml(book.get(name) ?? "")}`;
+    const features = readSources("stand-features");
+    const byId = new Map(features.map((d) => [d._id, d]));
+    const link = (d) => `@UUID[${uuidFor("stand-features", d.system.slug)}]{${d.name}}`;
+    const lvl = (d) => d.system.level?.value;
+    const ord = (n) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
+
+    const overview = [
+        "<p>The Stand User is a summoner class archetype: your eidolon is a stand. This journal covers the class archetype, what the grades mean, and every class and type feature. Stand Abilities and stand types have their own journals; feats are in the Stand Feats compendium.</p>",
+        sec("Class Archetype Rules"), sec("Power Has a Price"), sec("Stand User Progression"), sec("Type Features and Expert Stand"), sec("Stand Types: Common Rules"),
+        "<p>Beyond the seven stand types there are two variant types, Suicidal and Useless (see the Stand Types journal).</p>",
+    ].join("\n");
+    const gradeIntro = "<p>Each grade below is what it does in play. The stand builder (on Manifest Stand) applies all of it to the stand's actor for you.</p>";
+    const grades = [gradeIntro, sec("Stand Attacks and Grade Effects"), sec("Stand Grade Rules")].join("\n");
+
+    // class features, in the order a Stand User meets them
+    const CORE = ["stand-eidolon", "stand-user", "manifest-stand", "ghostly-stand-body", "stand-transcendence", "stand-instinct"];
+    const core = CORE.map((s) => features.find((d) => d.system.slug === s && d.type !== "class")).filter(Boolean);
+    const corePage = (d) => {
+        const note = d.system.slug === "stand-user" ? "Class feature (standalone, for older characters; new characters take Stand Eidolon)" : d.type === "action" ? "Class action" : `Class feature${lvl(d) ? `, ${ord(lvl(d))} level` : ""}`;
+        return [d.system.slug === "stand-user" ? "Stand User (feature)" : d.name, `<p><em>${note}</em> · Item: ${link(d)}</p><hr />\n${plainLevels(d.system.description.value)}`];
+    };
+
+    // type features and actions, grouped by type in type order
+    const ORDER = ["Close-Range Power Stand", "Long-Range Stand", "Automatic Stand", "Colony Stand", "Bound Stand", "Integrated Stand", "Evolving Stand", "Suicidal Stand", "Useless Stand"];
+    const types = features.filter((d) => d.system.traits.otherTags?.includes("stand-type")).sort((a, b) => ORDER.indexOf(a.name) - ORDER.indexOf(b.name));
+    const seen = new Set([...core.map((d) => d._id), ...types.map((d) => d._id)]);
+    const typePages = [];
+    for (const t of types) {
+        const ids = [...t.system.rules.filter((r) => r.key === "GrantItem").map((r) => r.uuid?.split(".").pop()),
+            ...[...t.system.description.value.matchAll(/stand-features\.Item\.(\w{16})/g)].map((m) => m[1])];
+        // plus actions linked from those features' text (Detach Sub-Stand from Many Hands)
+        for (const id of [...ids]) for (const m of (byId.get(id)?.system.description.value ?? "").matchAll(/stand-features\.Item\.(\w{16})/g)) ids.push(m[1]);
+        const mine = [...new Set(ids)].map((id) => byId.get(id)).filter((d) => d && !seen.has(d._id));
+        // an action that shares its name with the feature that grants it is shown on the feature's page
+        const featNames = new Set(mine.filter((d) => d.type === "feat").map((d) => d.name));
+        for (const d of mine.sort((a, b) => (a.type === "action") - (b.type === "action") || (lvl(a) ?? 0) - (lvl(b) ?? 0))) {
+            seen.add(d._id);
+            if (d.type === "action" && featNames.has(d.name)) continue;
+            const kind = d.type === "action" ? `${t.name} action` : `${t.name} feature${lvl(d) ? `, ${ord(lvl(d))} level` : ""}`;
+            const twin = d.type === "feat" ? mine.find((a) => a.type === "action" && a.name === d.name) : null;
+            const body = plainLevels(d.system.description.value).replace(/^<p><em>[^<]*(?:feature|action)[^<]*<\/em><\/p>/, "");
+            typePages.push([d.name, `<p><em>${kind}</em> · Item: ${link(d)}${twin ? ` · Action: ${link(twin)}` : ""}</p><hr />\n${body}${twin ? `<h3>The action</h3>\n${plainLevels(twin.system.description.value)}` : ""}`]);
+        }
+    }
+    const index = [
+        "<p>Pages in this journal:</p><ul>",
+        `<li>@UUID[${pageUuid(E, "overview")}]{Overview}: the class archetype, its progression and its rules.</li>`,
+        `<li>@UUID[${pageUuid(E, "what-the-grades-mean")}]{What the Grades Mean}: Power, Speed, Range, Durability, Precision, Potential.</li>`,
+        `<li>Class features: ${core.map((d) => { const [n] = corePage(d); return `@UUID[${pageUuid(E, slugify(n))}]{${n}}`; }).join(", ")}.</li>`,
+        `<li>Type features and actions: ${typePages.map(([n]) => `@UUID[${pageUuid(E, slugify(n))}]{${n}}`).join(", ")}.</li>`,
+        "</ul>",
+    ].join("\n");
+    const all = [["Contents", index], ["Overview", overview], ["What the Grades Mean", grades], ...core.map(corePage), ...typePages];
+    return journal(E, "Stand User", all.map(([n, c], i) => page(E, n, c, i * 100)), 0);
+}
+
+export const standJournal = () => [...standUserJournal(), ...abilitiesJournal(), ...typesJournal()];

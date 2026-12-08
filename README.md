@@ -24,7 +24,8 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 
 ## Stand Reference journal (0.5.12)
 
-The **Stand Reference** compendium (in the Stand User folder) has two journals for looking things up:
+The **Stand Reference** compendium (in the Stand User folder) has three journals for looking things up:
+- **Stand User**: the class archetype (rules, the level-by-level progression next to the summoner's), **What the Grades Mean** (Power, Speed, Range, Durability, Precision, Potential, with the grade table and the limits by type), and one page per class feature (Stand Eidolon, Manifest Stand, Ghostly Stand Body, Stand Transcendence, Stand Instinct…) and per type feature and type action. Feats aren't in it: search the Stand Feats compendium.
 - **Stand Abilities**: an index by theme with each ability's one-line summary, then one page per ability, A to Z, with its full text (dice written out per level, actions with their icons, Outside combat uses). Each page links the ability's item, so you can drag it onto a character.
 - **Stand Types**: an index table ("Pick this if…"), then one page per type: size, attributes, grades, what it gains at each level, its actions, and a link to its item.
 

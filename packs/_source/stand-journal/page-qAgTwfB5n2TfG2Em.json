@@ -1,0 +1,20 @@
+{
+  "_id": "qAgTwfB5n2TfG2Em",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.qAgTwfB5n2TfG2Em",
+  "name": "Point-Blank Power",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Close-Range Power Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.9TjUF3RwDS5cNgoh]{Point-Blank Power}</p><hr />\n<p>While your stand is within 10 feet of you, its primary attack gains the forceful trait (or +1 status bonus to damage if it already has forceful). Beyond 10 feet it uses its Power grade as one step lower. Forceful counts the attacks you and your stand make this turn together, like the multiple attack penalty.</p>",
+    "format": 1
+  },
+  "sort": 900,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

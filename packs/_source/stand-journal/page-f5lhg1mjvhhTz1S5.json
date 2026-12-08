@@ -1,0 +1,20 @@
+{
+  "_id": "f5lhg1mjvhhTz1S5",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.f5lhg1mjvhhTz1S5",
+  "name": "Undying Program",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Automatic Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.zXI06a2jt81fTcqo]{Undying Program}</p><hr />\n<p>When your stand is destroyed while out of your sight, it reforms at the start of your next turn with full Hit Points, even if you are out of its range. An Autonomous stand (Set Program) reforms at the start of its own next turn with full Hit Points, every time: only starving the program or dealing with you ends it.</p>",
+    "format": 1
+  },
+  "sort": 1700,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

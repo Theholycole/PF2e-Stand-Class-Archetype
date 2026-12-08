@@ -1,0 +1,20 @@
+{
+  "_id": "PXaIxKlf4ygvBDEv",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.PXaIxKlf4ygvBDEv",
+  "name": "Stand Transcendence",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Class feature, 17th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.FHN6mdHpdAi4Kyl0]{Stand Transcendence}</p><hr />\n<p>As Eidolon Transcendence, your stand raises one attribute modifier by 1. Your stand DC also becomes master (Master Stand).</p>",
+    "format": 1
+  },
+  "sort": 700,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

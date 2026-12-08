@@ -1,0 +1,20 @@
+{
+  "_id": "qTT0VyGWL3pn2Q0c",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.qTT0VyGWL3pn2Q0c",
+  "name": "Mark",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Automatic Stand action</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.b43Sa3RWk6Rw0aCH]{Mark}</p><hr />\n<p><strong>Requirements</strong> Your automatic stand (or sub-stand) is manifested.</p>\n<p>Mark a creature you can see. If the stand's program is \"a marked creature\", it pursues that creature until it dies or you Mark another.</p>",
+    "format": 1
+  },
+  "sort": 1800,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

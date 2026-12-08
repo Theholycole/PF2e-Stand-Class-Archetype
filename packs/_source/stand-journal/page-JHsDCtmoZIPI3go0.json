@@ -1,0 +1,20 @@
+{
+  "_id": "JHsDCtmoZIPI3go0",
+  "_key": "!journal.pages!U4P3my5u3DDqeEn0.JHsDCtmoZIPI3go0",
+  "name": "Long Arm",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Long-Range Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.FRtv5fLWslcHNb1x]{Long Arm}</p><hr />\n<p>You can Manifest the stand anywhere in its range, and your Stand Ability's range doubles.</p>",
+    "format": 1
+  },
+  "sort": 1400,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}
