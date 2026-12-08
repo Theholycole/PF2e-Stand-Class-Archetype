@@ -11,7 +11,7 @@
     "content": "<p><em>Bound Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.y2ROnHAXTEaiPXrh]{Living Vessel} · Action: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.kBpH5Rjer6u3WD3R]{Living Vessel}</p><hr />\n<p>Spend 1 action to move the stand into a new object, or bind it to a vehicle.</p><h3>The action</h3>\n<p><strong>Requirements</strong> You have a bound stand.</p>\n<p>Move the stand into a new object, or bind it to a vehicle.</p>",
     "format": 1
   },
-  "sort": 2500,
+  "sort": 2600,
   "ownership": {
     "default": -1
   },

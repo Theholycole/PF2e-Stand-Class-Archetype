@@ -11,7 +11,7 @@
     "content": "<p><em>Close-Range Power Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.0XWRXocOtYJkgChp]{Point-Blank Fury}</p><hr />\n<p>Stand Strikes deal 1 extra damage die against creatures adjacent to you.</p>",
     "format": 1
   },
-  "sort": 1000,
+  "sort": 1100,
   "ownership": {
     "default": -1
   },

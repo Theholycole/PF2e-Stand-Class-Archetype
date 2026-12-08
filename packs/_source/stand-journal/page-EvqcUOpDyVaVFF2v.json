@@ -11,7 +11,7 @@
     "content": "<p><em>Long-Range Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.FAg5BBkexXV9qS48]{Remote Eyes}</p><hr />\n<p>You can Seek and Point Out through the stand's senses anywhere in its range. While you do, you're @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} in your own body until your next turn. Distant Precision: the stand's Strikes deal 1 extra damage die against creatures that aren't adjacent to you (2 extra dice from 5th level, 3 from 15th, 4 from 17th).</p>",
     "format": 1
   },
-  "sort": 1200,
+  "sort": 1300,
   "ownership": {
     "default": -1
   },

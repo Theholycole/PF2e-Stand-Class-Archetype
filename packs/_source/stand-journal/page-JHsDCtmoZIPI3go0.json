@@ -11,7 +11,7 @@
     "content": "<p><em>Long-Range Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.FRtv5fLWslcHNb1x]{Long Arm}</p><hr />\n<p>You can Manifest the stand anywhere in its range, and your Stand Ability's range doubles.</p>",
     "format": 1
   },
-  "sort": 1400,
+  "sort": 1500,
   "ownership": {
     "default": -1
   },

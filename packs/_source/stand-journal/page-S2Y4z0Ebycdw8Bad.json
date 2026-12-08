@@ -11,7 +11,7 @@
     "content": "<p><em>Colony Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.WgUzpEBbf1dJIUAc]{Overwhelm}</p><hr />\n<p>The stand fills a @Template[burst|distance:10]{10-ft burst} within 30 feet of it and its Strike hits everyone there, allies included (@Check[reflex|basic]{basic Reflex} instead of an attack roll). It counts as one attack for the multiple attack penalty you and your stand share, but the penalty doesn't apply to the save.</p>",
     "format": 1
   },
-  "sort": 2100,
+  "sort": 2200,
   "ownership": {
     "default": -1
   },

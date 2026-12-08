@@ -75,7 +75,9 @@ function abilitiesJournal() {
     const rows = items.map((d) => {
         const p = pub.get(d.name);
         const theme = p?.theme ?? (d.system.description.value.match(/<strong>Theme<\/strong> ([^<]+)/) ?? [])[1]?.trim() ?? THEME_TAG(d);
-        const tagline = (p?.body.split("\n")[0] ?? (d.system.description.value.match(/<p><em>(.*?)<\/em><\/p>/) ?? [])[1] ?? "").replace(/<[^>]+>/g, "");
+        // the first line: "From X · what it does" (or "From X · Price: …", cut to "From X")
+        const tagline = (p?.body.split("\n")[0] ?? (d.system.description.value.match(/<p><em>(.*?)<\/em><\/p>/) ?? [])[1] ?? "")
+            .replace(/<[^>]+>/g, "").replace(/ · (\*\*)?Price:?.*$/, "").replace(/\*\*?([^*]+)\*\*?/g, "$1");
         const link = `<p><em>Stand Ability · Theme: ${theme}</em> · Item: @UUID[${uuidFor("stand-abilities", d.system.slug)}]{${d.name}} (drag it onto a character)</p><hr />`;
         const body = p ? glyphs(enrichBlock(p.body, { damage: false })) : plainLevels(d.system.description.value);
         return { name: d.name, theme, tagline, content: `${link}\n${body}` };
@@ -86,7 +88,26 @@ function abilitiesJournal() {
         "<p>Every Stand Ability, one page each (A to Z in the page list; use the journal's page search to find one by name). Each page has the ability's full text and a link to its item.</p>",
         ...themes.map((t) => `<h2>${t}</h2><ul>${rows.filter((r) => r.theme === t).map((r) => `<li>@UUID[${pageUuid(E, slugify(r.name))}]{${r.name}}: ${r.tagline}</li>`).join("")}</ul>`),
     ].join("\n");
-    const pages = [page(E, "Index by Theme", index, 0), ...rows.map((r, i) => page(E, r.name, r.content, (i + 1) * 100))];
+    // (Cole 12-08) indexes by combat and out-of-combat tier, from the book's Chapter 3 tier tables (content/book/tiers.json,
+    // out-of-combat tier per ability; the combat tier is its inverse)
+    const TIER = JSON.parse(fs.readFileSync(new URL("./book/tiers.json", import.meta.url), "utf8"));
+    const INV = { S: "C", A: "B", B: "A", C: "S" };
+    const OOC = { S: "Solves whole scenes: hidden rooms, invisibility, frozen time, reading minds. Useful almost every session, often at will.",
+        A: "Strong, common tricks that need some setup or fit a narrower problem: travel, sealing, second chances.",
+        B: "Situational tools: handy in the right scene, but mostly made for fights.", C: "Almost only for fighting." };
+    const CB = { S: "The hardest hitters and strongest controllers in a fight.", A: "Strong in a fight.", B: "Solid in a fight, with more of their strength outside it.",
+        C: "The lightest in a fight; their strength is outside it." };
+    const tierIntro = "<p>Every Stand Ability has two tiers, from S (most) to C (least). Its <strong>out-of-combat tier</strong> says how much it does while exploring, in social scenes and in downtime; its <strong>combat tier</strong> says how much it does in a fight. The two are inverse: an S-tier out-of-combat ability is a C-tier combat ability, A pairs with B, B with A, and C with S. Every ability is about as useful over a whole adventure; they differ in when they shine.</p>";
+    const tierPage = (label, key, txt) => [tierIntro, ...["S", "A", "B", "C"].map((t) => {
+        const list = rows.filter((r) => key(r.name) === t);
+        return `<h2>${label} ${t}</h2><p><em>${txt[t]}</em></p><ul>${list.map((r) => `<li>@UUID[${pageUuid(E, slugify(r.name))}]{${r.name}} (${r.theme}): ${r.tagline}</li>`).join("")}</ul>`;
+    }), ...(rows.some((r) => !TIER[r.name]) ? [`<p><em>Not in the tier tables:</em> ${rows.filter((r) => !TIER[r.name]).map((r) => `@UUID[${pageUuid(E, slugify(r.name))}]{${r.name}}`).join(", ")}.</p>`] : [])].join("\n");
+    const pages = [
+        page(E, "Index by Theme", index, 0),
+        page(E, "Index by Combat Tier", tierPage("Combat tier", (n) => TIER[n] && INV[TIER[n]], CB), 10),
+        page(E, "Index by Out-of-Combat Tier", tierPage("Out-of-combat tier", (n) => TIER[n], OOC), 20),
+        ...rows.map((r, i) => page(E, r.name, r.content, (i + 1) * 100)),
+    ];
     return journal(E, "Stand Abilities", pages, 100);
 }
 
@@ -158,8 +179,19 @@ function standUserJournal() {
         sec("Class Archetype Rules"), sec("Power Has a Price"), sec("Stand User Progression"), sec("Type Features and Expert Stand"), sec("Stand Types: Common Rules"),
         "<p>Beyond the seven stand types there are two variant types, Suicidal and Useless (see the Stand Types journal).</p>",
     ].join("\n");
-    const gradeIntro = "<p>Each grade below is what it does in play. The stand builder (on Manifest Stand) applies all of it to the stand's actor for you.</p>";
-    const grades = [gradeIntro, sec("Stand Attacks and Grade Effects"), sec("Stand Grade Rules")].join("\n");
+    // (Cole 12-08 "a page on what grades A to E mean for each stat") one section per stat, A to E, from the book's grade rules
+    const STATS = [
+        ["Power", "How hard your stand hits: it steps the die of its primary attack.", ["The primary attack's damage die is one size larger.", "No change.", "No change.", "The primary attack's damage die is one size smaller.", "The primary attack's damage die is one size smaller."],
+            "A close-range stand counts its Power one step lower beyond 10 feet of you."],
+        ["Speed", "How fast your stand reacts and moves: your initiative and the stand's Speed (25 feet base).", ["+2 to your initiative; the stand's Speed is 35 feet.", "+1 to your initiative; the stand's Speed is 30 feet.", "No initiative change; Speed 25 feet.", "−1 to your initiative; Speed 25 feet.", "−2 to your initiative; Speed 25 feet."], ""],
+        ["Range", "How far your stand can go from you (its tether). Forced beyond it, the stand unmanifests.", ["1 mile.", "500 feet.", "100 feet.", "30 feet.", "10 feet."], ""],
+        ["Durability", "How tough your stand is: its AC, its ghostly resistance, and its guard (a circumstance bonus to your AC while it's adjacent to you; a merged or held stand counts as adjacent).", ["Stand AC +2, ghostly resistance +2, guard +2.", "Stand AC +1, ghostly resistance +1, guard +1.", "No change, no guard.", "Stand AC −1.", "Stand AC −2."], ""],
+        ["Precision", "How accurate your stand is: its Strikes and your stand DC.", ["+1 to the stand's Strikes and your stand DC.", "+0.", "+0.", "+0.", "−1 to the stand's Strikes and your stand DC."], ""],
+        ["Potential", "How much your stand can grow: bonus evolution feats (each must be one you could take at the level you gain it).", ["Two bonus evolution feats at 1st level.", "One bonus evolution feat at 1st level and one at 11th.", "One bonus evolution feat at 1st level.", "One bonus evolution feat at 11th level.", "No bonus evolution feats."], ""],
+    ];
+    const gradeIntro = "<p>A stand has six stats, each graded from A (best) to E. At creation you give it one A, one B, two C, one D and one E, within the limits of its type (below). The stand builder (on Manifest Stand) applies every grade to the stand's actor for you.</p>";
+    const perStat = STATS.map(([stat, what, g, note]) => `<h2>${stat}</h2><p>${what}</p><table><thead><tr><th>Grade</th><th>Effect</th></tr></thead><tbody>${g.map((e, i) => `<tr><td><strong>${"ABCDE"[i]}</strong></td><td>${e}</td></tr>`).join("")}</tbody></table>${note ? `<p>${note}</p>` : ""}`).join("\n");
+    const grades = [gradeIntro, perStat, `<h2>Grade limits by type and attack forms</h2>`, mdToHtml(book.get("Stand Attacks and Grade Effects") ?? "")].join("\n");
 
     // class features, in the order a Stand User meets them
     const CORE = ["stand-eidolon", "stand-user", "manifest-stand", "ghostly-stand-body", "stand-transcendence", "stand-instinct"];
@@ -188,18 +220,28 @@ function standUserJournal() {
             const kind = d.type === "action" ? `${t.name} action` : `${t.name} feature${lvl(d) ? `, ${ord(lvl(d))} level` : ""}`;
             const twin = d.type === "feat" ? mine.find((a) => a.type === "action" && a.name === d.name) : null;
             const body = plainLevels(d.system.description.value).replace(/^<p><em>[^<]*(?:feature|action)[^<]*<\/em><\/p>/, "");
-            typePages.push([d.name, `<p><em>${kind}</em> · Item: ${link(d)}${twin ? ` · Action: ${link(twin)}` : ""}</p><hr />\n${body}${twin ? `<h3>The action</h3>\n${plainLevels(twin.system.description.value)}` : ""}`]);
+            typePages.push([d.name, `<p><em>${kind}</em> · Item: ${link(d)}${twin ? ` · Action: ${link(twin)}` : ""}</p><hr />\n${body}${twin ? `<h3>The action</h3>\n${plainLevels(twin.system.description.value)}` : ""}`, t.name, d.type === "action" ? null : lvl(d)]);
         }
     }
     const index = [
         "<p>Pages in this journal:</p><ul>",
+        `<li>@UUID[${pageUuid(E, "features-by-level")}]{Features by Level}: every class and type feature at the level you gain it.</li>`,
         `<li>@UUID[${pageUuid(E, "overview")}]{Overview}: the class archetype, its progression and its rules.</li>`,
-        `<li>@UUID[${pageUuid(E, "what-the-grades-mean")}]{What the Grades Mean}: Power, Speed, Range, Durability, Precision, Potential.</li>`,
+        `<li>@UUID[${pageUuid(E, "what-the-grades-mean")}]{What the Grades Mean}: what A to E means for Power, Speed, Range, Durability, Precision and Potential.</li>`,
         `<li>Class features: ${core.map((d) => { const [n] = corePage(d); return `@UUID[${pageUuid(E, slugify(n))}]{${n}}`; }).join(", ")}.</li>`,
         `<li>Type features and actions: ${typePages.map(([n]) => `@UUID[${pageUuid(E, slugify(n))}]{${n}}`).join(", ")}.</li>`,
         "</ul>",
     ].join("\n");
-    const all = [["Contents", index], ["Overview", overview], ["What the Grades Mean", grades], ...core.map(corePage), ...typePages];
+    // (Cole 12-08 "every Stand User archetype feature by level") the progression's Stand User column, with each type's features at
+    // their levels and links to their pages
+    const prog = (book.get("Stand User Progression") ?? "").split("\n").filter((l) => /^\| \d+ \|/.test(l)).map((l) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+    const typeFeat = (lv) => types.flatMap((t) => typePages.filter(([n, , tn, l]) => tn === t.name && l === lv).map(([n]) => `${t.name.replace(/ Stand$/, "")}: @UUID[${pageUuid(E, slugify(n))}]{${n}}`));
+    const byLevel = [
+        "<p>Every Stand User feature at the level you gain it. <strong>Class</strong> is what every Stand User gets (\"Same\" means the summoner's feature as written, with \"eidolon\" meaning your stand). <strong>Your type</strong> lists each stand type's own features; you get only your type's.</p>",
+        `<table><thead><tr><th>Level</th><th>Class</th><th>Your type</th></tr></thead><tbody>${prog.map(([lv, , su]) => `<tr><td><strong>${lv}</strong></td><td>${inline(su)}</td><td>${typeFeat(Number(lv)).join("<br>") || "—"}</td></tr>`).join("")}</tbody></table>`,
+        "<p>Type actions (Mark, Feed the Program, Vessel Guard, Switch Acts, Leave Host, Read the Flow and the rest) come with the feature that grants them.</p>",
+    ].join("\n");
+    const all = [["Contents", index], ["Features by Level", byLevel], ["Overview", overview], ["What the Grades Mean", grades], ...core.map(corePage), ...typePages];
     return journal(E, "Stand User", all.map(([n, c], i) => page(E, n, c, i * 100)), 0);
 }
 

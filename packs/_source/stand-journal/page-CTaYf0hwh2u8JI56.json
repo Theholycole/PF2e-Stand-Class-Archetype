@@ -11,7 +11,7 @@
     "content": "<p><em>Bound Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.8ERZ68TB6e0CW1FB]{Vessel}</p><hr />\n<p>Each day, bind the stand to one object you hold or touch. When you Strike with a bound weapon, you can use the stand's attack modifier and damage, and the weapon's damage die is one size larger (two sizes larger from 17th level). Act Together works as normal: the stand's single action is the vessel acting. While you hold the vessel, the stand acts from your space, for example a second Strike with the vessel at the stand's numbers (it swings itself, so this Strike takes a –2 penalty, and you and the stand share one multiple attack penalty) or a Stand Ability action. When the vessel isn't in your hands (set down, a vehicle, or an object it hides in with Hidden in Plain Sight), the stand acts from the vessel's space, which must be within your reach until 7th level (Vessel Bond). If the vessel is destroyed or taken from you, the stand unmanifests until you Manifest it into a new vessel. While the stand is manifested, the vessel can't be disarmed or taken from you against your will. The vessel has Hardness equal to your level. An attack on the vessel itself (such as a Sunder) treats it as an object: its Hardness reduces the damage, and the stand's ghostly resistance doesn't apply. Vessel Guard: reaction, once per round, when a Strike hits you, the vessel takes the blow and you reduce the damage by the vessel's Hardness.</p>",
     "format": 1
   },
-  "sort": 2300,
+  "sort": 2400,
   "ownership": {
     "default": -1
   },

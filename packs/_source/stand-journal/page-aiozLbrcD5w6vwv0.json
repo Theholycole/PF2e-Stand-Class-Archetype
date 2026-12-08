@@ -11,7 +11,7 @@
     "content": "<p><em>Long-Range Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.Ais0FFKmBOgHMgDC]{Far Eyes}</p><hr />\n<p>Stand range doubles and you share its senses at any distance.</p>",
     "format": 1
   },
-  "sort": 1300,
+  "sort": 1400,
   "ownership": {
     "default": -1
   },
