@@ -333,8 +333,8 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 
 - **1:** Once per turn, a blade Strike by your stand (or by a blade your stand inhabits) can pass through a barrier up to 1 ft thick to hit a creature on the far side whose position you know. The barrier doesn't block the Strike and gives no cover against it, and nothing the blade passes through is harmed. The target is still hidden or undetected to you if you can't see it. Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.
 - **5:** **Possess** [one-action] (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind. The creature attempts a Will save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the control ends. **The blade remembers:** when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus (+1 from 13th) to AC and saves against that same Strike or ability from that creature for the rest of the fight.
-- **9:** **Blade memory:** touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day). The blade can speak into the mind of whoever holds it, in any language you know.
-- **13:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +4), until the fight ends.
+- **9:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +4), until the fight ends. **Blade memory:** touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day). The blade can speak into the mind of whoever holds it, in any language you know.
+- **13:** **The blade remembers its wielders:** touch your blade to learn the names and faces of the last three creatures that held it, and roughly when each did.
 - **17:** Once per fight, Possess can hold two hosts at once (one save each); your other uses of Possess hold one host. If your stand's blade is broken or destroyed, the largest remaining piece keeps working: your stand stays manifested in it, and its Strikes deal one fewer damage die until you rest for 10 minutes.
 
 **Outside combat**
@@ -342,6 +342,7 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 - **Sword trap (5th):** Leave the blade where someone will pick it up or draw it. Whoever does so must resist its voice or fall under its control.
 - **Wound reading (9th):** Touch the blade to a victim's wound to learn what kind of weapon made it and roughly when, within the last day.
 - **Whispering blade (9th):** Hand the blade to an ally and speak into their mind through it, in any language you know.
+- **Wielder memory (13th):** Touch the blade to learn the names and faces of the last three creatures that held it, and roughly when each did.
 - *GM note:* this ability is built for fights. The possession ends at once if the hilt breaks or the host lets go.
 
 ### Ground Memory
