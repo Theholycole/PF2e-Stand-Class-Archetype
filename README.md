@@ -30,6 +30,10 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 4. Use **Manifest Stand** and press **Create stand actor** on its chat card, or accept the builder when it opens. The builder makes an NPC actor for the stand with your level, your Hit Points, its grades and the Ghostly Stand Body.
 5. After that, Manifest Stand's chat card has a button that places the stand's token next to yours or removes it. The stand and its user share Hit Points (a world setting turns this off).
 
+### Stands without a GM (0.5.10)
+
+Players can build and update their own stand with no GM logged in. When a GM is online, the module prepares an empty stand actor, owned by the player, for every character with Stand User or Stand Eidolon (world setting **Prepare a stand actor for every Stand User**, on by default); the builder then fills that actor in on its own. If no stand actor exists yet and no GM is online, the build is saved on the character and the stand is made the next time a GM logs in. Placing or removing the stand's token needs a GM online, unless the GM gives Players the **Create Tokens** and **Delete Tokens** permissions. Giving Players **Create New Actors** also lets them make a brand-new stand with no GM.
+
 *Existing characters* made with the standalone **Stand User** feature (or the old "Stand User" class) keep working: that feature still turns the eidolon off. Don't give one character both.
 
 ## How the rules are wired

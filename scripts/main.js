@@ -24,6 +24,16 @@ Hooks.once("init", () => {
         type: Boolean,
         default: true,
     });
+    // (0.5.10, Cole 12-08 "any player can make their stand without the GM") While a GM is logged in, every character with the
+    // Stand User feature (or Stand Eidolon) gets an empty stand actor that its players own, so they can build it later alone.
+    game.settings.register(MODULE_ID, "standShells", {
+        name: "Prepare a stand actor for every Stand User",
+        hint: "While a GM is logged in, each character with the Stand User feature gets an empty stand actor owned by its players. Players can then build their stand without a GM. (Players who have Foundry's \"Create New Actors\" permission never need a GM.)",
+        scope: "world",
+        config: true,
+        type: Boolean,
+        default: true,
+    });
 });
 
 Hooks.once("ready", () => {
@@ -95,7 +105,9 @@ async function bodyId() {
 /* -------------------------------------------- */
 
 function requestToggle(user) {
-    if (game.user === game.users.activeGM) return toggleStand(user.uuid);
+    // (0.5.10) a player allowed to create and delete tokens places their own stand; otherwise the GM's client does it
+    if (game.user === game.users.activeGM || (game.user.can("TOKEN_CREATE") && game.user.can("TOKEN_DELETE"))) return toggleStand(user.uuid);
+    if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in to place the stand's token (or give players Foundry's Create Tokens and Delete Tokens permissions).");
     game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid });
 }
 
@@ -199,12 +211,17 @@ Hooks.on("updateActor", (actor, changes) => {
 
 /** Open the guided stand builder for a user actor (creates the stand, or updates the linked one). */
 function buildStand(user) {
-    return openBuilder(user, { stand: standOf(user), linkStand, requestBuild });
+    return openBuilder(user, { stand: standOf(user), getStand: () => standOf(user), linkStand, requestBuild });
 }
 
 /** A player who can't create actors sends the finished build to the GM, who creates the stand. */
 function requestBuild(user, build) {
-    if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in to create the stand.");
+    if (!game.users.activeGM) {
+        // (0.5.10) keep the build on the character: the GM's client creates the stand from it the next time a GM logs in
+        user.setFlag(MODULE_ID, "pendingBuild", build);
+        ui.notifications.info("No GM is logged in. Your stand is saved and will be created the next time a GM logs in. (A GM can let players create it at once: turn on the module's \"Prepare a stand actor\" setting, or give players Foundry's Create New Actors permission.)");
+        return null;
+    }
     game.socket.emit(SOCKET, { type: "build", userUuid: user.uuid, build });
     ui.notifications.info("Stand sent to the GM to create.");
     return null;
@@ -303,3 +320,27 @@ async function doSync(user) {
 Hooks.on("createItem", (item) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor); });
 Hooks.on("deleteItem", (item) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor); });
 Hooks.once("ready", () => { for (const a of game.actors) if (a.type === "character" && standOf(a)) syncStandActions(a); });
+
+
+/* -------------------------------------------- */
+/* Stands without a GM (0.5.10)                  */
+/* -------------------------------------------- */
+
+const STAND_FEATURES = ["stand-user", "stand-eidolon"];
+const isStandUser = (a) => a?.type === "character" && a.items.some((i) => STAND_FEATURES.includes(i.system?.slug));
+async function prepareShell(actor) {
+    if (game.user !== game.users.activeGM || !isStandUser(actor)) return;
+    const pending = actor.getFlag(MODULE_ID, "pendingBuild");
+    if (!standOf(actor) && (pending || game.settings.get(MODULE_ID, "standShells"))) await createStand(actor);
+    if (pending) {
+        await applyBuild(actor, pending, { stand: standOf(actor), linkStand });
+        await actor.unsetFlag(MODULE_ID, "pendingBuild");
+    }
+}
+Hooks.once("ready", async () => {
+    if (game.user !== game.users.activeGM) return;
+    for (const a of game.actors) await prepareShell(a).catch((e) => console.error(MODULE_ID, "stand shell", e));
+});
+Hooks.on("createItem", (item) => {
+    if (STAND_FEATURES.includes(item.system?.slug) && item.actor) prepareShell(item.actor).catch((e) => console.error(MODULE_ID, "stand shell", e));
+});

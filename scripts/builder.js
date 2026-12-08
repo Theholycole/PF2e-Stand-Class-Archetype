@@ -151,7 +151,7 @@ function problems(b, user) {
 }
 
 /** Open the builder for a user actor. Resolves to the stand actor, or null if cancelled. */
-export async function openBuilder(user, { stand = null, build = null, linkStand, requestBuild } = {}) {
+export async function openBuilder(user, { stand = null, getStand = null, build = null, linkStand, requestBuild } = {}) {
     const DialogV2 = foundry.applications.api.DialogV2;
     addStyle();
     const index = await abilityIndex();
@@ -209,6 +209,8 @@ export async function openBuilder(user, { stand = null, build = null, linkStand,
         ui.notifications.error(problems(result, user).join(" "));
         return null;
     }
+    // (0.5.10) a stand prepared while the dialog was open (the GM's stand shell) is updated, not made twice
+    stand ??= getStand?.() ?? null;
     if (!stand && !game.user.can("ACTOR_CREATE") && !game.user.isGM) return requestBuild(user, result);
     return applyBuild(user, result, { stand, linkStand });
 }
