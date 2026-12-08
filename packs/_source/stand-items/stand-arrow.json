@@ -1,0 +1,65 @@
+{
+  "_id": "rG95Pg22RFQQP4WN",
+  "_key": "!items!rG95Pg22RFQQP4WN",
+  "name": "Stand Arrow",
+  "type": "equipment",
+  "img": "icons/weapons/ammunition/arrow-broadhead-glowing-orange.webp",
+  "system": {
+    "slug": "stand-arrow",
+    "level": {
+      "value": 12
+    },
+    "traits": {
+      "value": [
+        "artifact",
+        "magical",
+        "occult"
+      ],
+      "rarity": "unique",
+      "otherTags": [
+        "stand-item",
+        "heaven-catalyst"
+      ]
+    },
+    "description": {
+      "value": "<p>An ancient arrowhead mounted on a short shaft, carved with a beetle. A quest item the GM places in the campaign.</p>\n<p><strong>Requiem.</strong> The Arrow earns its power when it pierces a stand: a Stand User whose stand the Arrow pierces in play has gained the catalyst.</p>\n<p><strong>Heaven catalyst.</strong> A Stand User who has this in play meets the catalyst prerequisite of @UUID[Compendium.pf2e-stand-class-archetype.stand-feats.Item.7dCI2P6PdpuGrHTE]{Heaven Ascension Dedication} (Chapter 4). When they take the dedication, the free destiny feat this catalyst sets is Return to Zero or Soul Shuffle.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "price": {
+      "value": {}
+    },
+    "bulk": {
+      "value": 0.1
+    },
+    "quantity": 1,
+    "usage": {
+      "value": "held-in-one-hand"
+    },
+    "equipped": {
+      "carryType": "held",
+      "handsHeld": 1
+    },
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "heaven-catalyst:stand-arrow"
+      }
+    ]
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

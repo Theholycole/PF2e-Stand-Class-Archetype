@@ -20,6 +20,7 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 | Stand Abilities | 113 Stand Abilities in 7 themes (Speed Eater and House Rules are the variant types' exclusives) (Time, Space, Matter and Life, Force and Energy, Affliction, Mind and Sense, Fate) |
 | Stand Feats | Stand User Dedication, the class feats, Sub-Stand, and the Heaven Ascension mythic destiny |
 | Stand Effects | 22 effects the abilities and feats link to |
+| Stand Items | The Heaven catalysts: **Stand Arrow**, **DIO's Bone** and **Saint's Corpse Part** |
 
 ## Making a Stand User
 
@@ -91,6 +92,11 @@ Each stand has **Effect: Stand Power**, whose toggles the module sets for you (f
 ### Variant types (0.5.7)
 
 **Suicidal Stand** and **Useless Stand** are picked like the seven types. Their features, type feats and exclusive abilities (Speed Eater, House Rules) are text the GM runs by hand. In the builder, a Suicidal stand's actor holds the numbers you play with (you are the stand); a Useless stand gets no Strikes.
+
+### Stand Items (0.5.8)
+
+- **Stand Arrow** and **DIO's Bone** are quest items. Each carries a roll option (`heaven-catalyst:stand-arrow`, `heaven-catalyst:dios-bone`) and says which destiny feat it sets for Heaven Ascension.
+- **Saint's Corpse Part** gives a Stand Ability to a character who isn't a Stand User. Add it to the character, pick the ability in the dialog, and the part grants that ability and +1 maximum focus point. Delete the part and both go away. A Stand User gets the part (and its roll option `saints-corpse-part`) but no ability and no point. The 4-level delay on the ability's steps is run by hand.
 
 ### What the GM runs by hand
 

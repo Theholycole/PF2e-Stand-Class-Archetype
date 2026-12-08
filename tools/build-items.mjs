@@ -5,6 +5,7 @@ import { standAbilities } from "../content/abilities.mjs";
 import { standFeats } from "../content/feats.mjs";
 import { standEffects } from "../content/effects.mjs";
 import { standUserClass } from "../content/class.mjs";
+import { standItems } from "../content/items.mjs";
 
 const root = new URL("../packs/_source/", import.meta.url).pathname;
 const packs = {
@@ -12,6 +13,7 @@ const packs = {
     "stand-abilities": standAbilities(),
     "stand-feats": standFeats(),
     "stand-effects": standEffects(),
+    "stand-items": standItems(),
 };
 for (const [pack, items] of Object.entries(packs)) {
     fs.rmSync(`${root}${pack}`, { recursive: true, force: true });

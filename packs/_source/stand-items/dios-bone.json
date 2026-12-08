@@ -1,0 +1,66 @@
+{
+  "_id": "Z6w6qE4aprWHaj2U",
+  "_key": "!items!Z6w6qE4aprWHaj2U",
+  "name": "DIO's Bone",
+  "type": "equipment",
+  "img": "icons/commodities/bones/bone-broken-grey-red.webp",
+  "system": {
+    "slug": "dios-bone",
+    "level": {
+      "value": 12
+    },
+    "traits": {
+      "value": [
+        "artifact",
+        "magical",
+        "occult",
+        "unholy"
+      ],
+      "rarity": "unique",
+      "otherTags": [
+        "stand-item",
+        "heaven-catalyst"
+      ]
+    },
+    "description": {
+      "value": "<p>A vampire's bone, left behind with a diary that tells how to reach Heaven. A quest item the GM places in the campaign.</p>\n<p><strong>Heaven.</strong> The bone is the first of three pieces: the bone, the diary and the souls of 36 sinners. The Stand User who gathers all three in play has gained the catalyst.</p>\n<p><strong>Heaven catalyst.</strong> A Stand User who has this in play meets the catalyst prerequisite of @UUID[Compendium.pf2e-stand-class-archetype.stand-feats.Item.7dCI2P6PdpuGrHTE]{Heaven Ascension Dedication} (Chapter 4). When they take the dedication, the free destiny feat this catalyst sets is Universal Acceleration.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "price": {
+      "value": {}
+    },
+    "bulk": {
+      "value": 0.1
+    },
+    "quantity": 1,
+    "usage": {
+      "value": "held-in-one-hand"
+    },
+    "equipped": {
+      "carryType": "held",
+      "handsHeld": 1
+    },
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "heaven-catalyst:dios-bone"
+      }
+    ]
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}
