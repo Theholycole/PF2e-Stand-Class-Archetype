@@ -1,0 +1,20 @@
+{
+  "_id": "5pV6uW16yIYYDCeS",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.5pV6uW16yIYYDCeS",
+  "name": "Storybook",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Mind and Sense</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook} (drag it onto a character)</p><hr />\n<p>From Bohemian Rhapsody · <strong>Price:</strong> the target must know the story.</p>\n<ul><li><strong>1:</strong> <strong>Pull a Character</strong> <span class=\"action-glyph\">1</span> (1 action): pull a story character out of a book as a Small minion that lasts 1 minute. <strong>Command</strong> <span class=\"action-glyph\">1</span> (1 action): command your characters. Until 5th level, your characters fight with low attack and damage for your level. From 5th, they use your stand's Strike attack modifier and modifiers but deal only 1d6 damage (2d6 from 13th level), and a character's critical hit leaves its target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</li><li><strong>5:</strong> You can have two characters. <strong>Story Trance</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): the story pulls in each creature you choose in a @Template[burst|distance:10]{10-ft burst} within 30 ft that knows the story (@Check[will]{Will} negates). Each is @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{fascinated} by its role for 1 round, and you choose one action it uses as its character (control, see Defaults).</li><li><strong>9:</strong> Outside a fight, a creature that fails its save against Story Trance is caught in its role for 10 minutes (incapacitation) and acts out its character's part as the story goes (a wolf chases, a sleeping princess sleeps, a lost child wanders off).</li><li><strong>13:</strong> You can have three characters. Your characters gain resistance to physical damage equal to half your level.</li><li><strong>17:</strong> Story Trance's fascination lasts 2 rounds, and it pulls in up to two creatures you choose within 30 ft instead of a burst.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Living performance:</strong> Pull a well-known fairy-tale character out of a book (1 action) to put on a show for 1 minute: +2 circumstance bonus to Performance, or use it to Create a Diversion.</li><li><strong>Small helper:</strong> A Small character can scout a few rooms ahead, carry a note, keep watch, or squeeze into a narrow gap, as any minion can.</li><li><strong>Story trance (5th):</strong> Use Story Trance on guards or a crowd that knows the story. They stand @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{fascinated} in their roles for 1 round (–2 to Perception and skill checks), so an ally can Sneak or Palm an Object past them.</li><li><strong>Living story (9th):</strong> A guard who fails is caught in a role for 10 minutes: the sleeping princess sleeps at her post, the lost child wanders off.</li><li><em>GM note:</em> the target has to know the story, so pick tales the locals know.</li></ul>",
+    "format": 1
+  },
+  "sort": 10000,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

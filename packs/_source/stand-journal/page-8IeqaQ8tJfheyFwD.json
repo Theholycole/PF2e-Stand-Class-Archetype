@@ -1,0 +1,20 @@
+{
+  "_id": "8IeqaQ8tJfheyFwD",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.8IeqaQ8tJfheyFwD",
+  "name": "Hand Transfer",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Space</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB]{Hand Transfer} (drag it onto a character)</p><hr />\n<p>From Schott Key No.1 · <strong>Price:</strong> touch only, and only from your left hand to your right.</p>\n<ul><li><strong>1:</strong> <strong>Transfer</strong> <span class=\"action-glyph\">1</span> (1 action): anything your left hand touches (Bulk 1 or less, unattended) moves to your right hand. Your stand's hands can serve as your left and right hands. <strong>Take a Scrap</strong> <span class=\"action-glyph\">1</span> (1 action): your stand's left hand touches a creature and moves a scrap of it into its right hand. The creature takes 1d6 damage (@Check[fortitude|basic]{basic Fortitude}; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).</li><li><strong>5:</strong> Transfer also works on attended objects (@Check[reflex]{Reflex} negates), letting you Disarm with a touch. <strong>Tear a Piece</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): tear a larger piece out of a creature your stand touches. It takes 3d6 damage (@Check[fortitude|basic]{basic Fortitude}; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th), and on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 1} for 1 round. A wire, rope or set of manacles you transfer can reform around a creature adjacent to your right hand (@Check[reflex]{Reflex} negates): it's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round on a critical failure.</li><li><strong>9:</strong> <strong>Take It Away</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): move a creature's held weapon into your hand (@Check[reflex]{Reflex} negates), or remove a 5-ft section of wall you touch, leaving a hole.</li><li><strong>13:</strong> Transfer can move a Small creature your left hand touches to any space within 10 ft of you (@Check[fortitude]{Fortitude} negates).</li><li><strong>17:</strong> Transfer can move a Medium creature.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Palming (1st):</strong> Your left hand brushes a coin, note or key on a table and it appears in your right hand, which makes Palm an Object or Steal much harder to spot. The GM can give a circumstance bonus to Thievery.</li><li><strong>Long-reach fetch (1st):</strong> Your stand's left hand touches an unattended item (Bulk 1 or less) and it appears in a right hand: a key on a hook across the room, or a vial on a high shelf.</li><li><strong>Pour without a container (1st):</strong> Transfer an unattended liquid you touch (Bulk 1 or less) to your right hand, such as a lamp's oil or a sample from a vat. Whether a liquid moves into a hand is the GM's call.</li><li><strong>Pickpocket by touch (5th):</strong> Bump into a mark and take an attended item, such as a guard's key ring or a sealed letter (@Check[reflex]{Reflex} negates). You can play it as a Steal check.</li><li><strong>Doorless entry (9th):</strong> Take It Away <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point) removes a 5-ft section of wall and leaves a hole you can climb through, instead of forcing a lock or breaking down a door.</li></ul>",
+    "format": 1
+  },
+  "sort": 3600,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

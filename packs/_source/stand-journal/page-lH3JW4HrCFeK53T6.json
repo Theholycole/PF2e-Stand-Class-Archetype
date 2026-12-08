@@ -1,0 +1,20 @@
+{
+  "_id": "lH3JW4HrCFeK53T6",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.lH3JW4HrCFeK53T6",
+  "name": "Pain Link",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Affliction</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.HZMOSTBc6bevKqBf]{Pain Link} (drag it onto a character)</p><hr />\n<p>From Lovers · <strong>Price:</strong> you have to take damage for it to work; the host only hurts when you do, and you still take all of it.</p>\n<ul><li><strong>1:</strong> <strong>Link</strong> <span class=\"action-glyph\">1</span> (1 action): you link with a creature by touch for 1 minute. The link tears into its nerves for @Damage[1d6[mental]]{1d6 mental} damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; @Check[will|basic]{basic Will} save). On a failure, it's linked. When you take damage, the host takes half that much (no save). The host is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to you and your stand until the end of your next turn.</li><li><strong>5:</strong> <strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): you transfer one condition from you to the host (@Check[will]{Will} negates). Out of combat, you can link a willing, @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature for 1 hour instead, and that link holds at any distance.</li><li><strong>9:</strong> You can link two creatures.</li><li><strong>13:</strong> The host is also @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 1} while linked, flinching with your pain.</li><li><strong>17:</strong> The first time each round a host takes damage through the link, it's also @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Hostage deterrent (1st):</strong> Link to an enemy leader, a captive or a bodyguard by touch before a tense parley or exchange. For the next minute, anyone who hurts you also hurts the host, which gives the host's allies a reason not to attack. You still take all the damage.</li><li><strong>Long leash (5th):</strong> Link a willing, @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature for 1 hour at any distance. A prisoner who escapes still feels every cut you take.</li><li><strong>Offload a condition (5th):</strong> <strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point) to move one of your conditions to a linked host (@Check[will]{Will} negates). For example, push the fatigue from a forced march or the sickness from a bad meal onto a linked captive before a scene that matters.</li><li><strong>Spot the link (1st):</strong> Prick your own finger to confirm a link or to send a crude \"now\" signal. From 13th the host is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy} while linked, so its flinch is easy to see.</li><li><em>GM note:</em> you take all the damage yourself. In combat the link lasts only 1 minute; the 1-hour link needs a willing, @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature.</li></ul>",
+    "format": 1
+  },
+  "sort": 6400,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

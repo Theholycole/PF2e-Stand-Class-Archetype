@@ -1,0 +1,20 @@
+{
+  "_id": "iXNiLx4rgdugXNxj",
+  "_key": "!journal.pages!eyZ2VAPD2ijzLJwd.iXNiLx4rgdugXNxj",
+  "name": "Index",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p>Every stand type, one page each: its size, attributes, grades, what it does at each level and its actions. Each page links the type's item.</p>\n<table><thead><tr><th>Type</th><th>Pick this if</th></tr></thead><tbody><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.I0QK7BiNnme6Lis7]{Close-Range Power Stand}</td><td>you want to punch hard up close and live in the thick of the fight.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.ZISLiiLLKX4caaAr]{Long-Range Stand}</td><td>you want to scout, strike from safety and win with information and your Stand Ability.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.T7Dldf1rNpwCXwBT]{Automatic Stand}</td><td>you want a relentless hunter that keeps up pressure without your attention, and you're happy to manage the risk to your allies.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.e5Hpoj4lhP3aJbmV]{Colony Stand}</td><td>you want to control space, set up flanks and handle many small tasks at once, and can keep the swarm out of area attacks.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.10IP2fpZYHQb4lN3]{Bound Stand}</td><td>you want a haunted-weapon or living-object fantasy built on ambushes and object tricks.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.I5d4wglD7gTyn7Ms]{Integrated Stand}</td><td>you want to be the fighter yourself, with one sturdy body to protect instead of two.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.9lMjCPe7i5gcotam]{Evolving Stand}</td><td>you want the biggest toolbox and like solving each problem with the right Act more than raw fighting power.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.WeAD3tAukWvK3nKm]{Suicidal Stand}</td><td>you want to play a haunting: a lone, hard-to-kill spirit that wears other people.</td></tr><tr><td>@UUID[Compendium.pf2e-stand-class-archetype.stand-journal.JournalEntry.eyZ2VAPD2ijzLJwd.JournalEntryPage.aDxewE6LVBPQeitv]{Useless Stand}</td><td>you want to be the hero yourself, with a stand that tags along and helps.</td></tr></tbody></table>",
+    "format": 1
+  },
+  "sort": 0,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

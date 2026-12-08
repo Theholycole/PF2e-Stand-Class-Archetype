@@ -1,0 +1,20 @@
+{
+  "_id": "XoPF4fBvBOAfDRCI",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.XoPF4fBvBOAfDRCI",
+  "name": "Card Storage",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Space</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage} (drag it onto a character)</p><hr />\n<p>From Space Trucking · <strong>Price:</strong> you need your deck, and it can be taken.</p>\n<ul><li><strong>1:</strong> Your deck holds up to four stored objects, each of up to your storage cap in Bulk: 1 at 1st level. <strong>Store or Draw</strong> <span class=\"action-glyph\">1</span> (1 action): store an object within reach between two cards, or pull one out. <strong>Flick a Card</strong> <span class=\"action-glyph\">1</span> (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (@Check[reflex|basic]{basic Reflex}): light 1d4, Bulk 1 1d6, Bulk 2 2d6, Bulk 3 3d6, Bulk 4 4d6, Bulk 6 5d6, Bulk 12 6d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.</li><li><strong>5:</strong> Your storage cap is 3 (Small). You can store a Small or smaller creature for up to 1 minute: a willing one with Store or Draw <span class=\"action-glyph\">1</span> (1 action), or an unwilling one with <strong>Card Trap</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point; @Check[reflex]{Reflex} negates), for 1 round on a failure or until the end of your next turn on a critical failure. <strong>Press a Card</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): your stand presses a card to a Medium or smaller creature and stores it until the end of your next turn (@Check[reflex]{Reflex} negates).</li><li><strong>9:</strong> Your storage cap is 4. When a creature succeeds at its @Check[reflex]{Reflex} save against one of your storing surges, you can store just its feet or hands instead: it's @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized}, or can't use its hands, until the start of your next turn. <strong>Card Burst</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): throw a card at a creature; a stored object bursts out for 5d6 damage (@Check[reflex|basic]{basic Reflex}; +1d6 at 11th level and every 2 levels after, to 10d6 at 19th).</li><li><strong>13:</strong> Your storage cap is 6. You can store a Medium creature (it counts as sealed).</li><li><strong>17:</strong> Your storage cap is 12. You can store creatures up to Large.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Hidden pockets (1st):</strong> Store a letter, a key, a weapon or contraband up to your storage cap in Bulk between cards and walk it through a search; pull it out with 1 action. A search of your gear finds only a deck. Use Deception or Stealth against the searcher's Perception.</li><li><strong>Press and extract (1st):</strong> Crushing a stored herb or fruit between the cards yields its juice or sap for Crafting or Medicine.</li><li><strong>Smuggle a person (5th):</strong> Store a willing Small creature (Medium at 13th, Large at 17th) to sneak them past guards or hide a child or familiar when guards sweep the room. Out of combat, a willing creature can stay stored for up to 1 hour.</li><li><em>GM note:</em> the deck can be taken, so confiscating it also confiscates its contents.</li></ul>",
+    "format": 1
+  },
+  "sort": 900,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

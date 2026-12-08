@@ -1,0 +1,20 @@
+{
+  "_id": "0spWuOG4c2IyO5Gk",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.0spWuOG4c2IyO5Gk",
+  "name": "Whirlpool",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Force and Energy</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.LQX9W4ubnueDixrn]{Whirlpool} (drag it onto a character)</p><hr />\n<p>From Dark Blue Moon, Geb · <strong>Price:</strong> away from water your power fades. Everything except the razor scales and the barnacle needs a body of water at least 10 ft across (a pond, river, sea, flooded hold or cistern) within 30 ft of your stand. <em>Friendly fire:</em> the whirlpool drags and cuts allies in the water too.</p>\n<ul><li><strong>1:</strong> <strong>Razor Scales</strong> <span class=\"action-glyph\">1</span> (1 action): your stand throws razor scales at up to two creatures within 30 ft (three from 5th). Each takes @Damage[2d6[slashing]]{2d6 slashing} damage (3d6 at 5th level, 4d6 at 9th, 5d6 at 13th and 6d6 at 17th), @Check[reflex|basic]{basic Reflex} save. From 9th, a creature that fails is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round. This works on land too.</li><li><strong>5:</strong> <strong>Surge: Whirlpool</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): spin a whirlpool in a @Template[burst|distance:15]{15-ft burst} of water within 30 ft for 1 minute. Each creature in it takes @Damage[6d6[bludgeoning]]{6d6 bludgeoning} damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th) when it forms, @Check[reflex|basic]{basic Reflex} save. The whirlpool is greater difficult terrain for swimmers. Like a current, it pulls each creature in it 10 ft toward its center at the end of that creature's turn; the creature attempts a @Check[reflex]{Reflex} save, and on a failure it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round (on a critical failure it's also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}). <strong>Barnacle:</strong> once per turn, when your stand hits a creature with a Strike, it can fix a barnacle on it (@Check[fortitude]{Fortitude} negates). The creature is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} while the barnacle stays on. <strong>Tug</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): tug the barnacled limb to pull the creature 5 ft toward the nearest water (only the tug needs water).</li><li><strong>9:</strong> Pulling a barnacle off takes 2 actions (Interact) and deals @Damage[3d6[piercing]]{3d6 piercing} damage to the creature (4d6 at 13th level, 5d6 at 17th).</li><li><strong>13:</strong> In or under water, your stand has a swim Speed equal to twice its Speed, you can hold your breath ten times as long as normal, and a creature in the water is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to your stand's Strikes unless it has a swim Speed.</li><li><strong>17:</strong> <strong>Antlion pit:</strong> your whirlpool fills with your scales. A creature that starts its turn in the whirlpool, or enters it, takes @Damage[5d6[slashing]]{5d6 slashing} damage, @Check[reflex|basic]{basic Reflex} save, and a creature that fails can't move out of the whirlpool that turn.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Whirlpool trap (5th):</strong> Spin a whirlpool (surge) in a pond, river or flooded hold. It drags swimmers and small boats toward its center every turn for 1 minute.</li><li><strong>Marine adaptation (13th):</strong> Your stand swims at twice its Speed, and you hold your breath ten times as long as normal.</li><li><em>GM note:</em> everything but the razor scales and the barnacle needs a body of water at least 10 ft across within 30 ft of your stand.</li></ul>",
+    "format": 1
+  },
+  "sort": 11000,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

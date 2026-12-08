@@ -26,3 +26,11 @@ for (const [pack, items] of Object.entries(packs)) {
     }
     console.log(`${pack}: ${items.length}`);
 }
+
+// (0.5.12) the lookup journal, read from the item sources just written
+const { standJournal } = await import("../content/journal.mjs");
+fs.rmSync(`${root}stand-journal`, { recursive: true, force: true });
+fs.mkdirSync(`${root}stand-journal`, { recursive: true });
+const docs = standJournal();
+for (const d of docs) fs.writeFileSync(`${root}stand-journal/${d._key.startsWith("!journal!") ? "entry" : "page"}-${d._id}.json`, JSON.stringify(d, null, 2) + "\n");
+console.log(`stand-journal: ${docs.filter((d) => d._key.startsWith("!journal!")).length} journals, ${docs.filter((d) => !d._key.startsWith("!journal!")).length} pages`);

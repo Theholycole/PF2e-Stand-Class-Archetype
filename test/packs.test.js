@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 
 execFileSync("node", ["tools/build-items.mjs"]);
 const root = new URL("../packs/_source/", import.meta.url).pathname;
-const items = fs.readdirSync(root).flatMap((pack) =>
+const items = fs.readdirSync(root).filter((p) => p !== "stand-journal").flatMap((pack) =>
     fs.readdirSync(`${root}${pack}`).map((f) => ({ pack, ...JSON.parse(fs.readFileSync(`${root}${pack}/${f}`, "utf8")) })),
 );
 const ids = new Map(items.map((i) => [`Compendium.pf2e-stand-class-archetype.${i.pack}.Item.${i._id}`, i]));

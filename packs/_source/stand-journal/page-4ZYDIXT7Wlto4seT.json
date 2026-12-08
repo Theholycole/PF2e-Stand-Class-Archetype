@@ -1,0 +1,20 @@
+{
+  "_id": "4ZYDIXT7Wlto4seT",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.4ZYDIXT7Wlto4seT",
+  "name": "Lucky Break",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Fate</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break} (drag it onto a character)</p><hr />\n<p>From Ticket to Ride · <strong>Price:</strong> your stand's Strikes deal no damage; its luck arrives in strange ways and can't be aimed precisely.</p>\n<ul><li><strong>1:</strong> <strong>Glancing Blow</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per round; trigger: a critical hit lands on you or your stand): the critical hit becomes a normal hit. <strong>Tear Cutter:</strong> a stand Strike that hits gives the target 1 bad luck (2 on a critical hit). <strong>Give Luck</strong> <span class=\"action-glyph\">2</span> (2 actions): your stand touches a willing ally (not itself) to give it 1 luck. Each point of luck is a +1 status bonus to attack rolls, AC and saving throws; each point of bad luck is a –1 status penalty to them. A creature can have up to 2 points (3 from 9th level, 4 from 17th). They last 1 minute; a new point restarts the minute and keeps the points.</li><li><strong>5:</strong> <strong>It Just Works Out</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per round; trigger: you fail a check): the failure becomes a success.</li><li><strong>9:</strong> Once per day, a message or small object you hid that was destroyed turns up again. A creature with 3 or more bad luck that critically fails a saving throw falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} (if it's already @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}, it's @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} for 1 round instead).</li><li><strong>13:</strong> When a hit gives bad luck, one more creature within 10 feet of the target also gets it. You can Give Luck to an ally within 30 feet instead of by touch.</li><li><strong>17:</strong> Once per day, turn a critical failure into a critical success. It Just Works Out can also help an ally within 30 feet.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>It just works out (5th):</strong> It Just Works Out <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point) turns a failed check into a success: a slipped Climb, a botched Thievery on a lock, a fumbled Deception at a checkpoint, a failed Escape. The GM describes it as a coincidence, such as a branch catching you or the lock falling apart.</li><li><strong>Lucky companion (1st):</strong> Give Luck <span class=\"action-glyph\">2</span> (2 actions) to a scout or climber before a risky crossing: +1 to attack rolls, AC and saves for 1 minute.</li><li><strong>Shake a pursuer (1st):</strong> In a chase, your stand Strikes the lead pursuer (no damage) to give it bad luck, so it stumbles.</li><li><strong>Lost and found (9th):</strong> Once per day, a hidden message or small object of yours that was destroyed turns up again.</li><li><strong>Once-a-day miracle (17th):</strong> Turn a critical failure on any check into a critical success, once per day.</li><li><em>GM note:</em> the luck shows up as coincidence (slipping on spilled liquid, a lost note turning up), never as a direct hit.</li></ul>",
+    "format": 1
+  },
+  "sort": 5500,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

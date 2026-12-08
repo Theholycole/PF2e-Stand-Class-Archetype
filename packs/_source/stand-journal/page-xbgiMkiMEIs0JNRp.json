@@ -1,0 +1,20 @@
+{
+  "_id": "xbgiMkiMEIs0JNRp",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.xbgiMkiMEIs0JNRp",
+  "name": "Phantom Line",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Space</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line} (drag it onto a character)</p><hr />\n<p>From Beach Boy, Wired · <strong>Price:</strong> you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed. Reeling uses your own Athletics, not your stand's strength.</p>\n<ul><li><strong>1:</strong> <strong>Cast the Hook</strong> <span class=\"action-glyph\">1</span> (1 action): cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier −4 (you cast from the rod, not with the stand's own hands). It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit, it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (against your stand DC). <strong>Reel</strong> <span class=\"action-glyph\">1</span> (1 action): attempt an Athletics check against a hooked creature's @Check[fortitude]{Fortitude} DC. Success: pull it 10 ft toward you (20 ft on a critical success). The line feels life: while it's out, you sense living creatures within 10 ft of the hook by their heartbeats, as an imprecise sense that passes through walls.</li><li><strong>5:</strong> <strong>Cut From Inside</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): the hook phases into a hooked creature and cuts from inside. It deals @Damage[3d6[slashing]]{3d6 slashing} damage (@Check[fortitude|basic]{basic Fortitude}; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th), plus 1d6 persistent bleed damage on a failure. Damage runs down the line: anyone, ally or foe, can Strike the line (AC = your stand's AC; the line isn't cut), and the hooked creature takes the damage instead. You and your stand can't, because both your hands are on the rod, and nothing that hits the line ever hurts you.</li><li><strong>9:</strong> The line reads the catch: a hooked creature can't be hidden or @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} to you, and you know each action it takes as it takes it (where it steps, which hand it moves). When the hook passes into a room, you learn how many living creatures are inside.</li><li><strong>13:</strong> <strong>Bait an Object</strong> (1 minute): hide the hook in an object within 60 ft. The first creature that picks up or touches that object is hooked (@Check[reflex]{Reflex} negates). Cast range and line length become 60 ft.</li><li><strong>17:</strong> An effect that targets the line (a spell, another stand's ability) affects the hooked creature instead, and the hooked creature attempts any save itself. You can keep two hooks out, on two different creatures.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Fish through walls (1st):</strong> Cast the Hook <span class=\"action-glyph\">1</span> (1 action) through a wall or door up to 1 ft thick and feel for heartbeats within 10 ft of it. At 9th, you learn how many living creatures are in the room.</li><li><strong>Reel them in (1st):</strong> Hook a creature and Reel <span class=\"action-glyph\">1</span> (1 action) it toward you with Athletics: out of a pit, off a ledge or out from behind a door.</li><li><strong>Baited object (13th):</strong> Bait an Object (1 minute) hides the hook in an object within 60 ft. The first creature that picks it up or touches it is hooked (@Check[reflex]{Reflex} negates).</li><li><em>GM note:</em> you must keep the rod in your hands; let go and anything hooked goes free.</li></ul>",
+    "format": 1
+  },
+  "sort": 6700,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

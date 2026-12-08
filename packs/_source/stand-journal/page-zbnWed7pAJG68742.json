@@ -1,0 +1,20 @@
+{
+  "_id": "zbnWed7pAJG68742",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.zbnWed7pAJG68742",
+  "name": "Gap Crush",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Space</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush} (drag it onto a character)</p><hr />\n<p>From West End Girl · <strong>Price:</strong> your stand can only attack from a gap between two objects, and it's defenseless on open surfaces. Any two adjacent creatures or objects form a gap: a square between two creatures, or between a creature and an object or wall, counts as a gap between two objects.</p>\n<ul><li><strong>1:</strong> Your stand can attack from any gap within its range (a door crack, between barrels) as if it were adjacent: it Strikes a creature within its range of the gap. A Strike from a gap deals two extra weapon damage dice (three from 9th level) and a +2 circumstance bonus to damage per weapon damage die, and the target is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against it. On a critical hit from a gap, its hands hold the target: it's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} until the end of your next turn. <strong>Squeeze</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): a creature next to a gap within your stand's range is squeezed for @Damage[1d6[bludgeoning]]{1d6 bludgeoning} damage (@Check[fortitude|basic]{basic Fortitude}; 2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th). <strong>Lurking hands:</strong> your stand waits hidden in cracks, tracking its prey: you gain a +2 circumstance bonus to initiative. Your stand can also Interact from a gap as if adjacent, taking, moving or carrying off a light object beside it.</li><li><strong>5:</strong> <strong>Crush</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): crush a creature next to a gap for @Damage[6d6[bludgeoning]]{6d6 bludgeoning} damage (@Check[fortitude|basic]{basic Fortitude}; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th).</li><li><strong>9:</strong> Crush can hit up to two creatures next to the same gap. At the start of each of your turns, you have temporary Hit Points equal to your level. You also have them when combat begins, and they refill rather than stack.</li><li><strong>13:</strong> Crush also immobilizes a creature that fails its save.</li><li><strong>17:</strong> You can attack from two gaps per turn.</li></ul>\n<p><em>Hard to position:</em> Gap Crush needs gaps: doorways, crates, rubble, or two creatures standing close. In open ground it's weak and exposed.</p>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Unseen lookout (1st):</strong> Your stand watches and listens from a door crack or the gap between crates, so you can Seek or eavesdrop on a room while your body stays out of sight.</li><li><strong>Break the lock from the other side (1st):</strong> Your stand Strikes from a gap as if adjacent, and the Strike can target an object: crush a padlock, latch or lantern on the far side of a door through the crack, or jam a door or pop a lock housing open, using Strike damage against the object's Hardness.</li><li><strong>Opening strike from a crevice (1st):</strong> When an infiltration turns into a fight, your lurking hands give +2 to initiative, and a first Strike from a gap near the target makes it @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard}.</li><li><strong>Intimidation through the gap (5th):</strong> A threat whispered from a gap, followed by a Crush on a nearby object, can back up Coerce or Demoralize. Only the visible gap gives you away.</li><li><em>GM note:</em> the stand is defenseless on open surfaces, so scouting in open rooms is risky. Any two adjacent creatures or objects form a gap, so a crowded melee gives this stand plenty of places to strike from.</li></ul>",
+    "format": 1
+  },
+  "sort": 2800,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

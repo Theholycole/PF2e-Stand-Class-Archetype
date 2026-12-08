@@ -1,0 +1,20 @@
+{
+  "_id": "9N3BFw7w2BWMumwf",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.9N3BFw7w2BWMumwf",
+  "name": "House Rules",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Mind and Sense</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.81ka0s3QE48JiUVF]{House Rules} (drag it onto a character)</p><hr />\n<p>From California King Bed · <strong>Price:</strong> the rule must be said aloud or made obvious, and it binds you too. If you break your own rule, you take its mental damage (no save) and are @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 1} for 1 round.</p>\n<ul><li><strong>1:</strong> <strong>State a Rule</strong> <span class=\"action-glyph\">1</span> (1 action, auditory, linguistic, once per combat): state one simple rule (\"nobody draws a weapon\", \"no one crosses the rug\"). It holds for 1 minute in a @Template[emanation|distance:30]{30-ft emanation} around you, and your stand keeps score. Each foe in the emanation that heard it breaks it at once, and after that, each foe that ends its turn within 30 ft of you while the rule holds has broken it again (once per round per creature, no action from you). A creature that breaks the rule takes @Damage[1d6[mental]]{1d6 mental} damage (@Check[will|basic]{basic Will} save). On a failure it's also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 1} for 1 round; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} for 1 round, and your stand pockets a chess piece of its memory: you know its moves, so you get a +1 circumstance bonus to attack rolls and AC against it for the rest of the fight. <strong>Surge: New Rule</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): state a new rule even while yours holds. It replaces your old rule, and every foe in the emanation breaks it at once.</li><li><strong>5:</strong> You hold two rules at once, so a creature that breaks your rules takes @Damage[5d6[mental]]{5d6 mental} damage.</li><li><strong>9:</strong> The damage is @Damage[13d6[mental]]{13d6 mental} (16d6 at 11th, 19d6 at 13th, 21d6 at 15th, 24d6 at 17th, 27d6 at 19th), and a rule-breaker is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of your next turn, even on a successful save.</li><li><strong>13:</strong> <strong>Surge: Double Penalty</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a creature breaks your rule): it loses its reactions until the start of its next turn, and on a failed save it takes the damage again.</li><li><strong>17:</strong> On a critical failure, the creature also can't target you with a Strike or a harmful effect until the end of its next turn.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Read the room (1st):</strong> Set a house rule at a negotiation (\"no lies at this table\"). Whoever breaks it flinches visibly, and your stand pockets a memory piece: you learn one fact it knew.</li><li><em>GM note:</em> the rule must be simple and clear. The weaker your stand, the more this comes down to choosing the right rule.</li></ul>",
+    "format": 1
+  },
+  "sort": 3800,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

@@ -1,0 +1,20 @@
+{
+  "_id": "mHtAaI4QNfoASBF7",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.mHtAaI4QNfoASBF7",
+  "name": "Replay",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Mind and Sense</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0]{Replay} (drag it onto a character)</p><hr />\n<p>From Moody Blues · <strong>Price:</strong> it only replays the past, and while it does, your stand can't fight.</p>\n<ul><li><strong>1:</strong> <strong>Replay the Area</strong> (10 minutes): replay what happened in a 30-ft area during the last day. You learn everything that was seen there. <strong>Replay a Creature</strong> <span class=\"action-glyph\">1</span> (1 action): in a fight, replay a creature's last few seconds. For 1 round, you and allies within 30 ft gain a +1 status bonus to AC and saves against that creature.</li><li><strong>5:</strong> Your stand can take the form of a creature it replayed, gaining a +4 bonus to Impersonate it. <strong>Replay an Action</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): replay a creature's last action. You learn what it did and to whom, and for 1 round you and allies within 30 ft gain a +2 status bonus to AC and a +1 status bonus to saves against that creature. Your stand can also repeat a task a replayed creature performed in that area (steering a ship, working a lock, a secret knock): for that check you count as trained and gain a +2 circumstance bonus.</li><li><strong>9:</strong> The replayed action shows its next one too: Replay an Action's bonus also applies against every creature that acted alongside it, and lasts 2 rounds. From 9th level, the bonuses of your replays reach only allies within 15 ft.</li><li><strong>13:</strong> Replay the Area reaches back a week.</li><li><strong>17:</strong> Replay a creature's fight: you know its strongest ability before it uses it.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Crime scene:</strong> Spend 10 minutes replaying a 30-ft area from the last day (a week from 13th). You see who came and went, what they carried, where they hid the body, and any code or combination they entered.</li><li><strong>Finding a suspect's face:</strong> Replay a room to see what a culprit looked like and did, then use that description for Gather Information or Society checks, which work as normal.</li><li><strong>Borrowed face (5th):</strong> Your stand takes the form of someone it replayed, with +4 to Impersonate, to get past a door guard, fool a lookout, or draw a watcher's eye.</li><li><strong>Learned motion (5th):</strong> Your stand repeats a task a replayed creature did in that area, such as its secret knock or the way it worked a lock, as trained with a +2 circumstance bonus.</li><li><em>GM note:</em> your stand can't fight while replaying, so a replay leaves you open. Repeating a task works only for one the replayed creature actually performed in that area.</li></ul>",
+    "format": 1
+  },
+  "sort": 7900,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

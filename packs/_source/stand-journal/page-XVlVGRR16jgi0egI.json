@@ -1,0 +1,20 @@
+{
+  "_id": "XVlVGRR16jgi0egI",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.XVlVGRR16jgi0egI",
+  "name": "Scent Tracking",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Mind and Sense</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yuFrAHG6wko9mKCB]{Scent Tracking} (drag it onto a character)</p><hr />\n<p>From King Nothing · <strong>Price:</strong> you need an item the target touched.</p>\n<ul><li><strong>1:</strong> You can track a creature by scent and gain a +2 bonus to Survival checks to Track. <strong>Pounce</strong> <span class=\"action-glyph\">1</span> (1 action): your stand follows the scent of a creature within 30 ft and pounces where it's about to be (@Check[reflex]{Reflex}). On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute, as you smell each move before it makes it. Your stand can break into pieces to follow a scent through any gap an inch wide.</li><li><strong>5:</strong> You know the target's location within 1 mile. <strong>Waiting Trap</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): in a fight, read the trail the creature is about to make, and your stand is waiting where it steps: @Damage[3d6[bludgeoning]]{3d6 bludgeoning} damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[reflex|basic]{basic Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute and @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}.</li><li><strong>9:</strong> <strong>Backtrack</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): follow a scent back to learn where the target was 1 hour ago. <strong>Assemble</strong> (10 minutes): your stand assembles into the shape of the creature or broken object whose scent it holds, showing its face or whole form for 1 minute.</li><li><strong>13:</strong> You can track through teleportation.</li><li><strong>17:</strong> You know the target's location within 10 miles.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Missing-person search:</strong> With an item the target touched (a pillow, a glove, a letter, a child's toy), Track it with +2 to Survival. From 5th you know where it is within 1 mile, and from 17th within 10 miles.</li><li><strong>Who handled this? (9th):</strong> Use Backtrack on the scent of a thief's dropped tool to learn where the thief was 1 hour ago, then compare it with the suspect's story or follow it to their hideout.</li><li><strong>Face from a scent (9th):</strong> Spend 10 minutes to have your stand take the shape of whoever left the scent, or of a broken object, for 1 minute, so witnesses can identify them.</li><li><strong>Teleport trail (13th):</strong> Follow a culprit who teleported or used a portal out of a locked room.</li></ul>",
+    "format": 1
+  },
+  "sort": 8400,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

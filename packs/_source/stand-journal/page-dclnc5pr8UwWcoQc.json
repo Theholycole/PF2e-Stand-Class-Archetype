@@ -1,0 +1,20 @@
+{
+  "_id": "dclnc5pr8UwWcoQc",
+  "_key": "!journal.pages!NJqwaIxh40dmVy4r.dclnc5pr8UwWcoQc",
+  "name": "Life-Giving",
+  "type": "text",
+  "title": {
+    "show": true,
+    "level": 1
+  },
+  "text": {
+    "content": "<p><em>Stand Ability · Theme: Matter and Life</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NOdW2MSsXH8z5fVj]{Life-Giving} (drag it onto a character)</p><hr />\n<p>From Gold Experience · Pour life into objects and too much life into foes.</p>\n<ul><li><strong>1:</strong> <strong>Give Life</strong> <span class=\"action-glyph\">2</span> (2 actions): your stand turns an unattended object into either a Tiny animal minion or a plant. The animal lasts 1 minute, you command it with 1 action, and you can have one at a time. The plant grows up to 20 ft of vine or trunk in a round, can be climbed or tied like rope, and withers after 1 minute. When your stand critically hits, the target is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 1} until the end of its next turn.</li><li><strong>5:</strong> <strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): grow a living patch onto a wound, healing 4d8 + your key attribute modifier (+1d8 at 6th level and every 2 levels after, to 12d8 at 20th). This can target you.</li><li><strong>9:</strong> You can keep two animals. Out of combat, your surge heal can also replace a lost finger, eye or limb with one grown from an object you hold.</li><li><strong>13:</strong> Your animal minions can be Small or Medium. A creature that damages one of your animals takes half that damage back.</li><li><strong>17:</strong> Your animal minions gain your stand's Strike. <strong>Surge: Overload</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand's next hit overloads the target's senses (@Check[will]{Will}; incapacitation). On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} for 1 round; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 2} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} for 1 round.</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul><li><strong>Living scout (1st):</strong> Give Life <span class=\"action-glyph\">2</span> (2 actions) turns a pebble or button into a Tiny animal minion (a mouse, a bird). It slips under a door or through bars, or carries a key or note to an ally, for 1 minute. You command it with 1 action, and it uses normal minion rules. Whether it can fly depends on the animal the GM accepts.</li><li><strong>Living distraction (1st):</strong> Turn a pebble or bag into a frog or a rat and send it across a guard's path or into a room to draw attention or test a hallway for traps.</li><li><strong>Living rope (1st):</strong> Turn a stick or a button into a plant that grows up to 20 ft of vine in a round, to climb or tie like rope. It withers after 1 minute.</li><li><strong>Self-sufficient healing (5th):</strong> The surge grows a living patch onto a wound, including your own, and closes it between fights.</li><li><strong>Two animals (9th):</strong> One animal watches a corridor while the other runs messages, or both distract guards so you can Sneak.</li><li><strong>Regrowth (9th):</strong> Out of combat, the surge heal can replace a lost finger, eye or limb with one grown from an object you hold.</li><li><strong>Pack animals (13th):</strong> Small or Medium animals can carry a light load or a fallen ally, act as a guard dog, or haul or hold a rope across a gap.</li><li><em>GM note:</em> animals last only 1 minute, so they work for short tasks, not lasting companions.</li></ul>",
+    "format": 1
+  },
+  "sort": 4800,
+  "ownership": {
+    "default": -1
+  },
+  "flags": {},
+  "system": {}
+}

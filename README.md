@@ -22,6 +22,14 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 | Stand Effects | 22 effects the abilities and feats link to |
 | Stand Items | The Heaven catalysts: **Stand Arrow**, **DIO's Bone** and **Saint's Corpse Part** |
 
+## Stand Reference journal (0.5.12)
+
+The **Stand Reference** compendium (in the Stand User folder) has two journals for looking things up:
+- **Stand Abilities**: an index by theme with each ability's one-line summary, then one page per ability, A to Z, with its full text (dice written out per level, actions with their icons, Outside combat uses). Each page links the ability's item, so you can drag it onto a character.
+- **Stand Types**: an index table ("Pick this if…"), then one page per type: size, attributes, grades, what it gains at each level, its actions, and a link to its item.
+
+Use the journal's page search to find an entry by name. Saves in the journal roll with no DC (there's no stand to read it from).
+
 ## Making a Stand User
 
 1. Give the character the normal **Summoner** class. When it asks for your **Eidolon**, pick **Stand Eidolon** (it sits in the list beside Angel, Beast and the rest). It turns off the summoner's spellcasting, Spell Repertoire, Signature Spells and Instant Manifestation.
