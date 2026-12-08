@@ -1,0 +1,50 @@
+{
+  "_id": "iCxNrRVYmcKfu0C9",
+  "_key": "!items!iCxNrRVYmcKfu0C9",
+  "name": "Erasure: Erasing Strike",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "erasure-erasing-strike",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh]{Erasure}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Erasing Strike</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): your stand makes a swipe Strike that ignores the target's item bonus to AC and deals @Damage[(6+2*max(0,floor((@actor.level - 7)/2)+1))d6[force]] damage instead of its normal damage (+2d6 at 7th level and every 2 levels after). A hit erases a chunk of the target: it's @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 1}. On a miss, you still spend the Stand Point. From 13th level, the Strike deals @Damage[(min(10,7+1*max(0,floor((@actor.level - 15)/2)+1)))d6[force]] damage (+1d6 at 15th level and every 2 levels after, to 10d6 at 19th), or @Damage[(min(20,14+2*max(0,floor((@actor.level - 15)/2)+1)))d6[force]] damage against an @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} creature (+2d6 at 15th level and every 2 levels after, to 20d6 at 19th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Erasure"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

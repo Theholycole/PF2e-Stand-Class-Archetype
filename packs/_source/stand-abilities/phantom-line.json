@@ -44,7 +44,29 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.FpvvPTX8VhzVCIL9"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wVYcr98Hy17z4TqU"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.sHNGswUQTdELysRW",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              5
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

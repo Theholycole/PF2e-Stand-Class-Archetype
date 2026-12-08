@@ -44,7 +44,46 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.tHZDQw9vZCEp1Q3C"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g57b6avAP6vRQLz4"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4OLKJxn1Wj5N2lCo"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.taymJ32KJikb2wHa",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              5
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.s9Mqk690tbJ3u7E1",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              9
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

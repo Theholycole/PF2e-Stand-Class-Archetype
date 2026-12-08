@@ -1,0 +1,50 @@
+{
+  "_id": "ZtDstwzpjoiHzkkU",
+  "_key": "!items!ZtDstwzpjoiHzkkU",
+  "name": "Restore: Repair",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "restore-repair",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Repair</strong> <span class=\"action-glyph\">1</span> (1 action): your stand repairs an object it touches, as a success on Repair with no tools.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Restore"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

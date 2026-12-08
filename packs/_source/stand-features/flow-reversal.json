@@ -2,36 +2,26 @@
   "_id": "GtXpkOSSVefHm7cA",
   "_key": "!items!GtXpkOSSVefHm7cA",
   "name": "Flow Reversal",
-  "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "type": "action",
+  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
   "system": {
     "slug": "flow-reversal",
-    "category": "classfeature",
-    "level": {
-      "value": 13
-    },
+    "category": "defensive",
     "actionType": {
-      "value": "passive"
+      "value": "reaction"
     },
     "actions": {
       "value": null
     },
     "traits": {
       "value": [
-        "summoner",
         "stand"
       ],
-      "rarity": "uncommon",
-      "otherTags": [
-        "stand-type-feature"
-      ]
-    },
-    "prerequisites": {
-      "value": []
+      "rarity": "common",
+      "otherTags": []
     },
     "description": {
-      "value": "<p><em>Useless Stand feature, 13th level.</em></p><p>Reaction, once per day. <strong>Trigger</strong> You or an ally within 30 feet of the stand is hit by a Strike. The stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. Alternatively, if it was your Strike that missed, the stand nudges the shot: reroll it at a –2 penalty, keeping the new result.</p>",
-      "gm": ""
+      "value": "<p><strong>Frequency</strong> once per day</p>\n<p><strong>Trigger</strong> You or an ally within 30 feet of the stand is hit by a Strike, or your own Strike misses.</p>\n<p>The stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. If it was your Strike that missed, the stand nudges the shot instead: reroll it at a –2 penalty, keeping the new result.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -43,17 +33,10 @@
       "version": 0.961,
       "previous": null
     },
-    "maxTakable": 1,
     "rules": [],
-    "subfeatures": {
-      "keyOptions": [],
-      "languages": {
-        "granted": [],
-        "slots": 0
-      },
-      "proficiencies": {},
-      "senses": {},
-      "suppressedFeatures": []
+    "frequency": {
+      "max": 1,
+      "per": "day"
     }
   },
   "flags": {

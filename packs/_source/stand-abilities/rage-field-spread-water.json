@@ -1,0 +1,50 @@
+{
+  "_id": "Bc6RI0ssvLl3Tv8w",
+  "_key": "!items!Bc6RI0ssvLl3Tv8w",
+  "name": "Rage Field: Spread Water",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "rage-field-spread-water",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ChdmfOQMzAj1fX5W]{Rage Field}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Spread Water</strong> <span class=\"action-glyph\">1</span> (1 action): you spread water in a @Template[burst|distance:20]{20-ft burst} within 30 feet for 1 minute. Creatures in it see each other's strength and take a –1 penalty to @Check[will|against:stand]{Will} saves against fear and emotion effects. An enemy that starts its turn in the field attempts a @Check[will|against:stand]{Will} save: on a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}; on a critical failure, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Rage Field"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

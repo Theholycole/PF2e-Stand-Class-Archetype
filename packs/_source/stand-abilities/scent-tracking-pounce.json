@@ -1,0 +1,50 @@
+{
+  "_id": "1tpjpEftj6Ob6pCF",
+  "_key": "!items!1tpjpEftj6Ob6pCF",
+  "name": "Scent Tracking: Pounce",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "scent-tracking-pounce",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yuFrAHG6wko9mKCB]{Scent Tracking}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Pounce</strong> <span class=\"action-glyph\">1</span> (1 action): your stand follows the scent of a creature within 30 ft and pounces where it's about to be (@Check[reflex|against:stand]{Reflex}). On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute, as you smell each move before it makes it. Your stand can break into pieces to follow a scent through any gap an inch wide.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Scent Tracking"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

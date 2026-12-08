@@ -1,0 +1,50 @@
+{
+  "_id": "O5WEc1bLfOnfb7pc",
+  "_key": "!items!O5WEc1bLfOnfb7pc",
+  "name": "Hair Growth: Surge: Knot",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "hair-growth-surge-knot",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.V0LJCuTNB4G6SGcV]{Hair Growth}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Surge: Knot</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the hair of every creature you choose in a @Template[burst|distance:20]{20-ft burst} within 60 ft grows and knots them together (@Check[reflex|against:stand]{Reflex}). On a failure, they're @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round; on a critical failure, they're @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Hair Growth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

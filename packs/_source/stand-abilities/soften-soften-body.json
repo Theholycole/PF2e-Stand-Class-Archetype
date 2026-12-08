@@ -1,0 +1,50 @@
+{
+  "_id": "36ySV10PL4r0fwi5",
+  "_key": "!items!36ySV10PL4r0fwi5",
+  "name": "Soften: Soften Body",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "soften-soften-body",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Soften Body</strong> <span class=\"action-glyph\">1</span> (1 action): soften a creature's body (@Check[fortitude|against:stand]{Fortitude}). It's @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 1} and can squeeze, but it also can't hold anything for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Soften"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

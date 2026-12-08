@@ -1,0 +1,50 @@
+{
+  "_id": "2sAdIPQJ2LoP9ryX",
+  "_key": "!items!2sAdIPQJ2LoP9ryX",
+  "name": "Meteor Call: Call Meteorite",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "meteor-call-call-meteorite",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iGdJ71i0hHFsagr4]{Meteor Call}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Call Meteorite</strong> <span class=\"action-glyph\">2</span> (2 actions): call a meteorite on a 5-ft square within 60 ft. It lands at the start of your next turn and deals the meteorite damage in the table below, half bludgeoning and half fire (@Check[reflex|against:stand|basic]{basic Reflex} save). A creature that fails is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} on a critical failure). Under open sky it deals the table's open-sky damage instead, and a creature that critically fails is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}. Indoors, it must punch through the roof or a wall first: it lands at the start of your turn after next, and its square or area becomes difficult terrain from the rubble. It can't reach underground. Your meteors burn up harmlessly just before they would hit you, unless something solid between you and the meteor takes the impact first. When your meteorite lands, each creature within 5 ft of its square takes fire splash damage: 1 (2 at 5th level, 3 at 11th, 4 at 17th), allies included.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Meteor Call"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

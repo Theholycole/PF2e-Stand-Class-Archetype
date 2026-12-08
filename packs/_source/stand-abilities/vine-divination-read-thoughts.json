@@ -1,0 +1,50 @@
+{
+  "_id": "XdmJnkRqR7ycjGin",
+  "_key": "!items!XdmJnkRqR7ycjGin",
+  "name": "Vine Divination: Read Thoughts",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vine-divination-read-thoughts",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eq1dm5nW0kbXCZDm]{Vine Divination}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Read Thoughts</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your vines bite a creature within 30 ft and spell out its thoughts on a medium you hold: @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[will|against:stand|basic]{basic Will}). On a failure, you learn what it means to do on its next turn, and you and allies within 30 ft gain a +1 circumstance bonus to AC and saves against the first action it takes. Outside a fight, on a failure you can instead ask one question it knows the answer to, and the medium spells out the true answer.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vine Divination"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

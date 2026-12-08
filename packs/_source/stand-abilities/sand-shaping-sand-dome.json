@@ -1,0 +1,50 @@
+{
+  "_id": "uiv9GP5a47HJADFT",
+  "_key": "!items!uiv9GP5a47HJADFT",
+  "name": "Sand Shaping: Sand Dome",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-shaping-sand-dome",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Sand Dome</strong> <span class=\"action-glyph\">2</span> (2 actions): raise a sand dome over a @Template[burst|distance:10]{10-ft burst} within 30 ft until the start of your next turn. Creatures inside gain a +2 circumstance bonus to AC against attacks from outside. With a surge (1 Stand Point), it lasts 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Shaping"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

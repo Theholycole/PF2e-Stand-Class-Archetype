@@ -1,0 +1,50 @@
+{
+  "_id": "jrb1a6bxtUY46jck",
+  "_key": "!items!jrb1a6bxtUY46jck",
+  "name": "Sand Shaping: Surge: Sand Double",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-shaping-surge-sand-double",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Sand Double</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): shape a Medium sand double of a creature you've seen, with matching colors, within 30 ft, for 1 minute. It moves when your stand moves and can't attack. A creature that sees it must succeed at a Perception check against your stand DC to notice the fake. A Strike against it only scatters it, and it reforms at the start of your next turn. While your double of yourself stands within 10 ft of you, creatures that haven't seen through it treat you as @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Shaping"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "5amoyT1k65jDbirq",
+  "_key": "!items!5amoyT1k65jDbirq",
+  "name": "Mirror World: Enter the Mirror",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "mirror-world-enter-the-mirror",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RWPsJvERW1170ftb]{Mirror World}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Enter the Mirror</strong> <span class=\"action-glyph\">1</span> (1 action): send your stand into a mirror. It can see the mirror world and move through it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Mirror World"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

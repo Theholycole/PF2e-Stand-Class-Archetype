@@ -1,0 +1,50 @@
+{
+  "_id": "TW9K4eKtbZqfM97b",
+  "_key": "!items!TW9K4eKtbZqfM97b",
+  "name": "Shared Fate: Share Pain",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shared-fate-share-pain",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Share Pain</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, no Stand Point; trigger: you take damage): a creature within 30 feet takes half that damage (@Check[will|against:stand|basic]{basic Will}).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shared Fate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

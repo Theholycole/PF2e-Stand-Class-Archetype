@@ -1,0 +1,50 @@
+{
+  "_id": "oz3Tyc4v6vF2zDwB",
+  "_key": "!items!oz3Tyc4v6vF2zDwB",
+  "name": "Card Storage: Flick a Card",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "card-storage-flick-a-card",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Flick a Card</strong> <span class=\"action-glyph\">1</span> (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (@Check[reflex|against:stand|basic]{basic Reflex}): light 1d4, Bulk 1 1d6, Bulk 2 2d6, Bulk 3 3d6, Bulk 4 4d6, Bulk 6 5d6, Bulk 12 6d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Card Storage"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

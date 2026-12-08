@@ -1,0 +1,50 @@
+{
+  "_id": "sLSfhov8iYZ6vW2x",
+  "_key": "!items!sLSfhov8iYZ6vW2x",
+  "name": "Lucky Break: Glancing Blow",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lucky-break-glancing-blow",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Glancing Blow</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per round; trigger: a critical hit lands on you or your stand): the critical hit becomes a normal hit.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lucky Break"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "CP1tMk5kEq5Fyr56",
+  "_key": "!items!CP1tMk5kEq5Fyr56",
+  "name": "Shed Armor: Launched Blade",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shed-armor-launched-blade",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Launched Blade</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand launches its blade at a creature within 60 ft. This is a ranged Strike with your stand's attack modifier that deals @Damage[(min(11,2+1*max(0,floor((@actor.level - 3)/2)+1)))d6[piercing]] damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th) instead of its normal damage.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shed Armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "pt2llMYjiTp54zht",
+  "_key": "!items!pt2llMYjiTp54zht",
+  "name": "Air Shots: Surge: Bubble Volley",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "air-shots-surge-bubble-volley",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Bubble Volley</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): fire 3 bubbles at different targets. Each hit deals @Damage[(min(120,36+12*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (+12d6 at 7th level and every 2 levels after, to 120d6 at 19th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Air Shots"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

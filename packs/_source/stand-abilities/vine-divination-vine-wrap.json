@@ -1,0 +1,50 @@
+{
+  "_id": "79MjXaN6Wnfmv1ZM",
+  "_key": "!items!79MjXaN6Wnfmv1ZM",
+  "name": "Vine Divination: Vine Wrap",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vine-divination-vine-wrap",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eq1dm5nW0kbXCZDm]{Vine Divination}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Vine Wrap</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a Strike hits you): wrap yourself in vines and gain resistance to the Strike's physical damage equal to half your level. Your stand has a Vine Wrap reaction of its own.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vine Divination"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

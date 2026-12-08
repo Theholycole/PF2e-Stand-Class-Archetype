@@ -1,0 +1,50 @@
+{
+  "_id": "pX8eNOwp0GY12iN9",
+  "_key": "!items!pX8eNOwp0GY12iN9",
+  "name": "Disassemble: Surge: Cage",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "disassemble-surge-cage",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Cage</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand traps a creature in a cage of blocks (@Check[reflex|against:stand]{Reflex}). It's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round on a failure, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round on a critical failure. Your stand can also turn a willing creature into an object. Your Cube a Part can also take the arms (@UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1}, or 2 on a critical failure).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Disassemble"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

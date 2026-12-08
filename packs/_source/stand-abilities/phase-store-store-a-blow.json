@@ -1,0 +1,50 @@
+{
+  "_id": "bF9RlmDfofrMz5g2",
+  "_key": "!items!bF9RlmDfofrMz5g2",
+  "name": "Phase Store: Store a Blow",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "phase-store-store-a-blow",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jLskEwjAQKXpTEap]{Phase Store}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Store a Blow</strong> <span class=\"action-glyph\">1</span> (1 action): your stand dives into an object or surface and stores one Strike for up to 1 hour. The next creature that touches it takes the Strike's weapon damage dice, without its modifiers (no attack roll; @Check[reflex|against:stand|basic]{basic Reflex} for half). If the stand dives into the ground, a wall or gear that a creature within its range is touching, the blow lands on that creature at once.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Phase Store"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

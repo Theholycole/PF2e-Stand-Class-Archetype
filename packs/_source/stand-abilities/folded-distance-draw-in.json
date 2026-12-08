@@ -1,0 +1,50 @@
+{
+  "_id": "6aFB7td44KHzJzgC",
+  "_key": "!items!6aFB7td44KHzJzgC",
+  "name": "Folded Distance: Draw In",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "folded-distance-draw-in",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ]{Folded Distance}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Draw In</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): shrink a creature's distance to you. A creature inside the zone is pulled adjacent to your stand (@Check[fortitude|against:stand]{Fortitude} negates).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Folded Distance"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

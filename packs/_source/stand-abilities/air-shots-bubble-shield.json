@@ -1,0 +1,50 @@
+{
+  "_id": "NLPhvq2760YNKT14",
+  "_key": "!items!NLPhvq2760YNKT14",
+  "name": "Air Shots: Bubble Shield",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "air-shots-bubble-shield",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Bubble Shield</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: an attack would hit you or your stand): a bubble shield gives a +2 circumstance bonus to AC against that attack.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Air Shots"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

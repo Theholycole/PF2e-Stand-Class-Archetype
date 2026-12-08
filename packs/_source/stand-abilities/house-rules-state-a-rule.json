@@ -1,0 +1,50 @@
+{
+  "_id": "0fxzS6UINHtJTFTH",
+  "_key": "!items!0fxzS6UINHtJTFTH",
+  "name": "House Rules: State a Rule",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "house-rules-state-a-rule",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.81ka0s3QE48JiUVF]{House Rules}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>State a Rule</strong> <span class=\"action-glyph\">1</span> (1 action, auditory, linguistic, once per combat): state one simple rule (\"nobody draws a weapon\", \"no one crosses the rug\"). It holds for 1 minute in a @Template[emanation|distance:30]{30-ft emanation} around you, and your stand keeps score. Each foe in the emanation that heard it breaks it at once, and after that, each foe that ends its turn within 30 ft of you while the rule holds has broken it again (once per round per creature, no action from you). A creature that breaks the rule takes @Damage[1d6[mental]]{1d6 mental} damage (@Check[will|against:stand|basic]{basic Will} save). On a failure it's also @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 1} for 1 round; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} for 1 round, and your stand pockets a chess piece of its memory: you know its moves, so you get a +1 circumstance bonus to attack rolls and AC against it for the rest of the fight.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "House Rules"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

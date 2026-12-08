@@ -1,0 +1,50 @@
+{
+  "_id": "BIswDxw3jZjhp1ea",
+  "_key": "!items!BIswDxw3jZjhp1ea",
+  "name": "Reflection Travel: Mirror Chain",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "reflection-travel-mirror-chain",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5OtQ4WMm6gaa8tZc]{Reflection Travel}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Mirror Chain</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): your stand jumps between up to three reflections, making a Strike from each against a different creature. Each Strike gets the reflection Strike's extra weapon damage die and its damage bonus per weapon damage die.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Reflection Travel"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

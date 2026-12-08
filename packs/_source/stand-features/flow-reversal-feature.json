@@ -1,0 +1,65 @@
+{
+  "_id": "m9jsZ5PWSX0q70Ji",
+  "_key": "!items!m9jsZ5PWSX0q70Ji",
+  "name": "Flow Reversal",
+  "type": "feat",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "system": {
+    "slug": "flow-reversal-feature",
+    "category": "classfeature",
+    "level": {
+      "value": 13
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "summoner",
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-type-feature"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>Useless Stand feature, 13th level.</em></p><p>Reaction, once per day. <strong>Trigger</strong> You or an ally within 30 feet of the stand is hit by a Strike. The stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. Alternatively, if it was your Strike that missed, the stand nudges the shot: reroll it at a –2 penalty, keeping the new result.</p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

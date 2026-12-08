@@ -1,0 +1,50 @@
+{
+  "_id": "AoQTzoSOzDk5z1Hb",
+  "_key": "!items!AoQTzoSOzDk5z1Hb",
+  "name": "Still Rain: Catch the Shot",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain-catch-the-shot",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Catch the Shot</strong> <span class=\"action-glyph\">R</span> (reaction; trigger: a ranged Strike targets you or an adjacent ally): held drops catch it, granting a +2 circumstance bonus to AC against it (as standard cover).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

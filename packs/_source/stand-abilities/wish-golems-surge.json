@@ -1,0 +1,50 @@
+{
+  "_id": "2w6yiEluTuGx0qgi",
+  "_key": "!items!2w6yiEluTuGx0qgi",
+  "name": "Wish Golems: Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "wish-golems-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.sfqclLSYersj3PsG]{Wish Golems}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; 2 Stand Points from 13th): build a golem of what a creature wants. It attacks that creature, which is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to it (@Check[will|against:stand]{Will} negates the @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard}). Out of combat, the golem can be a clay copy of the person or object its target wishes for, matching its look, weight, feel and voice. Anyone examining it must succeed at a Perception check against your stand DC to notice the fake, and it crumbles after 1 hour.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Wish Golems"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

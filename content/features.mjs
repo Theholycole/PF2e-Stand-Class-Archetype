@@ -35,6 +35,7 @@ const TYPES = [
         initial: ["Point-Blank Power", "While your stand is within 10 feet of you, its primary attack gains the forceful trait (or +1 status bonus to damage if it already has forceful). Beyond 10 feet it uses its Power grade as one step lower. Forceful counts the attacks you and your stand make this turn together, like the multiple attack penalty."],
         seventh: ["Point-Blank Fury", "Stand Strikes deal 1 extra damage die against creatures adjacent to you."],
         thirteenth: ["Blinding Speed", "Once per round, the stand can use a reaction to Strike a creature that enters its reach, while the stand is within 10 feet of you."],
+        actions: [["blinding-speed", 13]],
     },
     {
         name: "Long-Range Stand",
@@ -99,6 +100,7 @@ const TYPES = [
         initial: ["Vessel", "Each day, bind the stand to one object you hold or touch. When you Strike with a bound weapon, you can use the stand's attack modifier and damage, and the weapon's damage die is one size larger (two sizes larger from 17th level). Act Together works as normal: the stand's single action is the vessel acting. While you hold the vessel, the stand acts from your space, for example a second Strike with the vessel at the stand's numbers (it swings itself, so this Strike takes a –2 penalty, and you and the stand share one multiple attack penalty) or a Stand Ability action. When the vessel isn't in your hands (set down, a vehicle, or an object it hides in with Hidden in Plain Sight), the stand acts from the vessel's space, which must be within your reach until 7th level (Vessel Bond). If the vessel is destroyed or taken from you, the stand unmanifests until you Manifest it into a new vessel. While the stand is manifested, the vessel can't be disarmed or taken from you against your will. The vessel has Hardness equal to your level. An attack on the vessel itself (such as a Sunder) treats it as an object: its Hardness reduces the damage, and the stand's ghostly resistance doesn't apply. Vessel Guard: reaction, once per round, when a Strike hits you, the vessel takes the blow and you reduce the damage by the vessel's Hardness."],
         seventh: ["Vessel Bond", "You act through the vessel anywhere in range: when you Act Together, a vessel that isn't in your hands can take the stand's action from anywhere within your stand's Range."],
         thirteenth: ["Living Vessel", "Spend 1 action to move the stand into a new object, or bind it to a vehicle."],
+        actions: ["vessel-guard", ["living-vessel", 13]],
     },
     {
         name: "Integrated Stand",
@@ -150,6 +152,7 @@ const TYPES = [
         initial: ["Remnant", "You are the stand, with no user. You use your class Hit Points as your own and have the Ghostly Stand Body yourself (ghostly resistance, ghost touch fists). Your Strikes and Stand Ability use the stand's attack modifier, damage and stand DC. Your AC is your own, and you always have your stand's Durability guard bonus, as if your stand were adjacent to you. You don't have Act Together or the shared-actions rules. Each turn you get your 3 actions plus 1 free Step or Stride, since you never wait on a user.\n\nCreatures that aren't stand users see you as a ghost: a pale, blurred figure they can locate but can't make out, whose voice reaches them only as a whisper like wind. You aren't concealed or hidden from them. Stand users see and hear you normally. Healing from anyone else restores only half as many Hit Points; your own Stand Ability and Refocus heal you as normal.\n\n**One body.** Anything a Stand Ability says your stand does, you do. \"You or your stand\" and \"you and your stand\" mean you, counted once. Ranges and areas measured from your stand are measured from you, and \"within your stand's reach\" is your reach. An action an ability gives your stand comes out of your own 3 actions. If an ability says it can't target you or your stand, it can't target you. Five abilities change further: **Erasure**'s pull toward the stand becomes a 20-ft move in a straight line through the space you just erased (this doesn't trigger reactions); **Shed Armor**'s ally adjacent to your stand is an ally adjacent to you; **Flame**'s melee retaliation happens at most once per round; **Slow Shot** uses your own Strike with a bow, crossbow or sling you wield, at your stand's proficiency; and **Nutrient Drain**'s 17th-level step has you fade and reappear within 30 ft of the scented creature. While you Possess a host, abilities that need touch can touch the host or anything the host touches.\n\n**Price:** half healing from others, a ghost's voice to ordinary people, and one body."],
         seventh: ["Possession", "2 actions (manipulate): enter an adjacent creature or held object. A willing or unconscious creature takes no save; an unwilling one attempts a Will save against your stand DC (incapacitation), and on a success it's immune for 1 day. While inside a creature, you share its space and move with it, and you can Strike through its body with your numbers or its weapon's damage die. Area effects that hit the host also hit you, and you take half of any damage the host takes. Leaving takes 1 action. An unwilling host attempts the save again at the end of each of its turns; the first success throws you out into an adjacent space, stunned 1. **Price:** each hour a living host carries you, it takes the drained 1 condition (it ends 1 day after you leave)."],
         thirteenth: ["Undying Remnant", "Once per day, when you would drop to 0 Hit Points, you scatter instead: you leave the map and reform at the start of your next turn in a space within 30 feet, with half your Hit Points. From 17th level, you reform with three quarters of your Hit Points."],
+        actions: [["possession", 7], ["leave-host", 7]],
     },
     {
         name: "Useless Stand",
@@ -166,6 +169,7 @@ const TYPES = [
         initial: ["Self-Made", "Your stand can't Strike, so it has no attacks, and foes usually ignore it. While it's within 10 feet of you, area effects that hit only it deal half damage. You become trained in all martial weapons and in light and medium armor. Your weapon and unarmed proficiency becomes expert at 5th level and master at 13th (you never reach legendary), and your armor proficiency becomes expert at 13th. Your Stand Ability comes from you, not the stand: its ranges are measured from you. **Read the Flow** (1 action, your stand's action when you Act Together, or your own action): the stand points out a lucky line. Choose a creature within 30 feet of the stand; you or one ally gets a +1 circumstance bonus to the next attack roll or skill check against it before the start of your next turn.\n\n**Your Strikes, not the stand's.** Whenever a Stand Ability has your stand Strike, or adds an effect to your stand's Strikes or hits, you make that Strike instead with a weapon or unarmed attack you wield (your reach or range, your attack modifier, your damage), and the effect rides on your Strike. Anything else the ability has your stand do (touch, grab, carry, ride, ranges measured from the stand) it still does. Minions or creations that use \"your stand's Strike\" use your best weapon Strike instead (its attack modifier and damage dice, without weapon specialization). **Lucky Break**'s Price becomes: a Strike you make with Tear Cutter deals no damage; you pick for each Strike whether it carries bad luck or deals damage.\n\n**Price (Dragon's Dream):** the stand is neutral. If you use Read the Flow on the same creature two turns in a row, that creature gets a +1 circumstance bonus to its next attack roll against you."],
         seventh: ["Lucky Streak", "Once per round, when you fail an attack roll or a saving throw by 2 or less, the stand cheers and you reroll it (fortune); you must use the second result. You can do this once per combat (twice from 15th level)."],
         thirteenth: ["Flow Reversal", "Reaction, once per day. **Trigger** You or an ally within 30 feet of the stand is hit by a Strike. The stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. Alternatively, if it was your Strike that missed, the stand nudges the shot: reroll it at a –2 penalty, keeping the new result."],
+        actions: ["read-the-flow", ["lucky-streak", 7], ["flow-reversal", 13]],
     },
 ];
 
@@ -231,6 +235,69 @@ const ACTIONS = {
             "**Cost** 1 Stand Point\n\n**Requirements** Your stand is manifested.\n\nYour stand releases a Tiny sub-stand in an adjacent space. It uses the Automatic stand's Program rules, including Mark, Feed the Program and calling it off. While the sub-stand is out, your main stand's Power grade counts one grade lower: apply the effect, and remove it when you call the sub-stand off.",
         ),
     }),
+    // (0.5.9, Cole 12-08: type-feature actions on the Actions tab)
+    "blinding-speed": action(P, {
+        name: "Blinding Speed",
+        actionType: "reaction",
+        actions: null,
+        traits: ["stand"],
+        frequency: { max: 1, per: "round" },
+        description: enrichBlockNoDice("**Frequency** once per round\n\n**Trigger** A creature enters your stand's reach while the stand is within 10 feet of you.\n\nYour stand Strikes the triggering creature."),
+    }),
+    "vessel-guard": action(P, {
+        name: "Vessel Guard",
+        actionType: "reaction",
+        actions: null,
+        category: "defensive",
+        traits: ["stand"],
+        frequency: { max: 1, per: "round" },
+        description: enrichBlockNoDice("**Frequency** once per round\n\n**Trigger** A Strike hits you while you hold your stand's vessel.\n\nThe vessel takes the blow: reduce the damage by the vessel's Hardness (equal to your level)."),
+    }),
+    "living-vessel": action(P, {
+        name: "Living Vessel",
+        actions: 1,
+        category: "interaction",
+        traits: ["concentrate", "stand"],
+        description: enrichBlockNoDice("**Requirements** You have a bound stand.\n\nMove the stand into a new object, or bind it to a vehicle."),
+    }),
+    "read-the-flow": action(P, {
+        name: "Read the Flow",
+        actions: 1,
+        traits: ["concentrate", "stand"],
+        description: enrichBlockNoDice("**Requirements** You have a useless stand.\n\nYour stand's action when you Act Together, or your own action: the stand points out a lucky line. Choose a creature within 30 feet of the stand. You or one ally gets a +1 circumstance bonus to the next attack roll or skill check against it before the start of your next turn (+2 with Feng Shui Fighter).\n\n**Price (Dragon's Dream)** If you use Read the Flow on the same creature two turns in a row, that creature gets a +1 circumstance bonus to its next attack roll against you."),
+    }),
+    "lucky-streak": action(P, {
+        name: "Lucky Streak",
+        actionType: "free",
+        actions: null,
+        category: "defensive",
+        traits: ["fortune", "stand"],
+        frequency: { max: 1, per: "round" },
+        description: enrichBlockNoDice("**Frequency** once per round; once per combat (twice per combat from 15th level)\n\n**Trigger** You fail an attack roll or a saving throw by 2 or less.\n\nThe stand cheers and you reroll the triggering roll. You must use the second result."),
+    }),
+    "flow-reversal": action(P, {
+        name: "Flow Reversal",
+        actionType: "reaction",
+        actions: null,
+        category: "defensive",
+        traits: ["stand"],
+        frequency: { max: 1, per: "day" },
+        description: enrichBlockNoDice("**Frequency** once per day\n\n**Trigger** You or an ally within 30 feet of the stand is hit by a Strike, or your own Strike misses.\n\nThe stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. If it was your Strike that missed, the stand nudges the shot instead: reroll it at a –2 penalty, keeping the new result."),
+    }),
+    possession: action(P, {
+        name: "Possession",
+        actions: 2,
+        category: "interaction",
+        traits: ["manipulate", "stand"],
+        description: enrichBlockNoDice("**Requirements** You are a suicidal stand.\n\nEnter an adjacent creature or held object. A willing or unconscious creature takes no save; an unwilling one attempts a Will save against your stand DC (incapacitation), and on a success it's immune for 1 day. While inside a creature, you share its space and move with it, and you can Strike through its body with your numbers or its weapon's damage die. Area effects that hit the host also hit you, and you take half of any damage the host takes. An unwilling host attempts the save again at the end of each of its turns; the first success throws you out into an adjacent space, stunned 1.\n\n**Price** Each hour a living host carries you, it takes the drained 1 condition (it ends 1 day after you leave)."),
+    }),
+    "leave-host": action(P, {
+        name: "Leave Host",
+        actions: 1,
+        category: "interaction",
+        traits: ["stand"],
+        description: enrichBlockNoDice("**Requirements** You are inside a host with Possession.\n\nYou leave the host into an adjacent space."),
+    }),
     "switch-acts": action(P, {
         name: "Switch Acts",
         actions: 1,
@@ -258,7 +325,7 @@ export function standFeatures() {
             `<p><strong>Initial (1st)—${t.initial[0]}</strong> ${enrichBlockNoDice(t.initial[1]).replace(/^<p>|<\/p>$/g, "")}</p>`,
             `<p><strong>${ordinal(t.levels?.seventh ?? 7)}—${t.seventh[0]}</strong> ${enrichBlockNoDice(t.seventh[1]).replace(/^<p>|<\/p>$/g, "")}</p>`,
             `<p><strong>${ordinal(t.levels?.thirteenth ?? 13)}—${t.thirteenth[0]}</strong> ${enrichBlockNoDice(t.thirteenth[1]).replace(/^<p>|<\/p>$/g, "")}</p>`,
-            t.actions ? `<p>Actions: ${t.actions.map((a) => `@UUID[${uuidFor(P, a)}]{${ACTIONS[a].name}}`).join(", ")}</p>` : "",
+            t.actions ? `<p>Actions: ${t.actions.map((a) => [].concat(a)[0]).map((a) => `@UUID[${uuidFor(P, a)}]{${ACTIONS[a].name}}`).join(", ")}</p>` : "",
         ].join("\n");
         const typeItem = feat(P, {
             name: t.name,
@@ -269,7 +336,7 @@ export function standFeatures() {
                 grantAtLevel(uuidFor(P, initial.system.slug), 1),
                 grantAtLevel(uuidFor(P, seventh.system.slug), t.levels?.seventh ?? 7),
                 grantAtLevel(uuidFor(P, thirteenth.system.slug), t.levels?.thirteenth ?? 13),
-                ...(t.actions ?? []).map((a) => grantAtLevel(uuidFor(P, a), 1)),
+                ...(t.actions ?? []).map((a) => [].concat(a)).map(([a, lv = 1]) => grantAtLevel(uuidFor(P, a), lv)),
                 { key: "RollOption", domain: "all", option: `stand-type:${slugify(t.name).replace(/-stand$/, "")}` },
             ],
         });

@@ -1,0 +1,50 @@
+{
+  "_id": "A320dDFdiiqL7IfU",
+  "_key": "!items!A320dDFdiiqL7IfU",
+  "name": "Zero Gravity: Toggle Weight",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "zero-gravity-toggle-weight",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.f5Z0d9xjucKnqYPa]{Zero Gravity}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Toggle Weight</strong> <span class=\"action-glyph\">F</span> (free action): end or restart weightlessness on any creature or object within 60 ft that you made weightless in the last minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Zero Gravity"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

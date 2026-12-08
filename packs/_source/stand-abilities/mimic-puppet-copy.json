@@ -1,0 +1,50 @@
+{
+  "_id": "9L8cqpUWQ8zhD2JJ",
+  "_key": "!items!9L8cqpUWQ8zhD2JJ",
+  "name": "Mimic Puppet: Copy",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "mimic-puppet-copy",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UerXZStkGNXwW8Cr]{Mimic Puppet}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Copy</strong> <span class=\"action-glyph\">1</span> (1 action; touch): your stand takes a creature's appearance, voice and fingerprints until you copy another.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Mimic Puppet"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

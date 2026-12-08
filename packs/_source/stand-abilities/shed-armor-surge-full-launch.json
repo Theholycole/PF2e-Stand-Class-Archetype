@@ -1,0 +1,50 @@
+{
+  "_id": "aRCOAl1hG5jrYwZm",
+  "_key": "!items!aRCOAl1hG5jrYwZm",
+  "name": "Shed Armor: Surge: Full Launch",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shed-armor-surge-full-launch",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Full Launch</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand launches its blade at a creature within 60 ft. This is a ranged Strike with your stand's attack modifier that deals @Damage[(min(16,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (+2d6 at 7th level and every 2 levels after, to 16d6 at 15th) instead of its normal damage. The blade can ricochet off one hard surface on the way, which ignores cover from that surface.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shed Armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

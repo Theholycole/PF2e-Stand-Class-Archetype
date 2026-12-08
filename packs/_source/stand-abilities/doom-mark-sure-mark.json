@@ -1,0 +1,50 @@
+{
+  "_id": "81cK5PpQCHAh2zp6",
+  "_key": "!items!81cK5PpQCHAh2zp6",
+  "name": "Doom Mark: Sure Mark",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "doom-mark-sure-mark",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.QwPRENmt31YbRV2V]{Doom Mark}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Sure Mark</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): Mark a creature; the mark lasts 1 minute even on a success.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Doom Mark"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

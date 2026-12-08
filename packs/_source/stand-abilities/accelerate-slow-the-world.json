@@ -1,0 +1,50 @@
+{
+  "_id": "lyXNUGUymmhRWkvC",
+  "_key": "!items!lyXNUGUymmhRWkvC",
+  "name": "Accelerate: Slow the World",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "accelerate-slow-the-world",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7aavzAg1739sYYmH]{Accelerate}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Slow the World</strong> <span class=\"action-glyph\">1</span> (1 action, once per 10 minutes; incapacitation): every other creature within 30 feet, except your stand, attempts a @Check[will|against:stand]{Will} save. On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round; on a critical failure, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 minute. Your allies are @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} only on a critical failure.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Accelerate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

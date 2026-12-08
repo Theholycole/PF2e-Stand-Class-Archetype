@@ -1,0 +1,50 @@
+{
+  "_id": "9JRqPMWIqLH5aw3O",
+  "_key": "!items!9JRqPMWIqLH5aw3O",
+  "name": "Aging: Aging Gas",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "aging-aging-gas",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.WgSMgUsxFRbjdrWW]{Aging}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Aging Gas</strong> <span class=\"action-glyph\">1</span> (1 action; concentrate): you release an aura of gas in a @Template[emanation|distance:20]{20-ft emanation} for 1 minute. A non-ally that starts its turn in it attempts a @Check[fortitude|against:stand]{Fortitude} save. On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{fatigued} and @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} until the end of its turn, and its @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained} value increases by 1 (to a maximum of @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 3}). On a critical failure, its @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained} value increases by 2 instead. Allies are affected only on a critical failure.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Aging"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "rKv4y4i6nuciMiFj",
+  "_key": "!items!rKv4y4i6nuciMiFj",
+  "name": "Shadow Youth: Shadow Strike",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shadow-youth-shadow-strike",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shadow Strike</strong> <span class=\"action-glyph\">1</span> (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn. Once per turn, when your shadow's Strike hits, the creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn. Once per turn, when your stand's melee Strike hits, it drags the foe's shadow: the foe is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn. Once per turn, when your shadow's Strike hits, the creature attempts a @Check[fortitude|against:stand]{Fortitude} save against your stand DC (no Stand Point). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} until the end of your next turn, its body briefly younger. From 17th, the 17th-level free save takes the place of this one.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shadow Youth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

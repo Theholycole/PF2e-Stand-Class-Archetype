@@ -1,0 +1,50 @@
+{
+  "_id": "WUjFZO2c5x71i4e0",
+  "_key": "!items!WUjFZO2c5x71i4e0",
+  "name": "Shed Armor: Thrust",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shed-armor-thrust",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Thrust</strong> <span class=\"action-glyph\">1</span> (1 action): your stand thrusts through a @Template[line|distance:15]{15-ft line}. Make one Strike and compare the result to the AC of each creature in the line; it deals @Damage[(2+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[piercing]] damage (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th) in addition to the Strike's damage. It counts as one attack for the multiple attack penalty. The thrust can also skewer up to three projectiles or small loose objects in the line out of the air.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shed Armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

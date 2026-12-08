@@ -1,0 +1,50 @@
+{
+  "_id": "dWnIr2spX6TWPmf0",
+  "_key": "!items!dWnIr2spX6TWPmf0",
+  "name": "Property Theft: Bubble",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "property-theft-bubble",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IvLL0Gjk0GA1UFne]{Property Theft}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Bubble</strong> <span class=\"action-glyph\">1</span> (1 action): release a bubble that floats in a straight line up to 30 ft. It pops on the first creature or object in that line and steals one property for 1 round:</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Property Theft"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

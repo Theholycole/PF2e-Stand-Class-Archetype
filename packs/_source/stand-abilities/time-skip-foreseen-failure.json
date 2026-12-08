@@ -1,0 +1,50 @@
+{
+  "_id": "mS855b5HlL350ps9",
+  "_key": "!items!mS855b5HlL350ps9",
+  "name": "Time Skip: Foreseen Failure",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "time-skip-foreseen-failure",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.F3huEigTP2C2g84B]{Time Skip}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Foreseen Failure</strong> <span class=\"action-glyph\">R</span> (reaction, once per 10 minutes; trigger: an enemy succeeds at a saving throw against an effect from you or an ally): the enemy rerolls the save and uses the lower result.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Time Skip"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

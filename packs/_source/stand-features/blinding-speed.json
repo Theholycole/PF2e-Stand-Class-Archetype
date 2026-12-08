@@ -2,36 +2,26 @@
   "_id": "NwbtrzD48LeH0AF8",
   "_key": "!items!NwbtrzD48LeH0AF8",
   "name": "Blinding Speed",
-  "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "type": "action",
+  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
   "system": {
     "slug": "blinding-speed",
-    "category": "classfeature",
-    "level": {
-      "value": 13
-    },
+    "category": "offensive",
     "actionType": {
-      "value": "passive"
+      "value": "reaction"
     },
     "actions": {
       "value": null
     },
     "traits": {
       "value": [
-        "summoner",
         "stand"
       ],
-      "rarity": "uncommon",
-      "otherTags": [
-        "stand-type-feature"
-      ]
-    },
-    "prerequisites": {
-      "value": []
+      "rarity": "common",
+      "otherTags": []
     },
     "description": {
-      "value": "<p><em>Close-Range Power Stand feature, 13th level.</em></p><p>Once per round, the stand can use a reaction to Strike a creature that enters its reach, while the stand is within 10 feet of you.</p>",
-      "gm": ""
+      "value": "<p><strong>Frequency</strong> once per round</p>\n<p><strong>Trigger</strong> A creature enters your stand's reach while the stand is within 10 feet of you.</p>\n<p>Your stand Strikes the triggering creature.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -43,17 +33,10 @@
       "version": 0.961,
       "previous": null
     },
-    "maxTakable": 1,
     "rules": [],
-    "subfeatures": {
-      "keyOptions": [],
-      "languages": {
-        "granted": [],
-        "slots": 0
-      },
-      "proficiencies": {},
-      "senses": {},
-      "suppressedFeatures": []
+    "frequency": {
+      "max": 1,
+      "per": "round"
     }
   },
   "flags": {

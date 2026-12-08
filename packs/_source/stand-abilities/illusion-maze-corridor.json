@@ -1,0 +1,50 @@
+{
+  "_id": "3is1m7WewlAw4aOW",
+  "_key": "!items!3is1m7WewlAw4aOW",
+  "name": "Illusion Maze: Corridor",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "illusion-maze-corridor",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Qm1SBLiKWKez6w3a]{Illusion Maze}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Corridor</strong> <span class=\"action-glyph\">2</span> (2 actions): make an illusion of a 10-ft corridor.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Illusion Maze"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "LZWW4WpqUSbwNKTV",
+  "_key": "!items!LZWW4WpqUSbwNKTV",
+  "name": "Web Control: Web the Fallen",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "web-control-web-the-fallen",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6De33Q3OJetyAn76]{Web Control}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Web the Fallen</strong> <span class=\"action-glyph\">F</span> (free action, once per round; trigger: a creature dies within 30 ft of your stand): webs cover it, and it counts as an existing web for the rest of the fight.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Web Control"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

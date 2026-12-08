@@ -1,0 +1,50 @@
+{
+  "_id": "dfcOVWQPCDOLrAE4",
+  "_key": "!items!dfcOVWQPCDOLrAE4",
+  "name": "Internal Attack: Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "internal-attack-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand attacks from inside a creature, dealing @Damage[2d6[bludgeoning]]{2d6 bludgeoning} damage (@Check[fortitude|against:stand|basic]{basic Fortitude} save). On a critical failure, the creature is also @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Internal Attack"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

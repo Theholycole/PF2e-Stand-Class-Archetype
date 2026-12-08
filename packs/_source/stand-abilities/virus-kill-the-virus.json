@@ -1,0 +1,50 @@
+{
+  "_id": "W7xFEawK7FquqKuw",
+  "_key": "!items!W7xFEawK7FquqKuw",
+  "name": "Virus: Kill the Virus",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "virus-kill-the-virus",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Kill the Virus</strong> <span class=\"action-glyph\">1</span> (1 action): you kill your virus in one burst, ending its persistent damage on everyone there. The virus also dies in direct sunlight.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Virus"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

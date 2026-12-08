@@ -52,6 +52,23 @@
           "onCreate": true,
           "onTurnStart": true
         }
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.o61OFJrg6g6FFVRq"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.o1C7MqGkzy2tOZg7",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              5
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
       }
     ],
     "subfeatures": {

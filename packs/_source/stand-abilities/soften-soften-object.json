@@ -1,0 +1,50 @@
+{
+  "_id": "pvrVj0FC5a4l6AiQ",
+  "_key": "!items!pvrVj0FC5a4l6AiQ",
+  "name": "Soften: Soften Object",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "soften-soften-object",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Soften Object</strong> <span class=\"action-glyph\">1</span> (1 action): your stand softens an object it touches. It's rubbery, Hardness 0, and bounces.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Soften"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

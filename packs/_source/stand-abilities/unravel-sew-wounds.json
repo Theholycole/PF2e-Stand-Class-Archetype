@@ -1,0 +1,50 @@
+{
+  "_id": "xvZfGALMhsz5LoAw",
+  "_key": "!items!xvZfGALMhsz5LoAw",
+  "name": "Unravel: Sew Wounds",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "unravel-sew-wounds",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Sew Wounds</strong> <span class=\"action-glyph\">1</span> (1 action, once per round): you sew an ally's wounds closed while you touch it. It heals 3d6 Hit Points each turn, for at most 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Unravel"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

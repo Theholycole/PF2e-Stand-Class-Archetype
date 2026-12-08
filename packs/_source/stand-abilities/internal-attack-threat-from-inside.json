@@ -1,0 +1,50 @@
+{
+  "_id": "CM6RnOltM7wmFQNo",
+  "_key": "!items!CM6RnOltM7wmFQNo",
+  "name": "Internal Attack: Threat from Inside",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "internal-attack-threat-from-inside",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Threat from Inside</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; auditory, mental; once per round): against a creature your stand is inside, you make a short demand (stop, let go, step away). The creature chooses the lesser harm: it spends its first action on its next turn obeying you, or it takes @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Internal Attack"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "SW6rYID0dvva4PDO",
+  "_key": "!items!SW6rYID0dvva4PDO",
+  "name": "Still Rain: Rain Blades",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain-rain-blades",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rain Blades</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): blades of held rain strike up to 4 creatures in the rain within 60 ft, each taking the same slashing damage (@Check[reflex|against:stand|basic]{basic Reflex} save).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

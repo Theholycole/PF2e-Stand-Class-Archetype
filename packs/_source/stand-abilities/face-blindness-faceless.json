@@ -1,0 +1,50 @@
+{
+  "_id": "WIHc7tLOOhVSW9aI",
+  "_key": "!items!WIHc7tLOOhVSW9aI",
+  "name": "Face Blindness: Faceless",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "face-blindness-faceless",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF]{Face Blindness}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Faceless</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): a creature within 15 ft that touched your paper since your last turn sees every face melt into a stranger's: @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[mental]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[will|against:stand|basic]{basic Will}). On a failure, it can't recognize faces for 1 minute, is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}, and is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for as long as it can't recognize faces.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Face Blindness"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

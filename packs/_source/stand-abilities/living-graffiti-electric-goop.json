@@ -1,0 +1,50 @@
+{
+  "_id": "WAORTvjb0j2GZT1a",
+  "_key": "!items!WAORTvjb0j2GZT1a",
+  "name": "Living Graffiti: Electric Goop",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-graffiti-electric-goop",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Gy8VAQ61eFMjtRyh]{Living Graffiti}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Electric Goop</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): electric goop splashes a @Template[burst|distance:10]{10-ft burst} within 60 ft: @Damage[(2*ceil(@actor.level/2))d6[electricity]] damage (@Check[reflex|against:stand|basic]{basic Reflex}); on a failure a creature is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}, and on a critical failure @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 2}. Your patch moves there.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Graffiti"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

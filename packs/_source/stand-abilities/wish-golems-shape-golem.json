@@ -1,0 +1,50 @@
+{
+  "_id": "Z6qwvGwv7eIAkyQN",
+  "_key": "!items!Z6qwvGwv7eIAkyQN",
+  "name": "Wish Golems: Shape Golem",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "wish-golems-shape-golem",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.sfqclLSYersj3PsG]{Wish Golems}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shape Golem</strong> <span class=\"action-glyph\">2</span> (2 actions): shape a Small clay minion from earth or mud. You command it with 1 action, and it lasts 1 minute. A golem's Strike that hits leaves its target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn: it looks like something the creature trusts.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Wish Golems"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

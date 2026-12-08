@@ -1,0 +1,50 @@
+{
+  "_id": "0U7hfAbW2Qk5WaSw",
+  "_key": "!items!0U7hfAbW2Qk5WaSw",
+  "name": "Memory Discs: Command Disc",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "memory-discs-command-disc",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Command Disc</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): rip a disc out and push a command disc in its place: @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[mental]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[will|against:stand|basic]{basic Will}). On a failure, the creature obeys one short command, as the <em>command</em> spell. Outside a fight, a disc you pull on a failure can instead hold one memory of your choice (an event of up to 1 hour). The creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Memory Discs"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

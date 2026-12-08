@@ -2,36 +2,27 @@
   "_id": "kBpH5Rjer6u3WD3R",
   "_key": "!items!kBpH5Rjer6u3WD3R",
   "name": "Living Vessel",
-  "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "type": "action",
+  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
   "system": {
     "slug": "living-vessel",
-    "category": "classfeature",
-    "level": {
-      "value": 13
-    },
+    "category": "interaction",
     "actionType": {
-      "value": "passive"
+      "value": "action"
     },
     "actions": {
-      "value": null
+      "value": 1
     },
     "traits": {
       "value": [
-        "summoner",
+        "concentrate",
         "stand"
       ],
-      "rarity": "uncommon",
-      "otherTags": [
-        "stand-type-feature"
-      ]
-    },
-    "prerequisites": {
-      "value": []
+      "rarity": "common",
+      "otherTags": []
     },
     "description": {
-      "value": "<p><em>Bound Stand feature, 13th level.</em></p><p>Spend 1 action to move the stand into a new object, or bind it to a vehicle.</p>",
-      "gm": ""
+      "value": "<p><strong>Requirements</strong> You have a bound stand.</p>\n<p>Move the stand into a new object, or bind it to a vehicle.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -43,18 +34,7 @@
       "version": 0.961,
       "previous": null
     },
-    "maxTakable": 1,
-    "rules": [],
-    "subfeatures": {
-      "keyOptions": [],
-      "languages": {
-        "granted": [],
-        "slots": 0
-      },
-      "proficiencies": {},
-      "senses": {},
-      "suppressedFeatures": []
-    }
+    "rules": []
   },
   "flags": {
     "pf2e-stand-class-archetype": {}

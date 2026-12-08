@@ -1,0 +1,50 @@
+{
+  "_id": "8DHSV3aTmabED6N5",
+  "_key": "!items!8DHSV3aTmabED6N5",
+  "name": "Fortune Directions: Lucky Reroll",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fortune-directions-lucky-reroll",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE]{Fortune Directions}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Lucky Reroll</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; fortune; trigger: you or your stand fail an attack roll or a save while in a lucky square): reroll and use the new result.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fortune Directions"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

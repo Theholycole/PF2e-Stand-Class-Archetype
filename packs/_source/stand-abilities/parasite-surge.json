@@ -1,0 +1,50 @@
+{
+  "_id": "MJGRkAm27hwmJkbX",
+  "_key": "!items!MJGRkAm27hwmJkbX",
+  "name": "Parasite: Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "parasite-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY]{Parasite}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the parasite attacks, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save), and the host can't Recover from @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened}. You hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).</p>\n<p><strong>17th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the parasite controls one of the host's actions (see Defaults).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Parasite"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

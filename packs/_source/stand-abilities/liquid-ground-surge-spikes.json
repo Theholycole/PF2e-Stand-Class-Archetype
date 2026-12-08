@@ -1,0 +1,50 @@
+{
+  "_id": "VJ8zNJSBSCj7nKdz",
+  "_key": "!items!VJ8zNJSBSCj7nKdz",
+  "name": "Liquid Ground: Surge: Spikes",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "liquid-ground-surge-spikes",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RUB0mm3IBKAp1XcI]{Liquid Ground}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Spikes</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): spit liquid ground that hardens into spikes, as a @Template[cone|distance:15]{15-ft cone} or a hail falling in a @Template[burst|distance:10]{10-ft burst} within 60 ft, sparing you, your stand and your allies. It deals @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Liquid Ground"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

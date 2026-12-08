@@ -1,0 +1,50 @@
+{
+  "_id": "FpvvPTX8VhzVCIL9",
+  "_key": "!items!FpvvPTX8VhzVCIL9",
+  "name": "Phantom Line: Cast the Hook",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "phantom-line-cast-the-hook",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Cast the Hook</strong> <span class=\"action-glyph\">1</span> (1 action): cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier −4 (you cast from the rod, not with the stand's own hands). It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit, it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (against your stand DC).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Phantom Line"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

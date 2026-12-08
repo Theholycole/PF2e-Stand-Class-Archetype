@@ -1,0 +1,50 @@
+{
+  "_id": "fJ5BgeiWFiH8m5cP",
+  "_key": "!items!fJ5BgeiWFiH8m5cP",
+  "name": "Sound Marks: Place a Mark",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sound-marks-place-a-mark",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.DQUTh6D4RXobQR0U]{Sound Marks}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Place a Mark</strong> <span class=\"action-glyph\">1</span> (1 action; 2 actions from 9th level): place a mark on a surface or creature within 30 ft. Pick one:</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sound Marks"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

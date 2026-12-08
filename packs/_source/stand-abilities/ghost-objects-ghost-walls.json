@@ -1,0 +1,50 @@
+{
+  "_id": "85gz48RP4kD1sBRG",
+  "_key": "!items!85gz48RP4kD1sBRG",
+  "name": "Ghost Objects: Ghost Walls",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ghost-objects-ghost-walls",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1FLt8fHOV653YUkf]{Ghost Objects}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Ghost Walls</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): ghost walls close around a creature (@Check[reflex|against:stand]{Reflex}). On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 minute (it can Escape against your stand DC).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ghost Objects"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

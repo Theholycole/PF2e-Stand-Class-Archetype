@@ -1,0 +1,50 @@
+{
+  "_id": "Crvs4DAGktRSHgmB",
+  "_key": "!items!Crvs4DAGktRSHgmB",
+  "name": "Void: Leave the Void",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "void-leave-the-void",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Leave the Void</strong> <span class=\"action-glyph\">1</span> (1 action): you step out. The void ends after 1 minute. While the void is up, your stand's Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 1}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Void"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

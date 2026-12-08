@@ -1,0 +1,50 @@
+{
+  "_id": "XIo4Zce4qCPPqdO1",
+  "_key": "!items!XIo4Zce4qCPPqdO1",
+  "name": "Memory Discs: Soul Disc",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "memory-discs-soul-disc",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Soul Disc</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; incapacitation): the target attempts a @Check[will|against:stand]{Will} save. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} until the disc is put back.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Memory Discs"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

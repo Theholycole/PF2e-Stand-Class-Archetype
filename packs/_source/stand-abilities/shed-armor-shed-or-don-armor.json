@@ -1,0 +1,50 @@
+{
+  "_id": "F23qcOCxqvWWtUcf",
+  "_key": "!items!F23qcOCxqvWWtUcf",
+  "name": "Shed Armor: Shed or Don Armor",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shed-armor-shed-or-don-armor",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shed or Don Armor</strong> <span class=\"action-glyph\">1</span> (1 action): shed the armor, or put it back on. While shed, your stand gains a +10-ft status bonus to its Speed, loses the fire resistance and takes a –1 circumstance penalty to AC. The shed armor lies in a heap where it fell until you put it back on.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shed Armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

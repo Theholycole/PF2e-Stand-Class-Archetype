@@ -1,0 +1,50 @@
+{
+  "_id": "Gg3ecAFmWPiCwEtd",
+  "_key": "!items!Gg3ecAFmWPiCwEtd",
+  "name": "Dinosaurify: Leaping Charge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dinosaurify-leaping-charge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Leaping Charge</strong> <span class=\"action-glyph\">1</span> (1 action): it Strides, ignoring difficult terrain, then makes a jaws Strike with a +2 circumstance bonus to hit. In raptor form its Strikes tear, dealing 1d6 extra damage on a hit (3d6 from 5th level, 4d6 from 9th, 5d6 from 17th), and a creature it critically hits turns partly dinosaur for 1 round: @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{confused} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2}. In raptor form it can't Interact or use any Stand Ability other than Dinosaurify. An integrated stand turns you into the raptor instead. In raptor form your stand's vision tracks motion: it gets a +1 circumstance bonus to Perception against creatures that moved this turn, but it can't Seek by sight a creature that hasn't moved since your last turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dinosaurify"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

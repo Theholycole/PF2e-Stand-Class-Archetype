@@ -1,0 +1,50 @@
+{
+  "_id": "bOo4BE7mWApl9n7m",
+  "_key": "!items!bOo4BE7mWApl9n7m",
+  "name": "Fix in Place: Launch",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fix-in-place-launch",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5]{Fix in Place}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Launch</strong> <span class=\"action-glyph\">1</span> (1 action): release a stopped object at a creature within 30 ft of your stand for @Damage[(1+3*min(1,max(0,@actor.level - 4))+2*min(1,max(0,@actor.level - 8)))d6[force]] damage (4d6 at 5th level, 6d6 at 9th and above; @Check[reflex|against:stand|basic]{basic Reflex}).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fix in Place"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

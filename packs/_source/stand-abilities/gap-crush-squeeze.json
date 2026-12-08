@@ -1,0 +1,50 @@
+{
+  "_id": "NisRD0pSFJFX1qXa",
+  "_key": "!items!NisRD0pSFJFX1qXa",
+  "name": "Gap Crush: Squeeze",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "gap-crush-squeeze",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Squeeze</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): a creature next to a gap within your stand's range is squeezed for @Damage[(1+1*min(1,max(0,@actor.level - 2))+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 14))+1*min(1,max(0,@actor.level - 18)))d6[bludgeoning]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}; 2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Gap Crush"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

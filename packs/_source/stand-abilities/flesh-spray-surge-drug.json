@@ -1,0 +1,50 @@
+{
+  "_id": "0Cl9BDQUFK9nTI8o",
+  "_key": "!items!0Cl9BDQUFK9nTI8o",
+  "name": "Flesh Spray: Surge: Drug",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "flesh-spray-surge-drug",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm]{Flesh Spray}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Drug</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): spray a poison or drug you carry into a creature within 30 ft. It takes effect as if delivered by injury, using the item's own save, DC and stages, and the item is used up. Out of combat, you can do the same to a willing, @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature with no attack needed.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Flesh Spray"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "Ew4yWf8oKEbUZtnY",
+  "_key": "!items!Ew4yWf8oKEbUZtnY",
+  "name": "Time Stop: Stop in Time",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "time-stop-stop-in-time",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb]{Time Stop}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Stop in Time</strong> <span class=\"action-glyph\">R</span> (reaction, 1 charge; trigger: a creature you can see starts an action): stop time; your stopped-time actions happen before its action resolves. You gain a +1 status bonus to initiative.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Time Stop"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "ZrK3aMca2ZhfC3jY",
+  "_key": "!items!ZrK3aMca2ZhfC3jY",
+  "name": "Lie Curse: Puppet Nod",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lie-curse-puppet-nod",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.J6UP6tppLqo4ZxR5]{Lie Curse}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Puppet Nod</strong> <span class=\"action-glyph\">1</span> (1 action): make a cursed creature nod, shake its head or point where you choose.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lie Curse"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

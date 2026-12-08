@@ -1,0 +1,50 @@
+{
+  "_id": "80Wh48zWOzOW09Bm",
+  "_key": "!items!80Wh48zWOzOW09Bm",
+  "name": "Time Skip: Erased Moment",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "time-skip-erased-moment",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.F3huEigTP2C2g84B]{Time Skip}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Erased Moment</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; your first Erased Moment each combat costs no Stand Point): erase the next moment, and your stand Strikes through it. The Strike deals @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage instead of its normal damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th). The target can't use reactions against this Strike and is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to it. On a hit, the missing moment leaves the target @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Time Skip"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

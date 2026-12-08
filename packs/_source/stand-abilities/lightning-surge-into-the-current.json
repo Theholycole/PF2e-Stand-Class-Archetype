@@ -1,0 +1,50 @@
+{
+  "_id": "SX7R0FwzGRz7oY7V",
+  "_key": "!items!SX7R0FwzGRz7oY7V",
+  "name": "Lightning: Surge: Into the Current",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lightning-surge-into-the-current",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rRVXzZbJSi1RzyBM]{Lightning}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Surge: Into the Current</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): drag a creature into the current. It takes @Damage[(9+1*min(1,max(0,@actor.level - 18)))d6[electricity]] damage (10d6 at 19th level), @Check[fortitude|against:stand|basic]{basic Fortitude} save. On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} until the end of your next turn; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 minute. It can Escape against your stand DC.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lightning"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

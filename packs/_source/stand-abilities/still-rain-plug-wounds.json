@@ -1,0 +1,50 @@
+{
+  "_id": "w0OHEEH7ux28TcMn",
+  "_key": "!items!w0OHEEH7ux28TcMn",
+  "name": "Still Rain: Plug Wounds",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain-plug-wounds",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Plug Wounds</strong> <span class=\"action-glyph\">1</span> (1 action): plug your wounds with held drops, ending your persistent bleed damage. It's only a stopgap: you can't regain Hit Points from healing until the end of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

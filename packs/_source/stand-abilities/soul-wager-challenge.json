@@ -1,0 +1,50 @@
+{
+  "_id": "F77Mwd9dwuEhER9R",
+  "_key": "!items!F77Mwd9dwuEhER9R",
+  "name": "Soul Wager: Challenge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "soul-wager-challenge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Challenge</strong> <span class=\"action-glyph\">1</span> (1 action): in combat, challenge a creature within 30 feet. If it refuses, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (your Perception against its Thievery or Deception DC) loses the bet. At the start of each of your turns, you gain 4 temporary Hit Points. You have them when combat begins, and they refill rather than stack.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Soul Wager"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

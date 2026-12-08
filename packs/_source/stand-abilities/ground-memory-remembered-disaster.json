@@ -1,0 +1,50 @@
+{
+  "_id": "zTA6Hu3Uoy3U3dEp",
+  "_key": "!items!zTA6Hu3Uoy3U3dEp",
+  "name": "Ground Memory: Remembered Disaster",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ground-memory-remembered-disaster",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ph0rJOGwobUjJHqZ]{Ground Memory}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Remembered Disaster</strong> <span class=\"action-glyph\">2</span> (2 actions, no Stand Point; once per combat; incapacitation): trap a creature in a disaster this ground remembers (the GM says what happened here: a collapse, a fire, a flood). It attempts a @Check[will|against:stand]{Will} save. Failure: @Damage[(9+1*min(1,max(0,@actor.level - 18)))d6] damage of the disaster's kind (10d6 at 19th level) and @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}. Critical failure: it's caught in the memory for up to 1 minute and takes @Damage[(9+1*min(1,max(0,@actor.level - 18)))d6] persistent damage of that kind (10d6 at 19th level). While caught, it's out of the fight: it can't be targeted and can't act against anyone. Its only possible action is to look for a way out: each action it spends is an Athletics check against DC 30 (–5 on its second action, –10 on its third), and a success finds a spot where no one died and frees it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ground Memory"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

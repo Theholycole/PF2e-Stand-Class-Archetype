@@ -1,0 +1,50 @@
+{
+  "_id": "deUp7mH21Npt5Q5v",
+  "_key": "!items!deUp7mH21Npt5Q5v",
+  "name": "Sand Skin: Crumble",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-skin-crumble",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Crumble</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a Strike would hit your stand): your stand crumbles the struck part apart and gains a +1 circumstance bonus to AC against it. The first use each combat costs no Stand Point; after that it's a surge (1 Stand Point).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Skin"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

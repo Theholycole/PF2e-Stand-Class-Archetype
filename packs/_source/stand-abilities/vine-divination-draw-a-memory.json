@@ -1,0 +1,50 @@
+{
+  "_id": "JW2wZPgjgla9EcSC",
+  "_key": "!items!JW2wZPgjgla9EcSC",
+  "name": "Vine Divination: Draw a Memory",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vine-divination-draw-a-memory",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eq1dm5nW0kbXCZDm]{Vine Divination}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Draw a Memory</strong> <span class=\"action-glyph\">1</span> (1 action): your vines draw what is in your own mind on a medium, for every creature that can see it, so allies see a place, face or map exactly as you remember it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vine Divination"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "udUIVta7oDgmXIJQ",
+  "_key": "!items!udUIVta7oDgmXIJQ",
+  "name": "Sound Marks: BIG BOOM",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sound-marks-big-boom",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.DQUTh6D4RXobQR0U]{Sound Marks}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>BIG BOOM</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): up to two creatures within 30 ft each get a mark that goes off at once: @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[sonic]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}). On a critical failure, the creature is also @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sound Marks"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

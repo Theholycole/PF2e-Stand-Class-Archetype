@@ -1,0 +1,50 @@
+{
+  "_id": "h7W0N4K6Es8UbKl0",
+  "_key": "!items!h7W0N4K6Es8UbKl0",
+  "name": "Heat Theft: Numb Nerves",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "heat-theft-numb-nerves",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xJhZhPKLvl5GJ7Lg]{Heat Theft}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Numb Nerves</strong> <span class=\"action-glyph\">F</span> (free action): you numb your own nerves for 1 minute, gaining temporary Hit Points equal to your level and a +2 status bonus to saves against being @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Heat Theft"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "6YLF47sJHrkHKZIG",
+  "_key": "!items!6YLF47sJHrkHKZIG",
+  "name": "Accelerate: Accelerated Strike",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "accelerate-accelerated-strike",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7aavzAg1739sYYmH]{Accelerate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Accelerated Strike</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand Strikes at accelerated speed. The Strike deals @Damage[(13+4*min(1,max(0,@actor.level - 6))+4*min(1,max(0,@actor.level - 8))+4*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 18))+3*min(1,max(0,@actor.level - 19)))d6[bludgeoning]] damage instead of its normal damage (17d6 at 7th level, 21d6 at 9th, 25d6 at 11th, 26d6 at 15th, 28d6 at 19th and 31d6 at 20th), and the target is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against it. On a hit, the target is also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}, @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} and @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round. On a critical hit, it's instead @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1} and @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 2} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Accelerate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

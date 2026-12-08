@@ -1,0 +1,50 @@
+{
+  "_id": "1fC67gzzjeAm3QM8",
+  "_key": "!items!1fC67gzzjeAm3QM8",
+  "name": "Mimic Puppet: Forced Synchronization",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "mimic-puppet-forced-synchronization",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UerXZStkGNXwW8Cr]{Mimic Puppet}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Forced Synchronization</strong> <span class=\"action-glyph\">1</span> (1 action; 30 ft): your stand throws itself down and strikes itself, and the copied creature mirrors it with a @Check[will|against:stand]{Will} save. Success: it's unaffected. Failure or critical failure: it falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}, then makes its own best Strike against itself (it takes no multiple attack penalty and doesn't count toward it).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Mimic Puppet"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

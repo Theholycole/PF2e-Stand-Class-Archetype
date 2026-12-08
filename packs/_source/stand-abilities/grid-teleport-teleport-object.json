@@ -1,0 +1,50 @@
+{
+  "_id": "lvSmRl0hE7wwbsgt",
+  "_key": "!items!lvSmRl0hE7wwbsgt",
+  "name": "Grid Teleport: Teleport Object",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "grid-teleport-teleport-object",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.W7Vng42YFYCO1qTA]{Grid Teleport}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Teleport Object</strong> <span class=\"action-glyph\">1</span> (1 action): teleport an unattended object in the grid to another square in it. If you teleport a loose object (a stone, a dropped weapon) into the air above a creature in the grid, it falls on the creature: @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th). A creature that critically fails its save against a falling object is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Grid Teleport"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

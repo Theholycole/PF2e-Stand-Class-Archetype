@@ -1,0 +1,50 @@
+{
+  "_id": "PdKGwJCNVunEs8a5",
+  "_key": "!items!PdKGwJCNVunEs8a5",
+  "name": "Zero Gravity: Weightless Self",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "zero-gravity-weightless-self",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.f5Z0d9xjucKnqYPa]{Zero Gravity}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Weightless Self</strong> <span class=\"action-glyph\">1</span> (1 action): make yourself weightless until you end it (<span class=\"action-glyph\">F</span> free action). While weightless, you can Climb walls and ceilings at your Speed and take no falling damage.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Zero Gravity"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "3uaGePFTbb8Gpi2z",
+  "_key": "!items!3uaGePFTbb8Gpi2z",
+  "name": "Shrink: Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shrink-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Za3JHYpElx9v9823]{Shrink}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): you and your stand shrink to Tiny for 10 minutes. You gain a +2 bonus to Stealth and can squeeze through any gap. Your stand can also shrink an unattended object it cuts (up to the size of a cart or rowboat) to negligible Bulk for up to 1 day.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shrink"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "GgiwcpD31yr954b6",
+  "_key": "!items!GgiwcpD31yr954b6",
+  "name": "Vine Divination: Steady",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vine-divination-steady",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eq1dm5nW0kbXCZDm]{Vine Divination}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Steady</strong> <span class=\"action-glyph\">1</span> (1 action): your vines steady a runaway vehicle; its pilot gets a +2 circumstance bonus to its next piloting check (Drive) this round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vine Divination"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

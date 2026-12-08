@@ -1,0 +1,50 @@
+{
+  "_id": "1ZglKvSbRewMKxha",
+  "_key": "!items!1ZglKvSbRewMKxha",
+  "name": "Replay: Replay a Creature",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "replay-replay-a-creature",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0]{Replay}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Replay a Creature</strong> <span class=\"action-glyph\">1</span> (1 action): in a fight, replay a creature's last few seconds. For 1 round, you and allies within 30 ft gain a +1 status bonus to AC and saves against that creature.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Replay"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

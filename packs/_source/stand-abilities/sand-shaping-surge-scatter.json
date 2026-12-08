@@ -1,0 +1,50 @@
+{
+  "_id": "p35sI4hS4DRHmLv8",
+  "_key": "!items!p35sI4hS4DRHmLv8",
+  "name": "Sand Shaping: Surge: Scatter",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-shaping-surge-scatter",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Scatter</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, 1 Stand Point; trigger: a Strike hits your stand): your stand bursts into sand and reforms in its space. The damage your stand would share with you from that Strike is reduced by your level.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Shaping"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

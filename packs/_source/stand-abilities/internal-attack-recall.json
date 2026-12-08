@@ -1,0 +1,50 @@
+{
+  "_id": "m1YLwRpijsA9NmiH",
+  "_key": "!items!m1YLwRpijsA9NmiH",
+  "name": "Internal Attack: Recall",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "internal-attack-recall",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Recall</strong> <span class=\"action-glyph\">F</span> (free action), and it can't act elsewhere meanwhile. The creature can spend 2 actions to retch it out (a @Check[fortitude|against:stand]{Fortitude} save against your stand DC; it's expelled on a success), or an adjacent ally can do so with a @Check[medicine|against:stand] check against your stand DC. A creature can attempt to retch your stand out only once per infection. When your stand is expelled or called back, a creature holding a sealable container (a bottle, a glove) can Interact to trap it. Your stand can't manifest until you</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Internal Attack"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

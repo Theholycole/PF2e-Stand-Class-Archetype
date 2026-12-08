@@ -1,0 +1,50 @@
+{
+  "_id": "TCSWVLJoetFc0mGs",
+  "_key": "!items!TCSWVLJoetFc0mGs",
+  "name": "Vector Arrows: Expel",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vector-arrows-expel",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Expel</strong> <span class=\"action-glyph\">1</span> (1 action): your stand places an outward arrow on you or a willing creature it touches. One foreign thing inside it is pushed out: a poison or disease that a stand gave it gets a new save with a +2 circumstance bonus, and a stand, parasite or swallowed object inside it is expelled.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vector Arrows"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

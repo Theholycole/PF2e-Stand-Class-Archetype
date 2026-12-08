@@ -1,0 +1,50 @@
+{
+  "_id": "MzsH3nQNuZpJrucC",
+  "_key": "!items!MzsH3nQNuZpJrucC",
+  "name": "Dimension Step: Pull Across",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dimension-step-pull-across",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Pull Across</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): pull any creature within range into a parallel world (@Check[will|against:stand]{Will} negates). On a failure, it stays there until the end of your next turn. Your first Pull Across each combat costs no Stand Point and has the incapacitation trait, but on a failure the creature is only half-pulled: it's @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1} instead (a critical failure works as written).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dimension Step"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

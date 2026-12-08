@@ -1,0 +1,50 @@
+{
+  "_id": "SO3ivWbtPwYlmy55",
+  "_key": "!items!SO3ivWbtPwYlmy55",
+  "name": "Puppet Marks: Grab and Wrench",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "puppet-marks-grab-and-wrench",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.aiR7SREaujbbIAxN]{Puppet Marks}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Grab and Wrench</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand grabs a creature within 15 ft and marks two of its limbs (no mark needed first, whatever the save), then wrenches them: @Damage[(3+1*min(1,max(0,@actor.level - 6))+6*min(1,max(0,@actor.level - 8))+-8*min(1,max(0,@actor.level - 10))+14*min(1,max(0,@actor.level - 14)))d6[bludgeoning]] damage (4d6 at 7th level; 10d6 at 9th, +2d6 at 11th and every 2 levels after, to 16d6 at 15th, and 16d6 through 20th; @Check[fortitude|against:stand|basic]{basic Fortitude}). On a failure, the creature drops an item or falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}, and its marked limbs keep jerking: it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute. Outside a fight, your stand can mark a limb by touch (the creature notices only with a Perception check against your DC), and those marks last 1 hour.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Puppet Marks"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

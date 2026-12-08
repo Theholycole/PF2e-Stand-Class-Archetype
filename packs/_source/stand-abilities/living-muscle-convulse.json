@@ -1,0 +1,50 @@
+{
+  "_id": "3Y7Sh0TFOUCEll6L",
+  "_key": "!items!3Y7Sh0TFOUCEll6L",
+  "name": "Living Muscle: Convulse",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-muscle-convulse",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xDrI7cIgaGsKUBYL]{Living Muscle}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Convulse</strong> <span class=\"action-glyph\">1</span> (1 action): send the vibration through a creature you or your stand are touching, or through an object it holds. Its muscles convulse, dealing @Damage[(3+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (4d6 at 13th level, 5d6 at 17th; @Check[fortitude|against:stand|basic]{basic Fortitude}). On a failure or critical failure, one of its arms seizes and it can't use that hand for 1 round (a creature holding no weapon is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} for 1 round instead), and on a critical failure it's also @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Muscle"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

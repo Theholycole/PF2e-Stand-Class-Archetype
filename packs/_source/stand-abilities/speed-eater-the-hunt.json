@@ -1,0 +1,50 @@
+{
+  "_id": "FAu0u0Csdeh5Wbfy",
+  "_key": "!items!FAu0u0Csdeh5Wbfy",
+  "name": "Speed Eater: The Hunt",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "speed-eater-the-hunt",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Jhmkbxg80Q1WIYaC]{Speed Eater}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>The Hunt</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a creature within 60 ft moves, including a Step, or moves into your reach): you rush to a space adjacent to it (this movement doesn't trigger reactions) and Strike it. The Strike deals 1d6 extra damage, and a hit heals you Hit Points equal to your level as you eat. If an ally triggers it, you still rush to it, but the Strike is your choice.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Speed Eater"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

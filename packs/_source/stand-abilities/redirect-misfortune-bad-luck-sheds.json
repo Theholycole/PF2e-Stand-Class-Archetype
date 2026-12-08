@@ -1,0 +1,50 @@
+{
+  "_id": "iF1y2LSvWfTrYtT8",
+  "_key": "!items!iF1y2LSvWfTrYtT8",
+  "name": "Redirect Misfortune: Bad Luck Sheds",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "redirect-misfortune-bad-luck-sheds",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g4P8gEcUduPulDuV]{Redirect Misfortune}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Bad Luck Sheds</strong> <span class=\"action-glyph\">1</span> (1 action; you don't need a shaft of light): shake a little gathered misfortune onto a creature within 30 feet. It takes @Damage[(1+1*min(1,max(0,@actor.level - 2))+2*min(1,max(0,@actor.level - 4))+2*min(1,max(0,@actor.level - 6)))d6[force]] damage (@Check[will|against:stand|basic]{basic Will}; 2d6 at 3rd level, 4d6 at 5th and 6d6 at 7th). On a failure or critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Redirect Misfortune"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

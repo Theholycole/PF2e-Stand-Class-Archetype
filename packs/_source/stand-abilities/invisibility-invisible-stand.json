@@ -1,0 +1,50 @@
+{
+  "_id": "BAH6kwsTmaqdAtjz",
+  "_key": "!items!BAH6kwsTmaqdAtjz",
+  "name": "Invisibility: Invisible Stand",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "invisibility-invisible-stand",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Invisible Stand</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): your stand becomes @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} for 1 minute or until it attacks. A creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to you and to your stand while it can't see you (the @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} condition: you're hidden from it, and it needs a DC 11 flat check to target you).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Invisibility"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

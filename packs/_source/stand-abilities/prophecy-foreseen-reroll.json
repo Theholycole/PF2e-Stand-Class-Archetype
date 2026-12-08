@@ -1,0 +1,50 @@
+{
+  "_id": "VKpXJ1O0J6BxAQUj",
+  "_key": "!items!VKpXJ1O0J6BxAQUj",
+  "name": "Prophecy: Foreseen Reroll",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "prophecy-foreseen-reroll",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Xs3t2V67g13gH8s5]{Prophecy}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Foreseen Reroll</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: an ally within 30 feet fails a check): the ally rerolls and uses the higher result.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Prophecy"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

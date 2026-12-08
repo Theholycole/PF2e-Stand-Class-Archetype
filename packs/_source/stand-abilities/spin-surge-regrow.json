@@ -1,0 +1,50 @@
+{
+  "_id": "y1A9uZxP37V6pS3T",
+  "_key": "!items!y1A9uZxP37V6pS3T",
+  "name": "Spin: Surge: Regrow",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "spin-surge-regrow",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.27fE7q5R0MxlRw1q]{Spin}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Regrow</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): regrow 5 nails at once.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Spin"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

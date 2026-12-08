@@ -1,0 +1,50 @@
+{
+  "_id": "Az93hHuwjO4dEdoV",
+  "_key": "!items!Az93hHuwjO4dEdoV",
+  "name": "Spin: Surge: Nail Slip",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "spin-surge-nail-slip",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.27fE7q5R0MxlRw1q]{Spin}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Nail Slip</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point, uses one nail): fire a nail into yourself, taking @Damage[1d6[piercing]]{1d6 piercing} damage, and slip into the hole with your stand. You reappear beside a creature within 30 ft that one of your nails hit this round, without triggering reactions. Your stand Strikes that creature, and the creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against that Strike.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Spin"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

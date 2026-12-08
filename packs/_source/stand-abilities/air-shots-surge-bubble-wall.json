@@ -1,0 +1,50 @@
+{
+  "_id": "iYmg4K1YRwRDiXfm",
+  "_key": "!items!iYmg4K1YRwRDiXfm",
+  "name": "Air Shots: Surge: Bubble Wall",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "air-shots-surge-bubble-wall",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Bubble Wall</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): raise an air-bubble wall in a @Template[emanation|distance:30]{30-ft emanation} around you for 1 minute. You and your allies in it get standard cover (+2 circumstance bonus to AC and to @Check[reflex|against:stand]{Reflex} saves) against ranged attacks and areas from outside it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Air Shots"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

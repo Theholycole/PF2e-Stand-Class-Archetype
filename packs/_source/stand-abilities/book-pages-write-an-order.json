@@ -1,0 +1,50 @@
+{
+  "_id": "MxLvdaqfQFGxkMj7",
+  "_key": "!items!MxLvdaqfQFGxkMj7",
+  "name": "Book Pages: Write an Order",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "book-pages-write-an-order",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UGU2evrNMJ5qlCFE]{Book Pages}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Write an Order</strong> <span class=\"action-glyph\">1</span> (1 action): write an order on yourself or on a willing ally your stand touches. It lasts 1 minute. Examples: \"can't be @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened},\" \"acts quickly\" (+2 to initiative), \"speaks this language.\"</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Book Pages"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

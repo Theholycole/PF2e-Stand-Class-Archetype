@@ -1,0 +1,50 @@
+{
+  "_id": "dwPrf9PvU8wxajRW",
+  "_key": "!items!dwPrf9PvU8wxajRW",
+  "name": "Fortune Directions: Read the Luck",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fortune-directions-read-the-luck",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE]{Fortune Directions}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Read the Luck</strong> <span class=\"action-glyph\">1</span> (1 action; concentrate): you find a lucky line and an unlucky line, each the squares along a 15-foot-wide line out to 30 feet in one of the 8 directions. The lucky line is where most of your side stands; the unlucky line is where most of your foes stand. You and your allies learn them. A creature in a lucky square gains a +1 status bonus to attack rolls and saves; a creature in an unlucky square takes a –1 status penalty to them instead. The squares last the whole battle and can't be moved or overwritten; a later reading only adds new lines.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fortune Directions"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

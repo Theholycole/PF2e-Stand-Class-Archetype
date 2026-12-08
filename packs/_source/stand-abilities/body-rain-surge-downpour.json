@@ -1,0 +1,50 @@
+{
+  "_id": "Z7lrJ0P0AEBsPa5L",
+  "_key": "!items!Z7lrJ0P0AEBsPa5L",
+  "name": "Body Rain: Surge: Downpour",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "body-rain-surge-downpour",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Downpour</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): a piercing downpour falls on creatures you choose within 10 ft of you. Each takes the table's downpour damage, piercing, @Check[reflex|against:stand|basic]{basic Reflex} save.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Body Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

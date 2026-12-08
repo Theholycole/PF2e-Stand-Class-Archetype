@@ -1,0 +1,50 @@
+{
+  "_id": "GNxjrK73JIixZXVp",
+  "_key": "!items!GNxjrK73JIixZXVp",
+  "name": "Hair Growth: Hair Lock",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "hair-growth-hair-lock",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.V0LJCuTNB4G6SGcV]{Hair Growth}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Hair Lock</strong> <span class=\"action-glyph\">1</span> (1 action): grow hair from a creature's own skin into an object it is touching, such as the cup, coin or sword in its hand. Until it spends 2 actions to tear free, it can't drop or let go of that object, and you know the object's direction while it's within 250 ft.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Hair Growth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

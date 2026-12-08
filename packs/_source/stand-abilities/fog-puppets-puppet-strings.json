@@ -1,0 +1,50 @@
+{
+  "_id": "xnItb6Z4HfB1V64l",
+  "_key": "!items!xnItb6Z4HfB1V64l",
+  "name": "Fog Puppets: Puppet Strings",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fog-puppets-puppet-strings",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zI6zBv9zi8lUpdFR]{Fog Puppets}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Puppet Strings</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): a wounded creature attempts a @Check[will|against:stand]{Will} save. The strings cut in: @Damage[(8+5*min(1,max(0,@actor.level - 8))+5*min(1,max(0,@actor.level - 12))+5*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 19)))d6[mental]] damage (13d6 at 9th level, 18d6 at 13th, 23d6 at 17th and 25d6 at 20th; @Check[will|against:stand|basic]{basic Will}). On a failure, you control its next action, and it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of your next turn. On a critical failure, you control its whole next turn, and it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fog Puppets"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

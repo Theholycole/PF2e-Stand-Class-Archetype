@@ -1,0 +1,50 @@
+{
+  "_id": "0zsGhz1oovd4ePOH",
+  "_key": "!items!0zsGhz1oovd4ePOH",
+  "name": "Rage Field: Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "rage-field-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ChdmfOQMzAj1fX5W]{Rage Field}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): each enemy in the field attempts a @Check[will|against:stand]{Will} save. On a failure, it must Strike the nearest creature on its turn for 1 round; on a critical failure, for 1 minute. Allies in the field attempt the save too, with the same results. Your goad now deals @Damage[(2+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 14))+1*min(1,max(0,@actor.level - 18)))d6[mental]] damage (3d6 at 7th level, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th). An enemy that fails its save against the field is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 3} on a critical failure). The field is a @Template[burst|distance:30]{30-ft burst}. The rage you stir steels you: at the start of each of your turns, you gain 1 temporary Hit Point.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Rage Field"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

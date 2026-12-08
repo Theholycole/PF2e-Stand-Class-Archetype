@@ -1,0 +1,50 @@
+{
+  "_id": "XRnLAFrjEVzZsKbt",
+  "_key": "!items!XRnLAFrjEVzZsKbt",
+  "name": "Rewind: Six-Second Rewind",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "rewind-six-second-rewind",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eXtgjtOcgBs21Yr3]{Rewind}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Six-Second Rewind</strong> <span class=\"action-glyph\">R</span> (reaction, 2 Stand Points, once per day; trigger: a creature's turn begins): rewind 6 seconds for you and your allies. You and each ally within 30 ft return to the space and Hit Points you each had at the start of your last turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Rewind"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "4R0k1wlBIZo4wFlF",
+  "_key": "!items!4R0k1wlBIZo4wFlF",
+  "name": "Shapeshift: Living Tool",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shapeshift-living-tool",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.9n3Eh8nM4B9CF19x]{Shapeshift}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Living Tool</strong> <span class=\"action-glyph\">2</span> (2 actions): become a weapon, shield or tool in an adjacent ally's hand. While it holds you, it gets a +1 circumstance bonus to AC and a +2 circumstance bonus to damage, for 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shapeshift"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

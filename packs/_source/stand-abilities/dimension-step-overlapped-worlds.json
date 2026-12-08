@@ -1,0 +1,50 @@
+{
+  "_id": "qNUM7ivocv7fp5yQ",
+  "_key": "!items!qNUM7ivocv7fp5yQ",
+  "name": "Dimension Step: Overlapped Worlds",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dimension-step-overlapped-worlds",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Overlapped Worlds</strong> <span class=\"action-glyph\">1</span> (1 action): you lay a parallel world over your own space, and onlookers see you in one world or the other. You're @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed} until the start of your next turn. This works anywhere, sandwiched or not.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dimension Step"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

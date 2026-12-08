@@ -1,0 +1,50 @@
+{
+  "_id": "TBFFxNtnKQbQ379l",
+  "_key": "!items!TBFFxNtnKQbQ379l",
+  "name": "Bomb Touch: Detonate",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "bomb-touch-detonate",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Detonate</strong> <span class=\"action-glyph\">1</span> (1 action): the bomb explodes in a @Template[burst|distance:5]{5-ft burst} for @Damage[(2+1*min(1,max(0,@actor.level - 3))+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 15))+1*min(1,max(0,@actor.level - 18)))d6[force]] damage (3d6 at 4th level, 4d6 at 7th, 5d6 at 13th, 6d6 at 16th and 7d6 at 19th), @Check[reflex|against:stand|basic]{basic Reflex} save. The blast spares creatures you choose. A creature that critically fails its save is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Bomb Touch"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

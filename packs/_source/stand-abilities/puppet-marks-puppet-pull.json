@@ -1,0 +1,50 @@
+{
+  "_id": "UFvrtN9TDglxS02w",
+  "_key": "!items!UFvrtN9TDglxS02w",
+  "name": "Puppet Marks: Puppet Pull",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "puppet-marks-puppet-pull",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.aiR7SREaujbbIAxN]{Puppet Marks}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Puppet Pull</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): a marked creature within 30 ft attempts a @Check[will|against:stand]{Will} save. On a failure, it loses its first action on its next turn (@UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}). On a critical failure, it's controlled for 1 round (see Defaults). A creature with four limbs marked is controlled for 1 round (see Defaults; incapacitation), once per minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Puppet Marks"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

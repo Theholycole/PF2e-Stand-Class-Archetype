@@ -1,0 +1,50 @@
+{
+  "_id": "oJ7n5W1VAF4M4tyd",
+  "_key": "!items!oJ7n5W1VAF4M4tyd",
+  "name": "Slide: Temporary Suture",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "slide-temporary-suture",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Temporary Suture</strong> <span class=\"action-glyph\">2</span> (2 actions): an ally your stand touches regains @Damage[(3+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[healing]] Hit Points (4d6 at 13th level, 5d6 at 17th). It doesn't stop persistent bleed. You can use it once per ally per 10 minutes.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Slide"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

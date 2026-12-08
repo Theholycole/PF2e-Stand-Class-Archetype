@@ -1,0 +1,50 @@
+{
+  "_id": "OKlBQx7yy9mZLYzl",
+  "_key": "!items!OKlBQx7yy9mZLYzl",
+  "name": "Zero Gravity: Surge: Vacuum",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "zero-gravity-surge-vacuum",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.f5Z0d9xjucKnqYPa]{Zero Gravity}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Vacuum</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): draw the air away near a weightless creature within 30 ft, making a vacuum in a @Template[burst|distance:10]{10-ft burst} within 30 ft for 1 round. Each enemy in it takes the table's vacuum damage, bludgeoning, as its blood boils (@Check[fortitude|against:stand|basic]{basic Fortitude} save); you and your allies are spared. On a failure it's also @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1}, @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1} and can't speak for 1 round (@UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2} on a critical failure).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Zero Gravity"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

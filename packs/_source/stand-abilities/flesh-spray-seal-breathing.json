@@ -1,0 +1,50 @@
+{
+  "_id": "1UNn68oDzYEJKVoM",
+  "_key": "!items!1UNn68oDzYEJKVoM",
+  "name": "Flesh Spray: Seal Breathing",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "flesh-spray-seal-breathing",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm]{Flesh Spray}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Seal Breathing</strong> <span class=\"action-glyph\">1</span> (1 action; @Check[fortitude|against:stand]{Fortitude} negates): the creature starts suffocating for 1 round. A critical failure against Decompose severs a hand: the creature drops what it holds, and the hand is useless for 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Flesh Spray"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

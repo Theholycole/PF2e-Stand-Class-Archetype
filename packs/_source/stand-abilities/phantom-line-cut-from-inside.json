@@ -1,0 +1,50 @@
+{
+  "_id": "sHNGswUQTdELysRW",
+  "_key": "!items!sHNGswUQTdELysRW",
+  "name": "Phantom Line: Cut From Inside",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "phantom-line-cut-from-inside",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Cut From Inside</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): the hook phases into a hooked creature and cuts from inside. It deals @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th), plus 1d6 persistent bleed damage on a failure. Damage runs down the line: anyone, ally or foe, can Strike the line (AC = your stand's AC; the line isn't cut), and the hooked creature takes the damage instead. You and your stand can't, because both your hands are on the rod, and nothing that hits the line ever hurts you.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Phantom Line"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

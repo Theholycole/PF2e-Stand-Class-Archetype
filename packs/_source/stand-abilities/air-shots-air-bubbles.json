@@ -1,0 +1,50 @@
+{
+  "_id": "MxuOD9rLVHx12Zlg",
+  "_key": "!items!MxuOD9rLVHx12Zlg",
+  "name": "Air Shots: Air Bubbles",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "air-shots-air-bubbles",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Air Bubbles</strong> <span class=\"action-glyph\">1</span> (1 action, in sunlight): @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} air bubbles fly at up to 2 creatures within 30 ft (3 from 9th). Make an attack roll against each; a hit deals @Damage[(min(33,6+3*max(0,floor((@actor.level - 3)/2)+1)))d6[bludgeoning]] damage (+3d6 at 3rd level and every 2 levels after, to 33d6 at 19th). The target doesn't see where it came from: it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn and @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Air Shots"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

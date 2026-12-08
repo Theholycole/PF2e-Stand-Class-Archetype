@@ -1,0 +1,50 @@
+{
+  "_id": "TQasqWtdf0DrgM6J",
+  "_key": "!items!TQasqWtdf0DrgM6J",
+  "name": "Soften: Soft Defense",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "soften-soft-defense",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Soft Defense</strong> <span class=\"action-glyph\">R</span> (reaction, 2 Stand Points; trigger: a Strike would critically hit you or an adjacent ally): soften the projectile, weapon or limb. It flattens, and the Strike misses.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Soften"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

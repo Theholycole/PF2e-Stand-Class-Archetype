@@ -1,0 +1,50 @@
+{
+  "_id": "wrBf6369doqLCJ3F",
+  "_key": "!items!wrBf6369doqLCJ3F",
+  "name": "Storybook: Command",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "storybook-command",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Command</strong> <span class=\"action-glyph\">1</span> (1 action): command your characters. Until 5th level, your characters fight with low attack and damage for your level. From 5th, they use your stand's Strike attack modifier and modifiers but deal only 1d6 damage (2d6 from 13th level), and a character's critical hit leaves its target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Storybook"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "_id": "pqzL4Al5pe5BQtor",
+  "_key": "!items!pqzL4Al5pe5BQtor",
+  "name": "Possession",
+  "type": "feat",
+  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "system": {
+    "slug": "possession-feature",
+    "category": "classfeature",
+    "level": {
+      "value": 7
+    },
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "summoner",
+        "stand"
+      ],
+      "rarity": "uncommon",
+      "otherTags": [
+        "stand-type-feature"
+      ]
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "description": {
+      "value": "<p><em>Suicidal Stand feature, 7th level.</em></p><p>2 actions (manipulate): enter an adjacent creature or held object. A willing or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature takes no save; an unwilling one attempts a @Check[will|against:stand]{Will} save against your stand DC (incapacitation), and on a success it's immune for 1 day. While inside a creature, you share its space and move with it, and you can Strike through its body with your numbers or its weapon's damage die. Area effects that hit the host also hit you, and you take half of any damage the host takes. Leaving takes 1 action. An unwilling host attempts the save again at the end of each of its turns; the first success throws you out into an adjacent space, @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}. <strong>Price:</strong> each hour a living host carries you, it takes the @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 1} condition (it ends 1 day after you leave).</p>",
+      "gm": ""
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "maxTakable": 1,
+    "rules": [],
+    "subfeatures": {
+      "keyOptions": [],
+      "languages": {
+        "granted": [],
+        "slots": 0
+      },
+      "proficiencies": {},
+      "senses": {},
+      "suppressedFeatures": []
+    }
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

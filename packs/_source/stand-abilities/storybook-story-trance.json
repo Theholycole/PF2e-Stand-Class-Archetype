@@ -1,0 +1,50 @@
+{
+  "_id": "HWPtRPUfbqKZzXs2",
+  "_key": "!items!HWPtRPUfbqKZzXs2",
+  "name": "Storybook: Story Trance",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "storybook-story-trance",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Story Trance</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): the story pulls in each creature you choose in a @Template[burst|distance:10]{10-ft burst} within 30 ft that knows the story (@Check[will|against:stand]{Will} negates). Each is @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{fascinated} by its role for 1 round, and you choose one action it uses as its character (control, see Defaults).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Storybook"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

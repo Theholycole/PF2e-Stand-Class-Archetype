@@ -1,0 +1,50 @@
+{
+  "_id": "kbb2E3h3HN1VGjZ5",
+  "_key": "!items!kbb2E3h3HN1VGjZ5",
+  "name": "Dinosaurify: Change Back",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dinosaurify-change-back",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Change Back</strong> <span class=\"action-glyph\">1</span> (1 action)). It uses its own stand stats with these changes, based on the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915): Speed 40 feet, low-light vision and imprecise scent 30 feet. Its primary attack becomes jaws (finesse) and its secondary becomes talon (agile, finesse), with their normal dice. It can use</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dinosaurify"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

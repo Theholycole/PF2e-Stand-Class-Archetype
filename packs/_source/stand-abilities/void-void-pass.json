@@ -1,0 +1,50 @@
+{
+  "_id": "CeGbKhbMzGRadVcq",
+  "_key": "!items!CeGbKhbMzGRadVcq",
+  "name": "Void: Void Pass",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "void-void-pass",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Void Pass</strong> <span class=\"action-glyph\">1</span> (1 action): your stand carries the void in a straight line through creatures within 30 ft. Creatures and objects in a @Template[burst|distance:10]{10-ft burst} on its path take @Damage[1d6[force]]{1d6 force} damage (6d6 from 5th level on; @Check[reflex|against:stand|basic]{basic Reflex}). The void passes through creatures only once per round (with this pass or the surge pass).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Void"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

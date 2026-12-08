@@ -1,0 +1,50 @@
+{
+  "_id": "FwqhcnYKpgKh3yU3",
+  "_key": "!items!FwqhcnYKpgKh3yU3",
+  "name": "Shed Armor: Vacuum Cut",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shed-armor-vacuum-cut",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Vacuum Cut</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: an area effect of fire, smoke, gas or wind would include you or an ally within 30 ft of your stand): cut a vacuum through it. Either exclude up to two creatures from the area, or move the area up to 10 ft in a direction you choose (an ally's fire can be steered this way too). While its armor is shed, your stand's afterimages also let it count as occupying a second space within 10 ft of it for flanking.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shed Armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

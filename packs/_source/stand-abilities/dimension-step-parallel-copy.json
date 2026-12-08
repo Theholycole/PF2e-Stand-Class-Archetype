@@ -1,0 +1,50 @@
+{
+  "_id": "2GPAgdrmCNFBs9R1",
+  "_key": "!items!2GPAgdrmCNFBs9R1",
+  "name": "Dimension Step: Parallel Copy",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dimension-step-parallel-copy",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Parallel Copy</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): bring a parallel copy of up to 2 creatures into this world (each saves separately). When a copy touches its original, both take @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dimension Step"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

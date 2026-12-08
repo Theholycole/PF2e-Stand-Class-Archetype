@@ -1,0 +1,50 @@
+{
+  "_id": "rhocWX7BCU467TWt",
+  "_key": "!items!rhocWX7BCU467TWt",
+  "name": "Lightning: Into the Current",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lightning-into-the-current",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rRVXzZbJSi1RzyBM]{Lightning}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Into the Current</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a creature's Strike hits your stand): your stand slips into a battery you carry or a power source within 5 ft and lets the blow pass through the current. Reduce that Strike's damage, after resistances, by 2 (4 from 9th, 6 from 20th). It doesn't work against spells, areas or persistent damage.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lightning"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

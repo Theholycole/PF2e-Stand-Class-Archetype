@@ -1,0 +1,50 @@
+{
+  "_id": "B6qqD9VNNXstH6yM",
+  "_key": "!items!B6qqD9VNNXstH6yM",
+  "name": "Card Storage: Press a Card",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "card-storage-press-a-card",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Press a Card</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): your stand presses a card to a Medium or smaller creature and stores it until the end of your next turn (@Check[reflex|against:stand]{Reflex} negates).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Card Storage"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

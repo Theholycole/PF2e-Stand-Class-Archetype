@@ -1,0 +1,50 @@
+{
+  "_id": "of0m5iIHWl7QQvGO",
+  "_key": "!items!of0m5iIHWl7QQvGO",
+  "name": "Ice: Ice Shard",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ice-ice-shard",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IKiHGdxMRTTyY08u]{Ice}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Ice Shard</strong> <span class=\"action-glyph\">1</span> (1 action): an ice shard with a range of 30 ft deals @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[cold]] damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), @Check[reflex|against:stand|basic]{basic Reflex} save. On a failure the target takes a –10-ft status penalty to its Speed until the start of your next turn and is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 1} for 1 round, numb with cold. On a critical failure it's also @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ice"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

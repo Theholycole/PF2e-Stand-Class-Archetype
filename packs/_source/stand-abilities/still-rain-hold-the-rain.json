@@ -1,0 +1,50 @@
+{
+  "_id": "8f6zrWTRXgUHWoD6",
+  "_key": "!items!8f6zrWTRXgUHWoD6",
+  "name": "Still Rain: Hold the Rain",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain-hold-the-rain",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Hold the Rain</strong> <span class=\"action-glyph\">1</span> (1 action): stop the rain in a @Template[burst|distance:20]{20-ft burst} (30-ft from 9th) within 30 ft for 1 minute (one held area at a time). The held drops are solid to you, and you can walk on them as on ground, up to the top of the area. A creature you didn't choose that is in the held rain when you hold it, or moves into or within it, is cut by it: @Damage[(3+2*min(1,max(0,@actor.level - 2))+1*min(1,max(0,@actor.level - 4))+2*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 8))+2*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 14))+1*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6[slashing]] damage (5d6 at 3rd level, 6d6 at 5th, 8d6 at 7th, 9d6 at 9th, 11d6 at 11th, 12d6 at 13th, 14d6 at 15th, 15d6 at 17th and 17d6 at 19th), @Check[reflex|against:stand|basic]{basic Reflex} save, once per turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

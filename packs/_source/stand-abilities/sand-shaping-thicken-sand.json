@@ -1,0 +1,50 @@
+{
+  "_id": "1qWEAisNAW4DDtvg",
+  "_key": "!items!1qWEAisNAW4DDtvg",
+  "name": "Sand Shaping: Thicken Sand",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-shaping-thicken-sand",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Thicken Sand</strong> <span class=\"action-glyph\">1</span> (1 action): thicken the sand under a creature within 30 ft that is within 15 ft of loose ground. It takes @Damage[(1+1*min(1,max(0,@actor.level - 2))+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 14))+1*min(1,max(0,@actor.level - 18)))d6[bludgeoning]] damage (2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} until the start of your next turn; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Shaping"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "dnQZAWCHT7XtJK0z",
+  "_key": "!items!dnQZAWCHT7XtJK0z",
+  "name": "Sand Skin: Grit Eye",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-skin-grit-eye",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Grit Eye</strong> <span class=\"action-glyph\">1</span> (1 action): send one of your eyes off as drifting grit, up to 60 ft (Speed 20 ft; it can squeeze through any gap). You see through it, and it can enter a willing or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature's mouth to look inside. It comes back as a free action <span class=\"action-glyph\">F</span>; while it's away, you're @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Skin"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

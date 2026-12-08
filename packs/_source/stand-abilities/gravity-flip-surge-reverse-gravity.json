@@ -1,0 +1,50 @@
+{
+  "_id": "iOkPopYM6mRwC8bl",
+  "_key": "!items!iOkPopYM6mRwC8bl",
+  "name": "Gravity Flip: Surge: Reverse Gravity",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "gravity-flip-surge-reverse-gravity",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.fJ05XVRQan9rF4kI]{Gravity Flip}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Surge: Reverse Gravity</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): reverse gravity in a @Template[emanation|distance:30]{30-ft emanation} for 1 round. Creatures you choose there (@Check[reflex|against:stand]{Reflex} negates) fall upward 20 ft, then fall back, taking falling damage and landing @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Gravity Flip"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

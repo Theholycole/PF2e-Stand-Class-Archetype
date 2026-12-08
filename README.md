@@ -98,6 +98,12 @@ Each stand has **Effect: Stand Power**, whose toggles the module sets for you (f
 - **Stand Arrow** and **DIO's Bone** are quest items. Each carries a roll option (`heaven-catalyst:stand-arrow`, `heaven-catalyst:dios-bone`) and says which destiny feat it sets for Heaven Ascension.
 - **Saint's Corpse Part** gives a Stand Ability to a character who isn't a Stand User. Add it to the character, pick the ability in the dialog, and the part grants that ability and +1 maximum focus point. Delete the part and both go away. A Stand User gets the part (and its roll option `saints-corpse-part`) but no ability and no point. The 4-level delay on the ability's steps is run by hand.
 
+### Actions on the Actions tab (0.5.9)
+
+- Every action a Stand Ability gives (its reactions, free actions, surges and other named actions) is its own action item, granted by the ability when you reach that step's level and removed if you level down. They show on the character's Actions tab with their cost, trigger and text, and their damage rolls scale with your level.
+- The type features' actions are granted the same way: Blinding Speed (close-range, 13th), Vessel Guard and Living Vessel (bound), Possession and Leave Host (suicidal, 7th), Read the Flow, Lucky Streak (7th) and Flow Reversal (13th) (useless).
+- The action texts come from the book's player-facing ability texts (`content/publish/`, copied from the book build).
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:

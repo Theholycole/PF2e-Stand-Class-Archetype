@@ -1,0 +1,50 @@
+{
+  "_id": "R1JCr9AizfRX2u7S",
+  "_key": "!items!R1JCr9AizfRX2u7S",
+  "name": "Accelerate: Haste Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "accelerate-haste-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7aavzAg1739sYYmH]{Accelerate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Haste Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): you and your stand are @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} for 1 minute; the extra action can be used only to Stride, Step or Strike. Every other creature in a @Template[emanation|distance:10]{10-ft emanation} except your stand, allies included, attempts a @Check[will|against:stand]{Will} save; on a failure it takes a –10-foot penalty to Speed for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Accelerate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

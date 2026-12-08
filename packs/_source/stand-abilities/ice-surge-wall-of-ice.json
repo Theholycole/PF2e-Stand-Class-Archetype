@@ -1,0 +1,50 @@
+{
+  "_id": "On1Dw5KYCykYecPi",
+  "_key": "!items!On1Dw5KYCykYecPi",
+  "name": "Ice: Surge: Wall of Ice",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ice-surge-wall-of-ice",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IKiHGdxMRTTyY08u]{Ice}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Wall of Ice</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): raise a wall of ice 20 ft long (Hardness 5, 20 HP per 5-ft section) that lasts 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ice"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

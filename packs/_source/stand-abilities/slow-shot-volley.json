@@ -1,0 +1,50 @@
+{
+  "_id": "DAj6zJACrMrK6kxr",
+  "_key": "!items!DAj6zJACrMrK6kxr",
+  "name": "Slow Shot: Volley",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "slow-shot-volley",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Cvx3sfAeuf6JXBtn]{Slow Shot}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Volley</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): loose several @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed} shots from different angles that land together at the start of your next turn on a creature and every foe within 5 feet of it (a @Template[burst|distance:5]{5-ft burst} that hits only foes). Each takes @Damage[(min(16,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (@Check[reflex|against:stand|basic]{basic Reflex}; +2d6 at 7th level and every 2 levels after, to 16d6 at 15th). On a failure or critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of that turn. A creature must stay in the area it occupied to be hit; a creature that moves more than 10 feet before the shots land takes half damage.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Slow Shot"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "pP2cJgMiBh45LIVw",
+  "_key": "!items!pP2cJgMiBh45LIVw",
+  "name": "Nutrient Drain: Draining Strike",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "nutrient-drain-draining-strike",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Draining Strike</strong> <span class=\"action-glyph\">1</span> (1 action; once per turn): instead of drinking, your stand drains the creature it hits with a Strike, dealing 1d6 extra damage, and you regain that many Hit Points.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Nutrient Drain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

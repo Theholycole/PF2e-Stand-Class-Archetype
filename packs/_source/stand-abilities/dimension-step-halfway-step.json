@@ -1,0 +1,50 @@
+{
+  "_id": "1owl5WxQ8mRuN8kn",
+  "_key": "!items!1owl5WxQ8mRuN8kn",
+  "name": "Dimension Step: Halfway Step",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dimension-step-halfway-step",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Halfway Step</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into the other world. The attack misses.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dimension Step"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

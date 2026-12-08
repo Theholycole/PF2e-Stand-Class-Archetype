@@ -1,0 +1,50 @@
+{
+  "_id": "YVo53j4Q0mbSdebD",
+  "_key": "!items!YVo53j4Q0mbSdebD",
+  "name": "Grid Teleport: Redirect Shot",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "grid-teleport-redirect-shot",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.W7Vng42YFYCO1qTA]{Grid Teleport}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Redirect Shot</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a ranged weapon attack targets a creature in your grid): teleport the projectile. The attack misses, and the attacker, if it's in your grid, takes @Damage[(3+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}; 4d6 at 13th level and 5d6 at 17th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Grid Teleport"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "MyL9DYkxRrl2Ag7f",
+  "_key": "!items!MyL9DYkxRrl2Ag7f",
+  "name": "Hair Growth: Hair Rope",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "hair-growth-hair-rope",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.V0LJCuTNB4G6SGcV]{Hair Growth}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Hair Rope</strong> <span class=\"action-glyph\">1</span> (1 action): grow a rope of hair, up to 30 ft long, from a surface a creature touched to that creature. It counts as a rope for climbing and for your Hair Growth actions.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Hair Growth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

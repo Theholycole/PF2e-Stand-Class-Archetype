@@ -1,0 +1,50 @@
+{
+  "_id": "xbXIU2u63Kr50ZEu",
+  "_key": "!items!xbXIU2u63Kr50ZEu",
+  "name": "Ground Memory: Dig Up a Blow",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ground-memory-dig-up-a-blow",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ph0rJOGwobUjJHqZ]{Ground Memory}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Dig Up a Blow</strong> <span class=\"action-glyph\">1</span> (1 action): in a fight, the earth replays a blow struck on this ground at a creature within 30 ft: @Damage[(1+1*min(1,max(0,@actor.level - 2))+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 10)))d8[bludgeoning]] damage (2d8 at 3rd level, 3d8 at 7th, 4d8 at 11th and 5d8 from 15th to 20th; @Check[reflex|against:stand|basic]{basic Reflex}).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ground Memory"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

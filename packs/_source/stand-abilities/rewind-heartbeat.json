@@ -1,0 +1,50 @@
+{
+  "_id": "u0jFyv0YPTxUhl0G",
+  "_key": "!items!u0jFyv0YPTxUhl0G",
+  "name": "Rewind: Heartbeat",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "rewind-heartbeat",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eXtgjtOcgBs21Yr3]{Rewind}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Heartbeat</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per combat; trigger: a Strike hits an ally within range): turn the watch back a heartbeat. The ally gains a +2 circumstance bonus to AC against that Strike, which can turn the hit into a miss. You can also use Heartbeat once per combat when a Strike hits you or your stand; this is a separate use from the ally one.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Rewind"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

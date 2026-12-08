@@ -1,0 +1,50 @@
+{
+  "_id": "lPdR8ZMxJzbeBE77",
+  "_key": "!items!lPdR8ZMxJzbeBE77",
+  "name": "Living Vehicle: Surge: Fanged Vehicle",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-vehicle-surge-fanged-vehicle",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K]{Living Vehicle}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Surge: Fanged Vehicle</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): the vehicle grows spikes, tubes and a fanged front for 1 minute. Its Run Over collision damage becomes @Damage[(18+2*min(1,max(0,@actor.level - 18)))d6[bludgeoning]] (20d6 at 19th), and a creature that critically fails its save against Run Over is also @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} in its jaws until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Vehicle"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

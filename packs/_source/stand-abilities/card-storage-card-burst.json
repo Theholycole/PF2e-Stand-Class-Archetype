@@ -1,0 +1,50 @@
+{
+  "_id": "w8ru5MM4FqmV7J28",
+  "_key": "!items!w8ru5MM4FqmV7J28",
+  "name": "Card Storage: Card Burst",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "card-storage-card-burst",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Card Burst</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): throw a card at a creature; a stored object bursts out for @Damage[(min(10,5+1*max(0,floor((@actor.level - 11)/2)+1)))d6] damage (@Check[reflex|against:stand|basic]{basic Reflex}; +1d6 at 11th level and every 2 levels after, to 10d6 at 19th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Card Storage"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

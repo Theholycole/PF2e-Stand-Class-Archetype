@@ -1,0 +1,50 @@
+{
+  "_id": "cVhopXp8vQ0Qt530",
+  "_key": "!items!cVhopXp8vQ0Qt530",
+  "name": "Hair Growth: Bind with Hair",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "hair-growth-bind-with-hair",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.V0LJCuTNB4G6SGcV]{Hair Growth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Bind with Hair</strong> <span class=\"action-glyph\">1</span> (1 action): grow the hair of a creature within 60 ft over its eyes and around its limbs (@Check[reflex|against:stand]{Reflex}). On a success, there's no effect. On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} and @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} and @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 minute (Escape against your stand DC). A creature with no hair is unaffected by this ability.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Hair Growth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

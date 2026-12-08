@@ -1,0 +1,50 @@
+{
+  "_id": "AO7Rzzvr0oYxOtkv",
+  "_key": "!items!AO7Rzzvr0oYxOtkv",
+  "name": "Internal Attack: Enter",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "internal-attack-enter",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Enter</strong> <span class=\"action-glyph\">1</span> (1 action): your stand enters up to two creatures that drink your water or breathe your vapor (within a @Template[burst|distance:10]{10-ft burst} within 30 feet; your stand enters only the creatures you choose). Each attempts a @Check[fortitude|against:stand]{Fortitude} save (a success negates it). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1} for 1 minute. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2} and takes @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th) as your stand thrashes inside. Your stand stays inside for 1 minute or until you call it back with a</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Internal Attack"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

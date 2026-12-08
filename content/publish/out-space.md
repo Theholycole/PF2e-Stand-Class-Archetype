@@ -1,0 +1,280 @@
+## Space
+
+### Zippers
+
+From Sticky Fingers · Put a zipper on anything and open it.
+
+- **1:** **Zip Open** [one-action] (1 action): your stand places a zipper on a surface up to 5 ft thick and opens a passage through it until your next turn. You can also hide a light item inside a zippered surface. When your stand hits with a Strike, the target attempts a Fortitude save. On a failure, it drops one held item (a creature holding no weapon is enfeebled 1 for 1 round instead) and is off-guard until the start of your next turn.
+- **5:** **Zip Along** [two-actions] (2 actions): zip yourself along a surface, moving up to 30 ft without triggering reactions. **Zip Apart** [one-action] (surge: 1 action, 1 Stand Point): your stand Strikes and zips the target apart. On a hit, the Strike deals 6d6 slashing damage instead of its normal damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), and the target attempts the Fortitude save against dropping a held item. Your stand can unzip its arm and send the hand up to 15 ft beyond its reach to Interact (grab a key ring, pull a lever). A zippered surface can be your own body or a willing creature's. **Zip Inside** [one-action] (1 action): zip yourself inside a willing or unconscious Large or larger creature, or a hollowable object your size or bigger. You stay hidden until you unzip. **Unzip Body** [reaction] (reaction, once per round; trigger: a melee attack would hit you): unzip your body out of its path. You gain a +2 circumstance bonus to AC against that attack, which can turn the hit into a miss. Your first two uses each combat cost no Stand Point; after that, each use is a surge and costs 1 Stand Point.
+- **9:** Your first three uses of Unzip Body each combat cost no Stand Point.
+- **13:** Passages work through walls up to 20 ft thick and last 1 minute.
+- **17:** A creature that critically fails its Fortitude save against your stand's hit also loses a limb to the zipper: it's clumsy 2 and can't use one hand for 1 minute.
+
+**Outside combat**
+- **Instant door (1st):** Zip Open [one-action] (1 action) opens a passage through a wall, floor, ceiling or locked door up to 5 ft thick (20 ft, lasting 1 minute, at 13th). Go through the wall instead of a guarded door, or enter a boat from below. It's a way around Thievery or Athletics for breaching.
+- **Hidden pocket (1st):** Hide a light item inside a zippered wall, crate, floor tile or statue to stash valuables or smuggle it past a search. Searchers need a Perception check against your Stealth DC or Stand DC to find it.
+- **Zip-line descent (5th):** Zip Along [two-actions] (2 actions) moves you 30 ft along a surface: down a cliff face, up a pillar or down a well, safely.
+
+### Erasure
+
+From The Hand · **Price:** the right hand only, by swipe range.
+
+- **1:** **Swipe** [one-action] (1 action): your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand. Once per turn, your stand's Strike can be an erasing swipe: it ignores the target's item bonus to AC.
+- **5:** **Erasing Strike** [two-actions] (surge: 2 actions, 1 Stand Point): your stand makes a swipe Strike that ignores the target's item bonus to AC and deals 6d6 force damage instead of its normal damage (+2d6 at 7th level and every 2 levels after). A hit erases a chunk of the target: it's drained 1. On a miss, you still spend the Stand Point. From 13th level, the Strike deals 7d6 force damage (+1d6 at 15th level and every 2 levels after, to 10d6 at 19th), or 14d6 force damage against an off-guard creature (+2d6 at 15th level and every 2 levels after, to 20d6 at 19th).
+- **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
+- **13:** Your Swipe can erase a non-magical object up to 5 ft across. **Erase Projectile** [reaction] (reaction; trigger: a projectile is aimed at an ally within your stand's reach): your stand erases the projectile.
+- **17:** On a critical hit with Erasing Strike, the target is also drained 2.
+
+**Outside combat**
+- **Fetch from afar (1st):** Send your stand across a chasm or up to a ledge, then Swipe [one-action] (1 action) to pull yourself 20 ft toward it. That gets you across a gap, up a ledge or onto a far rooftop without an Athletics check.
+- **Rescue pull (1st):** Pull an ally who is falling, sinking or stuck within 20 ft up to 20 ft toward your stand. Before 9th level the ally still attempts the Fortitude save; whether a willing ally can choose to fail it is the GM's call.
+- **Extraction (9th):** Pull a willing ally 30 ft with no save: out of a collapsing room or quicksand, or away from a conversation that is turning bad.
+- **Erase an obstacle (13th):** Erase a non-magical object up to 5 ft across, such as a padlock, a bar, a section of fence, a jammed grate or a stuck door.
+- *GM note:* erased objects are gone for good, and may count as evidence or property destroyed.
+
+### Void
+
+From Cream · **Price:** your stand carries the void. While inside it, your stand can't see or hear (it's blinded and deafened), and it moves only in straight lines. *Friendly fire:* your stand can't see where the void goes, so any ally in its path takes the damage and effects too.
+
+- **1:** **Become the Void** [one-action] (1 action): your stand becomes a sphere of void while you stay outside. It's undetected (creatures are off-guard to it), but blinded and deafened. **Void Pass** [one-action] (1 action): your stand carries the void in a straight line through creatures within 30 ft. Creatures and objects in a 10-ft burst on its path take 1d6 force damage (6d6 from 5th level on; basic Reflex). The void passes through creatures only once per round (with this pass or the surge pass). **Vanish** [two-actions] (2 actions): you vanish into the void yourself instead. You're undetected and can't be targeted, but you're blinded and deafened. **Leave the Void** [one-action] (1 action): you step out. The void ends after 1 minute. While the void is up, your stand's Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target drained 1.
+- **5:** **Surge Pass** [two-actions] (surge: 2 actions, 1 Stand Point): a Void Pass that deals more force damage instead: 6d6 at 5th–8th level, 18d6 at 9th–12th, 22d6 at 13th–16th, 28d6 at 17th–19th and 31d6 at 20th (basic Reflex). A creature that fails or critically fails its save is off-guard for 1 round, frightened 1, and slowed 1 for 1 round.
+- **9:** A creature that fails its save against the void loses a piece of itself: it's drained 1, or drained 2 on a critical failure.
+- **13:** **Peek** [one-action] (1 action): look out to see for an instant without leaving the void.
+- **17:** **Move in the Void** [one-action] (1 action): move up to double your Speed inside the void. In a fight, the void's passes reach creatures within 60 ft.
+
+**Outside combat**
+- **Tunnel (1st):** Send the void through a wall, door or ceiling in a straight line. Objects on its path take the pass's force damage (1d6, or 6d6 from 5th; more with Surge Pass), and the GM applies it to the barrier's Hardness and HP, so a weak barrier opens. Plan the line first: the void is blind.
+- **Hide in nothing (1st):** Vanish [two-actions] (2 actions) and you're undetected and can't be targeted, so you can wait out a search or cross a guarded hall in a straight line, for up to 1 minute. Plan the line from what you saw before you entered; leaving takes 1 action. At 13th, Peek [one-action] (1 action) to check your heading or a guard's position.
+- *GM note:* destruction from the void is loud and obvious. It isn't a stealth tool once it breaks things.
+
+### Dimension Step
+
+From D4C · **Price:** you must be pressed between two objects, such as a door and its frame, or under a flag. You carry a flag (light Bulk): Interact to raise it overhead. While it's raised, you count as sandwiched (but not for the 17th-level reaction, which needs a real pair of objects).
+
+- **1:** **Dimension Step** [one-action] (1 action, while sandwiched): step into a parallel world and reappear next to a different pair of objects within 30 ft. **Step Through** [one-action] (1 action): your stand steps through the other world: it Strides up to its Speed to any creature within range and Strikes it. The creature is off-guard against that Strike, and the Strike deals one extra weapon damage die. Every Strike your stand makes from the other world gets this benefit. **Overlapped Worlds** [one-action] (1 action): you lay a parallel world over your own space, and onlookers see you in one world or the other. You're concealed until the start of your next turn. This works anywhere, sandwiched or not.
+- **5:** You can bring one willing adjacent creature with you when you Dimension Step. **Pull Across** [one-action] (surge: 1 action, 1 Stand Point): pull any creature within range into a parallel world (Will negates). On a failure, it stays there until the end of your next turn. Your first Pull Across each combat costs no Stand Point and has the incapacitation trait, but on a failure the creature is only half-pulled: it's stunned 1 instead (a critical failure works as written). **Parallel Copy** [one-action] (surge: 1 action, 1 Stand Point): bring a parallel copy of up to 2 creatures into this world (each saves separately). When a copy touches its original, both take 6d6 damage (basic Fortitude; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th).
+- **9:** A creature that critically fails its Will save against the parallel world is lost there for 1 minute. With 10 minutes while sandwiched, you can bring back the body of a dead parallel you, which anyone examining it takes for yours.
+- **13:** Range becomes 120 ft.
+- **17:** **Halfway Step** [reaction] (reaction, once per round, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into the other world. The attack misses.
+
+**Outside combat**
+- **Door-to-door escape (1st):** Pressed between a door and its frame, Dimension Step [one-action] (1 action) to reappear beside another pair of objects within 30 ft (120 ft at 13th): the far side of a locked door, behind a curtain and wall, or under your flag in the next room. Use it to get out of a locked room or slip out of a crowd.
+- **Sandwich-ready exits (1st):** Plan your exits around pairs of objects (stacked crates, a bed and a wall, a book between its pages), or raise your flag wherever you stand.
+- **Smuggle a friend (5th):** Bring a willing adjacent creature along to spring an ally from a cell or move a companion past a checkpoint.
+- **Stash a witness (5th):** Pull Across [one-action] (surge: 1 action, 1 Stand Point) moves a creature into the other world until the end of your next turn (Will negates) to break up a confrontation.
+
+### Phase Store
+
+From Diver Down · **Price:** the stand has to dive into an object first, and the blow only lands when someone touches it. *Friendly fire:* a stored blow hits whoever touches it first, ally or foe.
+
+- **1:** **Store a Blow** [one-action] (1 action): your stand dives into an object or surface and stores one Strike for up to 1 hour. The next creature that touches it takes the Strike's weapon damage dice, without its modifiers (no attack roll; basic Reflex for half). If the stand dives into the ground, a wall or gear that a creature within its range is touching, the blow lands on that creature at once.
+- **5:** The stored blow can be released from up to 10 ft through the object instead. **Surge Blow** [two-actions] (surge: 2 actions, 1 Stand Point): store 3d6 damage instead of a Strike (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex). A creature that critically fails its save against a stored blow is thrown off its footing: it's off-guard until the end of your next turn. With 1 minute, your stand can dive into an unattended non-magical object of Bulk 1 or less and rearrange its insides without changing its size: move an opening, set a spring, or work a lock from within.
+- **9:** **Dive In** [reaction] (reaction, once per round; trigger: an ally within your stand's reach is hit by a Strike): your stand dives into the ally. Reduce the damage by half your level.
+- **13:** With 10 minutes, your stand can dive into a willing creature and reshape its face and build to resemble a creature you know for 1 hour. This counts as a disguise kit for Impersonate.
+- **17:** You can store two blows in two objects. A creature that critically fails its save against a stored blow is also immobilized by the object's shape for 1 round.
+
+**Outside combat**
+- **Ward an object (1st):** Store a Blow [one-action] (1 action) in a door handle, chest lid, desk or camp gate for up to 1 hour. Whoever touches it next takes the hit (basic Reflex for half), which makes a trap for a thief or warns you of a break-in.
+- **Through-the-door knock (5th):** Release the stored blow from up to 10 ft through the object, so someone leaning on the far side of a door is hit without you opening it.
+- **Rework a lock (5th):** Spend 1 minute inside an unattended non-magical object of Bulk 1 or less to move an opening, set a spring or work a lock from within.
+- **Cushion a trap's blade (9th):** When a hazard makes a Strike against an ally within your stand's reach (a scything blade, a swinging log), Dive In [reaction] (reaction) reduces the damage by half your level.
+- **Borrowed face (13th):** Spend 10 minutes reshaping a willing creature to look like someone you know, for 1 hour, as a disguise kit for Impersonate.
+- *GM note:* a stored blow is damage, not a lock. Allies who touch it are hit too.
+
+### Reflection Travel
+
+From Hanged Man · **Price:** you need a reflective surface, such as a mirror, water or polished metal.
+
+- **1:** Your stand can move from one reflection to another within its range as if it were a single space, and it can be in a reflection to attack the creature reflected there. A Strike from a reflection makes the target off-guard against it, deals one extra weapon damage die and a +1 circumstance bonus to damage per weapon damage die, and a hit leaves the target frightened 2, struck from where nothing should be. While in a reflection, your stand is concealed from creatures that aren't looking at that reflection. **Make a Reflection** [one-action] (1 action, once per round): your stand makes a reflection in a free square next to it (polishing a surface or spilling water). It lasts until the end of your next turn and serves only your stand's Strikes from a reflection (not the 13th-level surge, and the stand isn't concealed in it).
+- **5:** **Eye Strike** [one-action] (surge: 1 action, 1 Stand Point): your stand strikes from the reflection in a creature's own eyes. It makes a Strike that deals 3d6 slashing damage instead of its normal damage (4d6 at 7th level; from 9th, 10d6 slashing damage, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th). The target is off-guard against it, and a hit leaves it blinded until the start of your next turn.
+- **9:** You can see through any reflection within 60 ft.
+- **13:** **Mirror Chain** [two-actions] (surge: 2 actions, 1 Stand Point): your stand jumps between up to three reflections, making a Strike from each against a different creature. Each Strike gets the reflection Strike's extra weapon damage die and its damage bonus per weapon damage die.
+- **17:** While in a reflection, your stand can be targeted only by creatures that can see that reflection.
+
+**Outside combat**
+- **Hidden lookout (1st):** Park your stand in a reflection near the camp or a watched door. It's concealed from creatures that aren't looking at that reflection, so it's hard to spot while it keeps watch or scouts.
+- **Silent courier (1st):** Your stand treats a chain of reflections within its range as a single space, so it can cross a crowded hall, a hall of mirrors or a canal in one move.
+- **Spy through mirrors (9th):** See through any reflection within 60 ft: a mirror in the next room, a window, a pond, a polished helmet, a puddle in the alley. Scout a room before entering, watch a meeting, or read a document reflected in glass.
+- *GM note:* it needs a reflective surface (a mirror, glass, still water, polished metal) within reach. Dark or dull rooms block it; tell the player when a place has none.
+
+### Photo Prison
+
+From Atom Heart Father · **Price:** you need a photo or drawing of the target.
+
+- **1:** **Make a Picture** (10 minutes): make a picture of a creature. While you hold it, you know the direction to that creature within 1 mile. In combat, your stand can instead snap a quick picture of a creature it can see within 30 ft as part of any Photo Prison action; a quick picture fades after 1 minute. **Pin the Moment** [one-action] (1 action): snap a quick picture and pin the creature to that instant (Will negates). On a failure, it's off-guard until the start of your next turn. On a critical failure, it's off-guard and immobilized until the start of your next turn. **Tear a Corner** [one-action] (1 action): tear a corner of a quick picture. Its creature takes 1d6 damage (basic Will; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
+- **5:** **Tear the Picture** [two-actions] (surge: 2 actions, 1 Stand Point; once per day per picture): tear part of the picture. The creature takes 3d6 damage (basic Will; +1d6 at 7th level and every 2 levels after, to 8d6 at 15th; from 17th, 18d6 damage, 20d6 at 19th).
+- **9:** **Trap in the Picture** [two-actions] (surge: 2 actions, 1 Stand Point): trap a creature in its picture (Will, incapacitation). On a critical failure, it's immobilized for 1 minute. Once per day, a picture of a place (made in 10 minutes) can seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.
+- **13:** Picture range becomes 5 miles. You can trap a picture of up to two creatures at once. Tear the Picture now costs 1 action [one-action] (still 1 Stand Point).
+- **17:** You can trap a whole picture of up to four creatures at once. Tear a Corner affects up to two creatures in the same picture.
+
+**Outside combat**
+- **Tracking photo (1st):** Spend 10 minutes making a portrait or drawing of a creature (from life or from a reliable likeness, as the GM allows). While you hold it, you know the direction to it within 1 mile (5 miles at 13th). That's ideal for finding a fugitive, a lost child or a marked rival.
+- **Regroup kit (1st):** Keep a held picture of each party member, so you always know which way a lost or captured ally is.
+- **Hold a suspect (1st):** Pin the Moment [one-action] (1 action) on someone you're questioning (Will negates): on a critical failure, they're immobilized until the start of your next turn. At 9th, Trap in the Picture [two-actions] (surge: 2 actions, 1 Stand Point) holds a creature that critically fails its Will save for 1 minute while the party ties them up.
+- *GM note:* the picture is the Price; if it's stolen, the tracking goes with it.
+
+### Invisibility
+
+From Achtung Baby · **Price:** only you, your stand and objects you touch. You can't attack and stay invisible (until your stand's 9th-level surge).
+
+- **1:** **Vanish** [two-actions] (2 actions; concentrate): you become invisible until you attack, for up to 1 minute. **Invisible Stand** [two-actions] (surge: 2 actions, 1 Stand Point): your stand becomes invisible for 1 minute or until it attacks. A creature is off-guard to you and to your stand while it can't see you (the invisible condition: you're hidden from it, and it needs a DC 11 flat check to target you). **Vanish an Object** [two-actions] (2 actions): make an unattended object you touch, of up to Bulk 5, invisible for 1 minute.
+- **5:** Sneak attack: your Strikes and your stand's against a creature you're hidden from or undetected by deal 2d6 extra precision damage. **Isolation** [two-actions] (surge: 2 actions, 1 Stand Point): one creature within 30 ft becomes invisible to its own allies for 3 rounds (Will save; a critical success negates). Its allies can't flank with it, and it gains no flanking.
+- **9:** Your stand's Invisible Stand surge doesn't end when it attacks and lasts 1 minute, but you must Sustain it. **Sustain** [one-action] (1 action): at the start of each of your turns, or it ends.
+- **13:** **Shared Invisibility** [two-actions] (2 actions, out of combat only): touch a willing ally to make it invisible for 1 minute. This ends at once if it acts hostilely or when initiative is rolled. Objects you make invisible can be up to Bulk 10 and stay invisible for 1 hour while unattended.
+- **17:** Your invisibility lasts 10 minutes. You and your stand leave no tracks while you stay invisible.
+
+**Outside combat**
+- **Sneak in (1st):** Vanish [two-actions] (2 actions; concentrate) for up to 1 minute (10 minutes at 17th) and Sneak past the gate. You're undetected, not unnoticed: you still Sneak past guards with Stealth checks, and a guard who hears or smells you can Seek you.
+- **Invisible scout (1st):** Invisible Stand [two-actions] (surge: 2 actions, 1 Stand Point) makes only your stand invisible for 1 minute, so you can send it around a corner while you stay put.
+- **Escort an ally (13th):** Shared Invisibility [two-actions] (2 actions) turns one willing ally invisible for 1 minute, so you can smuggle a witness out or bring a companion along. It ends when initiative is rolled.
+- *GM note:* it only covers you, your stand and objects you touch. Invisible creatures are undetected, so noise and footprints still give you away (until 17th, when you leave no tracks): use Sneak as normal, and creatures can Seek you.
+
+### Pocket Room
+
+From Mr. President · **Price:** you need a small object to hold the room, and it can be stolen. Binding a room takes 10 minutes, so in combat you can only use a room bound beforehand. If the object is broken or something is pried from it, everyone inside is thrown out beside it.
+
+- **1:** **Bind the Room** (10 minutes): bind an extradimensional room (10-ft cube) to a small object. Creatures and items can enter by touching it. **Shove Inside** [one-action] (surge: 1 action, 1 Stand Point): your stand presses the object to a Medium or smaller creature and shoves it into the room (Reflex negates). It's shut inside until the start of your next turn, or until the end of your next turn on a critical failure, and can't affect anything outside. Creatures inside can see and hear what's around the object, as if looking up from its surface.
+- **5:** The room is a 20-ft cube and has light and air.
+- **9:** Resting in it counts as safe, and it holds up to eight creatures. Once per turn, when your stand hits a creature with a Strike, it can press the object to it and pull part of its body toward the room: the creature stays outside but is off-guard until the start of your next turn.
+- **13:** You can bind the room to a second object and travel between the two.
+- **17:** Creatures inside are hidden from all divinations. Shove Inside can shove up to two creatures within your stand's reach into the room with one use.
+
+**Outside combat**
+- **Hidden cargo (1st):** Bind the room to a small object and stash gear, loot or contraband inside. Anyone can enter by touching the object.
+- **Mobile hideout (1st):** Let an animal companion, mount or trusted ally carry the object. The party enters by touching it and rides along unseen.
+- **Smuggle the party (1st):** Carry gear, contraband or allies past a checkpoint inside the room while one person holds the object. At 9th, the room holds eight creatures and counts as a safe place to rest, so you can camp even in hostile territory.
+- **Portal (13th):** Bind a second object and travel between the two: leave one at a safe house and carry the other.
+- *GM note:* the object can be stolen, which makes good plot hooks. Advise the player to hide it well.
+
+### Ghost Objects
+
+From Burning Down the House · **Price:** only objects that were destroyed or lost.
+
+- **1:** **Summon Ghost Object** [one-action] (1 action): summon the ghost of a destroyed or lost object for 1 minute. It must be an object you know specifically: you saw it, or you have a reliable description of that exact object. The ghost has only the object's mundane form (no magic, runes or activations), and its item level can't be higher than your level. Only you, your stand and creatures you touch can use or interact with it.
+- **5:** Ghost objects can be up to Large (a cart, a door, a bridge). **Ghost Walls** [two-actions] (surge: 2 actions, 1 Stand Point): ghost walls close around a creature (Reflex). On a critical failure, it's restrained for 1 minute (it can Escape against your stand DC).
+- **9:** A creature that fails its Reflex save against Ghost Walls is restrained for 1 round. **Ghost Room** (1 minute): open the ghost of a destroyed or lost room you know behind a crack in a wall. Only stand users can see the entrance. Up to 4 creatures can rest inside; it lasts until you leave or 8 hours pass.
+- **13:** A ghost weapon uses the lost weapon's base stats and has the ghost touch property. Your stand can wield one: its first Strike with it each turn deals one extra weapon damage die.
+- **17:** Ghost objects last 10 minutes.
+
+**Outside combat**
+- **Ghost reference library (1st):** Summon a specific lost or burned book, ledger or map you once saw, and read it for 1 minute (10 minutes at 17th). It can serve as a source for Recall Knowledge, Research or Decipher Writing; whether the ghost's mundane form includes its text is the GM's call.
+- **Lost-tool kit (1st):** Summon a lost ladder, rope or crowbar you know, of item level up to your level, for a minute-long job. It has no magic or runes.
+- **Ghost bridge (5th):** Summon a collapsed bridge, door or lost cart you knew, so the party can cross a burned-out bridge or block a passage. Only you, your stand and creatures you touch can use it, so lead the party across hand in hand.
+- **Hidden safehouse (9th):** Open a ghost room behind a wall crack; up to four creatures rest there unseen for up to 8 hours.
+- *GM note:* the object must be one you know specifically, so "a lost key to this exact lock" needs a sighting or a reliable description.
+
+### Folded Distance
+
+From Green, Green Grass of Home · **Price:** only inside a zone you marked beforehand.
+
+- **1:** **Mark a Zone** (1 minute): mark a 20-foot burst as your zone. Inside it, you and your stand move at double your Speed. **Quick Zone** [one-action] (1 action, in combat): make your zone a 10-foot emanation around your stand instead; it lasts 1 minute. **Fold to a Creature** [one-action] (1 action, once per turn): your stand folds the distance to a creature in a zone, Striding up to its Speed and making a Strike. The creature is off-guard against that Strike.
+- **5:** Enemies inside the zone treat it as difficult terrain. **Fold Shut** [two-actions] (surge: 2 actions, 1 Stand Point): fold the zone shut on a creature in it. It takes 6d6 bludgeoning damage (basic Fortitude; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th), and on a failure or critical failure it's off-guard until the start of your next turn. A willing creature in your zone can shrink as it nears your stand, becoming Tiny with its gear within 10 ft of the stand and regrowing as it moves away, so it can fit through a tiny opening near your stand.
+- **9:** **Draw In** [two-actions] (surge: 2 actions, 1 Stand Point): shrink a creature's distance to you. A creature inside the zone is pulled adjacent to your stand (Fortitude negates).
+- **13:** Your marked zone is a 40-foot burst.
+- **17:** Enemies inside the zone treat it as greater difficult terrain.
+
+**Outside combat**
+- **Escape lane (1st):** Mark a 20-foot burst (40 ft at 13th) at an exit, chokepoint, market square or workshop. Inside it you and your stand move at double Speed, for timed chases, races, the last stretch of an escape, or hauling goods back and forth.
+- **Crowd herding (5th):** Your zone is difficult terrain (greater difficult terrain at 17th) for creatures you treat as enemies, so pursuers or a mob slow down while you and your allies cross at full speed. Mark it around a camp or doorway to slow anyone rushing in.
+- **Slip through a crack (5th):** A willing creature in your zone can shrink to Tiny near your stand to fit through a tiny opening.
+- **Fetch (9th):** Draw In [two-actions] (surge: 2 actions, 1 Stand Point) drags a reluctant or fleeing creature in the zone to your stand so you can question it (Fortitude negates).
+
+### Grid Teleport
+
+From Chocolate Disco · **Price:** only inside a grid you drew beforehand.
+
+- **1:** **Draw a Grid** (1 minute): draw a 30-foot square of 5-foot squares (6 by 6). **Quick Grid** [one-action] (1 action, in combat): draw a 15-foot square grid (3 by 3) centered on your stand instead; it lasts 1 minute. **Teleport Object** [one-action] (1 action): teleport an unattended object in the grid to another square in it. If you teleport a loose object (a stone, a dropped weapon) into the air above a creature in the grid, it falls on the creature: 1d6 bludgeoning damage (basic Reflex; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th). A creature that critically fails its save against a falling object is knocked prone.
+- **5:** Teleport Object can also move an attended object (Reflex negates). **Drop It on Them** [one-action] (surge: 1 action, 1 Stand Point): teleport a falling or thrown object onto a creature's square. It deals 3d6 bludgeoning damage (basic Reflex; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th).
+- **9:** **Redirect Shot** [reaction] (reaction, once per round; trigger: a ranged weapon attack targets a creature in your grid): teleport the projectile. The attack misses, and the attacker, if it's in your grid, takes 3d6 bludgeoning damage (basic Reflex; 4d6 at 13th level and 5d6 at 17th).
+- **13:** Teleport Object can teleport you within the grid.
+- **17:** Teleport Object can teleport a creature within the grid (Will negates).
+
+**Outside combat**
+- **Reach the unreachable (1st):** Draw a grid (1 minute) over a room, cell block or pit, then Teleport Object [one-action] (1 action) to move an unattended key, scroll, rope end or lever-weight from a high shelf, a locked cage or a trapped floor tile to a safe square.
+- **Pass it through the bars (1st):** Move unattended objects past a locked gate or across a gap inside the grid: hand a prisoner a lockpick, or move a crate onto the far ledge.
+- **Sleight of hand (5th):** Teleport an attended object, such as a purse or a badge, out of a distracted target's square (Reflex negates). It's a stealthy theft if the owner doesn't notice; pair it with Thievery or Deception to cover the motion.
+- **Grid travel (13th):** Teleport yourself across a pit, over bars or past a guard line, as long as both squares are inside your grid. A grid drawn across both sides of a locked door lets you cross it.
+
+### Card Storage
+
+From Space Trucking · **Price:** you need your deck, and it can be taken.
+
+- **1:** Your deck holds up to four stored objects, each of up to your storage cap in Bulk: 1 at 1st level. **Store or Draw** [one-action] (1 action): store an object within reach between two cards, or pull one out. **Flick a Card** [one-action] (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (basic Reflex): light 1d4, Bulk 1 1d6, Bulk 2 2d6, Bulk 3 3d6, Bulk 4 4d6, Bulk 6 5d6, Bulk 12 6d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.
+- **5:** Your storage cap is 3 (Small). You can store a Small or smaller creature for up to 1 minute: a willing one with Store or Draw [one-action] (1 action), or an unwilling one with **Card Trap** [two-actions] (surge: 2 actions, 1 Stand Point; Reflex negates), for 1 round on a failure or until the end of your next turn on a critical failure. **Press a Card** [two-actions] (surge: 2 actions, 1 Stand Point): your stand presses a card to a Medium or smaller creature and stores it until the end of your next turn (Reflex negates).
+- **9:** Your storage cap is 4. When a creature succeeds at its Reflex save against one of your storing surges, you can store just its feet or hands instead: it's immobilized, or can't use its hands, until the start of your next turn. **Card Burst** [two-actions] (surge: 2 actions, 1 Stand Point): throw a card at a creature; a stored object bursts out for 5d6 damage (basic Reflex; +1d6 at 11th level and every 2 levels after, to 10d6 at 19th).
+- **13:** Your storage cap is 6. You can store a Medium creature (it counts as sealed).
+- **17:** Your storage cap is 12. You can store creatures up to Large.
+
+**Outside combat**
+- **Hidden pockets (1st):** Store a letter, a key, a weapon or contraband up to your storage cap in Bulk between cards and walk it through a search; pull it out with 1 action. A search of your gear finds only a deck. Use Deception or Stealth against the searcher's Perception.
+- **Press and extract (1st):** Crushing a stored herb or fruit between the cards yields its juice or sap for Crafting or Medicine.
+- **Smuggle a person (5th):** Store a willing Small creature (Medium at 13th, Large at 17th) to sneak them past guards or hide a child or familiar when guards sweep the room. Out of combat, a willing creature can stay stored for up to 1 hour.
+- *GM note:* the deck can be taken, so confiscating it also confiscates its contents.
+
+### Hand Transfer
+
+From Schott Key No.1 · **Price:** touch only, and only from your left hand to your right.
+
+- **1:** **Transfer** [one-action] (1 action): anything your left hand touches (Bulk 1 or less, unattended) moves to your right hand. Your stand's hands can serve as your left and right hands. **Take a Scrap** [one-action] (1 action): your stand's left hand touches a creature and moves a scrap of it into its right hand. The creature takes 1d6 damage (basic Fortitude; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
+- **5:** Transfer also works on attended objects (Reflex negates), letting you Disarm with a touch. **Tear a Piece** [one-action] (surge: 1 action, 1 Stand Point): tear a larger piece out of a creature your stand touches. It takes 3d6 damage (basic Fortitude; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th), and on a critical failure it's clumsy 1 for 1 round. A wire, rope or set of manacles you transfer can reform around a creature adjacent to your right hand (Reflex negates): it's grabbed for 1 round, or restrained for 1 round on a critical failure.
+- **9:** **Take It Away** [two-actions] (surge: 2 actions, 1 Stand Point): move a creature's held weapon into your hand (Reflex negates), or remove a 5-ft section of wall you touch, leaving a hole.
+- **13:** Transfer can move a Small creature your left hand touches to any space within 10 ft of you (Fortitude negates).
+- **17:** Transfer can move a Medium creature.
+
+**Outside combat**
+- **Palming (1st):** Your left hand brushes a coin, note or key on a table and it appears in your right hand, which makes Palm an Object or Steal much harder to spot. The GM can give a circumstance bonus to Thievery.
+- **Long-reach fetch (1st):** Your stand's left hand touches an unattended item (Bulk 1 or less) and it appears in a right hand: a key on a hook across the room, or a vial on a high shelf.
+- **Pour without a container (1st):** Transfer an unattended liquid you touch (Bulk 1 or less) to your right hand, such as a lamp's oil or a sample from a vat. Whether a liquid moves into a hand is the GM's call.
+- **Pickpocket by touch (5th):** Bump into a mark and take an attended item, such as a guard's key ring or a sealed letter (Reflex negates). You can play it as a Steal check.
+- **Doorless entry (9th):** Take It Away [two-actions] (surge: 2 actions, 1 Stand Point) removes a 5-ft section of wall and leaves a hole you can climb through, instead of forcing a lock or breaking down a door.
+
+### Gap Crush
+
+From West End Girl · **Price:** your stand can only attack from a gap between two objects, and it's defenseless on open surfaces. Any two adjacent creatures or objects form a gap: a square between two creatures, or between a creature and an object or wall, counts as a gap between two objects.
+
+- **1:** Your stand can attack from any gap within its range (a door crack, between barrels) as if it were adjacent: it Strikes a creature within its range of the gap. A Strike from a gap deals two extra weapon damage dice (three from 9th level) and a +2 circumstance bonus to damage per weapon damage die, and the target is off-guard against it. On a critical hit from a gap, its hands hold the target: it's grabbed until the end of your next turn. **Squeeze** [one-action] (1 action, once per turn): a creature next to a gap within your stand's range is squeezed for 1d6 bludgeoning damage (basic Fortitude; 2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th). **Lurking hands:** your stand waits hidden in cracks, tracking its prey: you gain a +2 circumstance bonus to initiative. Your stand can also Interact from a gap as if adjacent, taking, moving or carrying off a light object beside it.
+- **5:** **Crush** [one-action] (surge: 1 action, 1 Stand Point): crush a creature next to a gap for 6d6 bludgeoning damage (basic Fortitude; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th).
+- **9:** Crush can hit up to two creatures next to the same gap. At the start of each of your turns, you have temporary Hit Points equal to your level. You also have them when combat begins, and they refill rather than stack.
+- **13:** Crush also immobilizes a creature that fails its save.
+- **17:** You can attack from two gaps per turn.
+
+*Hard to position:* Gap Crush needs gaps: doorways, crates, rubble, or two creatures standing close. In open ground it's weak and exposed.
+
+**Outside combat**
+- **Unseen lookout (1st):** Your stand watches and listens from a door crack or the gap between crates, so you can Seek or eavesdrop on a room while your body stays out of sight.
+- **Break the lock from the other side (1st):** Your stand Strikes from a gap as if adjacent, and the Strike can target an object: crush a padlock, latch or lantern on the far side of a door through the crack, or jam a door or pop a lock housing open, using Strike damage against the object's Hardness.
+- **Opening strike from a crevice (1st):** When an infiltration turns into a fight, your lurking hands give +2 to initiative, and a first Strike from a gap near the target makes it off-guard.
+- **Intimidation through the gap (5th):** A threat whispered from a gap, followed by a Crush on a nearby object, can back up Coerce or Demoralize. Only the visible gap gives you away.
+- *GM note:* the stand is defenseless on open surfaces, so scouting in open rooms is risky. Any two adjacent creatures or objects form a gap, so a crowded melee gives this stand plenty of places to strike from.
+
+### Shadow Pull
+
+From Black Sabbath · **Price:** your stand lives in shadows. It can move and act only inside a shadow (dim light, darkness, or the shadow a creature or object casts), and every Shadow Pull action must start from one. While it's in bright light outside a shadow, it's enfeebled 2 and can't use Shadow Pull until it Strides back into a shadow.
+
+- **1:** As part of a Stride, your stand can sink into a shadow within its range and come out of any other shadow within 30 ft, as if the two were adjacent. While it's in a shadow, it's concealed from creatures that aren't looking at that shadow. **Soul Pull** [one-action] (1 action): your stand grabs the shadow of a creature within its reach (every creature casts one unless it stands in darkness) and pulls at its soul. It deals 1d6 spirit damage (basic Will) at 1st–4th level; later steps raise it. On a failure, the soul hangs half out of the body: the creature is stupefied 1, frightened 1 and off-guard until the start of your next turn. On a critical failure, it's also slowed 1 for 1 round. Your stand can carry one object of light Bulk in its mouth, and the object travels through shadows with it. **Soul-dragging bite:** once per turn, your stand's first Strike deals +1 damage per weapon damage die, in light or dark, and a creature it hits is off-guard until the start of your next turn (this works even while the Price's enfeebled limit applies).
+- **5:** **Tear Out the Soul** [two-actions] (surge: 2 actions, 1 Stand Point; 1 action from 9th level; incapacitation): tear a soul out through its shadow. It deals 6d6 spirit damage (basic Will; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th); at 9th–12th level it deals 13d6 spirit damage instead (15d6 at 11th–12th). Failure: stupefied 2 for 1 round. Critical failure: unconscious for 1 round while its soul lies beside its body. Shadows feed your stand: while it's in darkness, it gains a +10-foot status bonus to Speed. Soul Pull now deals 4d6 spirit damage.
+- **9:** Your stand can ride a small moving shadow (a bird's, a cart's, a creature's) through bright light, and the Price doesn't apply while it stays inside that shadow. Shadow jumps reach 60 ft. Soul Pull deals 12d6 spirit damage.
+- **13:** If a creature whose shadow you Soul Pull has a manifested stand, companion or minion, you can pull that instead of its soul. On a failure, that stand, companion or minion is dragged adjacent to your stand and can't act until the end of the creature's next turn. Soul Pull deals 13d6 spirit damage (16d6 at 17th level).
+- **17:** **Flame Vigil** (1 minute, once per day): set your stand in a flame you light (a candle, lamp or campfire) for 1 day. If the flame goes out and is relit, your stand appears in the new flame's shadows and uses Soul Pull, at no Stand Point cost, on each creature within 30 ft that saw it relit (each saves separately). The unconsciousness from Tear Out the Soul lasts 1 minute.
+
+**Outside combat**
+- **Shadow courier (1st):** As part of a Stride, your stand jumps from shadow to shadow within 30 ft (60 ft at 9th) with an object of light Bulk in its mouth. It can pass a key, a note or a stolen item across a room or a street.
+- **Lurk in the dark (1st):** In a shadow, your stand is concealed from anyone not looking at that shadow, and from 5th it moves 10 ft faster in darkness. That makes it a quiet scout at night.
+- **Flame trap (17th):** Flame Vigil (1 minute) sets your stand in a flame you light for a day. Whoever relights it after it goes out meets your Soul Pull.
+- *GM note:* bright light with no shadow shuts the ability down, so a well-lit hall is safe ground against it.
+
+### Phantom Line
+
+From Beach Boy, Wired · **Price:** you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed. Reeling uses your own Athletics, not your stand's strength.
+
+- **1:** **Cast the Hook** [one-action] (1 action): cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier −4 (you cast from the rod, not with the stand's own hands). It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit, it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (against your stand DC). **Reel** [one-action] (1 action): attempt an Athletics check against a hooked creature's Fortitude DC. Success: pull it 10 ft toward you (20 ft on a critical success). The line feels life: while it's out, you sense living creatures within 10 ft of the hook by their heartbeats, as an imprecise sense that passes through walls.
+- **5:** **Cut From Inside** [one-action] (surge: 1 action, 1 Stand Point): the hook phases into a hooked creature and cuts from inside. It deals 3d6 slashing damage (basic Fortitude; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th), plus 1d6 persistent bleed damage on a failure. Damage runs down the line: anyone, ally or foe, can Strike the line (AC = your stand's AC; the line isn't cut), and the hooked creature takes the damage instead. You and your stand can't, because both your hands are on the rod, and nothing that hits the line ever hurts you.
+- **9:** The line reads the catch: a hooked creature can't be hidden or undetected to you, and you know each action it takes as it takes it (where it steps, which hand it moves). When the hook passes into a room, you learn how many living creatures are inside.
+- **13:** **Bait an Object** (1 minute): hide the hook in an object within 60 ft. The first creature that picks up or touches that object is hooked (Reflex negates). Cast range and line length become 60 ft.
+- **17:** An effect that targets the line (a spell, another stand's ability) affects the hooked creature instead, and the hooked creature attempts any save itself. You can keep two hooks out, on two different creatures.
+
+**Outside combat**
+- **Fish through walls (1st):** Cast the Hook [one-action] (1 action) through a wall or door up to 1 ft thick and feel for heartbeats within 10 ft of it. At 9th, you learn how many living creatures are in the room.
+- **Reel them in (1st):** Hook a creature and Reel [one-action] (1 action) it toward you with Athletics: out of a pit, off a ledge or out from behind a door.
+- **Baited object (13th):** Bait an Object (1 minute) hides the hook in an object within 60 ft. The first creature that picks it up or touches it is hooked (Reflex negates).
+- *GM note:* you must keep the rod in your hands; let go and anything hooked goes free.

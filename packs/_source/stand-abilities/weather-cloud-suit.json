@@ -1,0 +1,50 @@
+{
+  "_id": "dW1HBEoWHI5Tj4Pl",
+  "_key": "!items!dW1HBEoWHI5Tj4Pl",
+  "name": "Weather: Cloud Suit",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "weather-cloud-suit",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.HgimuAlK0ROh0v3r]{Weather}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Cloud Suit</strong> <span class=\"action-glyph\">2</span> (2 actions): wrap yourself or an adjacent ally in a cloud suit for 1 minute. The wearer can breathe normally where the air is thin, foul or gone.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Weather"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "1aG4OmiZWwhg8xaI",
+  "_key": "!items!1aG4OmiZWwhg8xaI",
+  "name": "Vector Arrows: Surge: Opposing Arrow",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vector-arrows-surge-opposing-arrow",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Opposing Arrow</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike or physical projectile would hit you or an adjacent ally): set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vector Arrows"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

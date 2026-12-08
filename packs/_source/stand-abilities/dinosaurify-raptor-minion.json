@@ -1,0 +1,50 @@
+{
+  "_id": "xwnYQPdK3EDOXg8O",
+  "_key": "!items!xwnYQPdK3EDOXg8O",
+  "name": "Dinosaurify: Raptor Minion",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dinosaurify-raptor-minion",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Raptor Minion</strong> <span class=\"action-glyph\">2</span> (2 actions): you turn a Tiny animal within your stand's reach (a rat or a bird; the GM assumes one is about) into a raptor minion for 1 minute. It uses the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915)'s statistics at the level of the creature a <em>summon animal</em> heightened to half your level (rounded up) can summon, built with GM Core's Building Creatures: high AC, attack and @Check[reflex|against:stand]{Reflex}; moderate HP, @Check[fortitude|against:stand]{Fortitude} and Perception; low @Check[will|against:stand]{Will}; jaws (high damage) and talon (agile, moderate damage); Speed 40 feet (see the Raptor minion table). It has the minion trait.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dinosaurify"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

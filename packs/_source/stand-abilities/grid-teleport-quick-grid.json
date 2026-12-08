@@ -1,0 +1,50 @@
+{
+  "_id": "Jt4cr1JrgxVjOtmb",
+  "_key": "!items!Jt4cr1JrgxVjOtmb",
+  "name": "Grid Teleport: Quick Grid",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "grid-teleport-quick-grid",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.W7Vng42YFYCO1qTA]{Grid Teleport}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Quick Grid</strong> <span class=\"action-glyph\">1</span> (1 action, in combat): draw a 15-foot square grid (3 by 3) centered on your stand instead; it lasts 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Grid Teleport"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "g57b6avAP6vRQLz4",
+  "_key": "!items!g57b6avAP6vRQLz4",
+  "name": "Paper Seal: Unfold",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "paper-seal-unfold",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.AJ0SlfFTsBl7Rs08]{Paper Seal}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Unfold</strong> <span class=\"action-glyph\">1</span> (1 action): open a sealed paper at a creature within 30 ft, and what it held bursts out: @Damage[(1+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 16)))d6] damage of that kind (2d6 at 9th level and 3d6 at 17th; @Check[reflex|against:stand|basic]{basic Reflex}; fire if unsure). On a failure, the creature is also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}. On a critical failure, it also takes 1d6 persistent damage of that kind and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}. From 5th to 8th level, you can Unfold only once per turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Paper Seal"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

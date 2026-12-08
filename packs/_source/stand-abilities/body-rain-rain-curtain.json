@@ -1,0 +1,50 @@
+{
+  "_id": "kOE9AirBNRXglKHK",
+  "_key": "!items!kOE9AirBNRXglKHK",
+  "name": "Body Rain: Rain Curtain",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "body-rain-rain-curtain",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Rain Curtain</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you are already raining.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Body Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

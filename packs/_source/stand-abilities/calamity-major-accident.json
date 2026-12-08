@@ -1,0 +1,50 @@
+{
+  "_id": "AmWpSvvMGzwnCvVN",
+  "_key": "!items!AmWpSvvMGzwnCvVN",
+  "name": "Calamity: Major Accident",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "calamity-major-accident",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.TDUnJchKVYpEvPkT]{Calamity}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Major Accident</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage from a major accident (@Check[reflex|against:stand|basic]{basic Reflex}; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Calamity"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

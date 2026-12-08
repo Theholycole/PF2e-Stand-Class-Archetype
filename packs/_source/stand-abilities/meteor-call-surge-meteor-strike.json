@@ -1,0 +1,50 @@
+{
+  "_id": "bJ709cvp0uE8nELp",
+  "_key": "!items!bJ709cvp0uE8nELp",
+  "name": "Meteor Call: Surge: Meteor Strike",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "meteor-call-surge-meteor-strike",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iGdJ71i0hHFsagr4]{Meteor Call}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Meteor Strike</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the meteor lands in a @Template[burst|distance:10]{10-ft burst} within 60 ft, hitting every creature in it, allies included. It deals @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), half bludgeoning and half fire, @Check[reflex|against:stand|basic]{basic Reflex} save. A creature that fails is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} and knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}. Under open sky the surge meteor deals @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6] (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), its burst is 15 ft, and a creature that fails is also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} and @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Meteor Call"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

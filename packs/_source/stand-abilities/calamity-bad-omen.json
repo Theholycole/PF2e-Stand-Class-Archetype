@@ -1,0 +1,50 @@
+{
+  "_id": "Q90ZXCE2Xm7YYJMG",
+  "_key": "!items!Q90ZXCE2Xm7YYJMG",
+  "name": "Calamity: Bad Omen",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "calamity-bad-omen",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.TDUnJchKVYpEvPkT]{Calamity}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Bad Omen</strong> <span class=\"action-glyph\">1</span> (1 action): mark a creature within 30 feet for misfortune, and an accident strikes it at once: the same damage (@Check[reflex|against:stand|basic]{basic Reflex}), with the same effects as a minor accident. On a failure, the marked creature is also @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn. Your stand can look like an ordinary elderly person, and you choose who can see it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Calamity"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

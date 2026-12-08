@@ -1,0 +1,50 @@
+{
+  "_id": "sNAMsPQhbVEZqTNm",
+  "_key": "!items!sNAMsPQhbVEZqTNm",
+  "name": "Mold: Surge",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "mold-surge",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Y0TAQfOu6MukDLBs]{Mold}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): while your mold is up, the footing rots at once. Every enemy in the mold attempts the @Check[reflex|against:stand]{Reflex} save against the rotten footing now.</p>\n<p><strong>13th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): for 1 minute, one of your hands can detach and move on its own up to 20 feet away from you, held to you by mold. It's Tiny, has a Speed of 10 feet, and can Interact but not Strike. It reattaches when the minute ends.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Mold"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

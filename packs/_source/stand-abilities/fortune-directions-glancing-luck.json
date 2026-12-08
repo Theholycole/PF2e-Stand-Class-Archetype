@@ -1,0 +1,50 @@
+{
+  "_id": "OBaTlZj9K1bXHPXv",
+  "_key": "!items!OBaTlZj9K1bXHPXv",
+  "name": "Fortune Directions: Glancing Luck",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fortune-directions-glancing-luck",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE]{Fortune Directions}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Glancing Luck</strong> <span class=\"action-glyph\">R</span> (reaction, once per round for you and your stand; trigger: a creature critically hits you or your stand while the target is in a lucky square): the critical hit becomes a normal hit. Your and your stand's Strikes deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fortune Directions"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

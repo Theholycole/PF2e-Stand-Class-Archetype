@@ -1,0 +1,50 @@
+{
+  "_id": "5GP54KHY1eH68NZx",
+  "_key": "!items!5GP54KHY1eH68NZx",
+  "name": "Zippers: Unzip Body",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "zippers-unzip-body",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Unzip Body</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a melee attack would hit you): unzip your body out of its path. You gain a +2 circumstance bonus to AC against that attack, which can turn the hit into a miss. Your first two uses each combat cost no Stand Point; after that, each use is a surge and costs 1 Stand Point.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Zippers"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "jpaIJ3Jd9SgXFnNz",
+  "_key": "!items!jpaIJ3Jd9SgXFnNz",
+  "name": "Life-Giving: Give Life",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "life-giving-give-life",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NOdW2MSsXH8z5fVj]{Life-Giving}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Give Life</strong> <span class=\"action-glyph\">2</span> (2 actions): your stand turns an unattended object into either a Tiny animal minion or a plant. The animal lasts 1 minute, you command it with 1 action, and you can have one at a time. The plant grows up to 20 ft of vine or trunk in a round, can be climbed or tied like rope, and withers after 1 minute. When your stand critically hits, the target is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 1} until the end of its next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Life-Giving"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "RAy5HS8AHdd1GI7d",
+  "_key": "!items!RAy5HS8AHdd1GI7d",
+  "name": "Whirlpool: Razor Scales",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "whirlpool-razor-scales",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.LQX9W4ubnueDixrn]{Whirlpool}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Razor Scales</strong> <span class=\"action-glyph\">1</span> (1 action): your stand throws razor scales at up to two creatures within 30 ft (three from 5th). Each takes @Damage[(2+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[slashing]] damage (3d6 at 5th level, 4d6 at 9th, 5d6 at 13th and 6d6 at 17th), @Check[reflex|against:stand|basic]{basic Reflex} save. From 9th, a creature that fails is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round. This works on land too.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Whirlpool"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}
