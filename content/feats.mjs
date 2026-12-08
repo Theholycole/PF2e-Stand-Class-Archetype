@@ -49,6 +49,15 @@ const CLASS_FEATS = [
     [16, "Endless Colony", "colony", null, "When the stand is destroyed, it re-forms from surviving units at the start of your next turn with half its Hit Points, once per 10 minutes. Its weakness to area damage is halved."],
     [18, "Golden Spirit", null, "free", "**Trigger** You would be reduced to 0 Hit Points.\n\n**Frequency** once per day\n\nYou stay up at 1 Hit Point and gain temporary Hit Points equal to twice your level until the end of your next turn, and you take a full turn with your stand. Then you fall as normal unless you were healed."],
     [20, "Stand Apex", null, null, "Your stand's best stat goes beyond A. Choose one stat graded A; it becomes A+:\n\n- **Power** The primary attack's die steps up one more size (two steps in all).\n- **Speed** +3 initiative and +15 feet to your stand's Speed.\n- **Range** Your tether becomes unlimited, as long as you and your stand are on the same plane.\n- **Durability** The guard bonus becomes a +3 circumstance bonus to AC.\n- **Precision** +2 to stand Strikes and Stand Ability DCs.\n- **Potential** You gain one more bonus evolution feat.\n\nAlso, once per day, one surge costs no Stand Point and uses your stand DC + 2."],
+    // (2026-12-08 Cole: the variant types' type feats)
+    [4, "Hitch a Ride", "suicidal", "reaction", "**Trigger** A creature you're adjacent to moves.\n\nYou Possess it at once if it's willing. Otherwise you cling to it and move with it (no save, since it doesn't notice)."],
+    [6, "Feeding Remnant", "suicidal", null, "When a creature you damaged this turn drops to 0 Hit Points, you regain Hit Points equal to your level (once per turn)."],
+    [12, "Parasite Guard", "suicidal", null, "While you Possess a host, its AC rises by your Durability guard bonus (the same bonus Stand Guard gives a user)."],
+    [14, "The Hand That Draws Me", "suicidal", null, "While you Possess a held weapon, its wielder Strikes with your numbers. After you see a creature's Strike, the weapon's next Strike against that creature gets a +1 circumstance bonus to the attack roll (once per creature per day)."],
+    [4, "Spotter", "useless", null, "Your ranged Strikes ignore lesser cover and take no penalty for range increments within your stand's Range."],
+    [6, "It Wasn't Me", "useless", null, "**Frequency** once per day\n\nWhen a creature you can see critically succeeds against you, it gets only a success."],
+    [12, "Six-Second Duelist", "useless", null, "The first time each combat you roll initiative, roll twice and use either result. Your first Strike in the fight treats the target as off-guard."],
+    [14, "Feng Shui Fighter", "useless", null, "Read the Flow gives a +2 circumstance bonus instead of +1, and it can also mark a square: the first ally to step into that square this round gets a free Step."],
 ];
 
 const HEAVEN = [

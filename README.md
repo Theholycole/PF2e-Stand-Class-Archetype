@@ -16,8 +16,8 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 
 | Compendium | Contents |
 | --- | --- |
-| Stand User Class Features | **Stand Eidolon** (the Stand as an option on the Summoner's Eidolon choice), **Stand User** (the older standalone feature, kept for existing characters), Manifest Stand, the 7 stand types with their features, Mark, Feed the Program, Worn Stand, Switch Acts, Ghostly Stand Body, Stand Transcendence, Stand Instinct |
-| Stand Abilities | 111 Stand Abilities in 7 themes (Time, Space, Matter and Life, Force and Energy, Affliction, Mind and Sense, Fate) |
+| Stand User Class Features | **Stand Eidolon** (the Stand as an option on the Summoner's Eidolon choice), **Stand User** (the older standalone feature, kept for existing characters), Manifest Stand, the 7 stand types and the 2 variant types (Suicidal, Useless) with their features, Mark, Feed the Program, Worn Stand, Switch Acts, Ghostly Stand Body, Stand Transcendence, Stand Instinct |
+| Stand Abilities | 113 Stand Abilities in 7 themes (Speed Eater and House Rules are the variant types' exclusives) (Time, Space, Matter and Life, Force and Energy, Affliction, Mind and Sense, Fate) |
 | Stand Feats | Stand User Dedication, the class feats, Sub-Stand, and the Heaven Ascension mythic destiny |
 | Stand Effects | 22 effects the abilities and feats link to |
 
@@ -87,6 +87,10 @@ Each stand has **Effect: Stand Power**, whose toggles the module sets for you (f
 - **Sub-Stand:** the feat grants **Detach Sub-Stand**, which applies **Effect: Sub-Stand Out**. While it's on you, your main stand's Power counts one grade lower. Remove it when you call the sub-stand off.
 - **Forceful:** in an encounter, the module counts the attacks you and your stand make each turn together: +1 damage on the 2nd attack and +2 on the 3rd and later.
 - Stands built before 0.5.6 get the effect when the world loads.
+
+### Variant types (0.5.7)
+
+**Suicidal Stand** and **Useless Stand** are picked like the seven types. Their features, type feats and exclusive abilities (Speed Eater, House Rules) are text the GM runs by hand. In the builder, a Suicidal stand's actor holds the numbers you play with (you are the stand); a Useless stand gets no Strikes.
 
 ### What the GM runs by hand
 

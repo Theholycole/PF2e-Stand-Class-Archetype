@@ -735,6 +735,21 @@ From the Magic Paintbrush (*Super Mario Sunshine*) · **Price:** water washes yo
 - **Painted doorways (17th):** Once per day, with 1 minute of painting, link two painted doorways up to 1 mile apart for 1 hour.
 - *GM note:* rain, a splash of a gallon or more, or deep water washes any patch away.
 
+### Speed Eater
+
+From Notorious B.I.G. · **Price:** you hunt whatever moves, ally or foe, and you can't let a mover pass. *Friendly fire:* an ally who moves near you is hunted too.
+
+- **1:** **The Hunt** (reaction, once per round; trigger: a creature within 60 ft moves, including a Step, or moves into your reach): you rush to a space adjacent to it (this movement doesn't trigger reactions) and Strike it. The Strike deals 1d6 extra damage, and a hit heals you Hit Points equal to your level as you eat. If an ally triggers it, you still rush to it, but the Strike is your choice. **Surge: Feeding Frenzy** (2 actions, 1 Stand Point): Stride twice toward a creature that moved since your last turn, then Strike it. On a hit, it's grabbed until the end of your next turn.
+- **5:** The Hunt no longer uses your reaction: it triggers once per round for each creature that moves, and its Strike deals 4d6 extra damage (+2d6 at 9th level and every 4 levels after, to 10d6 at 17th). Your Strikes against a creature that moved on its last turn deal 6d6 extra damage (+3d6 at 9th level and every 4 levels after, to 15d6 at 17th); this adds to the Hunt's extra damage. A Feeding Frenzy hit also gives you temporary Hit Points equal to your level for 1 minute.
+- **9:** Each hit from the Hunt or Feeding Frenzy makes you bigger: +1 status bonus to your Strike damage for the rest of the fight (maximum +3).
+- **13:** You gain a +10-ft status bonus to Speed while you Stride toward a creature that triggered the Hunt.
+- **17:** When Undying Remnant brings you back, you reform adjacent to the creature that moved fastest within 60 ft and can Strike it right away (the Hunt's extra damage applies).
+
+**Outside combat**
+- **Lump of flesh (1st):** Hold still and you pass for a lump of meat: +2 circumstance bonus to Stealth checks to Hide or Avoid Notice while you don't move.
+- **Motion sense (1st):** You sense anything moving faster than a walk within 60 ft, even through walls (imprecise).
+- *GM note:* the hunt is compulsory, so a party that runs past you will draw you away. That's the point of a Notorious B.I.G. character.
+
 ## Force and Energy
 
 ### Bomb Touch
@@ -1651,6 +1666,20 @@ From Under World · **Price:** only what really happened on this ground, and not
 - **Dig up the past:** Spend 10 minutes to replay an event from the last day (the last year from 9th) on a 30-ft area of ground, with earth figures everyone can see. You can ask the figures up to three questions, which makes a crime scene or a ruin give up its story.
 - **Memory cavern (13th):** Open a cavern beneath the area through a spoon, a doorframe or a cup, and hide up to 8 creatures inside it.
 - *GM note:* only what really happened on this ground, and nothing in the memory can be changed.
+
+### House Rules
+
+From California King Bed · **Price:** the rule must be said aloud or made obvious, and it binds you too. If you break your own rule, you take its mental damage (no save) and are stupefied 1 for 1 round.
+
+- **1:** **State a Rule** (1 action, auditory, linguistic, once per combat): state one simple rule ("nobody draws a weapon", "no one crosses the rug"). It holds for 1 minute in a 30-ft emanation around you, and your stand keeps score. Each foe in the emanation that heard it breaks it at once, and after that, each foe that ends its turn within 30 ft of you while the rule holds has broken it again (once per round per creature, no action from you). A creature that breaks the rule takes 1d6 mental damage (basic Will save). On a failure it's also stupefied 1 for 1 round; on a critical failure it's stupefied 2 for 1 round, and your stand pockets a chess piece of its memory: you know its moves, so you get a +1 circumstance bonus to attack rolls and AC against it for the rest of the fight. **Surge: New Rule** (1 action, 1 Stand Point): state a new rule even while yours holds. It replaces your old rule, and every foe in the emanation breaks it at once.
+- **5:** You hold two rules at once, so a creature that breaks your rules takes 5d6 mental damage.
+- **9:** The damage is 13d6 mental (16d6 at 11th, 19d6 at 13th, 21d6 at 15th, 24d6 at 17th, 27d6 at 19th), and a rule-breaker is off-guard until the end of your next turn, even on a successful save.
+- **13:** **Surge: Double Penalty** (reaction, 1 Stand Point; trigger: a creature breaks your rule): it loses its reactions until the start of its next turn, and on a failed save it takes the damage again.
+- **17:** On a critical failure, the creature also can't target you with a Strike or a harmful effect until the end of its next turn.
+
+**Outside combat**
+- **Read the room (1st):** Set a house rule at a negotiation ("no lies at this table"). Whoever breaks it flinches visibly, and your stand pockets a memory piece: you learn one fact it knew.
+- *GM note:* the rule must be simple and clear. The weaker your stand, the more this comes down to choosing the right rule.
 
 ## Fate
 

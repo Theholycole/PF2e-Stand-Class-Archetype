@@ -68,6 +68,9 @@ const DAMAGE_TYPE = { Flame: "fire", Ice: "cold", "Air Shots": "bludgeoning", "M
 /** Abilities only one stand type can take (Cole's pick). */
 const LOCKED = {
     // (2026-11-27: the four type-locked abilities opened to every stand type; each says how an automatic or integrated stand plays it.)
+    // (2026-12-08 Cole: the variant types' exclusives)
+    "Speed Eater": "Suicidal",
+    "House Rules": "Useless",
 };
 
 function parse() {

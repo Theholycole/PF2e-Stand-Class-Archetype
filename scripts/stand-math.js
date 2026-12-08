@@ -8,7 +8,7 @@ export const GRADES = ["A", "B", "C", "D", "E"];
 export const SPREAD = ["A", "B", "C", "C", "D", "E"];
 export const ATTRS = ["str", "dex", "con", "int", "wis", "cha"];
 
-/** The 7 stand types: base attributes besides Str/Dex, skills, senses, sizes, suggested attacks and grade limits. */
+/** The 7 stand types and the 2 variant types: base attributes besides Str/Dex, skills, senses, sizes, suggested attacks and grade limits. */
 export const TYPES = {
     "close-range-power-stand": {
         label: "Close-range power", attrs: { con: 2, int: -1, wis: 1, cha: 1 }, skills: ["athletics", "intimidation"], senses: ["low-light-vision"],
@@ -59,6 +59,20 @@ export const TYPES = {
         spread: ["A", "B", "C", "D", "D", "E"],
         rule: "Fixed start: Precision B, Power D, Durability D, Speed C, Range E, Potential A (each Act can use its own spread with the same letters).",
         check: () => true,
+    },
+    // (2026-12-08 Cole: the variant types)
+    "suicidal-stand": {
+        label: "Suicidal (variant)", attrs: { con: 2, int: -1, wis: 1, cha: 1 }, skills: ["intimidation", "stealth"], senses: ["darkvision"],
+        sizes: ["med", "sm"], attacks: [["Claw", "slashing"], ["Grasp", "bludgeoning"]],
+        rule: "Durability must be A or B. Potential must be E. (You play the stand: its Strikes and stand DC are yours; Range does nothing.)",
+        check: (g) => ["A", "B"].includes(g.durability) && g.potential === "E",
+    },
+    "useless-stand": {
+        label: "Useless (variant)", attrs: { con: 0, int: 1, wis: 1, cha: 2 }, skills: ["diplomacy"], senses: ["low-light-vision"],
+        sizes: ["sm", "tiny"], attacks: [["No attack", "bludgeoning"], ["No attack", "bludgeoning"]], noStrikes: true,
+        spread: ["A", "B", "C", "C", "E", "E"],
+        rule: "Spread A, B, C, C, E, E: Power and Durability are both E, and Precision must be A or B. (The stand can't Strike.)",
+        check: (g) => g.power === "E" && g.durability === "E" && ["A", "B"].includes(g.precision),
     },
 };
 

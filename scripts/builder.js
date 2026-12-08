@@ -277,7 +277,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
     const made = await stand.createEmbeddedDocuments(
         "Item",
-        stats.strikes.map((s) => ({
+        (TYPES[b.type].noStrikes ? [] : stats.strikes).map((s) => ({
             name: s.name,
             type: "melee",
             img: "icons/skills/melee/unarmed-punch-fist.webp",
@@ -382,7 +382,7 @@ function notes(b, stats) {
 function summary(b, stats) {
     const [early, late] = stats.potential;
     const pot = early || late ? `Potential ${b.grades.potential}: take ${[early ? `${early} bonus evolution feat${early > 1 ? "s" : ""} at 1st level` : "", late ? `${late} at 11th level` : ""].filter(Boolean).join(" and ")}.` : `Potential ${b.grades.potential}: no bonus evolution feats.`;
-    const strikes = stats.strikes.map((s) => `${esc(s.name)} +${s.bonus} (${s.traits.join(", ")}), ${s.damage} ${s.damageType}`).join("; ");
+    const strikes = TYPES[b.type].noStrikes ? "none (a useless stand can't Strike)" : stats.strikes.map((s) => `${esc(s.name)} +${s.bonus} (${s.traits.join(", ")}), ${s.damage} ${s.damageType}`).join("; ");
     return `<h3>${esc(b.name)}</h3>${notes(b, stats)}
 <p><strong>AC</strong> ${stats.ac} · <strong>Fort</strong> +${stats.saves.fortitude} · <strong>Ref</strong> +${stats.saves.reflex} · <strong>Will</strong> +${stats.saves.will} · <strong>Perception</strong> +${stats.perception} · <strong>Speed</strong> ${stats.speed} feet</p>
 <p><strong>Strikes</strong> ${strikes}</p>

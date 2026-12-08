@@ -53,9 +53,9 @@ test("ChoiceSet tag filters have options", () => {
     }
 });
 
-test("there are 7 stand types and 111 Stand Abilities", () => {
-    assert.equal(items.filter((i) => i.system.traits?.otherTags?.includes("stand-type")).length, 7);
-    assert.equal(items.filter((i) => i.system.traits?.otherTags?.includes("stand-ability")).length, 111);
+test("there are 7 stand types, 2 variant types and 113 Stand Abilities", () => {
+    assert.equal(items.filter((i) => i.system.traits?.otherTags?.includes("stand-type")).length, 9);
+    assert.equal(items.filter((i) => i.system.traits?.otherTags?.includes("stand-ability")).length, 113);
 });
 
 test("D and S follow the shared numbers", () => {
