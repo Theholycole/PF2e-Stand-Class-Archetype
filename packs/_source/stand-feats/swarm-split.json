@@ -35,7 +35,7 @@
       ]
     },
     "description": {
-      "value": "<p>Split the colony into two squads in spaces up to 30 feet apart, still one creature with one set of Hit Points and actions. It can Strike or Interact from either space, and it counts as being in both spaces for flanking. Rejoining takes 1 action, or happens when you Dismiss or unmanifest it. A Stand Ability used while split comes from one squad of your choice: its range, reach, area and anything centered on the stand are measured from that squad's space.</p>",
+      "value": "<p>Split the colony into two squads in spaces up to 30 feet apart, still one creature with one set of Hit Points and actions. It can Strike or Interact from either space, and it counts as being in both spaces for flanking. Rejoining takes 1 action, or happens when you Dismiss or unmanifest it. A Stand Ability used while split comes from one squad of your choice: its range, reach, area and anything centered on the stand are measured from that squad's space. Effects and conditions on the colony apply to both squads.</p>",
       "gm": ""
     },
     "publication": {
