@@ -30,7 +30,7 @@
       "value": []
     },
     "description": {
-      "value": "<p><em>Useless Stand feature, 7th level.</em></p><p>Once per round, when you fail an attack roll or a saving throw by 2 or less, the stand cheers and you reroll it (fortune); you must use the second result. You can do this once per combat (twice from 15th level).</p>",
+      "value": "<p><em>Useless Stand feature, 7th level.</em></p><p><strong>Frequency</strong> once per combat (twice from 15th level, but not twice in the same round).</p>\n<p>When you fail an attack roll or a saving throw by 2 or less, the stand cheers and you reroll it (fortune); you must use the second result.</p>",
       "gm": ""
     },
     "publication": {
