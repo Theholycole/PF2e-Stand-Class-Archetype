@@ -1,6 +1,7 @@
 // PF2e Stand Class Archetype: registers the Stand trait, adds a "Spend Stand Point" button to Stand Ability surges,
 // and links a stand actor to its user (Manifest Stand places or removes the stand's token; the two share Hit Points).
 import { applyBuild, openBuilder } from "./builder.js";
+import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
 import { abilityButtons, autoButtons, autoFromSocket, run as runAuto } from "./automation.js";
 
@@ -34,6 +35,18 @@ Hooks.once("init", () => {
         type: Boolean,
         default: true,
     });
+    // (0.5.16, Cole 12-08) the Stand Ability point calculator, for players and GMs designing their own stands (last, so a
+    // failure here can't stop the settings above from registering)
+    try {
+        game.settings.registerMenu(MODULE_ID, "priceCalculator", {
+            name: "Stand Ability Point Calculator",
+            label: "Open the calculator",
+            hint: "Price a Stand Ability you design yourself, piece by piece, at each level against its tier's budget (from Making Your Own Stand). It doesn't build anything.",
+            icon: "fa-solid fa-calculator",
+            type: calculatorMenuClass(),
+            restricted: false,
+        });
+    } catch (e) { console.error(MODULE_ID, "calculator menu", e); }
 });
 
 Hooks.once("ready", () => {
@@ -48,7 +61,9 @@ Hooks.once("ready", () => {
         // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
         rewind: requestRewind,
         // (0.5.2) automation operations, e.g. automation("zone", { actorUuid, slug: "aging" }) (see scripts/automation.js)
-        automation: runAuto };
+        automation: runAuto,
+        // (0.5.16) the Stand Ability point calculator
+        calculator: openCalculator };
 });
 
 /* -------------------------------------------- */
@@ -364,4 +379,22 @@ Hooks.once("ready", async () => {
 });
 Hooks.on("createItem", (item) => {
     if (STAND_FEATURES.includes(item.system?.slug) && item.actor) prepareShell(item.actor).catch((e) => console.error(MODULE_ID, "stand shell", e));
+});
+
+/* -------------------------------------------- */
+/* Point calculator button (0.5.16)             */
+/* -------------------------------------------- */
+
+// A button at the top of the Journal tab opens the Stand Ability point calculator for anyone.
+Hooks.on("renderJournalDirectory", (app, html) => {
+    const root = html instanceof HTMLElement ? html : html?.[0];
+    const where = root?.querySelector(".header-actions") ?? root?.querySelector(".directory-header");
+    if (!where || where.querySelector(".stand-calc-open")) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "stand-calc-open";
+    b.innerHTML = '<i class="fa-solid fa-calculator"></i> Stand Points';
+    b.title = "Stand Ability Point Calculator";
+    b.addEventListener("click", (e) => { e.preventDefault(); openCalculator(); });
+    where.append(b);
 });

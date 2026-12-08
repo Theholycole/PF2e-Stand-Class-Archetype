@@ -31,6 +31,16 @@ The **Stand Reference** compendium (in the Stand User folder) has three journals
 
 Use the journal's page search to find an entry by name. Saves in the journal roll with no DC (there's no stand to read it from).
 
+## Stand Ability Point Calculator (0.5.16)
+
+For players and GMs designing their own Stand Ability. Open it with the **Stand Points** button at the top of the Journal tab, from **Configure Settings → PF2e Stand Class Archetype → Open the calculator**, or with `game.modules.get("pf2e-stand-class-archetype").api.calculator()`.
+
+- Pick the tier (S, A, B or C) and any Price shifts. The budget follows *Making Your Own Stand*, step 4, and never goes past 28.
+- Add the pieces each level step gives, from the step 6 price table: damage and attacks, conditions, targets and areas, party and self effects, and action costs and Prices. Each row counts from its level until a later step replaces it.
+- Row options: quantity, or the defaults' D, C or S dice by level; critical only; even on a success; 1 minute; incapacitation; second and third targets; surge (counts a third); how often its setting comes up; and any other multiplier. **Your own piece** takes points you type.
+- The table shows the points at 1st, 5th, 9th, 13th, 17th and 20th, the budget verdict from 5th, any level that drops, and the stand user's total (type plus ability, fighter = 100).
+- **Post to chat** shares the design. The calculator remembers your last design. It only prices a design: it doesn't make items or change any stand.
+
 ## Making a Stand User
 
 1. Give the character the normal **Summoner** class. When it asks for your **Eidolon**, pick **Stand Eidolon** (it sits in the list beside Angel, Beast and the rest). It turns off the summoner's spellcasting, Spell Repertoire, Signature Spells and Instant Manifestation.
