@@ -114,6 +114,14 @@ function enrichAction(md) {
         .replace(/ROLLKEEP(\d+)X/g, (_m, i) => keep[Number(i)])
         .replace(/\[(one-action|two-actions|three-actions|reaction|free-action)\]/g, (_m, t) => `<span class="action-glyph">${GLYPH[t]}</span>`);
 }
+/** The step's action, granted at its level; a Saint's Corpse Part bearer (roll option corpse-bearer) gets it 4 levels late
+ * (5th → 9th, 9th → 13th, 13th → 17th) and never the 17th-level step's (Cole 12-08). */
+function grantStep(uuid, level) {
+    if (level <= 1) return grantAtLevel(uuid, 1);
+    const own = { and: [{ not: "corpse-bearer" }, { gte: ["self:level", level] }] };
+    const late = level < 17 ? [{ and: ["corpse-bearer", { gte: ["self:level", level + 4] }] }] : [];
+    return { key: "GrantItem", uuid, predicate: [{ or: [own, ...late] }], reevaluateOnUpdate: true };
+}
 function parsePublished() {
     const dir = new URL("./publish/", import.meta.url);
     const out = new Map();
@@ -216,7 +224,7 @@ export function standAbilities() {
             rules: [
                 ...(RULES[a.name] ?? []),
                 ...(REACTIONS[a.name] ?? []).map((r) => ({ key: "GrantItem", uuid: uuidFor(P, slugify(r.name)) })),
-                ...acts.map((x) => grantAtLevel(uuidFor(P, x.item.system.slug), x.level)),
+                ...acts.map((x) => grantStep(uuidFor(P, x.item.system.slug), x.level)),
             ],
             flags: { theme: a.theme },
         });

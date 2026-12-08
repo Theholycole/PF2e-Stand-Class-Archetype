@@ -62,9 +62,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.QMwrmMA9ResdclZ7",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              5
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -75,9 +97,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.oJ7n5W1VAF4M4tyd",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              9
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      13
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -88,9 +132,20 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Ap2oSCe7F5zPbqVu",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              17
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      17
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],

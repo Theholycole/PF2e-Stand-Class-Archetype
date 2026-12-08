@@ -59,6 +59,7 @@ async function linkStand(user, stand) {
     await user.setFlag(MODULE_ID, "stand", stand.uuid);
     await stand.setFlag(MODULE_ID, "user", user.uuid);
     ui.notifications.info(`${stand.name} is now ${user.name}'s stand.`);
+    syncStandActions(user);
 }
 
 /** A basic NPC actor for the stand: the user's level and HP, the Ghostly Stand Body, the stand's size. Strikes and
@@ -259,3 +260,46 @@ Hooks.on("updateActor", (actor, changes) => {
     const build = stand?.getFlag(MODULE_ID, "build");
     if (stand && build) applyBuild(actor, build, { stand, linkStand }).catch((e) => console.error(MODULE_ID, e));
 });
+
+/* -------------------------------------------- */
+/* Stand actions on the stand's sheet (0.5.9)    */
+/* -------------------------------------------- */
+
+// (Cole 12-08 "Put the stand's actions on the stand sheet too") Every action item the module gives the user (Stand Ability
+// actions, type-feature actions such as Blinding Speed or Read the Flow) is copied onto the linked stand actor, so it shows
+// on the stand's Actions too. Copies carry flags.<module>.mirror = the user's item id; they're added and removed as the
+// user's items come and go (levels, ability swaps). Manifest Stand stays on the user only.
+const USER_ONLY = new Set(["manifest-stand", "ghostly-stand-body"]);
+function isStandAction(item) {
+    const src = item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? "";
+    return item.type === "action" && src.startsWith(`Compendium.${MODULE_ID}.`) && !USER_ONLY.has(item.system?.slug);
+}
+const syncing = new Map();
+function syncStandActions(user) {
+    if (game.user !== game.users.activeGM || !user || user.type !== "character") return;
+    clearTimeout(syncing.get(user.id));
+    syncing.set(user.id, setTimeout(() => {
+        syncing.delete(user.id);
+        doSync(user).catch((e) => console.error(MODULE_ID, "stand action sync", e));
+    }, 400));
+}
+async function doSync(user) {
+    const stand = standOf(user);
+    if (!stand) return;
+    const wanted = new Map(user.items.filter(isStandAction).map((i) => [i.id, i]));
+    const mirrors = stand.items.filter((i) => i.getFlag(MODULE_ID, "mirror"));
+    const stale = mirrors.filter((i) => !wanted.has(i.getFlag(MODULE_ID, "mirror"))).map((i) => i.id);
+    const have = new Set(mirrors.map((i) => i.getFlag(MODULE_ID, "mirror")));
+    const add = [...wanted.values()].filter((i) => !have.has(i.id)).map((i) => {
+        const data = i.toObject();
+        delete data._id;
+        foundry.utils.setProperty(data, `flags.${MODULE_ID}.mirror`, i.id);
+        delete data.flags?.pf2e?.grantedBy;
+        return data;
+    });
+    if (stale.length) await stand.deleteEmbeddedDocuments("Item", stale);
+    if (add.length) await stand.createEmbeddedDocuments("Item", add);
+}
+Hooks.on("createItem", (item) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor); });
+Hooks.on("deleteItem", (item) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor); });
+Hooks.once("ready", () => { for (const a of game.actors) if (a.type === "character" && standOf(a)) syncStandActions(a); });

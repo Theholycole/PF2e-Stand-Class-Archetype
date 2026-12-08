@@ -58,9 +58,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Ftt3ZC2cmZTUDfrZ",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              5
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -71,9 +93,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.EHcN1QTZoWQlGF0U",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              5
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -84,9 +128,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.TCSWVLJoetFc0mGs",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              9
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      13
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -97,9 +163,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1aG4OmiZWwhg8xaI",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              13
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      13
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      17
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -110,9 +198,20 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6OMZRxdOnPgLkd4F",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              17
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      17
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],

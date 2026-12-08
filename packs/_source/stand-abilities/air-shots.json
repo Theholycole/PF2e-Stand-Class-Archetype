@@ -63,9 +63,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.pt2llMYjiTp54zht",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              5
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      5
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -76,9 +98,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iYmg4K1YRwRDiXfm",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              9
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      13
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -89,9 +133,31 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UFsCFNPUMAMsi0QI",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              9
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      13
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],
@@ -102,9 +168,20 @@
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NLPhvq2760YNKT14",
         "predicate": [
           {
-            "gte": [
-              "self:level",
-              17
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      17
+                    ]
+                  }
+                ]
+              }
             ]
           }
         ],

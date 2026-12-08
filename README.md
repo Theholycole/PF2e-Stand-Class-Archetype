@@ -103,6 +103,8 @@ Each stand has **Effect: Stand Power**, whose toggles the module sets for you (f
 - Every action a Stand Ability gives (its reactions, free actions, surges and other named actions) is its own action item, granted by the ability when you reach that step's level and removed if you level down. They show on the character's Actions tab with their cost, trigger and text, and their damage rolls scale with your level.
 - The type features' actions are granted the same way: Blinding Speed (close-range, 13th), Vessel Guard and Living Vessel (bound), Possession and Leave Host (suicidal, 7th), Read the Flow, Lucky Streak (7th) and Flow Reversal (13th) (useless).
 - The action texts come from the book's player-facing ability texts (`content/publish/`, copied from the book build).
+- The linked stand actor gets a copy of each of these actions (Manifest Stand stays on the user), kept in step as the user's actions come and go.
+- A Saint's Corpse Part bearer gets the ability's actions 4 levels late (5th-level step at 9th, 9th at 13th, 13th at 17th) and never the 17th-level step's (roll option `corpse-bearer`). The ability's other level-based rules aren't delayed.
 
 ### What the GM runs by hand
 

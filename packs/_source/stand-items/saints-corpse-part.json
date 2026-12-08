@@ -55,6 +55,22 @@
         "option": "saints-corpse-part"
       },
       {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "corpse-bearer",
+        "predicate": [
+          {
+            "nor": [
+              "feature:stand-user",
+              "feat:stand-user",
+              "feature:stand-eidolon",
+              "feat:stand-eidolon",
+              "feat:stand-user-dedication"
+            ]
+          }
+        ]
+      },
+      {
         "key": "ChoiceSet",
         "flag": "corpseAbility",
         "prompt": "Choose the Stand Ability this Corpse Part carries",

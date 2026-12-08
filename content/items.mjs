@@ -86,6 +86,8 @@ const ITEMS = [
         ].join("\n\n"),
         rules: [
             { key: "RollOption", domain: "all", option: "saints-corpse-part" },
+            // (0.5.9, Cole 12-08: a bearer's ability actions come 4 levels late — content/abilities.mjs reads this option)
+            { key: "RollOption", domain: "all", option: "corpse-bearer", predicate: NOT_USER },
             // A Stand User gains nothing from a part (one soul holds one Stand): the ability and the point skip them.
             {
                 key: "ChoiceSet",
