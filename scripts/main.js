@@ -65,11 +65,19 @@ function userOf(stand) {
     return uuid ? fromUuidSync(uuid) : null;
 }
 
+/** (0.5.11) Who runs a follow-up change: the active GM; with no GM online, the player whose change set it off, if they own
+ *  every document it touches. So a player alone gets their stand's actions, level-ups and shared HP at once. */
+function runsHere(userId, ...docs) {
+    if (game.users.activeGM) return game.user === game.users.activeGM;
+    return (!userId || userId === game.user.id) && docs.every((d) => d?.isOwner);
+}
+
 async function linkStand(user, stand) {
     await user.setFlag(MODULE_ID, "stand", stand.uuid);
     await stand.setFlag(MODULE_ID, "user", user.uuid);
     ui.notifications.info(`${stand.name} is now ${user.name}'s stand.`);
-    syncStandActions(user);
+    // whoever links them (GM or the owning player) copies the actions over now
+    if (user.type === "character" && user.isOwner && stand.isOwner) doSync(user).catch((e) => console.error(MODULE_ID, "stand action sync", e));
 }
 
 /** A basic NPC actor for the stand: the user's level and HP, the Ghostly Stand Body, the stand's size. Strikes and
@@ -196,11 +204,12 @@ function button(label, onClick) {
 /* Shared Hit Points                            */
 /* -------------------------------------------- */
 
-Hooks.on("updateActor", (actor, changes) => {
-    if (game.user !== game.users.activeGM || !game.settings.get(MODULE_ID, "sharedHp")) return;
+Hooks.on("updateActor", (actor, changes, options, userId) => {
+    if (!game.settings.get(MODULE_ID, "sharedHp")) return;
     const value = foundry.utils.getProperty(changes, "system.attributes.hp.value");
     if (value === undefined) return;
     const other = standOf(actor) ?? userOf(actor);
+    if (!runsHere(userId, other)) return;
     if (!other || other.system.attributes.hp.value === value) return;
     other.update({ "system.attributes.hp.value": Math.min(value, other.system.attributes.hp.max) });
 });
@@ -270,10 +279,10 @@ Hooks.once("ready", () => {
 });
 
 // When the user levels up, the GM recalculates the stand from its saved build.
-Hooks.on("updateActor", (actor, changes) => {
-    if (game.user !== game.users.activeGM) return;
+Hooks.on("updateActor", (actor, changes, options, userId) => {
     if (foundry.utils.getProperty(changes, "system.details.level.value") === undefined) return;
     const stand = standOf(actor);
+    if (!runsHere(userId, actor, stand)) return;
     const build = stand?.getFlag(MODULE_ID, "build");
     if (stand && build) applyBuild(actor, build, { stand, linkStand }).catch((e) => console.error(MODULE_ID, e));
 });
@@ -292,8 +301,8 @@ function isStandAction(item) {
     return item.type === "action" && src.startsWith(`Compendium.${MODULE_ID}.`) && !USER_ONLY.has(item.system?.slug);
 }
 const syncing = new Map();
-function syncStandActions(user) {
-    if (game.user !== game.users.activeGM || !user || user.type !== "character") return;
+function syncStandActions(user, userId) {
+    if (!user || user.type !== "character" || !runsHere(userId, user, standOf(user))) return;
     clearTimeout(syncing.get(user.id));
     syncing.set(user.id, setTimeout(() => {
         syncing.delete(user.id);
@@ -317,9 +326,17 @@ async function doSync(user) {
     if (stale.length) await stand.deleteEmbeddedDocuments("Item", stale);
     if (add.length) await stand.createEmbeddedDocuments("Item", add);
 }
-Hooks.on("createItem", (item) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor); });
-Hooks.on("deleteItem", (item) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor); });
-Hooks.once("ready", () => { for (const a of game.actors) if (a.type === "character" && standOf(a)) syncStandActions(a); });
+Hooks.on("createItem", (item, options, userId) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor, userId); });
+Hooks.on("deleteItem", (item, options, userId) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor, userId); });
+// at login: the GM catches every stand up; with no GM, a player catches up their own character's
+Hooks.once("ready", () => {
+    for (const a of game.actors) {
+        if (a.type !== "character" || !standOf(a)) continue;
+        // (one player per character: the first active owner by id)
+        const owner = game.users.filter((u) => u.active && !u.isGM && a.testUserPermission(u, "OWNER")).sort((x, y) => x.id.localeCompare(y.id))[0];
+        if (game.users.activeGM || owner === game.user) syncStandActions(a);
+    }
+});
 
 
 /* -------------------------------------------- */
@@ -336,6 +353,10 @@ async function prepareShell(actor) {
         await applyBuild(actor, pending, { stand: standOf(actor), linkStand });
         await actor.unsetFlag(MODULE_ID, "pendingBuild");
     }
+    // (0.5.11) a stand a player made alone joins the user's party when a GM logs in
+    const stand = standOf(actor);
+    if (stand?.getFlag(MODULE_ID, "build"))
+        for (const party of actor.parties ?? []) if (!party.members?.includes(stand)) await party.addMembers?.(stand).catch(() => {});
 }
 Hooks.once("ready", async () => {
     if (game.user !== game.users.activeGM) return;

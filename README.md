@@ -34,6 +34,8 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 
 Players can build and update their own stand with no GM logged in. When a GM is online, the module prepares an empty stand actor, owned by the player, for every character with Stand User or Stand Eidolon (world setting **Prepare a stand actor for every Stand User**, on by default); the builder then fills that actor in on its own. If no stand actor exists yet and no GM is online, the build is saved on the character and the stand is made the next time a GM logs in. Placing or removing the stand's token needs a GM online, unless the GM gives Players the **Create Tokens** and **Delete Tokens** permissions. Giving Players **Create New Actors** also lets them make a brand-new stand with no GM.
 
+Since 0.5.11, with no GM online, the player's own client also does what the GM's client did: it copies the ability's actions onto the stand sheet, recalculates the stand when the character levels up, and keeps Hit Points shared. A stand a player made alone joins the character's party the next time a GM logs in (players can't edit the party).
+
 *Existing characters* made with the standalone **Stand User** feature (or the old "Stand User" class) keep working: that feature still turns the eidolon off. Don't give one character both.
 
 ## How the rules are wired

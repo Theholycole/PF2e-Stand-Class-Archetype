@@ -264,7 +264,9 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
         if (body) await stand.createEmbeddedDocuments("Item", [body.toObject()]);
         await linkStand?.(user, stand);
         // Put the stand in the user's party too (PF2e parties), so it shows beside them.
+        // (0.5.11) only someone who can edit the party (the GM, as a rule) adds it; otherwise the GM's client does at login
         for (const party of user.parties ?? []) {
+            if (!party.isOwner) continue;
             try {
                 if (!party.members?.includes(stand)) await party.addMembers?.(stand);
             } catch (e) {
