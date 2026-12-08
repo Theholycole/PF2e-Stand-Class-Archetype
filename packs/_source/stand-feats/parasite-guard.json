@@ -35,7 +35,7 @@
       ]
     },
     "description": {
-      "value": "<p>While you Possess a host, its AC rises by your Durability guard bonus (the same bonus Stand Guard gives a user).</p>",
+      "value": "<p>While you Possess a host, it gains a +1 circumstance bonus to AC.</p>",
       "gm": ""
     },
     "publication": {

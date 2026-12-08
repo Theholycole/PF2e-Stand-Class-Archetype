@@ -35,7 +35,7 @@
       ]
     },
     "description": {
-      "value": "<p>The first time each combat you roll initiative, roll twice and use either result. Your first Strike in the fight treats the target as @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard}.</p>",
+      "value": "<p>The first time each combat you roll initiative, roll twice and use either result. Your first Strike each round treats the target as @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard}.</p>",
       "gm": ""
     },
     "publication": {

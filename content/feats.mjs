@@ -52,11 +52,11 @@ const CLASS_FEATS = [
     // (2026-12-08 Cole: the variant types' type feats)
     [4, "Hitch a Ride", "suicidal", "reaction", "**Trigger** A creature you're adjacent to moves.\n\nYou Possess it at once if it's willing. Otherwise you cling to it and move with it (no save, since it doesn't notice)."],
     [6, "Feeding Remnant", "suicidal", null, "When a creature you damaged this turn drops to 0 Hit Points, you regain Hit Points equal to your level (once per turn)."],
-    [12, "Parasite Guard", "suicidal", null, "While you Possess a host, its AC rises by your Durability guard bonus (the same bonus Stand Guard gives a user)."],
+    [12, "Parasite Guard", "suicidal", null, "While you Possess a host, it gains a +1 circumstance bonus to AC."],
     [14, "The Hand That Draws Me", "suicidal", null, "While you Possess a held weapon, its wielder Strikes with your numbers. After you see a creature's Strike, the weapon's next Strike against that creature gets a +1 circumstance bonus to the attack roll (once per creature per day)."],
     [4, "Spotter", "useless", null, "Your ranged Strikes ignore lesser cover and take no penalty for range increments within your stand's Range."],
     [6, "It Wasn't Me", "useless", null, "**Frequency** once per day\n\nWhen a creature you can see critically succeeds against you, it gets only a success."],
-    [12, "Six-Second Duelist", "useless", null, "The first time each combat you roll initiative, roll twice and use either result. Your first Strike in the fight treats the target as off-guard."],
+    [12, "Six-Second Duelist", "useless", null, "The first time each combat you roll initiative, roll twice and use either result. Your first Strike each round treats the target as off-guard."],
     [14, "Feng Shui Fighter", "useless", null, "Read the Flow gives a +2 circumstance bonus instead of +1, and it can also mark a square: the first ally to step into that square this round gets a free Step."],
 ];
 
