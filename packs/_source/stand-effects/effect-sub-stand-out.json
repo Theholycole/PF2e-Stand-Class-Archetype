@@ -1,0 +1,60 @@
+{
+  "_id": "XxvzR71gFPY7RsYY",
+  "_key": "!items!XxvzR71gFPY7RsYY",
+  "name": "Effect: Sub-Stand Out",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-sub-stand-out",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>Your sub-stand is out. While it is, your main stand's Power grade counts one grade lower (its primary attack uses the smaller die). Remove this effect when you call the sub-stand off or it is destroyed.</p><p><em>From Sub-Stand (Detach Sub-Stand).</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null,
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "sub-stand-out"
+      }
+    ]
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -937,12 +937,89 @@ async function standGuard(token, at = null) {
     const now = !!user.rollOptions?.all?.["stand-guard"];
     if (now !== adjacent) await user.toggleRollOption("all", "stand-guard", effect.id, adjacent);
 }
-Hooks.on("createToken", (token) => { if (isGM()) standGuard(token).catch((e) => console.error(MODULE_ID, e)); });
+Hooks.on("createToken", (token) => { if (isGM()) { standGuard(token).catch((e) => console.error(MODULE_ID, e)); standPower(token).catch((e) => console.error(MODULE_ID, e)); } });
 Hooks.on("deleteToken", (token) => {
     if (!isGM() || !token.actor) return;
     const user = userActor(token.actor);
     const ut = user && tokenOf(user, token.parent);
     if (ut) standGuard(ut).catch((e) => console.error(MODULE_ID, e));
+});
+
+/* ---------- Stand Power (0.5.6): Power grade drops and forceful, automated ---------- */
+
+/** The stand's "Effect: Stand Power" (made by the builder). */
+const powerEffectOf = (stand) => stand?.itemTypes?.effect.find((e) => e.getFlag(MODULE_ID, "power")) ?? null;
+/** Set several of the effect's toggles in one update; only the ones that change. */
+async function setPowerOptions(stand, values) {
+    const effect = powerEffectOf(stand);
+    if (!effect) return;
+    const rules = effect.toObject().system.rules;
+    let changed = false;
+    for (const r of rules) {
+        if (r.key !== "RollOption" || !(r.option in values) || !!r.value === values[r.option]) continue;
+        r.value = values[r.option];
+        changed = true;
+    }
+    if (changed) await effect.update({ "system.rules": rules });
+}
+/**
+ * Point-Blank Power: within 10 feet of the user the primary gains forceful (or +1 status); beyond, Power counts one grade lower.
+ * Sub-Stand's Price: while "Effect: Sub-Stand Out" is on the user, Power counts one grade lower.
+ */
+async function standPower(token, at = null) {
+    const a = token?.actor;
+    if (!a) return;
+    const user = a.type === "character" ? a : userActor(a);
+    const stand = standActor(user);
+    if (!user || !stand || (user.id !== a.id && stand.id !== a.id) || !powerEffectOf(stand)) return;
+    const pointBlank = powerEffectOf(stand).system.rules.some((r) => r.option === "stand-point-blank");
+    const values = {};
+    let far = false;
+    if (pointBlank) {
+        const scene = token.parent ?? canvas.scene;
+        let ut = tokenOf(user, scene), st = tokenOf(stand, scene);
+        if (at && ut?.id === token.id) ut = at;
+        if (at && st?.id === token.id) st = at;
+        // Merged (worn) or both off the scene: treat the stand as close.
+        const close = !ut || !st || !!user.rollOptions?.all?.["worn-stand"] || M.tokenDistance(sq(ut), sq(st)) <= 10;
+        values["stand-point-blank"] = close;
+        far = !close;
+    }
+    values["stand-power-down"] = far || !!user.rollOptions?.all?.["sub-stand-out"];
+    await setPowerOptions(stand, values);
+}
+// The sub-stand effect going on or off (or the user's worn-stand state) changes the stand's Power.
+for (const hook of ["createItem", "deleteItem"])
+    Hooks.on(hook, (item) => {
+        if (!isGM() || item.type !== "effect" || item.actor?.type !== "character") return;
+        if (!["effect-sub-stand-out", "effect-worn-stand"].includes(item.system.slug)) return;
+        const t = tokenOf(item.actor) ?? tokenOf(standActor(item.actor));
+        const run = t ? standPower(t) : setPowerOptions(standActor(item.actor), { "stand-power-down": !!item.actor.rollOptions?.all?.["sub-stand-out"] });
+        run.catch((e) => console.error(MODULE_ID, e));
+    });
+
+/** Forceful counts the attacks you and your stand make this turn together, like the multiple attack penalty. */
+const turnKey = () => (game.combat?.started ? `${game.combat.id}.${game.combat.round}.${game.combat.turn}` : null);
+async function countAttack(actor) {
+    const user = actor?.type === "character" ? actor : userActor(actor);
+    const stand = standActor(user);
+    if (!user || !stand || (user.id !== actor.id && stand.id !== actor.id)) return;
+    const effect = powerEffectOf(stand);
+    if (!effect?.system.rules.some((r) => r.option === "stand-forceful-second")) return;
+    const key = turnKey();
+    if (!key) return; // outside an encounter, set the forceful toggles by hand
+    const prev = effect.getFlag(MODULE_ID, "attacks");
+    const n = (prev?.key === key ? prev.n : 0) + 1;
+    await effect.setFlag(MODULE_ID, "attacks", { key, n });
+    // the toggles describe the NEXT damage roll: the attack just rolled was the n-th this turn
+    await setPowerOptions(stand, { "stand-forceful-second": n === 2, "stand-forceful-third": n >= 3 });
+}
+Hooks.on("updateCombat", (combat, changes) => {
+    if (!isGM() || !("turn" in changes || "round" in changes)) return;
+    for (const c of combat.combatants) {
+        const stand = c.actor?.type === "character" ? standActor(c.actor) : c.actor;
+        if (powerEffectOf(stand)) setPowerOptions(stand, { "stand-forceful-second": false, "stand-forceful-third": false }).catch((e) => console.error(MODULE_ID, e));
+    }
 });
 
 /* ---------- Stand Eidolon (0.5.3): no Manifest Eidolon action (Manifest Stand replaces it) ---------- */
@@ -1188,6 +1265,15 @@ Hooks.on("updateActor", (actor, changes, options) => {
         onUserDamaged(actor, loss).catch((e) => console.error(MODULE_ID, e));
 });
 
+// Forceful's attack count (Stand Power): every attack roll by a user or their stand, target or not.
+Hooks.on("createChatMessage", (message) => {
+    if (!isGM()) return;
+    const ctx = message.flags.pf2e?.context;
+    if (!["attack-roll", "spell-attack-roll"].includes(ctx?.type)) return;
+    const actor = message.actor ?? message.token?.actor;
+    if (actor) countAttack(actor).catch((e) => console.error(MODULE_ID, e));
+});
+
 // Retaliation (Ice Armor, Devouring Flesh) and Loop's bomb read attack and damage messages.
 Hooks.on("createChatMessage", (message) => {
     if (!isGM()) return;
@@ -1248,6 +1334,7 @@ Hooks.on("updateToken", (token, changes, options) => {
     if (!isGM() || options?.[MODULE_ID]?.rewind) return;
     checkShotsOnMove(token, from, sq(at));
     standGuard(token, at).catch((e) => console.error(MODULE_ID, e));
+    standPower(token, at).catch((e) => console.error(MODULE_ID, e));
 });
 
 // Virus: a creature that moves through a lingering virus takes the bite.

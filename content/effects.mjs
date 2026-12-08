@@ -28,6 +28,14 @@ const DEFS = [
         ],
     },
     {
+        // (0.5.6) Sub-Stand's Price, automated: while this is on you, the module sets your stand's "Power one grade lower" toggle.
+        name: "Effect: Sub-Stand Out",
+        from: "Sub-Stand (Detach Sub-Stand)",
+        text: "Your sub-stand is out. While it is, your main stand's Power grade counts one grade lower (its primary attack uses the smaller die). Remove this effect when you call the sub-stand off or it is destroyed.",
+        duration: UNLIMITED,
+        rules: [{ key: "RollOption", domain: "all", option: "sub-stand-out" }],
+    },
+    {
         // (0.5.1) Rewind's 5th-level reaction: the rewind chat card's "+2 AC" buttons put this on the ally (or you, or your stand).
         name: "Effect: Rewound Heartbeat",
         from: "Rewind",

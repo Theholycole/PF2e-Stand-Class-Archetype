@@ -126,6 +126,13 @@ export function attributes({ type, key, level, boosts = {}, transcend }) {
 }
 export const defaultBoosts = (key) => [key, key === "str" ? "dex" : "str", "con", "wis"];
 
+/** The primary attack's die for a Power grade: A one size up, D and E one size down. */
+export function powerDie(base, power) {
+    const shift = power === "A" ? 1 : ["D", "E"].includes(power) ? -1 : 0;
+    const dice = [4, 6, 8, 10, 12];
+    return dice[Math.max(0, Math.min(dice.length - 1, dice.indexOf(base) + shift))];
+}
+
 /** Every number the stand actor needs. */
 export function standStats(b) {
     const lv = b.level;
@@ -149,9 +156,9 @@ export function standStats(b) {
     const cap = b.key === "str" ? 3 : 4;
     const itemAC = b.key === "str" ? 2 : 1;
     const p = PRIMARY[b.primary.form] ?? PRIMARY.maneuver;
-    const shift = g.power === "A" ? 1 : ["D", "E"].includes(g.power) ? -1 : 0;
-    const dice = [4, 6, 8, 10, 12];
-    const die = dice[Math.max(0, Math.min(dice.length - 1, dice.indexOf(p.die) + shift))];
+    const die = powerDie(p.die, g.power);
+    // Power one grade lower (Point-Blank Power beyond 10 feet, Sub-Stand's Price): the primary's die with the next grade down.
+    const dieDown = powerDie(p.die, GRADES[Math.min(GRADES.length - 1, GRADES.indexOf(g.power) + 1)] ?? g.power);
     const strike = (name, die, traits, damageType) => {
         const finesse = traits.includes("finesse");
         const attr = finesse ? Math.max(a.str, a.dex) : a.str;
@@ -178,6 +185,7 @@ export function standStats(b) {
             strike(b.secondary.name || "Secondary", 6, ["agile", "finesse"], b.secondary.damageType),
         ],
         user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: prec },
+        power: { die, dieDown, forceful: p.traits.includes("forceful"), pointBlank: b.type === "close-range-power-stand" },
         tether: TETHER[g.range],
         potential: POTENTIAL[g.potential] ?? [0, 0],
     };

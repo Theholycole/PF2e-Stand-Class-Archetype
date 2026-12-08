@@ -117,6 +117,7 @@ export function standFeats() {
                 ].join("\n\n"),
             ),
             rules: [
+                { key: "GrantItem", uuid: uuidFor(F, "detach-sub-stand") },
                 { key: "GrantItem", uuid: uuidFor(F, "mark") },
                 { key: "GrantItem", uuid: uuidFor(F, "feed-the-program") },
             ],

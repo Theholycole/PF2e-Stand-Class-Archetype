@@ -241,6 +241,16 @@ Hooks.on("updateActor", (actor, changes, options, userId) => {
     }, 800);
 });
 
+// (0.5.6) Stands built before Stand Power was automated: rebuild once from the saved build so they get the effect.
+Hooks.once("ready", () => {
+    if (game.user !== game.users.activeGM) return;
+    for (const stand of game.actors) {
+        const build = stand.getFlag(MODULE_ID, "build"), user = userOf(stand);
+        if (!build || !user || stand.itemTypes.effect?.some((e) => e.getFlag(MODULE_ID, "power"))) continue;
+        applyBuild(user, build, { stand, linkStand }).catch((e) => console.error(MODULE_ID, e));
+    }
+});
+
 // When the user levels up, the GM recalculates the stand from its saved build.
 Hooks.on("updateActor", (actor, changes) => {
     if (game.user !== game.users.activeGM) return;

@@ -188,6 +188,15 @@ const ACTIONS = {
             "**Requirements** You have an integrated stand.\n\nMerge the stand with you, or separate it into an adjacent space. While merged, it shares your space, your unarmed Strikes use the stand's attack modifier and damage, and Act Together actions happen from your space. You can still Act Together while merged: the stand's action happens from your space, through your body (a Strike with its numbers, a Stand Ability, or another stand action), and if it Strides it carries you with it. You and the stand share one multiple attack penalty. While merged, you gain the stand's ghostly resistance.",
         ),
     }),
+    "detach-sub-stand": action(P, {
+        name: "Detach Sub-Stand",
+        actions: 1,
+        traits: ["concentrate", "stand"],
+        selfEffect: { uuid: uuidFor(E, "effect-sub-stand-out"), name: "Effect: Sub-Stand Out" },
+        description: enrichBlockNoDice(
+            "**Cost** 1 Stand Point\n\n**Requirements** Your stand is manifested.\n\nYour stand releases a Tiny sub-stand in an adjacent space. It uses the Automatic stand's Program rules, including Mark, Feed the Program and calling it off. While the sub-stand is out, your main stand's Power grade counts one grade lower: apply the effect, and remove it when you call the sub-stand off.",
+        ),
+    }),
     "switch-acts": action(P, {
         name: "Switch Acts",
         actions: 1,

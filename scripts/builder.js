@@ -275,7 +275,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     // Replace the strikes this builder made before.
     const old = stand.items.filter((i) => i.type === "melee" && i.getFlag(MODULE_ID, "builder"));
     if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
-    await stand.createEmbeddedDocuments(
+    const made = await stand.createEmbeddedDocuments(
         "Item",
         stats.strikes.map((s) => ({
             name: s.name,
@@ -290,6 +290,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
             flags: { [MODULE_ID]: { builder: true } },
         })),
     );
+    await powerEffect(stand, stats, made[0]?.id);
     await userEffect(user, b, stats);
     // A Stand Ability picked in the builder (the user had none yet) goes on the user.
     if (b.ability && !userChoices(user).abilities.length) {
@@ -299,6 +300,49 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     await user.setFlag(MODULE_ID, "build", b);
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: user }), content: summary(b, stats) });
     return stand;
+}
+
+/**
+ * The stand's "Stand Power" effect: the toggles the module sets for you (automation.js keeps them in step with the scene).
+ * - stand-power-down: Power one grade lower (Point-Blank Power beyond 10 feet, or a sub-stand is out): the primary's smaller die.
+ * - stand-point-blank (close-range): within 10 feet the primary gains forceful, or +1 status to damage if it already has it.
+ * - stand-forceful-second / -third: the attacks you and your stand made this turn together (forceful's +1 / +2 per die).
+ */
+async function powerEffect(stand, stats, primaryId) {
+    const old = stand.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "power"));
+    if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
+    if (!primaryId) return;
+    const P = stats.power, sel = `${primaryId}-damage`;
+    const rules = [{ key: "RollOption", domain: "all", option: "stand-power-down", toggleable: true, value: false, label: "Power one grade lower" }];
+    if (P.dieDown !== P.die)
+        rules.push({ key: "DamageDice", selector: sel, override: { dieSize: `d${P.dieDown}` }, predicate: ["stand-power-down"], label: "Power one grade lower" });
+    if (P.pointBlank) rules.push({ key: "RollOption", domain: "all", option: "stand-point-blank", toggleable: true, value: true, label: "Within 10 ft of your user (Point-Blank Power)" });
+    // Forceful: built in (forceful primary), or from Point-Blank Power while within 10 feet.
+    if (P.forceful || P.pointBlank) {
+        rules.push(
+            { key: "RollOption", domain: "all", option: "stand-forceful-second", toggleable: true, value: false, label: "Forceful: 2nd attack this turn (you + stand)" },
+            { key: "RollOption", domain: "all", option: "stand-forceful-third", toggleable: true, value: false, label: "Forceful: 3rd+ attack this turn (you + stand)" },
+        );
+        const gate = P.forceful ? [] : ["stand-point-blank"];
+        rules.push(
+            { key: "FlatModifier", selector: sel, slug: "forceful-second", type: "circumstance", value: 1, predicate: [...gate, "stand-forceful-second", { not: "stand-forceful-third" }], label: "Forceful (2nd attack)" },
+            { key: "FlatModifier", selector: sel, slug: "forceful-third", type: "circumstance", value: 2, predicate: [...gate, "stand-forceful-third"], label: "Forceful (3rd+ attack)" },
+        );
+    }
+    if (P.pointBlank && P.forceful)
+        rules.push({ key: "FlatModifier", selector: sel, type: "status", value: 1, predicate: ["stand-point-blank"], label: "Point-Blank Power" });
+    const desc =
+        "<p>The module sets these toggles for you: Point-Blank Power follows the distance to your user, Detach Sub-Stand turns on the lower Power grade, " +
+        "and forceful counts the attacks you and your stand make this turn. Flip a toggle by hand to override it until the next move or attack.</p>";
+    await stand.createEmbeddedDocuments("Item", [
+        {
+            name: "Effect: Stand Power",
+            type: "effect",
+            img: "icons/skills/melee/unarmed-punch-fist.webp",
+            system: { description: { value: desc }, duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, rules, tokenIcon: { show: false } },
+            flags: { [MODULE_ID]: { power: true } },
+        },
+    ]);
 }
 
 /** The user's "Stand Grades" effect: initiative from Speed, guard from Durability, stand DC from Precision. */
