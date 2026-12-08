@@ -80,6 +80,14 @@ GMs can run any of these from a macro: `game.modules.get("pf2e-stand-class-arche
 - **Stand Guard:** the guard turns on and off as your stand moves next to you or away.
 - **Resolve on targets…:** every Stand Ability card with a save or damage in the levels you've reached gets this button. Pick the save, the damage and the conditions in the dialog; it rolls for every targeted creature and applies the result.
 
+### Stand Power (0.5.6)
+
+Each stand has **Effect: Stand Power**, whose toggles the module sets for you (flip one by hand to override it until the next move or attack):
+- **Point-Blank Power (close-range):** within 10 ft of you the primary attack gains forceful (or +1 status to damage if it already has forceful); beyond 10 ft the stand's Power counts one grade lower, so the primary uses the smaller die.
+- **Sub-Stand:** the feat grants **Detach Sub-Stand**, which applies **Effect: Sub-Stand Out**. While it's on you, your main stand's Power counts one grade lower. Remove it when you call the sub-stand off.
+- **Forceful:** in an encounter, the module counts the attacks you and your stand make each turn together: +1 damage on the 2nd attack and +2 on the 3rd and later.
+- Stands built before 0.5.6 get the effect when the world loads.
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:
