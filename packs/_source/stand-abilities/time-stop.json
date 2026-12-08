@@ -49,7 +49,21 @@
         "key": "SpecialResource",
         "slug": "time-stop",
         "label": "Time Stop charges",
-        "max": "ternary(gte(@actor.level,5),3,1)"
+        "max": "ternary(gte(@actor.level,5),3,1)",
+        "predicate": [
+          {
+            "not": "corpse-bearer"
+          }
+        ]
+      },
+      {
+        "key": "SpecialResource",
+        "slug": "time-stop",
+        "label": "Time Stop charges",
+        "max": "ternary(gte(max(1,@actor.level - 4),5),3,1)",
+        "predicate": [
+          "corpse-bearer"
+        ]
       },
       {
         "key": "FlatModifier",
@@ -62,7 +76,26 @@
               "self:level",
               5
             ]
+          },
+          {
+            "not": "corpse-bearer"
           }
+        ],
+        "label": "Time Stop"
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "initiative",
+        "type": "status",
+        "value": 1,
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              9
+            ]
+          },
+          "corpse-bearer"
         ],
         "label": "Time Stop"
       },

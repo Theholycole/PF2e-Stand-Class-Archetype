@@ -51,7 +51,23 @@
         "events": {
           "onCreate": true,
           "onTurnStart": true
-        }
+        },
+        "predicate": [
+          {
+            "not": "corpse-bearer"
+          }
+        ]
+      },
+      {
+        "key": "TempHP",
+        "value": "ternary(lt(max(1,@actor.level - 4),5),3,7+floor(max(1,@actor.level - 4)/4))",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": [
+          "corpse-bearer"
+        ]
       },
       {
         "key": "GrantItem",

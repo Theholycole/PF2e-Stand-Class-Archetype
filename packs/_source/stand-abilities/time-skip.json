@@ -55,7 +55,24 @@
               "self:level",
               5
             ]
+          },
+          {
+            "not": "corpse-bearer"
           }
+        ]
+      },
+      {
+        "key": "RollTwice",
+        "selector": "initiative",
+        "keep": "higher",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              9
+            ]
+          },
+          "corpse-bearer"
         ]
       },
       {

@@ -114,6 +114,17 @@ function enrichAction(md) {
         .replace(/ROLLKEEP(\d+)X/g, (_m, i) => keep[Number(i)])
         .replace(/\[(one-action|two-actions|three-actions|reaction|free-action)\]/g, (_m, t) => `<span class="action-glyph">${GLYPH[t]}</span>`);
 }
+/** (Cole 12-08 "Delay the Corpse Part passives too") A level-based rule is split in two: the normal one for everyone but a
+ * Saint's Corpse Part bearer, and the bearer's copy, read 4 levels lower (max(1, level - 4)): a step's threshold N becomes N + 4,
+ * so the 17th-level step's is never reached. */
+function corpseSplit(rule) {
+    const json = JSON.stringify(rule);
+    if (!/@actor\.level|self:level/.test(json)) return [rule];
+    const own = { ...rule, predicate: [...(rule.predicate ?? []), { not: "corpse-bearer" }] };
+    const late = JSON.parse(json.replace(/@actor\.level/g, "max(1,@actor.level - 4)"));
+    late.predicate = [...(late.predicate ?? []).map((p) => JSON.parse(JSON.stringify(p).replace(/\["self:level",(\d+)\]/g, (_m, n) => `["self:level",${Number(n) + 4}]`))), "corpse-bearer"];
+    return [own, late];
+}
 /** The step's action, granted at its level; a Saint's Corpse Part bearer (roll option corpse-bearer) gets it 4 levels late
  * (5th → 9th, 9th → 13th, 13th → 17th) and never the 17th-level step's (Cole 12-08). */
 function grantStep(uuid, level) {
@@ -222,7 +233,7 @@ export function standAbilities() {
             img: "icons/magic/symbols/runes-star-pentagon-blue.webp",
             description,
             rules: [
-                ...(RULES[a.name] ?? []),
+                ...(RULES[a.name] ?? []).flatMap(corpseSplit),
                 ...(REACTIONS[a.name] ?? []).map((r) => ({ key: "GrantItem", uuid: uuidFor(P, slugify(r.name)) })),
                 ...acts.map((x) => grantStep(uuidFor(P, x.item.system.slug), x.level)),
             ],

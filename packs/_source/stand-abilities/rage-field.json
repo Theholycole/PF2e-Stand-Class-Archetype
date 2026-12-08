@@ -58,7 +58,27 @@
               "self:level",
               5
             ]
+          },
+          {
+            "not": "corpse-bearer"
           }
+        ]
+      },
+      {
+        "key": "TempHP",
+        "value": "ternary(gte(max(1,@actor.level - 4),9),2,1)",
+        "events": {
+          "onCreate": true,
+          "onTurnStart": true
+        },
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              9
+            ]
+          },
+          "corpse-bearer"
         ]
       },
       {

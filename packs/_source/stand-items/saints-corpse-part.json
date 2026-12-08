@@ -68,7 +68,8 @@
               "feat:stand-user-dedication"
             ]
           }
-        ]
+        ],
+        "priority": 1
       },
       {
         "key": "ChoiceSet",

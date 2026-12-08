@@ -48,7 +48,20 @@
       {
         "key": "Resistance",
         "type": "physical",
-        "value": "ternary(gte(@actor.level,13),3,ternary(gte(@actor.level,5),2,1))"
+        "value": "ternary(gte(@actor.level,13),3,ternary(gte(@actor.level,5),2,1))",
+        "predicate": [
+          {
+            "not": "corpse-bearer"
+          }
+        ]
+      },
+      {
+        "key": "Resistance",
+        "type": "physical",
+        "value": "ternary(gte(max(1,@actor.level - 4),13),3,ternary(gte(max(1,@actor.level - 4),5),2,1))",
+        "predicate": [
+          "corpse-bearer"
+        ]
       },
       {
         "key": "GrantItem",
