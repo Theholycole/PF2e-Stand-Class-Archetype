@@ -22,7 +22,7 @@ From Killer Queen · Turn what your stand touches into a bomb. · **Price:** the
 - **Booby-trapped doorstep (1st):** Your stand arms a door handle, chest, coin or dropped bag as part of a Stride. When someone approaches or handles it, you Detonate it (1 action; you need line of sight). The blast spares creatures you choose, so it can go off right next to a bound ally or a hostage.
 - **Two-point trap line (9th):** Arm two objects along a route, such as the front and back doors of a safehouse, so whichever way a tail comes, a bomb is waiting.
 - **Demolition (1st):** Blow a hole in a wall or collapse a doorway to make or block a path. The damage applies against the object's Hardness.
-- **Flushing out a watcher (13th):** Release the seeking bomb (surge) in a building you are casing. It moves to the hottest creature within 60 ft, so its path shows where an unseen lookout is hiding before it explodes.
+- **Flushing out a watcher (13th):** Release the seeking bomb (Seeking Bomb surge) in a building you are casing. It moves to the hottest creature within 60 ft, so its path shows where an unseen lookout is hiding before it explodes.
 - *GM note:* you can keep only one bomb armed (two from 9th).
 
 ### Flame
@@ -38,8 +38,8 @@ From Magician's Red · **Price:** full power needs the target in your stand's li
 
 **Outside combat**
 - **Controlled fire (1st):** Your stand lights campfires, torches or fuses, or burns through ropes and nets within 30 ft (Fire Ankh, 1 action). It chooses what it burns, dealing the ankh's damage to the object's HP.
-- **Catching a runner (1st):** In a chase, a fleeing suspect who critically fails against your ankh is held by flame ropes for 1 round, which gives allies a turn to close in. It still deals fire damage, so use it on someone who can take a hit.
-- **Fire rescue (5th):** Your surge cone and burst spare chosen creatures, so you can burn a path through brambles or webs around allies without hurting them.
+- **Catching a runner (1st):** In a chase, a fleeing suspect who critically fails against your Fire Ankh is restrained by ropes of flame for 1 round, which gives allies a turn to close in. It still deals fire damage, so use it on someone who can take a hit.
+- **Fire rescue (5th):** Your Fire Cone or Cross Fire Hurricane surge spares chosen creatures, so you can burn a path through brambles or webs around allies without hurting them.
 - **Life detector (9th):** During the Search exploration activity, your heat sense finds breathing, warm creatures and stands within 50 ft, including invisible ones: ambushers in a ruin, a stand user behind a wall, survivors under rubble. Use it before entering a room.
 - **Checking for life (9th):** The same sense tells you whether a "corpse" or a statue-still guard is breathing, which can expose someone faking death or a disguised creature.
 - *GM note:* the heat sense is imprecise, so you know a creature is there but not its exact square.
@@ -72,7 +72,7 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 
 ### Weather
 
-From Weather Report · **Price:** it needs open sky for anything beyond fog and clouds wrapped around a creature, except the oxygen overdose, which needs an enclosed space. *Friendly fire:* the oxygen overdose poisons everyone in the burst, allies too.
+From Weather Report · **Price:** it needs open sky for anything beyond fog and clouds wrapped around a creature, except Oxygen Overdose, which needs an enclosed space. *Friendly fire:* Oxygen Overdose poisons everyone in the burst, allies too.
 
 - **1:** **Fog** [two-actions] (2 actions): fog wraps around you and your stand, and you're both concealed for 1 minute. Outside a fight, you can raise it as a 15-ft burst instead.
   - **Calm Wind** [two-actions] (2 actions): calm the wind around you.
@@ -89,8 +89,8 @@ From Weather Report · **Price:** it needs open sky for anything beyond fog and 
   - **Lightning Strike Forks:** The Lightning Strike costs 2 actions again [two-actions] (still 2 Stand Points), and it forks to up to 3 creatures.
 
 **Outside combat**
-- **Cover of fog (1st):** Raise a 15-ft fog burst (2 actions, 1 minute) that makes everything in it concealed. Use it to Hide or Sneak, screen an ally from a watcher, give someone privacy, or cover a getaway.
-- **Calm sailing (1st):** Outdoors, calm the wind (2 actions) to steady a boat, a rope-bridge crossing, a cliff climb, a signal fire or any delicate task the wind is hampering. At 5th, outdoors, you can raise rain or wind to put out fires or slow pursuers (GM call).
+- **Cover of fog (1st):** Raise Fog as a 15-ft burst (2 actions, 1 minute) that makes everything in it concealed. Use it to Hide or Sneak, screen an ally from a watcher, give someone privacy, or cover a getaway.
+- **Calm sailing (1st):** Outdoors, use Calm Wind (2 actions) to steady a boat, a rope-bridge crossing, a cliff climb, a signal fire or any delicate task the wind is hampering. At 5th, outdoors, you can raise rain or wind to put out fires or slow pursuers (GM call).
 - **Drying out (9th):** Pull moisture out of a damp cellar, wet gear or a flooded trench.
 - *GM note:* used on creatures, drying out is still an attack, limited to once per day per creature.
 - *GM note:* indoors, underground or under heavy cover, most of this ability doesn't work, or works weakly (see the Price). Tell the player before the fight when the place limits it.
@@ -113,7 +113,7 @@ From Tusk, Ball Breaker · **Price:** limited ammo: your fingernails or steel ba
 - **Climbing pitons (1st):** Fire nails into a cliff as handholds for a +2 circumstance bonus to Climb (GM call).
 - **Wall listening (5th):** Use spin sense to find hidden doors and hollow walls, and to learn whether a nail can bore through.
 - **Trick shot (13th):** A homing nail goes around one piece of cover to cut a rope, ring a bell or knock a key off a hook that you can't target in a straight line.
-- *GM note:* each shot uses one nail. On long trips, track the 10 nails that regrow each day; the free-action surge that regrows 5 at once is the emergency refill.
+- *GM note:* each shot uses one nail. On long trips, track the 10 nails that regrow each day; the Regrow surge (free action), which regrows 5 at once, is the emergency refill.
 
 ### Gravity Flip
 
@@ -150,7 +150,7 @@ From Bastet · **Price:** the target must touch your trap first.
 
 **Outside combat**
 - **Sentry trap (1st):** Spend 10 minutes planting a magnet trap at a door, path, railing or door handle while you rest or before a heist. Anyone who touches it gets metal stuck to them, which marks them and makes them clumsy if they wear metal or carry metal weapons. The clumsy penalty applies to their Dexterity-based checks, including Stealth, Acrobatics and Thievery.
-- **Metal finder (5th):** Use the surge to drag loose metal objects within 30 ft into view: dropped keys, hidden coins, a weapon in murky water.
+- **Metal finder (5th):** Use Metal Storm (surge) to drag loose metal objects within 30 ft into view: dropped keys, hidden coins, a weapon in murky water.
 - **Lodestone lure (1st):** A magnetized creature has metal stuck to it, so you can tag a target for tracking: a +2 circumstance bonus to Track it for 1 minute (GM call).
 - **Sticking two runners together (9th):** Two magnetized creatures within 30 ft must save each turn or be pulled 10 ft together. This slows a pair of fleeing suspects, or a courier and their guard.
 - **Pinning a fugitive (17th):** A magnetized target who stumbles against an iron gate, a railing or a metal door during a chase is stuck there for 1 round.
@@ -169,16 +169,16 @@ From Horus · **Price:** it needs moisture in the air (not in deserts or dry pla
 - **17:** **Freeze** [two-actions] (2 actions; incapacitation): freeze a creature in ice (Fortitude save). On a failure it's restrained for 1 minute (Escape against your stand DC). On a critical failure it's also paralyzed for 1 round.
 
 **Outside combat**
-- **Ice bridge (5th):** Raise the 20-ft wall of ice and lay it flat to bridge a gap.
+- **Ice bridge (5th):** Raise the 20-ft Wall of Ice and lay it flat to bridge a gap.
 - **Sealing a corridor (5th):** Stand the wall up to block a passage behind your fleeing party, cut off a guard's line of sight while you slip away, shield a door while someone works the lock, or seal a river crossing for 1 minute.
 - **Slowing a pursuer (1st):** In a chase, a pursuer who fails against your Ice Shard takes a –10-ft status penalty to Speed until the start of your next turn. From 9th, a failure also immobilizes them for 1 round.
 - **Cold storage (1st):** Your stand freezes food, a corpse or a wound bandage to preserve it, or chills a drink as social flair.
-- **Frozen footing (1st):** Fire an ice shard into water or mud to freeze a small stepping stone for crossing, or to jam a mechanism shut.
+- **Frozen footing (1st):** Fire an Ice Shard into water or mud to freeze a small stepping stone for crossing, or to jam a mechanism shut.
 - *GM note:* all of this needs moisture in the air.
 
 ### Ice Armor
 
-From White Album · **Price:** the wearer can't swim while wearing it, and it melts in heat. *Friendly fire:* the cold doesn't spare allies beside you. Allies in your freeze the air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).
+From White Album · **Price:** the wearer can't swim while wearing it, and it melts in heat. *Friendly fire:* the cold doesn't spare allies beside you. Allies in your Freeze the Air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).
 
 - **1:** Ice armor forms as your stand manifests and stays while it does (no action). It gives a +1 circumstance bonus to AC and resistance 1 to physical damage, and a creature that hits you with a melee Strike takes cold damage equal to a quarter of your level (minimum 1). While you wear it, your Strikes deal 1d6 extra cold damage (2d6 from 13th). An integrated stand armors you; any other stand wears the ice itself (the AC, cold Strikes, aura and skating apply to the stand). At the start of each of your turns, you gain temporary Hit Points: 3 at 1st–4th level, then 3 plus 1 per 4 levels you have (4 at 5th, 5 at 9th, 6 at 13th, 7 at 17th, 8 at 20th). You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge: Freeze the Air** [one-action] (1 action, 1 Stand Point): each creature in a 10-ft emanation takes 3d6 cold damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a critical failure it's slowed 1 for 1 round.
@@ -186,14 +186,14 @@ From White Album · **Price:** the wearer can't swim while wearing it, and it me
   - **Freeze Liquid** [one-action] (1 action): freeze liquid you or your stand touch in a 10-ft burst solid for 1 minute. This makes a floor you can walk on, a plug in a pipe, or a block around an object. A swimming creature in it is immobilized (Escape against your stand DC).
 - **9:** The armor's resistance to physical damage is 2.
 - **13:** **Shatter Projectile** [reaction] (reaction, once per round; trigger: a projectile would hit you): freeze the incoming projectile so it shatters, and the attack misses.
-  - **Lasting Chill:** A creature that critically fails against freeze the air is slowed 1 for 1 minute.
+  - **Lasting Chill:** A creature that critically fails against Freeze the Air is slowed 1 for 1 minute.
 - **17:** **Absolute cold** (always on, no action): a creature that starts its turn adjacent to you attempts a Fortitude save and is slowed 1 for 1 round on a critical failure.
 
 **Outside combat**
 - **Skate the waterways (5th):** Skate across rivers, canals or a flooded street with no boat, at +10 ft Speed. The ice melts after 1 minute, so pursuers can't follow your path for long. The higher Speed also raises your exploration travel speed under the normal rules.
 - **Pursuing a cart (5th):** Use the same skating to keep pace with a cart, carriage or boat in a chase.
 - **Shrugging off hazards (1st):** The armor's resistance to physical damage (1, or 2 from 9th) applies to falling damage and to physical damage from traps, so a drop or a falling-block trap hurts less.
-- **Stopping a dart trap (13th):** Once per round, as a reaction, freeze an incoming projectile, which can include a hazard's dart or arrow (the GM confirms it's a projectile).
+- **Stopping a dart trap (13th):** Once per round, use Shatter Projectile (reaction) to freeze an incoming projectile, which can include a hazard's dart or arrow (the GM confirms it's a projectile).
 - **Chill and preserve (1st):** Use your cold Strikes or touch to frost a lock until it's brittle, chill food, or cool a feverish patient.
 - *GM note:* the armor melts in heat and you can't swim in it, so this won't help in a desert or underwater.
 
@@ -217,8 +217,8 @@ At night, indoors or underground, only the air cushion works.
 - **Silent distraction (1st):** In sunlight, pop a bubble against a far object (1 action) to knock a vase over or rattle a shutter. Guards look the wrong way: you can Create a Diversion, or gain a +2 circumstance bonus to your next Stealth check. The bubble is invisible, and nobody sees where it came from.
 - **Unseen warning shot (1st):** An invisible bubble strikes a guard or a bully. They're frightened and off-guard without learning your direction, which unnerves someone before you talk to them or covers a friend's escape. It's still a damaging attack.
 - **Rigging a doorway (5th):** Leave a waiting bubble in a doorway, stairwell or alley mouth as a 1-minute trap. If someone walks into it, you know, and a pursuer runs into it.
-- **Hold it shut (9th):** Fill a window or corridor with the surge's bubbles to block it for 1 minute.
-- **Crossing open ground (9th):** Fill your emanation with bubbles (surge) to give your side standard cover against ranged attacks and areas for 1 minute while you cross a courtyard watched by archers or escape over a rooftop.
+- **Hold it shut (9th):** Fill a window or corridor with Bubble Wall's bubbles (surge) to block it for 1 minute.
+- **Crossing open ground (9th):** Fill your emanation with bubbles (Bubble Wall surge) to give your side standard cover against ranged attacks and areas for 1 minute while you cross a courtyard watched by archers or escape over a rooftop.
 - *GM note:* none of this works at night or underground.
 
 ### Meteor Call
@@ -259,16 +259,16 @@ From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it 
 Meteor Call is slow to land and hits anyone under it. Call it on foes your allies aren't fighting next to.
 
 **Outside combat**
-- **Demolition (1st):** Call a meteor onto a rubble pile, a rotten bridge or a boarded-up wall to clear it or knock it down. It takes 1–2 rounds and works best under open sky.
-- **Breaching from above (1st):** Call the meteor on a square inside a building. It punches through the roof or a wall and lands at the start of your turn after next, opening a way in once the dust settles. Line of effect and targeting into the building are up to the GM.
+- **Demolition (1st):** Call Meteorite onto a rubble pile, a rotten bridge or a boarded-up wall to clear it or knock it down. It takes 1–2 rounds and works best under open sky.
+- **Breaching from above (1st):** Call Meteorite on a square inside a building. It punches through the roof or a wall and lands at the start of your turn after next, opening a way in once the dust settles. Line of effect and targeting into the building are up to the GM.
 - **Rubble roadblock (1st):** An indoor impact turns its square or area into difficult terrain, which can block a hallway behind your group.
-- **Timed diversion (1st):** Outdoors, call a meteor on an empty square within 60 ft. It lands at the start of your next turn and draws every guard's attention to the crater while your party moves.
+- **Timed diversion (1st):** Outdoors, use Call Meteorite on an empty square within 60 ft. It lands at the start of your next turn and draws every guard's attention to the crater while your party moves.
 - **Sky check (1st):** If a call fails, you know you're underground or that the sky above you is sealed.
 - *GM note:* impacts are loud and leave craters. Don't let this replace a stealthy approach.
 
 ### Pressure
 
-From Ozon Baby · **Price:** it only works through openings or wounds. An opening is a gap in a barrier (a door, window, vent, grate, chimney, or crack in a wall, floor or ceiling), and the area must be on the far side of it; a creature's mouth or nose doesn't count. A wound is a creature your stand damaged this round. Through a wound and the pressure fists work anywhere.
+From Ozon Baby · **Price:** it only works through openings or wounds. An opening is a gap in a barrier (a door, window, vent, grate, chimney, or crack in a wall, floor or ceiling), and the area must be on the far side of it; a creature's mouth or nose doesn't count. A wound is a creature your stand damaged this round. Through a Wound and the pressure fists work anywhere.
 
 - **1:** **Air Pressure** [one-action] (1 action): change the air pressure through an opening within 30 ft. Creatures you choose in a 15-ft burst up to 30 ft behind it take 1d6 bludgeoning damage (2d6 at 3rd level; from 5th, see the table below), basic Fortitude save. On a failure a creature is sickened 2, and off-guard for 1 round; on a critical failure it's sickened 3.
   - **Through a Wound** [one-action] (1 action, once per turn): a creature your stand damaged this round takes 1d6 bludgeoning damage (2d6 at 3rd level; from 5th, see the table below), basic Fortitude save. On a failure it's sickened 2 for 1 round; on a critical failure it's sickened 2, which lasts until it retches as normal.
@@ -283,7 +283,7 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 
 **Pressure damage** (bludgeoning, basic Fortitude):
 
-| Level | Through a wound | Air pressure |
+| Level | Through a Wound | Air Pressure |
 |---|---|---|
 | 5th | 7d6 | 5d6 |
 | 9th | 10d6 | 8d6 |
@@ -294,16 +294,16 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 **Outside combat**
 - **Softening a room (1st):** Change the pressure through a vent, keyhole crack, door gap or window gap within 30 ft (Air Pressure, 1 action). Creatures you choose in the 15-ft burst behind it feel ill and tend to leave, or come out sickened, with their ears ringing before your party walks in. It also deals damage, so it's an attack.
 - **Seal a door (9th):** Hold a door shut for 1 minute (Athletics against your stand DC to open it). Lock guards in a barracks during a heist, hold back pursuers, trap someone for questioning, or keep a crowd out.
-- **Pressurized building (9th):** Spend 10 minutes pressurizing a closed building; anyone who stays inside 10 minutes is sickened 1 until they leave (Fortitude negates).
+- **Pressurized building (9th):** Spend 10 minutes pressurizing a closed building (Pressurize Building); anyone who stays inside 10 minutes is sickened 1 until they leave (Fortitude negates).
 - **Ambush room (5th):** Pressurize a room and wait. Anyone who rushes out that round takes decompression bleed, which makes guarding an exit simple.
-- **Airtight room (17th):** Seal a room or vehicle against smoke, gas and water for 1 hour, or keep your group breathing at altitude or safe underwater down to 300 ft.
+- **Airtight room (17th):** Use Airtight Seal on a room or vehicle against smoke, gas and water for 1 hour, or keep your group breathing at altitude or safe underwater down to 300 ft.
 
 ### Shed Armor
 
-From Silver Chariot · **Price:** your stand sees only what you see (if you're blinded, it's blinded too), and stripping its armor leaves it exposed. *Friendly fire:* the thrust hits every creature in the line.
+From Silver Chariot · **Price:** your stand sees only what you see (if you're blinded, it's blinded too), and shedding its armor leaves it exposed. *Friendly fire:* the thrust hits every creature in the line.
 
 - **1:** Your stand wears plate armor. While armored, it has resistance to fire equal to half your level (minimum 1).
-  - **Shed or Don Armor** [one-action] (1 action): shed the armor, or put it back on. While shed, your stand gains a +10-ft status bonus to its Speed, loses the fire resistance and takes a –1 circumstance penalty to AC. The shed armor lies in a heap where it fell until you put it back on.
+  - **Shed or Don Armor** [one-action] (1 action): shed the armor, or put it back on. While its armor is shed, your stand gains a +10-ft status bonus to its Speed, loses the fire resistance and takes a –1 circumstance penalty to AC. The shed armor lies in a heap where it fell until you put it back on.
   - **Launched Blade** [one-action] (1 action, once per turn): your stand launches its blade at a creature within 60 ft. This is a ranged Strike with your stand's attack modifier that deals 2d6 piercing damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th) instead of its normal damage.
 - **5:** **Surge: Full Launch** [one-action] (1 action, 1 Stand Point): your stand launches its blade at a creature within 60 ft. This is a ranged Strike with your stand's attack modifier that deals 6d6 piercing damage (+2d6 at 7th level and every 2 levels after, to 16d6 at 15th) instead of its normal damage. The blade can ricochet off one hard surface on the way, which ignores cover from that surface.
   - **Thrust** [one-action] (1 action): your stand thrusts through a 15-ft line, 5 ft wide. Make one Strike and compare the result to the AC of each creature in the line; it deals 2d6 piercing damage (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th) in addition to the Strike's damage. It counts as one attack for the multiple attack penalty. The thrust can also skewer up to three projectiles or small loose objects in the line out of the air.
@@ -318,7 +318,7 @@ From Silver Chariot · **Price:** your stand sees only what you see (if you're b
 - **Fireproof armor (1st):** While armored, your stand has fire resistance equal to half your level (minimum 1), which helps around fire hazards and burning rooms.
 - **Skewer (5th):** The Thrust plucks up to three projectiles or small loose objects out of the air along a 15-ft line, 5 ft wide.
 - **Cut a doorway (13th):** Your stand cuts a door-sized opening through a stone or wooden wall in 1 minute.
-- **Clear the air (17th):** The vacuum cut moves an area of smoke, gas or wind up to 10 ft, or keeps up to two creatures out of it.
+- **Clear the air (17th):** Vacuum Cut moves an area of smoke, gas or wind up to 10 ft, or keeps up to two creatures out of it.
 - *GM note:* this ability is built for fights. Your stand sees only what you see, so it can't scout for you.
 
 ### Whirlpool
@@ -334,7 +334,7 @@ From Dark Blue Moon, Geb · **Price:** away from water your power fades. Everyth
 - **17:** **Antlion pit:** your whirlpool fills with your scales. A creature that starts its turn in the whirlpool, or enters it, takes 5d6 slashing damage, basic Reflex save, and a creature that fails can't move out of the whirlpool that turn.
 
 **Outside combat**
-- **Whirlpool trap (5th):** Spin a whirlpool (surge) in a pond, river or flooded hold. It drags swimmers and small boats toward its center every turn for 1 minute.
+- **Whirlpool trap (5th):** Spin a whirlpool (Whirlpool surge) in a pond, river or flooded hold. It drags swimmers and small boats toward its center every turn for 1 minute.
 - **Marine adaptation (13th):** Your stand swims at twice its Speed, and you hold your breath ten times as long as normal.
 - *GM note:* everything but the razor scales and the barnacle needs a body of water at least 10 ft across within 30 ft of your stand.
 
@@ -352,7 +352,7 @@ From Sun · **Price:** in a fight, the sun's heat and rays harm only your foes, 
 
 **Outside combat**
 - **Heat siege (1st):** After 10 minutes of burning, a 100-ft emanation is incredible heat for up to 1 hour. Anyone without shade or protection there takes fire damage every minute.
-- **Burn it out of a hand (9th):** Fire a ray at a held object within 60 ft. It takes fire damage, and the holder drops it on a critical failure.
+- **Burn it out of a hand (9th):** Fire a Sun Ray at a held object within 60 ft. It takes fire damage, and the holder drops it on a critical failure.
 - **Artificial daylight (13th):** The sun sheds midday light in a 120-ft emanation, and it counts as sunlight for anything that needs or fears it.
 - *GM note:* outside a fight, the heat siege hurts everyone without shade or protection, your side included.
 
@@ -383,8 +383,8 @@ From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you
 | 20th | 15d6 | 20d6 |
 
 **Outside combat**
-- **Wall-walker (1st):** Make yourself weightless to Climb walls and ceilings at your Speed, and take no falling damage while it lasts.
-- **Float the cargo (1st):** Spit on an unattended object and it floats in place, so a heavy crate or a statue can be pushed along. From 9th, you can end or restart its weightlessness from 60 ft away to set it down or lift it again.
+- **Wall-walker (1st):** Make yourself weightless (Weightless Self) to Climb walls and ceilings at your Speed, and take no falling damage while it lasts.
+- **Float the cargo (1st):** Spit on an unattended object and it floats in place, so a heavy crate or a statue can be pushed along. From 9th, you can end or restart its weightlessness from 60 ft away (Toggle Weight) to set it down or lift it again.
 - *GM note:* you must spit on the target from within 15 ft.
 
 ### Still Rain
@@ -408,28 +408,28 @@ Rain falls in only about 1 fight in 10 unless you or an ally bring it with rain 
 
 **Outside combat**
 - **Rain stairs (1st):** Hold the Rain [one-action] (1 action) and walk up the held drops as on ground, to reach a balcony, a rooftop or the top of a wall.
-- **Remote hand (9th):** Send a hand or your mouth out as rain up to 30 ft (1 action) to Interact or speak there, such as turning a key or whispering to someone across a courtyard.
+- **Remote hand (9th):** Send a hand or your mouth out as rain up to 30 ft (Rain Hand, 1 action) to Interact or speak there, such as turning a key or whispering to someone across a courtyard.
 - **Rain road (17th):** Once per day, while merged, travel up to 1 mile through unbroken rain in 1 minute.
 - *GM note:* without falling rain, or water falling as heavily, it does nothing.
 
 ### Stored Heat
 
-From Speed King · **Price:** touch only, and stored heat burns whoever touches the point first, friend or foe: the first creature, ally or foe (other than you and your stand), to make a melee Strike against a creature carrying your heat spot takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and the spot is spent.
+From Speed King · **Price:** touch only, and stored heat burns whoever touches the point first, friend or foe: the first creature, ally or foe (other than you and your stand), to make a melee Strike against a creature carrying your heated spot takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and the spot is spent.
 
-- **1:** **Store Heat** [one-action] (1 action): your stand touches a creature and stores heat in a spot on its body. It takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Fortitude save; on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
+- **1:** **Store Heat** [one-action] (1 action): your stand touches a creature and stores heat in a spot on its body (a heated spot). It takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Fortitude save; on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
   - **Heated Strike** [one-action] (1 action, once per turn): your stand stores the heat as part of a Strike against the creature it hits. The target attempts a Fortitude save, and on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
   - **One Spot at a Time:** You can keep only one heated spot at a time.
 - **5:** The heat stays however far it goes.
   - **Heat Trap** [one-action] (1 action): your stand stores heat in one point on an unattended object (a coin, a page, a handle) for up to 1 day. The first creature that touches the point, wherever the object is by then, takes the same fire damage (basic Reflex save) and carries the heated spot.
-  - **Surge: Release Heat** [one-action] (1 action, 1 Stand Point): release all the heat in a spot a creature carries, at any distance. It takes 3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save, and it's sickened 1 on a critical failure.
+  - **Surge: Release Heat** [one-action] (1 action, 1 Stand Point): release all the heat in a heated spot a creature carries, at any distance. It takes 3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save, and it's sickened 1 on a critical failure.
 - **9:** **Heat Object** [one-action] (1 action): your stand heats an object of up to 1 Bulk that it touches. A creature holding it takes the same fire damage (3d6 at 9th level) and drops it (Reflex negates the drop).
   - **Out of Combat:** Out of combat the heat can melt wax or lead, dry and cook, soften a seal, or light tinder.
-- **13:** **Surge: Rising Heat** [one-action] (1 action, 1 Stand Point): the heat rises to the temples of a creature carrying your spot. It takes 7d6 fire damage (+1d6 at 15th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a failure it's dazzled for 1 minute; on a critical failure it's blinded for 1 round and dazzled for 1 minute.
-- **17:** **Surge: Boil the Blood** [one-action] (1 action, 1 Stand Point; incapacitation): boil the blood of a creature carrying your spot. It takes 9d6 fire damage (10d6 at 19th level), basic Fortitude save. On a failure it's slowed 1 for 1 round; on a critical failure it's unconscious for 1 round (it wakes if it takes damage).
+- **13:** **Surge: Rising Heat** [one-action] (1 action, 1 Stand Point): the heat rises to the temples of a creature carrying your heated spot. It takes 7d6 fire damage (+1d6 at 15th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a failure it's dazzled for 1 minute; on a critical failure it's blinded for 1 round and dazzled for 1 minute.
+- **17:** **Surge: Boil the Blood** [one-action] (1 action, 1 Stand Point; incapacitation): boil the blood of a creature carrying your heated spot. It takes 9d6 fire damage (10d6 at 19th level), basic Fortitude save. On a failure it's slowed 1 for 1 round; on a critical failure it's unconscious for 1 round (it wakes if it takes damage).
 
 **Outside combat**
 - **Heat trap (5th):** Store heat in a coin, page or handle for up to a day. The first creature to touch it, wherever it has gone by then, is burned and carries the heated spot.
-- **Hot hands (9th):** Heat an object of up to 1 Bulk to melt wax or lead, dry or cook, soften a seal, or light tinder.
+- **Hot hands (9th):** Heat an object of up to 1 Bulk (Heat Object) to melt wax or lead, dry or cook, soften a seal, or light tinder.
 - *GM note:* the stored heat burns whoever touches the point first, friend or foe.
 
 ### Vector Arrows
@@ -448,7 +448,7 @@ From Awaking III Leaves · **Price:** an arrow works only where your stand place
 
 **Outside combat**
 - **Throw and douse (1st):** Send an object of up to 2 Bulk flying 30 ft, or a splash of liquid to douse a torch or knock over a lamp (1 action).
-- **Arrow lift (5th):** Place an upward arrow on yourself or a willing ally (1 action) for a short flight at half Speed, up a cliff or across a gap.
+- **Arrow lift (5th):** Place an upward arrow on yourself or a willing ally (Lift, 1 action) for a short flight at half Speed, up a cliff or across a gap.
 - **Expel (9th):** An outward arrow (1 action) pushes a parasite, a stand or a swallowed object out of a willing creature.
 - **Haul out (17th):** The three arrows carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.
 - *GM note:* your stand must place each arrow by touch.
@@ -459,7 +459,7 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
 
 - **1:** **Heavy Rain** [one-action] (1 action): heavy rain falls on creatures you choose in a 10-ft emanation, indoors or out. Each takes the table's heavy-rain damage, bludgeoning, basic Reflex save, and is knocked prone on a critical failure. You can make the drops gentle instead, soaking the area and putting out ordinary fires.
   - **Guided Drop** [one-action] (1 action): guide a single drop at a creature or object within 30 ft that you can see or know is there, such as a stand, parasite or swallowed thing inside a willing host. It takes the table's guided-drop damage, piercing, basic Reflex save, and the drop harms nothing else on the way. From 9th you can guide a drop at each of up to 2 creatures or objects within 30 ft, and from 17th at each of up to 3.
-  - **Pinning Drop** [two-actions] (2 actions, from 13th): guide a drop as above, but it deals the table's 2-action drop damage, piercing, and pins: a creature that fails is immobilized for 1 round (on a critical failure it's also off-guard for 1 round).
+  - **Pinning Drop** [two-actions] (2 actions, from 13th): guide a drop as above, but it deals the table's pinning-drop damage, piercing, and pins: a creature that fails is immobilized for 1 round (on a critical failure it's also off-guard for 1 round).
 - **5:** **Surge: Downpour** [one-action] (1 action, 1 Stand Point): a piercing downpour falls on creatures you choose in a 10-ft emanation. Each takes the table's downpour damage, piercing, basic Reflex save.
 - **9:** **Rain Curtain** [reaction] (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you are already raining.
 - **13:** Lie down or lean out and the rain falls sideways: your Heavy Rain and your Downpour can instead fill a 30-ft line, 5 ft wide, from you. The sideways rain deals the guided drop's damage, bludgeoning, and knocks a creature prone on a failure (not only a critical failure). The sideways Downpour deals the downpour's damage and costs 2 actions [two-actions] (still 1 Stand Point). Each use leaves you prone unless you spend 1 action to Stand afterward.
@@ -469,7 +469,7 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
 
 **Body Rain damage:**
 
-| Level | Heavy rain | Guided drop | 2-action drop | Downpour |
+| Level | Heavy rain | Guided drop | Pinning drop | Downpour |
 |---|---|---|---|---|
 | 1st | 1d6 | 1d6 | — | — |
 | 5th | 5d6 | 2d6 | — | 6d6 |
@@ -479,6 +479,6 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
 | 20th | 11d6 | 5d6 | 11d6 | 22d6 |
 
 **Outside combat**
-- **Put out fires (1st):** Make your rain gentle to soak a 10-ft emanation and put out ordinary fires.
-- **Precise drop (1st):** Guide a single drop at a stand, parasite or swallowed thing inside a willing host. It harms nothing else on the way.
+- **Put out fires (1st):** Make your Heavy Rain gentle to soak a 10-ft emanation and put out ordinary fires.
+- **Precise drop (1st):** Guide a single drop (Guided Drop) at a stand, parasite or swallowed thing inside a willing host. It harms nothing else on the way.
 - *GM note:* this ability is built for fights, and your rain loses its power the moment it lands in open water.

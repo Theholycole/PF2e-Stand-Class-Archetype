@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shed or Don Armor</strong> <span class=\"action-glyph\">1</span> (1 action): shed the armor, or put it back on. While shed, your stand gains a +10-ft status bonus to its Speed, loses the fire resistance and takes a –1 circumstance penalty to AC. The shed armor lies in a heap where it fell until you put it back on.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shed or Don Armor</strong> <span class=\"action-glyph\">1</span> (1 action): shed the armor, or put it back on. While its armor is shed, your stand gains a +10-ft status bonus to its Speed, loses the fire resistance and takes a –1 circumstance penalty to AC. The shed armor lies in a heap where it fell until you put it back on.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

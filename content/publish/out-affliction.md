@@ -21,7 +21,7 @@ From Little Feet · Your stand's blows shrink whatever they hit.
 - **Clear the way (1st):** Shrink a boulder in a tunnel, a fallen beam or a door's bar so it can be moved or slipped past, then let it regrow behind you as a barrier.
 - **Tiny infiltrator (5th):** **Surge** [two-actions] (2 actions, 1 Stand Point) to turn yourself and your stand Tiny for 10 minutes. Sneak past guards with a +2 bonus to Stealth, and squeeze through keyholes, vents, floorboard gaps or under doors to scout a building or reach a locked room.
 - **Smuggle a person (9th):** The surge also shrinks one willing adjacent ally. A Tiny ally can ride in a satchel, coat pocket, crate or hollow book past a checkpoint for up to 10 minutes. Or work as a team: you both get +2 to Stealth and fit through any gap, so one keeps watch while the other slips through to open a door or read papers on a desk.
-- **Escape route (5th):** When the party is captured or trapped, surge to leave a sealed room through a drain, vent or crack.
+- **Escape route (5th):** When the party is captured or trapped, use Surge to leave a sealed room through a drain, vent or crack.
 - **Conceal a creature (1st):** A creature that critically fails is one size smaller for 1 minute (two sizes from 13th). That's enough to hide a guard dog or a persistent tail in a crate or bag for a short time.
 - *GM note:* an attended object (one a creature holds or wears) uses its holder's save. Size changes Bulk at the GM's call. A simple rule follows PF2e's item sizes (Large items are double Bulk, Tiny items half), so each size step down roughly halves an item's Bulk, and a Bulk 8 statue shrunk two sizes is about Bulk 2. A Strike's shrinking ends after 1 minute, so it hides things for a scene, not for good.
 
@@ -43,7 +43,7 @@ From The Grateful Dead · **Price:** weaker against cold creatures, and it stops
 - **Flush them out (1st):** Run the 1-minute aura in a crowded, enclosed place (a coach, a ship's hold, an inn). Warm-blooded people start to tire and wither. Anyone hiding, or anyone who knows about the gas, gives themselves away by reaching for ice or water, and you can spot them with Perception.
 - **Wear down a sentry post (1st):** Hold the aura near guards for its minute. On a failed save they're fatigued and enfeebled while it lasts, and their drained value climbs. Ask the GM whether fatigued guards in the aura drop their exploration activity, since fatigued creatures can't use one while traveling.
 - **Old before your time (1st):** **Age Yourself** [one-action] (1 action) to Impersonate an elderly person without a disguise kit, then undo it with another action.
-- **Forger's friend (13th):** Spend 10 minutes to age a document, so you get +2 to Deception or Society checks to pass a forgery off as old. Or rust a lock, rot a rope or spoil a store of food. Touch a creature to learn its true age, which can expose someone who isn't what they seem.
+- **Forger's friend (13th):** Use Age an Object (10 minutes) to age a document, so you get +2 to Deception or Society checks to pass a forgery off as old. Or rust a lock, rot a rope or spoil a store of food. Touch a creature to learn its true age, which can expose someone who isn't what they seem.
 - **Mind the cold:** The Price tells you where this won't work: a snowy pass, a cold cellar, a fishing boat on cold water, or a group of undead or constructs. Plan around it.
 - *GM note:* the aura hits bystanders, so expect a panic and legal consequences. Cold places are a fair way to block an Aging user's infiltration.
 
@@ -98,7 +98,7 @@ From Metallica · **Price:** fails on creatures without blood (constructs, most 
 From Green Day · **Price:** it only triggers on creatures that move downward.
 
 - **1:** **Release Mold** [one-action] (1 action): you release mold in a 30-foot emanation for 1 minute. A creature that moves to a lower position (stepping down, falling, going prone) takes 1d6 persistent poison damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th). The mold also rots the footing: an enemy that starts its turn in the mold attempts a Reflex save. On a failure, it slips downward (triggering the mold); on a critical failure, it also falls prone.
-  - **Surge** [one-action] (1 action, 1 Stand Point): while your mold is up, the footing rots at once. Every enemy in the mold attempts the Reflex save against the rotten footing now.
+  - **Surge** [one-action] (1 action, 1 Stand Point): while your mold is released, the footing rots at once. Every enemy in the mold attempts the Reflex save against the rotten footing now.
 - **5:** Prone counts as moving down, so the mold triggers when creatures fall prone.
   - **Rotten Footing Trips:** An enemy that fails its Reflex save against the rotten footing falls prone.
 - **9:** Enemies take a –1 circumstance penalty to Reflex saves against the rotten footing.
@@ -117,7 +117,7 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 
 From Survivor · **Price:** it can make allies fight each other too. Allies in the field also take the –1 to Will saves.
 
-- **1:** **Spread Water** [one-action] (1 action): you spread water in a 20-foot burst within 30 feet for 1 minute. Creatures in it see each other's strength and take a –1 penalty to Will saves against fear and emotion effects. An enemy that starts its turn in the field attempts a Will save: on a failure, it's frightened 1; on a critical failure, frightened 2.
+- **1:** **Spread Water** [one-action] (1 action): you spread water in a 20-foot burst within 30 feet for 1 minute (the field). Creatures in it see each other's strength and take a –1 penalty to Will saves against fear and emotion effects. An enemy that starts its turn in the field attempts a Will save: on a failure, it's frightened 1; on a critical failure, frightened 2.
   - **Goad** [one-action] (1 action): you goad up to two creatures within 30 feet with their rivals' strength, dealing 1d6 mental damage (basic Will save). On a failure, a creature is frightened 1. On a critical failure, it's frightened 2 and must Strike the nearest creature on its next turn.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): each enemy in the field attempts a Will save. On a failure, it must Strike the nearest creature on its turn for 1 round; on a critical failure, for 1 minute. Allies in the field attempt the save too, with the same results.
   - **Stronger Goad:** Your goad now deals 2d6 mental damage (3d6 at 7th level, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).
@@ -132,7 +132,7 @@ From Survivor · **Price:** it can make allies fight each other too. Allies in t
 
 **Outside combat**
 - **Start a brawl (1st):** Use **Goad** [one-action] (1 action, 30 feet) on a guard or tavern patron. A critical failure makes it Strike the nearest creature, which gives you a diversion to sneak past (Create a Diversion or Stealth).
-- **Riot as a distraction (5th):** Spread the water at a guard post or in a prison block, then **Surge** [one-action] (1 action, 1 Stand Point). Guards who fail Strike the nearest creature, so they turn on each other while the party slips past. Allies who fail join in, so keep the party out of the burst.
+- **Riot as a distraction (5th):** Spread Water at a guard post or in a prison block, then **Surge** [one-action] (1 action, 1 Stand Point). Guards who fail Strike the nearest creature, so they turn on each other while the party slips past. Allies who fail join in, so keep the party out of the field.
 - **Soften them up (1st):** In the field, creatures take –1 to Will saves against fear and emotion. Use it before an Intimidation or Coerce attempt on a group.
 - **Size up a room (1st):** Creatures in the field see each other's strength. Ask the GM which creature in the field is the strongest or most dangerous before a social scene turns violent. This is information only, with no bonus.
 - **Break up a mob (1st):** A hostile crowd in the field that fails its save at the start of its turn is frightened, so it hesitates instead of rushing you.
@@ -140,7 +140,7 @@ From Survivor · **Price:** it can make allies fight each other too. Allies in t
 
 ### Devouring Flesh
 
-From Yellow Temperance · **Price:** the slime eats anything that touches it, so allies keep their distance: while the slime is active, your allies can't end their turn adjacent to you.
+From Yellow Temperance · **Price:** the slime eats anything that touches it, so allies keep their distance: while the slime armor is on, your allies can't end their turn adjacent to you.
 
 - **1:** **Slime armor** is always on while you're conscious (no action). You have resistance to physical damage equal to half your level, and a creature that hits you in melee takes acid damage equal to half your level. At the start of each of your turns, the slime armor gives you temporary Hit Points equal to half your level (rounded up, minimum 2; you have them from the start of a fight).
   - **Slime Lash** [one-action] (1 action; once per round): the slime lashes a creature within 20 feet, dealing 1d6 acid damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Fortitude save). On a failure, it also takes 1d6 persistent acid damage; on a critical failure, it's also grabbed by the slime until the end of your next turn.
@@ -165,7 +165,7 @@ From Yellow Temperance · **Price:** the slime eats anything that touches it, so
 
 From Empress · **Price:** it needs a touch to the target's blood (an open wound).
 
-- **1:** **Plant Parasite** [one-action] (1 action; once per turn from 5th to 12th level): you plant a parasite in a wounded creature. It bites as it burrows in, and the creature attempts a Fortitude save (a success negates it). On a failure, it takes 1d6 piercing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), or double damage on a critical failure, and the parasite takes hold. The creature is sickened 1 (sickened 2 on a critical failure) for 1 minute and can't reduce it below 1 while the parasite lives, and the parasite feeds, dealing 1d6 persistent bleed damage. A Medicine check against your stand DC (2 actions) cuts it out.
+- **1:** **Plant Parasite** [one-action] (1 action; once per turn from 5th to 12th level): you plant a parasite in a wounded creature. It bites as it burrows in, and the creature attempts a Fortitude save (a success negates it). On a failure, it takes 1d6 piercing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), or double damage on a critical failure, and the parasite takes hold; the creature is now its host. The creature is sickened 1 (sickened 2 on a critical failure) for 1 minute and can't reduce it below 1 while the parasite lives, and the parasite feeds, dealing 1d6 persistent bleed damage. A Medicine check against your stand DC (2 actions) cuts it out.
 - **5:** The parasite grows into a talking face: the host takes a –2 penalty to Deception and Stealth and is enfeebled 1 while it lives.
   - **Heavier Feeding:** The parasite's feeding bleed is 2d6 (3d6 at 7th level, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).
   - **Surge** [one-action] (1 action, 1 Stand Point): the parasite attacks, dealing 3d6 piercing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude save), and the host can't Recover from sickened.
@@ -180,14 +180,14 @@ From Empress · **Price:** it needs a touch to the target's blood (an open wound
 - **Heckler at the negotiation (5th):** The talking face gives its host –2 to Deception and Stealth. Plant it on a wounded rival or a captured liar before questioning, so their lies are easier to catch.
 - **Marked fugitive (5th):** A host who runs takes –2 to Stealth and keeps bleeding, so they're easier to track and find while hiding. Plant it on someone you need to tail.
 - **Listening post (5th):** You hear what the parasite hears and can speak through its mouth, so a host carries your ears into a room you can't enter.
-- **Leverage (1st):** A host must succeed at a Medicine check against your stand DC to remove the parasite. Use it as a bargaining chip in negotiations.
+- **Leverage (1st):** A host must succeed at a Medicine check against your stand DC to cut the parasite out. Use it as a bargaining chip in negotiations.
 - *GM note:* the target must already have an open wound, and the bite is clearly an assault, so this fits a captured foe or one fresh from a fight. Social use of this power is coercion. Allies or NPCs can cut a parasite out with a 2-action Medicine check against the stand DC, so an enemy Empress user's victim can become a field-surgery scene.
 
 ### Pain Link
 
 From Lovers · **Price:** you have to take damage for it to work; the host only hurts when you do, and you still take all of it.
 
-- **1:** **Link** [one-action] (1 action): you link with a creature by touch for 1 minute. The link tears into its nerves for 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will save). On a failure, it's linked. When you take damage, the host takes half that much (no save). The host is off-guard to you and your stand until the end of your next turn.
+- **1:** **Link** [one-action] (1 action): you link with a creature by touch for 1 minute. The link tears into its nerves for 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will save). On a failure, it's linked and becomes the host. When you take damage, the host takes half that much (no save). The host is off-guard to you and your stand until the end of your next turn.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): you transfer one condition from you to the host (Will negates).
   - **Surge: Pain Flare** [reaction] (reaction, 1 Stand Point; mental; once per round; trigger: a host takes damage through the link): the pain flares in the host, and it attempts a Will save. On a failure, it's sickened 1; on a critical failure, it's sickened 2 and slowed 1 for 1 round.
   - **Out of Combat:** You can link a willing, restrained or unconscious creature for 1 hour instead, and that link holds at any distance.
@@ -206,40 +206,40 @@ From Lovers · **Price:** you have to take damage for it to work; the host only 
 
 From Aqua Necklace · **Price:** the target must drink or breathe your stand's water or vapor.
 
-- **1:** **Enter** [one-action] (1 action): your stand enters up to two creatures that drink your water or breathe your vapor (within a 10-foot burst within 30 feet; your stand enters only the creatures you choose). Each attempts a Fortitude save (a success negates it). On a failure, it's sickened 1 for 1 minute. On a critical failure, it's sickened 2 and takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th) as your stand thrashes inside. Your stand stays inside for 1 minute or until you call it back with a **Recall** [free-action] (free action), and it can't act elsewhere meanwhile. The creature can spend 2 actions to retch it out (a Fortitude save against your stand DC; it's expelled on a success), or an adjacent ally can do so with a Medicine check against your stand DC. A creature can attempt to retch your stand out only once per infection.
+- **1:** **Enter** [one-action] (1 action): your stand enters up to two creatures that drink your water or breathe your vapor (within a 10-foot burst within 30 feet; your stand enters only the creatures you choose). Each attempts a Fortitude save (a success negates it). On a failure, it's sickened 1 for 1 minute. On a critical failure, it's sickened 2 and takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th) as your stand thrashes inside. Your stand stays inside (the creature is infected) for 1 minute or until you call it back with a **Recall** [free-action] (free action), and it can't act elsewhere meanwhile. The creature can spend 2 actions to retch it out (a Fortitude save against your stand DC; it's expelled on a success), or an adjacent ally can do so with a Medicine check against your stand DC. A creature can attempt to retch your stand out only once per infection.
   - **Bottled Stand:** When your stand is expelled or called back, a creature holding a sealable container (a bottle, a glove) can Interact to trap it. Your stand can't manifest until you **Break Free** [one-action] (1 action) by succeeding at an Athletics check against the trapper's Fortitude DC.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): your stand attacks from inside a creature, dealing 2d6 bludgeoning damage (basic Fortitude save). On a critical failure, the creature is also slowed 1 for 1 round.
   - **Threat from Inside** [two-actions] (2 actions, 1 Stand Point; auditory, mental; once per round): against a creature your stand is inside, you make a short demand (stop, let go, step away). The creature chooses the lesser harm: it spends its first action on its next turn obeying you, or it takes 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Fortitude save).
 - **9:** The creature can't eat or drink while infected.
   - **Speak Through It:** While inside a creature, your stand can speak with its mouth.
-  - **Lash Out** [reaction] (reaction; trigger: the creature or anyone else tries to retch your stand out of it or attacks you): you make the creature attempt its Fortitude save against your attack from inside.
-- **13:** On a critical failure against your attack from inside, you choose the creature's first action on its next turn.
-- **17:** Your attack from inside gains the incapacitation trait. On a failure, the creature is controlled for 1 round; on a critical failure, it's controlled for 1 minute (the slowed 1 and the 13th-level choice of action still apply). Retching your stand out (2 actions) ends the control.
+  - **Lash Out** [reaction] (reaction; trigger: the creature or anyone else tries to retch your stand out of it or attacks you): you make the creature attempt its Fortitude save against your Surge.
+- **13:** On a critical failure against your Surge, you choose the creature's first action on its next turn.
+- **17:** Your Surge gains the incapacitation trait. On a failure, the creature is controlled for 1 round; on a critical failure, it's controlled for 1 minute (the slowed 1 and the 13th-level choice of action still apply). Retching your stand out (2 actions) ends the control.
 
 **Outside combat**
 - **Spiked drink (1st):** At a banquet, tavern or negotiation, your stand waits as water in a cup, canteen or kettle. When the guard, rival or messenger drinks it, use **Enter** [one-action] (1 action; Fortitude negates) to leave them sickened for 1 minute. That's enough to cut a feast short, ruin a rival's speech or send a sentry off his post to retch. At 9th they also can't eat or drink while infected.
 - **Steam room (1st):** In a bathhouse, kitchen or foggy dock, release vapor in a 10-foot burst and enter only the creatures you choose (up to two), so bystanders are spared.
 - **Threats from inside (5th):** You get a +2 circumstance bonus to Coerce a creature your stand is inside.
 - **Leverage (9th):** An infected creature can't eat or drink until you call your stand back, which gives you pressure in Intimidation or a negotiation.
-- **Borrowed voice (9th):** Your stand speaks with the host's mouth, so the host seems to say what you want for as long as your stand stays inside.
+- **Borrowed voice (9th):** Your stand speaks with the infected creature's mouth, so the creature seems to say what you want for as long as your stand stays inside.
 - *GM note:* the infection lasts only 1 minute and can be retched out, so this is a short squeeze, not ongoing torture. Enemies who know the trick may keep a stoppered bottle ready; if the stand is called back near them, they can trap it, which can set up a rescue.
 
 ### Melting Dart
 
 From Ratt · **Price:** your stand must stay still to fire (it can't move in a turn it fires a dart).
 
-- **1:** **Dart** [one-action] (1 action): your stand fires a dart at a target within 30 feet. Make an attack roll. On a hit, the dart deals 2d6 acid damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th) and 1d6 persistent acid damage. Darts melt a creature's flesh: on any hit, it's clumsy 1 and enfeebled 1 until the end of your next turn (for 1 minute on a critical hit). The melting acid doesn't end with a flat check: the creature must spend 2 actions scraping it off (taking the persistent damage once more) or be healed with magic. An automatic stand instead fires at the target its program sets, and doesn't need to stay still.
+- **1:** **Dart** [one-action] (1 action): your stand fires a dart at a target within 30 feet. Make an attack roll. On a hit, the dart deals 2d6 acid damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th) and 1d6 persistent acid damage. Darts melt a creature's flesh: on any hit, it's clumsy 1 and enfeebled 1 until the end of your next turn (for 1 minute on a critical hit). The persistent acid doesn't end with a flat check: the creature must spend 2 actions scraping it off (taking the persistent damage once more) or be healed with magic. An automatic stand instead fires at the target its program sets, and doesn't need to stay still.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): your stand fires three darts at different targets, each dealing 3d6 acid damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th).
 - **9:** The persistent acid damage is 2d6.
   - **Darts Reach Farther:** Your darts' range is 60 feet, and a dart can bank off one hard surface to reach a target you can see but have no straight line to (ignoring its cover from that surface).
-- **13:** The melting acid eats through armor: while a creature has your persistent acid on it, it takes a –2 status penalty to AC.
+- **13:** The persistent acid eats through armor: while a creature has your persistent acid on it, it takes a –2 status penalty to AC.
 - **17:** The persistent acid damage is 3d6.
   - **Acid Ignores Resistance:** Darts ignore resistance to acid.
 
 **Outside combat**
 - **Lock-melter (1st):** Fire a **Dart** [one-action] (1 action) at a padlock, chain, hinge or bars within 30 feet. Roll acid damage against the object's Hardness, then let the persistent acid keep eating at it. You can open a gate quietly from cover.
 - **Hidden overwatch (1st):** Park your stand still behind cover, within 30 feet of where the party negotiates or picks a lock, ready to dart anyone who turns on them. It must stay still on any turn it fires, so pick the spot in advance.
-- **Stop a fleeing thief (1st):** One dart hit makes a pickpocket or messenger clumsy and enfeebled, and the melting acid won't end until they spend 2 actions scraping it off. They have to stop and scrape or keep burning, which buys pursuers time.
+- **Stop a fleeing thief (1st):** One dart hit makes a pickpocket or messenger clumsy and enfeebled, and the persistent acid won't end until they spend 2 actions scraping it off. They have to stop and scrape or keep burning, which buys pursuers time.
 - **Sentry nest (automatic stand):** An automatic stand fires at what its program targets, so set it (program: movement) to watch a hallway or camp entrance while the party rests. The first dart hit tells you something came through.
 - *GM note:* an automatic stand fires at whatever its program targets. With a movement program it can't tell friend from foe, so the party agrees where it sits and allies stay out of its lane.
 
@@ -272,7 +272,7 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
 
 **Outside combat**
 - **Raptor tracker (1st):** **Raptor Form** [one-action] (1 action) gives your stand imprecise scent 30 feet and low-light vision. Send it ahead to sniff out a hidden creature in a dark warehouse, scout at night, or follow a fresh trail (Survival to Track, with scent as support). It can't Interact in raptor form, so it can't open doors. The form needs no wound on its own.
-- **Fast scout (1st):** The raptor's 40-foot Speed lets your stand scout a road, alley or corridor quickly, and Leaping Charge's Stride ignores difficult terrain, so it crosses rubble or scree fast to carry a message or check ahead. Change back with 1 action.
+- **Fast scout (1st):** The raptor's 40-foot Speed lets your stand scout a road, alley or corridor quickly, and Leaping Charge's Stride ignores difficult terrain, so it crosses rubble or scree fast to carry a message or check ahead. Use **Change Back** [one-action] (1 action) to end the form.
 - **Borrowed hound (9th):** **Raptor Minion** [two-actions] (2 actions) turns a rat or bird into a raptor minion for 1 minute. It can sniff a room, squeeze through a gap you can't, or chase someone through a drainage channel or narrow tunnel.
 - **Raptor mount (13th):** Turn a willing Large animal, such as your horse, into a raptor you can ride for 1 hour, with a Speed of 40 feet and a climb Speed of 20 feet, to scale a cliff or outrun pursuit.
 
@@ -284,12 +284,12 @@ From Sethan · **Price:** only a creature standing in your shadow (you need ligh
   - **Shadow Strike** [one-action] (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn. Once per turn, when your shadow's Strike hits, the creature is off-guard until the start of your next turn.
   - **Drag the Shadow:** Once per turn, when your stand's melee Strike hits, it drags the foe's shadow: the foe is off-guard until the start of your next turn.
   - **Briefly Younger:** Once per turn, when your shadow's Strike hits, the creature attempts a Fortitude save against your stand DC (no Stand Point). On a failure, it's enfeebled 1 until the end of your next turn, its body briefly younger. From 17th, the 17th-level free save takes the place of this one.
-- **5:** **Surge** [one-action] (1 action, 1 Stand Point): a creature in your shadow grows younger, taking force damage: 11d6 at 5th level (14d6 at 7th, 18d6 at 9th, 21d6 at 11th, 25d6 at 13th and 28d6 from 15th; basic Fortitude save). On a failure, it's enfeebled 2 and clumsy 2 for 1 minute, its body a child's, and it's frightened 1 and off-guard for 1 round. On a critical failure, it's enfeebled 3 and clumsy 2 for 1 minute and frightened 2, and it shrinks one size (minimum Small). A creature that stays in your shadow at the start of its next turn attempts the save again, and its values rise by 1 on a failure (maximum enfeebled 3).
+- **5:** **Surge** [one-action] (1 action, 1 Stand Point): a creature in your shadow grows younger (it's regressed), taking force damage: 11d6 at 5th level (14d6 at 7th, 18d6 at 9th, 21d6 at 11th, 25d6 at 13th and 28d6 from 15th; basic Fortitude save). On a failure, it's enfeebled 2 and clumsy 2 for 1 minute, its body a child's, and it's frightened 1 and off-guard for 1 round. On a critical failure, it's enfeebled 3 and clumsy 2 for 1 minute and frightened 2, and it shrinks one size (minimum Small). A creature that stays in your shadow at the start of its next turn attempts the save again, and its values rise by 1 on a failure (maximum enfeebled 3).
 - **9:** Your surge can regress up to 2 creatures in your shadow.
   - **The mind follows the body:** a creature that fails against your surge is also stupefied 1 and can't Recall Knowledge. On a critical failure, it also can't use reactions for 1 round.
 - **13:** A creature that critically fails against your surge is regressed to before it had its powers. For 1 round it can't Cast a Spell or use Stand Abilities, and a stand it has unmanifests.
 - **17:** Your shadow moves on its own. It can stay anywhere within 30 feet of you and rise from a wall or floor to make its Strike there, and a creature beside it is in your shadow.
-  - **Free Save:** A creature that ends its turn in your shadow attempts the 5th-level save without you spending a Stand Point, once per creature per round. This free save deals 5d6 force damage (6d6 at 19th level) instead of the surge's damage, and it regresses the creature only on a critical failure (a success or failure does nothing). This works on allies standing in your shadow too.
+  - **Free Save:** A creature that ends its turn in your shadow attempts your Surge's save without you spending a Stand Point, once per creature per round. This free save deals 5d6 force damage (6d6 at 19th level) instead of the surge's damage, and it regresses the creature only on a critical failure (a success or failure does nothing). This works on allies standing in your shadow too.
   - **No Light Needed:** At 17th, your shadow's reach no longer depends on the light.
 
 *GM note:* the main light is the brightest light source the user can see. Outdoors in daytime, the GM picks the sun's side at the start of the scene. The player may always ask which way their shadow falls. With no clear main light, the shadow reaches adjacent creatures only; in darkness there is no shadow.
@@ -300,18 +300,18 @@ From Sethan · **Price:** only a creature standing in your shadow (you need ligh
 
 ### Nutrient Drain
 
-From Highway Star · **Price:** touch only, and while your stand is split up it follows the scent mindlessly, so a creature can lure it away with its own worn clothes or a trail.
+From Highway Star · **Price:** touch only, and while your stand is split it follows the scent mindlessly, so a creature can lure it away with its own worn clothes or a trail.
 
 - **1:** **Drink** [one-action] (1 action): your stand touches a creature within its reach and drinks from it, dealing 1d6 damage (2d6 from 13th level; basic Fortitude save), and you regain Hit Points equal to half the damage dealt. Before 9th level, your stand can Drink only once per turn.
   - **Draining Strike** [one-action] (1 action; once per turn): instead of drinking, your stand drains the creature it hits with a Strike, dealing 1d6 extra damage, and you regain that many Hit Points.
 - **5:** **Surge** [two-actions] (2 actions, 1 Stand Point): your stand drains deeply from a creature it touches, dealing 2d6 damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th and 6d6 at 20th; basic Fortitude save). You regain Hit Points equal to half the damage dealt (all of it if the creature has a stand). On a critical failure, the creature is fatigued, slowed 1 for 1 round, and can't use Stand Abilities for 1 round.
 - **9:** **Split** [one-action] (1 action): your stand splits into many flat footprints, or pulls back together. While split, it has resistance to physical damage equal to half your level, it can move through any gap 1 inch wide, and it counts as flanking any creature it's adjacent to. While split, it goes only for the creature whose scent it holds: it can Stride toward it, drain it or Strike it.
 - **13:** **Illusory Room** (10 minutes): you raise an illusory room in a doorway, tunnel or alley. Each creature that sees it is shown a scene that draws it in (Will to disbelieve). Your stand learns the scent of each creature that steps inside, and a creature inside is off-guard to your stand's first drain.
-- **17:** **Scent Jump** [one-action] (1 action; once per 10 minutes): once your stand holds a creature's scent (it entered your room, or your stand drained it), your stand can unmanifest and reappear within 30 feet of that creature, as long as it's within 1 mile.
+- **17:** **Scent Jump** [one-action] (1 action; once per 10 minutes): once your stand holds a creature's scent (it entered your Illusory Room, or your stand drained it), your stand can unmanifest and reappear within 30 feet of that creature, as long as it's within 1 mile.
 
 **Outside combat**
 - **Split through gaps (9th):** **Split** [one-action] (1 action) and your stand passes through any gap 1 inch wide, under a door or through a grate, following the scent it holds.
-- **Lure room (13th):** Spend 10 minutes to raise an illusory room in a doorway, tunnel or alley. Your stand learns the scent of each creature that steps inside.
+- **Lure room (13th):** Use Illusory Room (10 minutes) to raise an illusory room in a doorway, tunnel or alley. Your stand learns the scent of each creature that steps inside.
 - **Scent jump (17th):** **Scent Jump** [one-action] (1 action; once per 10 minutes): your stand reappears within 30 feet of a creature whose scent it holds, anywhere within 1 mile.
 - *GM note:* while split, your stand follows the scent mindlessly, so a creature's worn clothes or a false trail can lure it away.
 

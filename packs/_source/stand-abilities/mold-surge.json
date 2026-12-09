@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Y0TAQfOu6MukDLBs]{Mold}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): while your mold is up, the footing rots at once. Every enemy in the mold attempts the @Check[reflex|against:stand]{Reflex} save against the rotten footing now.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Y0TAQfOu6MukDLBs]{Mold}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): while your mold is released, the footing rots at once. Every enemy in the mold attempts the @Check[reflex|against:stand]{Reflex} save against the rotten footing now.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

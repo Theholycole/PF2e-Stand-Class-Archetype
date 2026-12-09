@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Lash Out</strong> <span class=\"action-glyph\">R</span> (reaction; trigger: the creature or anyone else tries to retch your stand out of it or attacks you): you make the creature attempt its @Check[fortitude|against:stand]{Fortitude} save against your attack from inside.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Lash Out</strong> <span class=\"action-glyph\">R</span> (reaction; trigger: the creature or anyone else tries to retch your stand out of it or attacks you): you make the creature attempt its @Check[fortitude|against:stand]{Fortitude} save against your Surge.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

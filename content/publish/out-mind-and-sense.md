@@ -23,7 +23,7 @@ From Echoes · Stick written sounds onto things, and they become real. **Price:*
   - **Wider Blast:** BIG BOOM marks up to three creatures.
 
 **Outside combat**
-- **Distraction:** Put a BOOM mark on a far wall that goes off at your next turn, even if nobody touches it. The bang gives you an opening to Create a Diversion or slip past guards while they go to look.
+- **Distraction:** Put a BOOM mark on a far wall that goes off at the start of your next turn, even if nobody touches it. The bang gives you an opening to Create a Diversion or slip past guards while they go to look.
 - **Tripwire alarm:** Put BOOM on a door, a chest lid or a stretch of floor, or SLIP on a camp path. Whoever touches or crosses it sets it off or falls, and you hear it.
 - **Covering a retreat:** Put SLIP on a corridor floor behind the party as it runs. Pursuers face difficult terrain and an Acrobatics check against your DC or fall prone.
 - **Door bouncer:** Put BOING on a doorway. A guard dog or intruder that enters is pushed 20 ft.
@@ -47,13 +47,13 @@ From Whitesnake · Pull a disc of memory, skill or will out of a creature.
   - **Soul Disc** [one-action] (1 action, 1 Stand Point; your first Soul Disc each combat costs no Stand Point; incapacitation): the target attempts a Will save. On a failure, it's slowed 1 for 1 minute. On a critical failure, it's unconscious until the disc is put back.
 
 **Outside combat**
-- **Lent expertise:** Before a lock, a negotiation or a climb, insert a skill disc (1 action) so an ally is trained in one skill you know for 10 minutes. They can pick a lock, spot a forgery or treat wounds while you stay out of sight.
-- **Captive reading (5th):** Tear a disc from a bound captive (1d6 mental damage at 1st, rising as above; basic Will, so it hurts) and read it for one free Recall Knowledge result: what it is, a weakness, or its best save.
-- **Planted order (5th):** A command disc works as the *command* spell: a sentry drops its key ring, a suspect stops running, a guard walks over to you. From 9th, any order *command* allows.
-- **Stolen memory (5th):** On a failed save, a pulled disc can hold one memory of up to 1 hour. The creature forgets what it saw until the disc goes back in, and whoever inserts the disc sees it.
-- **Dream cell (9th):** Put a touched creature to sleep for 1 minute inside an illusion you shape, to question it or slip away.
-- **Borrowed spell (13th):** Pull a spell disc from a captured caster and cast one spell it knows of rank 4 or lower once before your next daily preparations, such as a utility spell like *translate*.
-- **Silencing a sentry (17th):** A soul disc that the target critically fails against leaves it unconscious until you put the disc back.
+- **Lent expertise:** Before a lock, a negotiation or a climb, use Skill Disc (1 action) so an ally is trained in one skill you know for 10 minutes. They can pick a lock, spot a forgery or treat wounds while you stay out of sight.
+- **Captive reading (5th):** Use Tear Out a Disc on a bound captive (1d6 mental damage at 1st, rising as above; basic Will, so it hurts) and read it for one free Recall Knowledge result: what it is, a weakness, or its best save.
+- **Planted order (5th):** Command Disc works as the *command* spell: a sentry drops its key ring, a suspect stops running, a guard walks over to you. From 9th, any order *command* allows.
+- **Stolen memory (5th):** On a failed save, a pulled disc can hold one memory of up to 1 hour. The creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.
+- **Dream cell (9th):** Use Dream Disc to put a touched creature to sleep for 1 minute inside an illusion you shape, to question it or slip away.
+- **Borrowed spell (13th):** Use Spell Disc on a captured caster and cast one spell it knows of rank 4 or lower once before your next daily preparations, such as a utility spell like *translate*.
+- **Silencing a sentry (17th):** A Soul Disc that the target critically fails against leaves it unconscious until the disc is put back.
 
 ### Book Pages
 
@@ -71,10 +71,10 @@ From Heaven's Door · **Price:** the target must see your stand or your drawing 
 - **17:** Your written commands can be any order the creature can carry out on its turn. Outside a fight they last 1 hour (incapacitation). In a fight, on a critical failure you write all of its actions for its next turn.
 
 **Outside combat**
-- **Interrogation:** Show a captive, witness or suspect your drawing. On a failed Will save you read a true fact: something they know or remember, like a password, who hired them or where the ledger is. On a critical failure you read three. With 1 minute and a willing, restrained or unconscious subject, read the whole book, including a stand's abilities and weaknesses.
-- **Questioning an animal:** The book opens on animals too, so a guard dog or a horse that saw the crime can be read for what it remembers.
-- **Translator (9th):** Write "speaks this language" on yourself or a willing ally for 1 minute, enough for a short talk with a local or reading one notice.
-- **Witness cleanup (5th):** Tear out a page so the target forgets the last minute. From 13th, erase up to a day of memories or rewrite one, as *rewrite memory*.
+- **Interrogation:** Use Open the Book on a captive, witness or suspect by showing them your drawing. On a failed Will save you read a true fact: something they know or remember, like a password, who hired them or where the ledger is. On a critical failure you read three. With 1 minute and a willing, restrained or unconscious subject, read the whole book, including a stand's abilities and weaknesses.
+- **Questioning an animal:** Open the Book works on animals too, so a guard dog or a horse that saw the crime can be read for what it remembers.
+- **Translator (9th):** Use Write an Order to write "speaks this language" on yourself or a willing ally for 1 minute, enough for a short talk with a local or reading one notice.
+- **Witness cleanup (5th):** Tear Out a Page so the target forgets the last minute. From 13th, erase up to a day of memories or rewrite one, as *rewrite memory*.
 - **Long orders (17th):** Outside a fight, a written command can be any order the creature can carry out, and lasts 1 hour (incapacitation).
 - *GM note:* opening the book deals no damage, but writing in someone's book against their will is still an assault.
 
@@ -93,10 +93,10 @@ From Moody Blues · **Price:** it only replays the past, and while it does, your
 - **17:** Replay a creature's fight: you know its strongest ability before it uses it.
 
 **Outside combat**
-- **Crime scene:** Spend 10 minutes replaying a 30-ft burst from the last day (a week from 13th). You see who came and went, what they carried, where they hid the body, and any code or combination they entered.
-- **Finding a suspect's face:** Replay a room to see what a culprit looked like and did, then use that description for Gather Information or Society checks, which work as normal.
+- **Crime scene:** Use Replay the Area (10 minutes) on a 30-ft burst from the last day (a week from 13th). You see who came and went, what they carried, where they hid the body, and any code or combination they entered.
+- **Finding a suspect's face:** Use Replay the Area on a room to see what a culprit looked like and did, then use that description for Gather Information or Society checks, which work as normal.
 - **Borrowed face (5th):** Your stand takes the form of someone it replayed, with +4 to Impersonate, to get past a door guard, fool a lookout, or draw a watcher's eye.
-- **Learned motion (5th):** Your stand repeats a task a replayed creature did in that area, such as its secret knock or the way it worked a lock, as trained with a +2 circumstance bonus.
+- **Learned motion (5th):** With Repeat a Task, your stand repeats a task a replayed creature did in that area, such as its secret knock or the way it worked a lock, as trained with a +2 circumstance bonus.
 - *GM note:* your stand can't fight while replaying, so a replay leaves you open. Repeating a task works only for one the replayed creature actually performed in that area.
 
 ### Mirror World
@@ -108,14 +108,14 @@ From Man in the Mirror · **Price:** you need a mirror or reflective surface.
   - **Unseen in the glass:** only you and the creature your stand reaches for can see your stand.
   - **Glass Guard** [reaction] (reaction, once per round; trigger: a creature targets your stand with an attack): your stand gains a +1 circumstance bonus to AC against that attack.
 - **5:** **Pull Through** [two-actions] (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: 2d6 slashing damage (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th; basic Will). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.
-- **9:** You choose what comes into the mirror with the creature (its weapons stay outside).
+- **9:** You choose what comes into the mirror world with the creature (its weapons stay outside).
 - **13:** You can bring allies into the mirror world. You and allies there can walk through it and step out through any other reflective surface you reach.
 - **17:** Pull Through can pull in two creatures.
   - **Trapped in the Glass:** A creature in the mirror world takes a –2 penalty to all checks against your stand.
 
 **Outside combat**
-- **Glass scout:** Send your stand into a mirror, window or still puddle and have it move through the mirror world to look around, out of reach of anyone in the real world. Whether it sees the reflected room beyond is the GM's call.
-- **Confiscation (9th):** When you pull in a creature you're arresting, leave its weapons, keys or alarm horn behind.
+- **Glass scout:** Use Enter the Mirror to send your stand into a mirror, window or still puddle and have it move through the mirror world to look around, out of reach of anyone in the real world. Whether it sees the reflected room beyond is the GM's call.
+- **Confiscation (9th):** When you use Pull Through on a creature you're arresting, leave its weapons, keys or alarm horn behind.
 - **Bolt-hole (13th):** Bring allies into the mirror world to wait out a patrol, escape pursuers, or cross a guarded room unseen and step out of another reflective surface.
 - *GM note:* the text doesn't say how long allies can stay inside. Set a limit.
 
@@ -132,8 +132,8 @@ From Justice · **Price:** it affects only creatures with an open wound. *Friend
 - **17:** The fog's penalty also applies to AC: wounded creatures can't see the blows coming through the fog.
 
 **Outside combat**
-- **Fog screen:** Lay the fog (a 20-ft burst, 30-ft from 9th) for 1 minute over a gate or a narrow pass. Its only rules effect is the penalty to wounded creatures; any concealment is up to the GM.
-- **Wounded hand (5th):** Control a wounded captive's next action (Will, incapacitation), for example to make it drop a hidden blade, open its fist, open a door or step aside.
+- **Fog screen:** Use Fog (a 20-ft burst, 30-ft from 9th) for 1 minute over a gate or a narrow pass. Its only rules effect is the penalty to wounded creatures; any concealment is up to the GM.
+- **Wounded hand (5th):** Use Puppet Strings to control a wounded captive's next action (Will, incapacitation), for example to make it drop a hidden blade, open its fist, open a door or step aside.
 - **Ghost town (13th):** Use the fog to make illusory buildings or a crowd. Disguise a camp as ruins, make a fake inn to lure pursuers, or fill a street to cover an escape. The Price limits only the puppet control, so the illusion itself works on anyone.
 - **Corpse actors (13th):** For 1 hour, up to six corpses in the fog walk, carry and say your lines, passing for living people (Deception against Perception).
 - *GM note:* Puppet Strings deals heavy damage and controls only one action. That isn't enough to make someone sign a confession.
@@ -152,9 +152,9 @@ From Tenore Sax · **Price:** the illusion breaks if a creature touches the wall
   - **Lasting Maze** (10 minutes): hold the maze as a lasting illusion over a whole building or a 60-ft burst for 1 hour, with endless hallways and false rooms. Touching a wall still breaks it, for that creature only.
 
 **Outside combat**
-- **False wall:** Spend 2 actions to make a 10-ft corridor illusion that hides a doorway, a side passage or an alcove where the party is hiding, or leads pursuers into a dead end. From 13th it has sound, wind and warmth too. Anyone who touches it breaks it.
+- **False wall:** Use Corridor (2 actions) to make a 10-ft corridor illusion that hides a doorway, a side passage or an alcove where the party is hiding, or leads pursuers into a dead end. From 13th it has sound, wind and warmth too. Anyone who touches it breaks it.
 - **Losing pursuers (5th):** Chasers who critically fail against Lost in the Maze (fail, from 13th) can only Stride the way you choose for 1 round. Steer them away from where the party fled. From 17th the range is 60 ft.
-- **Warded rest (17th):** Spend 10 minutes to cover a building or a 60-ft burst with endless hallways and false rooms for 1 hour. This protects a rest site or the room where the real treasure is.
+- **Warded rest (17th):** Use Lasting Maze (10 minutes) to cover a building or a 60-ft burst with endless hallways and false rooms for 1 hour. This protects a rest site or the room where the real treasure is.
 - *GM note:* the illusion has no smell, so scent-trackers get extra chances to see through it.
 
 ### Guilt Lock
@@ -191,7 +191,7 @@ From Surface · **Price:** your stand is the copy of one creature at a time. Tha
 
 **Outside combat**
 - **Body double:** Copy someone you touched, and your stand stands in for them at a guard post, in a bed or at a window to fool watchers.
-- **Leading a guard away (5th):** Stand the copy where its creature can see it face to face and use Synchronize to Stride or drop an item. On a failed save, the guard leaves its post or drops its keys.
+- **Leading a guard away (5th):** Stand the copy where the copied creature can see it face to face and use Synchronize to Stride or drop an item. On a failed save, the guard leaves its post or drops its keys.
 - **Impostor (9th):** With the +4 to Impersonate, your stand gives orders as a guard captain, attends a dinner as a noble, or answers a door in their place.
 - **Ask the copy (9th):** Once per 10 minutes, your stand truthfully answers one question about what the copied creature knows: a password, where the vault is, who it reports to.
 
@@ -212,10 +212,10 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 1 o
   - **Unfold Frightens Less:** Unfold now frightens only on a critical failure (frightened 2).
 
 **Outside combat**
-- **Pocket storage:** Seal an unattended object in your stand's reach (1 action) and carry it as a folded sheet: a crate of food, a lantern's flame, a pot of boiling water kept hot. Unfold it gently (1 action) to set it down unharmed.
-- **Hazard removal:** Fold up a campfire, a spreading blaze or a falling stone before it hurts anyone, to clear a path through a burning building, and save it for later.
+- **Pocket storage:** Seal an unattended object in your stand's reach (1 action) and carry it as a folded sheet: a crate of food, a lantern's flame, a pot of boiling water kept hot. Use Unfold Gently (1 action) to set it down unharmed.
+- **Hazard removal:** Seal a campfire, a spreading blaze or a falling stone before it hurts anyone, to clear a path through a burning building, and save it for later.
 - **Smuggling and concealment:** A sealed object is just paper, so contraband, a weapon or a ledger passes a search unless the searcher knows to unfold it (Deception against Perception if questioned).
-- **Paper traveler (9th):** Fold yourself into a sheet, drift under a door and pass as a stray paper.
+- **Paper traveler (9th):** Fold Yourself into a sheet, drift under a door and pass as a stray paper.
 - **Safe passage (13th):** Seal a willing ally for up to 8 hours. They need no air or food and don't age, which helps carry a wounded friend or a hidden witness.
 - **Pocket prisoner (17th):** Outside a fight, a frightened creature you seal stays sealed until someone unfolds the paper, so you can carry a prisoner past a checkpoint in your pocket.
 - *GM note:* at 1st level you can seal only unattended objects and hazards. Sealing an unwilling creature still needs it to be frightened, so you can't use it to kidnap a calm person. Before 13th, the GM rules on very large objects.
@@ -227,7 +227,7 @@ From Cheap Trick · **Price:** your stand must touch the target's back.
 - **1:** **Leap On** [one-action] (1 action): your stand leaps onto a creature's back unseen, and it attempts a Reflex save. On a failure, your stand rides it: you hear what it hears, it takes a –2 penalty to attack rolls against your stand while it rides, and it can't turn to face what's on its back, so it's off-guard until the start of your next turn. On a critical failure, it stays off-guard for as long as your stand rides, and it's frightened 1 by the voice at its ear.
 - **5:** **Scream** [one-action] (1 action, 1 Stand Point): your stand screams into its ear: 6d6 mental damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it's frightened 1; on a critical failure, frightened 2.
   - **Frightening Leap:** A creature that fails its save against Leap On is also frightened 1.
-  - **Borrowed Voice:** While your stand rides a creature, it can speak in any language in a voice others take for its host's, and animals understand it.
+  - **Borrowed Voice:** While your stand rides a creature, it can speak in any language in a voice others take for the ridden creature's, and animals understand it.
 - **9:** The ridden creature can't see your stand at all.
   - **Topple** [one-action] (1 action): your stand makes it drop prone (Fortitude negates).
 - **13:** While your stand rides, the creature can't reduce its frightened value below 1.
@@ -236,10 +236,10 @@ From Cheap Trick · **Price:** your stand must touch the target's back.
 
 **Outside combat**
 - **Eavesdropping passenger:** Put your stand on a courier's, an official's or a willing ally's back and hear what they hear as they walk into a meeting you can't attend. Normal stand range limits still apply.
-- **Whispered prompting:** A rider at an ally's ear can feed them lines during a negotiation: Aid on Diplomacy or Deception, with no visible helper.
-- **Ventriloquist (5th):** Speak through your rider in its host's voice, in any language, or talk to an animal it rides.
-- **Unnerving an informant (5th):** Scream in the target's ear to leave it frightened. From 13th, its frightened value can't drop below 1 while the stand rides, which keeps its DCs low while you question it.
-- **Invisible shadow (9th):** The ridden creature can't see your stand at all, so it can't point out or describe its passenger to anyone.
+- **Whispered prompting:** While your stand rides an ally, it can feed them lines during a negotiation: Aid on Diplomacy or Deception, with no visible helper.
+- **Ventriloquist (5th):** While your stand rides a creature, speak through it in the ridden creature's voice, in any language, or talk to an animal it rides.
+- **Unnerving an informant (5th):** Use Scream to leave the target frightened. From 13th, its frightened value can't drop below 1 while your stand rides, which keeps its DCs low while you question it.
+- **Invisible shadow (9th):** The ridden creature can't see your stand at all, so it can't point out or describe your stand to anyone.
 - *GM note:* Leap On forces a Reflex save, so the GM decides whether a target that succeeds notices the attempt. Riding a willing ally is the GM's call.
 
 ### Lie Curse
@@ -277,10 +277,10 @@ From Bohemian Rhapsody · **Price:** the target must know the story.
 - **17:** Story Trance's fascination lasts 2 rounds, and it pulls in up to two creatures you choose within 30 ft instead of a burst.
 
 **Outside combat**
-- **Living performance:** Pull a well-known fairy-tale character out of a book (1 action) to put on a show for 1 minute: +2 circumstance bonus to Performance, or use it to Create a Diversion.
+- **Living performance:** Use Pull a Character (1 action) on a well-known fairy tale to put on a show for 1 minute: +2 circumstance bonus to Performance, or use it to Create a Diversion.
 - **Small helper:** A Small character can scout a few rooms ahead, carry a note, keep watch, or squeeze into a narrow gap, as any minion can.
 - **Story trance (5th):** Use Story Trance on guards or a crowd that knows the story. They stand fascinated in their roles for 1 round (–2 to Perception and skill checks), so an ally can Sneak or Palm an Object past them.
-- **Living story (9th):** A guard who fails is caught in a role for 10 minutes: the sleeping princess sleeps at her post, the lost child wanders off.
+- **Living story (9th):** A guard who fails is caught in its role for 10 minutes: the sleeping princess sleeps at her post, the lost child wanders off.
 - *GM note:* the target has to know the story, so pick tales the locals know.
 
 ### Scent Tracking
@@ -300,7 +300,7 @@ From King Nothing · **Price:** you need an item the target touched.
 **Outside combat**
 - **Missing-person search:** With an item the target touched (a pillow, a glove, a letter, a child's toy), Track it with +2 to Survival. From 5th you know where it is within 1 mile, and from 17th within 10 miles.
 - **Who handled this? (9th):** Use Backtrack on the scent of a thief's dropped tool to learn where the thief was 1 hour ago, then compare it with the suspect's story or follow it to their hideout.
-- **Face from a scent (9th):** Spend 10 minutes to have your stand take the shape of whoever left the scent, or of a broken object, for 1 minute, so witnesses can identify them.
+- **Face from a scent (9th):** Use Assemble (10 minutes) to have your stand assemble into the shape of whoever left the scent, or of a broken object, for 1 minute, so witnesses can identify them.
 - **Teleport trail (13th):** Follow a culprit who teleported or used a portal out of a locked room.
 
 ### Face Blindness
@@ -309,7 +309,7 @@ From Paper Moon King · **Price:** it only affects a creature that touches your 
 
 - **1:** A creature that touches your paper takes 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will) as the faces around it swim. On a failure, it can't tell who struck it and is off-guard until the start of your next turn.
   - **Gift** [one-action] (1 action): fold a paper into a small gift and hand, leave or toss it to a creature within 30 ft. Taking it or picking it up touches your paper. In a fight, the toss itself counts as the creature touching your paper, without the touch's damage: it attempts a Will save, and on a failure it's off-guard until the start of your next turn.
-  - **Slap** [free-action] (free action, once per turn; trigger: your stand's Strike hits a creature): your stand slaps a paper onto it, which counts as touching your paper. From 5th, a creature that fails or critically fails its save against your slap is also frightened 2.
+  - **Slap** [free-action] (free action, once per turn; trigger: your stand's Strike hits a creature): your stand slaps a paper onto it, which counts as touching your paper. From 5th, a creature that fails or critically fails its save against your Slap is also frightened 2.
   - **Paper Animal** (1 minute): fold a Tiny paper animal or object that moves and works like what it shows for 10 minutes (a frog hops, a bird flies 30 ft and back, a peel makes a 5-ft square slick). It can't attack.
 - **5:** **Faceless** [one-action] (1 action, 1 Stand Point): a creature within 15 ft that touched your paper since your last turn sees every face melt into a stranger's: 6d6 mental damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it can't recognize faces for 1 minute, is frightened 1, and is off-guard for 1 round. On a critical failure, it's off-guard for as long as it can't recognize faces.
 - **9:** While a creature can't recognize faces, it can't tell allies from enemies: it can't Aid, and it doesn't benefit from its allies' auras or flanking. It also mistakes one object or creature you choose for another of similar size, and reads every piece of writing as one sentence you choose.
@@ -317,8 +317,8 @@ From Paper Moon King · **Price:** it only affects a creature that touches your 
 - **17:** Not recognizing faces lasts 1 hour.
 
 **Outside combat**
-- **Origami calling card (5th):** Hand a gift to a guard who knows your face, then use Faceless within 15 ft before your next turn. On a failure, the guard can't recognize faces for 1 minute (1 hour from 17th), so the party walks past and a doorman waves the "regular" in.
-- **Paper helpers:** Spend 1 minute to fold a paper bird that flies 30 ft and back, a frog that hops, or a peel that makes a 5-ft square slick, for 10 minutes.
+- **Origami calling card (5th):** Use Gift on a guard who knows your face, then use Faceless within 15 ft before your next turn. On a failure, the guard can't recognize faces for 1 minute (1 hour from 17th), so the party walks past and a doorman waves the "regular" in.
+- **Paper helpers:** Use Paper Animal (1 minute) to fold a paper bird that flies 30 ft and back, a frog that hops, or a peel that makes a 5-ft square slick, for 10 minutes.
 - **Breaking up a watch post (9th):** A guard who can't recognize faces can't tell allies from enemies, so it can't Aid a partner in spotting or catching the party. It also reads every notice or order as the one sentence you choose.
 - **Lost witness (5th):** A witness who took your paper and failed against Faceless can't describe anyone it saw for 1 minute (1 hour from 17th), which ruins a lineup or a sketch.
 - *GM note:* touching the paper deals mental damage, so a target who resists may notice something odd. Treat it as hostile magic.
@@ -362,21 +362,21 @@ From Spiderweb Stand · **Price:** existing webs. Your stand spreads webs but ca
   - **Weave a Corpse** (10 minutes): weave webs into a corpse. It counts as an existing web for 1 day, wherever it is (up to 2 stored corpses).
   - **Web the Fallen** [free-action] (free action, once per round; trigger: a creature dies within 30 ft of your stand): webs cover it, and it counts as an existing web for the rest of the fight.
 - **17:** A creature that critically fails against Spin Web or Snap Shut is also restrained for 1 round.
-  - **Corpse Puppet:** One stored-web corpse walks with you as a puppet: it follows within 10 ft (Speed 25), counts as an existing web, and can't attack (AC equal to your stand's AC, HP equal to your level). **Command Puppet** [one-action] (1 action): it Strides.
+  - **Corpse Puppet:** One stored corpse walks with you as a puppet: it follows within 10 ft (Speed 25), counts as an existing web, and can't attack (AC equal to your stand's AC, HP equal to your level). **Command Puppet** [one-action] (1 action): it Strides.
 
 **Outside combat**
 - **Web alarm network:** You sense through any web within 60 ft. Webbed attics, crypts, barns and ruins act as tripwires: you notice anything moving through them, and the GM may give you +2 to Perception to notice creatures that cross them.
-- **Barricade:** Set your stored web across a doorway or a cellar stair and Spread it (1 action each) into difficult terrain for 1 minute, to slow pursuers or a stampede.
+- **Barricade:** Use Set Stored Web across a doorway or a cellar stair and Spread it (1 action each) into difficult terrain for 1 minute, to slow pursuers or a stampede.
 - **Silent disarm (9th):** Move a creature's limbs through a web so it drops an item, opens a latch or hands over what it holds.
 - **Quiet captive (13th):** Block a bound prisoner's speech through a web so they can't shout for help.
-- **Corpse caches (13th):** Weave webs into up to 2 corpses (10 minutes each). They stay webs for a day, wherever you carry or leave them.
+- **Corpse caches (13th):** Use Weave a Corpse on up to 2 corpses (10 minutes each). They stay webs for a day, wherever you carry or leave them.
 - *GM note:* you can only sense through webs that already exist. Old buildings and caves have plenty; a clean palace has none. Your stored web, a *web* spell or a glue bomb can always start one.
 
 ### Vine Divination
 
-From Hermit Purple · **Price:** each spirit picture ruins its medium, and a creature far stronger than you can blur the vision or turn it back on you.
+From Hermit Purple · **Price:** each spirit picture ruins its medium, and a creature far stronger than you can blur the picture or turn it back on you.
 
-- **1:** **Spirit Picture** (1 minute): thorny vines from your hands strike a medium (a sheet of paper, a pane of glass, a still bowl of water, dust on the ground) and draw a picture of one creature, place or object you name. You see it as it is at this moment, and you learn its rough direction and distance, up to 1 mile. The medium cracks, scorches or scatters and can't be used again. A creature of higher level than you can attempt a Will save against your stand DC when you picture it. On a success, the picture is only a blur. On a critical success, it also sees your face, and the vision lashes back: you take 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
+- **1:** **Spirit Picture** (1 minute): thorny vines from your hands strike a medium (a sheet of paper, a pane of glass, a still bowl of water, dust on the ground) and draw a picture of one creature, place or object you name. You see it as it is at this moment, and you learn its rough direction and distance, up to 1 mile. The medium cracks, scorches or scatters and can't be used again. A creature of higher level than you can attempt a Will save against your stand DC when you picture it. On a success, the picture is only a blur. On a critical success, it also sees your face, and the picture lashes back: you take 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
   - **Vine Lash** [one-action] (1 action): in combat, your stand's vines lash a creature within 30 ft and read it as they bite: 1d6 piercing damage (2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th; basic Reflex). On a failure, you learn which of its saves is lowest.
 - **5:** **Read Thoughts** [one-action] (1 action, 1 Stand Point): your vines bite a creature within 30 ft and spell out its thoughts on a medium you hold: 3d6 piercing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Will). On a failure, you learn what it means to do on its next turn, and you and allies within 30 ft gain a +1 circumstance bonus to AC and saves against the first action it takes. Outside a fight, on a failure you can instead ask one question it knows the answer to, and the medium spells out the true answer.
   - **Draw a Memory** [one-action] (1 action): your vines draw what is in your own mind on a medium, for every creature that can see it, so allies see a place, face or map exactly as you remember it.
@@ -387,10 +387,10 @@ From Hermit Purple · **Price:** each spirit picture ruins its medium, and a cre
 - **17:** A Spirit Picture can be a live window for up to 1 minute. You see and hear the place through it at any distance on the same plane, and you can use Read Thoughts on a creature you see through the window (it still gets its Will save).
 
 **Outside combat**
-- **Spirit picture:** Spend 1 minute and a medium to see any creature, place or object you name as it is right now, with its rough direction and distance up to 1 mile. Find a fugitive, a lost heirloom or the room where a hostage is held.
-- **Read and share (5th):** On a failed Will save, a creature's thoughts spell out the true answer to one question it knows. Your vines can also draw a place, face or map from your memory for your allies.
-- **Work a mechanism (9th):** Pick a Lock or Disable a Device through your vines without tools and with a +2 circumstance bonus, or steady a runaway cart or boat.
-- **Live window (17th):** A spirit picture becomes a window you see and hear through for up to 1 minute, anywhere on the same plane.
+- **Spirit picture:** Use Spirit Picture (1 minute and a medium) to see any creature, place or object you name as it is right now, with its rough direction and distance up to 1 mile. Find a fugitive, a lost heirloom or the room where a hostage is held.
+- **Read and share (5th):** With Read Thoughts, on a failed Will save, a creature's thoughts spell out the true answer to one question it knows. With Draw a Memory, your vines can also draw a place, face or map from your memory for your allies.
+- **Work a mechanism (9th):** Pick a Lock or Disable a Device through your vines without tools and with a +2 circumstance bonus, or use Steady on a runaway cart or boat.
+- **Live window (17th):** A Spirit Picture becomes a live window you see and hear through for up to 1 minute, anywhere on the same plane.
 - *GM note:* each picture ruins its medium, and a creature of higher level than you can blur it with a Will save.
 
 ### Possessing Blade
@@ -399,7 +399,7 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 
 - **1:** Once per turn, a blade Strike by your stand (or by a blade your stand inhabits) can pass through a barrier up to 1 ft thick to hit a creature on the far side whose position you know. The barrier doesn't block the Strike and gives no cover against it, and nothing the blade passes through is harmed. The target is still hidden or undetected to you if you can't see it.
   - **Blade Grows Sharper:** Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.
-- **5:** **Possess** [one-action] (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind. The creature attempts a Will save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the control ends.
+- **5:** **Possess** [one-action] (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind. The creature attempts a Will save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the possession ends.
   - **The blade remembers:** when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus (+1 from 13th) to AC and saves against that same Strike or ability from that creature for the rest of the fight.
 - **9:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +4), until the fight ends.
   - **Blade memory:** touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day).
@@ -424,14 +424,14 @@ From Under World · **Price:** only what really happened on this ground, and not
   - **Dig Up a Blow** [one-action] (1 action): in a fight, the earth replays a blow struck on this ground at a creature within 30 ft: 1d8 bludgeoning damage (2d8 at 3rd level, 3d8 at 7th, 4d8 at 11th and 5d8 from 15th to 20th; basic Reflex).
 - **5:** **Relive the Turn** [one-action] (1 action, 1 Stand Point): trap a creature within 30 ft in its own last turn (Will negates). At 5th–8th level, the earth also replays a blow on it: the same damage as Dig Up a Blow (basic Will). On a failure, it's slowed 1 for 1 round, and on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure, it's also off-guard during that turn.
 - **9:** You can dig up events up to 1 year old.
-  - **Stray Pieces Strike:** Stray pieces of a violent memory strike the living: each creature that ends its turn inside a reenactment of a violent event you Sustain takes 3d6 damage (4d6 at 13th level and 5d6 at 17th; basic Reflex) from a falling beam, a stray arrow or the like, of the kind that object deals.
+  - **Stray Pieces Strike:** Stray pieces of a violent memory strike the living: each creature that ends its turn inside a replay of a violent event you Sustain takes 3d6 damage (4d6 at 13th level and 5d6 at 17th; basic Reflex) from a falling beam, a stray arrow or the like, of the kind that object deals.
 - **13:** **Memory Cavern** (1 minute): open a cavern of earth memory beneath the area, entered through an object you choose (a spoon, a doorframe, a cup). It holds up to 8 creatures and collapses into a shallow hole when you end it.
   - **Two Trapped Creatures:** Relive the Turn can catch two creatures.
 - **17:** **Remembered Disaster** [two-actions] (2 actions, no Stand Point; once per combat; incapacitation): trap a creature in a disaster this ground remembers (the GM says what happened here: a collapse, a fire, a flood). It attempts a Will save. Failure: 9d6 damage of the disaster's kind (10d6 at 19th level) and stunned 1. Critical failure: it's caught in the memory for up to 1 minute and takes 9d6 persistent damage of that kind (10d6 at 19th level). While caught, it's out of the fight: it can't be targeted and can't act against anyone. Its only possible action is to look for a way out: each action it spends is an Athletics check against DC 30 (–5 on its second action, –10 on its third), and a success finds a spot where no one died and frees it.
 
 **Outside combat**
-- **Dig up the past:** Spend 10 minutes to replay an event from the last day (the last year from 9th) in a 30-ft burst of ground, with earth figures everyone can see. Ask the figures up to three questions, and a crime scene or a ruin gives up its story.
-- **Memory cavern (13th):** Open a cavern beneath the area through a spoon, a doorframe or a cup, and hide up to 8 creatures inside it.
+- **Dig up the past:** Use Dig Up an Event (10 minutes) to replay an event from the last day (the last year from 9th) in a 30-ft burst of ground, with earth figures everyone can see. Ask the figures up to three questions, and a crime scene or a ruin gives up its story.
+- **Memory cavern (13th):** Open a Memory Cavern beneath the area through a spoon, a doorframe or a cup, and hide up to 8 creatures inside it.
 - *GM note:* only what really happened on this ground, and nothing in the memory can be changed. You must Sustain the replay, and it ends if your stand is moved, grabbed or knocked prone. A replay of a violent event can hurt anyone standing in it from 9th level.
 
 ### House Rules
@@ -446,5 +446,5 @@ From California King Bed · **Price:** the rule must be said aloud or made obvio
 - **17:** On a critical failure, the creature also can't target you with a Strike or a harmful effect until the end of its next turn.
 
 **Outside combat**
-- **Read the room (1st):** Set a house rule at a negotiation ("no lies at this table"). Whoever breaks it flinches visibly, and your stand pockets a memory piece: you learn one fact it knew.
+- **Read the room (1st):** State a Rule at a negotiation ("no lies at this table"). Whoever breaks it flinches visibly, and your stand pockets a chess piece of its memory: you learn one fact it knew.
 - *GM note:* the rule must be simple and clear. The weaker your stand, the more this comes down to choosing the right rule.

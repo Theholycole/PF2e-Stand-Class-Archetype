@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Scent Jump</strong> <span class=\"action-glyph\">1</span> (1 action; once per 10 minutes): once your stand holds a creature's scent (it entered your room, or your stand @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained} it), your stand can unmanifest and reappear within 30 feet of that creature, as long as it's within 1 mile.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Scent Jump</strong> <span class=\"action-glyph\">1</span> (1 action; once per 10 minutes): once your stand holds a creature's scent (it entered your Illusory Room, or your stand @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained} it), your stand can unmanifest and reappear within 30 feet of that creature, as long as it's within 1 mile.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

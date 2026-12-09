@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Halfway Step</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into the other world. The attack misses.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Halfway Step</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into a parallel world. The attack misses.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

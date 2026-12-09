@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ]{Folded Distance}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Fold to a Creature</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand folds the distance to a creature in a zone, Striding up to its Speed and making a Strike. The creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against that Strike.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ]{Folded Distance}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Fold to a Creature</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand folds the distance to a creature in your zone, Striding up to its Speed and making a Strike. The creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against that Strike.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

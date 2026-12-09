@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.F3huEigTP2C2g84B]{Time Skip}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Skip</strong> <span class=\"action-glyph\">R</span> (reaction; trigger: an attack or effect you can see targets you or your stand): the target of the attack or effect (you or your stand) Strides up to half its Speed. The attack or effect resolves against its old space and misses. Creatures don't see the move. You and your stand share your skips: only one of you can skip each round. After a skip, you can't attack or take reactions until your next turn. Your first skip each combat costs no Stand Point; after that, each skip costs 1 Stand Point.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.F3huEigTP2C2g84B]{Time Skip}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Skip</strong> <span class=\"action-glyph\">R</span> (reaction; trigger: an attack or effect you can see targets you or your stand): the target of the attack or effect (you or your stand) Strides up to half its Speed. The attack or effect resolves against its old space and misses. Creatures don't see the move. You and your stand share your Skips: only one of you can Skip each round. After a Skip, you can't attack or take reactions until your next turn. Your first Skip each combat costs no Stand Point; after that, each Skip costs 1 Stand Point.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -16,10 +16,10 @@ From Wonder of U · **Price:** it only hits creatures that pursue you, and its p
 
 **Outside combat**
 - **Shake a tail (1st):** Anyone who chases, follows or shadows you through a market, corridor or crowd risks a minor accident each round they move toward you. A tail trips and stumbles; on a critical failure it's off-guard and clumsy 2, so it struggles to keep up or climb after you, and you get room to Sneak away.
-- **Watchers give themselves away (1st):** When a hidden guard or spy Seeks you, or someone Gathers Information about you, they suffer the accident. The GM describes it, so you learn that someone was looking for you.
+- **Watchers give themselves away (1st):** When a hidden guard or spy Seeks you, or someone Gathers Information about you, they suffer a minor accident. The GM describes it, so you learn that someone was looking for you.
 - **Deter an investigator (1st):** A dogged official who keeps trying to target you keeps having bad luck, which supports Intimidation or Deception to make them drop the case.
-- **Jailbreak deterrent (5th):** While you are a prisoner, any jailer who approaches or targets you suffers an accident, and Major Accident [reaction] (reaction, 1 Stand Point) punishes a rush. This gives you openings to escape, but it never stops a creature that isn't coming at you.
-- *GM note:* before 13th level the accidents are passive and indiscriminate, so friendly guards or allies walking up to you get hurt too.
+- **Jailbreak deterrent (5th):** While you are a prisoner, any jailer who approaches or targets you suffers a minor accident, and Major Accident [reaction] (reaction, 1 Stand Point) punishes a rush. This gives you openings to escape, but it never stops a creature that isn't coming at you.
+- *GM note:* before 13th level the minor accidents are passive and indiscriminate, so friendly guards or allies walking up to you get hurt too.
 
 ### Redirect Misfortune
 
@@ -54,8 +54,8 @@ From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it 
 - **17:** The weakness equals half your level + 2.
 
 **Outside combat**
-- **Read the doomed (1st):** Spend 10 minutes to learn whether a creature you can see, such as a sick patron, a duellist or a condemned prisoner, is fated to die within a day, and get a hint of how.
-- **Ask about a fate (9th):** Once per day, ask the stone a yes-or-no question about a creature's fate within the week: "Will the duke survive the journey?"
+- **Read the doomed (1st):** Read the Stone (10 minutes) to learn whether a creature you can see, such as a sick patron, a duellist or a condemned prisoner, is fated to die within a day, and get a hint of how.
+- **Ask about a fate (9th):** Once per day, Ask the Stone (10 minutes) a yes-or-no question about a creature's fate within the next week: "Will the duke survive the journey?"
 - **Break the guardian (1st):** Mark an animated door or a construct guardian so the party breaks through it faster.
 - **Clean end (1st):** Mark a hunted animal, or a creature already beyond saving (a mortally wounded mount, a beast caught in a trap), so one blow ends it quickly.
 - *GM note:* the mark targets creatures only, so plain doors and walls aren't valid targets.
@@ -74,11 +74,11 @@ From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always come
 - **17:** Once per day, your Foreseen Reroll can let you and every ally each reroll a check.
 
 **Outside combat**
-- **Which road? (1st):** Spend 10 minutes to ask "Will the north pass be safe for the next hour?", "Will the left tunnel get us to the vault within the hour?" or "Will the suspect come to the tavern within the hour?" to pick a route or a stakeout.
+- **Which road? (1st):** Use Question (10 minutes) to ask "Will the north pass be safe for the next hour?", "Will the left tunnel get us to the vault within the hour?" or "Will the suspect come to the tavern within the hour?" to pick a route or a stakeout.
 - **Pack the right thing (1st):** Before setting out, ask "Will we need rope within the hour?" The answer is true, even if vague.
 - **Card-table omen (1st):** Before a game, ask "Will I win this game within the hour?" The answer always comes true, so cheating or doubling down can still lead to the predicted end.
 - **Second chance (1st):** When an ally within 30 feet fails a check (Climb, Thievery, Diplomacy, Recall Knowledge), Foreseen Reroll [reaction] (reaction, 1 Stand Point; the first four each combat are free from 5th) lets them reroll and use the higher result.
-- **Find the way (5th):** Spend 1 minute to learn the direction of and safest route to a place, creature or object you know of within 1 mile.
+- **Find the way (5th):** Use Find the Way (1 minute) to learn the direction of and safest route to a place, creature or object you know of within 1 mile.
 - **Heist planning (9th):** During an infiltration or investigation, the GM reveals one plan of the opposition, such as where the guards will move.
 - **Misread omen:** The GM can answer truthfully while leaving out the context; the prophecy is vague by its Price.
 - *GM note:* one question per 10 minutes. Don't let players chain questions into a full scouting report.
@@ -100,13 +100,13 @@ From Osiris · **Price:** the target must agree to the bet.
 - **17:** You can question a soul held in your coin: up to three questions a day, each answered truly unless the soul succeeds at a Will save against your stand DC.
 
 **Outside combat**
-- **Gambling-hall hustle (1st):** Spend 1 minute to offer a game settled by an opposed check you both accept: dice or cards (Deception against Perception, or Games Lore), arm wrestling (Athletics), or a drinking contest (Fortitude, only if both agree). If the mark loses, it takes –1 to checks against you for a day, including its Perception against your lies and its resistance to your Intimidation or Diplomacy in a later negotiation.
+- **Gambling-hall hustle (1st):** Bet (1 minute): offer a game settled by an opposed check you both agree on: dice or cards (Deception against Perception, or Games Lore), arm wrestling (Athletics), or a drinking contest (Fortitude, only if both agree). If the target loses, it takes –1 to checks against you for a day, including its Perception against your lies and its resistance to your Intimidation or Diplomacy in a later negotiation.
 - **Create a debt (1st):** A lost wager makes the target a debtor for Debt Collector, so the bet sets up a later collection.
 - **Honest stakes (9th):** Put the stakes inside your stand so neither side can grab them before the bet is settled, and catch lies about the terms more easily.
 - **Bet with an informant (13th):** An informant who bets its soul and loses drops unconscious while its soul sits in a coin (Will negates, incapacitation), which gives you time to slip away or search the room.
 - **Bookmaking (13th):** Bet a rival on the outcome of an arena match or a pit fight between others. It's settled when the fight ends.
-- **Question the coin (17th):** Ask a captured soul up to three questions a day; it answers truly unless it succeeds at a Will save.
-- *GM note:* any stakes the two of you name beyond the item your stand holds are enforced only in roleplay. The ability itself grants the –1, the held stakes and (from 13th) the soul coin.
+- **Question the coin (17th):** Ask a soul held in your coin up to three questions a day; it answers truly unless it succeeds at a Will save.
+- *GM note:* any stakes the two of you name beyond the item your stand holds are enforced only in roleplay. The ability itself grants the –1, the held stakes and (from 13th) the coin that holds the loser's soul.
 
 ### Shared Fate
 
@@ -124,7 +124,7 @@ From Highway to Hell · **Price:** you take the damage too.
 
 **Outside combat**
 - **Interrogation-proof (1st):** If captors beat or torture you, each time you take damage Share Pain [reaction] (once per round, no Stand Point) hurts one of them within 30 feet (60 feet from 9th) for half the damage (basic Will). Saying so out loud is plain Intimidation, with no extra bonus.
-- **Share the fall (1st):** When a pursuer is within range and you take damage from a trap, a fall or a hazard, they take half the damage.
+- **Share the fall (1st):** When a pursuer is within range and you take damage from a trap, a fall or a hazard, Share Pain [reaction] so they take half the damage.
 - **Hostage standoff (1st):** Hold a blade to your own throat and threaten a guard or kidnapper within range. Coerce or Make an Impression gets real weight, because the threat is real.
 - **Self-harm as a weapon (1st):** Share Pain triggers on any damage you take, including damage you deal yourself. Check with your GM that this reading holds; if it does, cutting yourself in front of a fleeing thief shares the cut.
 - *GM note:* the damage hits you too. This is leverage, not a free attack.

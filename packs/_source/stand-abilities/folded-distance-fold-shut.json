@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ]{Folded Distance}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Fold Shut</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): fold the zone shut on a creature in it. It takes @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th), and on a failure or critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ]{Folded Distance}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Fold Shut</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): fold your zone shut on a creature in it. It takes @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th), and on a failure or critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

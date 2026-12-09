@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5OtQ4WMm6gaa8tZc]{Reflection Travel}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Make a Reflection</strong> <span class=\"action-glyph\">1</span> (1 action, once per round): your stand makes a reflection in a free square next to it (polishing a surface or spilling water). It lasts until the end of your next turn and serves only your stand's Strikes from a reflection (not the 13th-level surge, and the stand isn't @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed} in it).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5OtQ4WMm6gaa8tZc]{Reflection Travel}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Make a Reflection</strong> <span class=\"action-glyph\">1</span> (1 action, once per round): your stand makes a reflection in a free square next to it (polishing a surface or spilling water). It lasts until the end of your next turn and serves only your stand's Strikes from a reflection (not Mirror Chain, and the stand isn't @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{concealed} in it).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
