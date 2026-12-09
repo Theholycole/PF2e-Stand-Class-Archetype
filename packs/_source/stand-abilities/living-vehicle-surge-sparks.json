@@ -1,0 +1,50 @@
+{
+  "_id": "tBrewBiaKu8OpGuH",
+  "_key": "!items!tBrewBiaKu8OpGuH",
+  "name": "Living Vehicle: Surge: Sparks",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-vehicle-surge-sparks",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K]{Living Vehicle}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Sparks</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): sparks fly from the vehicle's frame. Each soaked creature within 60 ft takes @Damage[(min(20,2+2*max(0,floor((@actor.level - 3)/2)+1)))d6[fire]] damage (+2d6 at 3rd level and every 2 levels after, to 20d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}) and 1d6 persistent fire damage on a failure, and the oil burns away.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Vehicle"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -139,12 +139,17 @@ function parsePublished() {
     const dir = new URL("./publish/", import.meta.url);
     const out = new Map();
     for (const f of fs.readdirSync(dir).filter((f) => /^out-.*\.md$/.test(f)).sort()) {
-        let ability = null;
+        let ability = null, level0 = null;
         for (const line of fs.readFileSync(new URL(f, dir), "utf8").split("\n")) {
-            if (line.startsWith("### ")) { ability = line.slice(4).trim(); out.set(ability, []); continue; }
+            if (line.startsWith("### ")) { ability = line.slice(4).trim(); out.set(ability, []); level0 = null; continue; }
             const step = line.match(/^- \*\*(\d+):\*\* (.*)$/);
-            if (!ability || !step) continue;
-            const text = step[2], level = Number(step[1]);
+            // (2026-12-09 Cole 19:52Z: an indented line under a step ("  - **Gift** [one-action] …") belongs to that step's level —
+            // its actions get cards too; an unindented line or a new heading ends the step)
+            const sub = !step && level0 && line.match(/^\s+(?:- )?(.*)$/);
+            if (!step && line.trim() && !/^\s/.test(line)) level0 = null;  // (a blank line inside a step keeps it; an unindented line ends it)
+            if (!ability || (!step && !sub)) continue;
+            const text = step ? step[2] : sub[1], level = step ? Number(step[1]) : level0;
+            if (step) level0 = level;
             const hits = [...text.matchAll(ACTION_RE)];
             hits.forEach((h, i) => {
                 const end = text.slice(h.index + h[0].length).search(/\*\*[^*]+?\*\*/);

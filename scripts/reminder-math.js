@@ -81,6 +81,8 @@ export const RULES = {
     "sand-shaping-surge-scatter": [hit(["stand"])],
     "sand-skin-crumble": [hit(["stand"])],
     "shared-fate-share-pain": [{ on: "damage", who: ["self"] }],
+    "face-blindness-slap": [{ on: "attack", outcome: "hit", by: "stand", attackerEnemy: false }],  // (2026-12-09: its card now exists — your stand's Strike hits)
+    "duplicate-peel": null,  // (2026-12-09: a free action you use when you like)
     "pain-link-surge-pain-flare": [{ on: "damage", who: ["self"] }],  // (2026-12-09: the host takes damage through the link when you do)
     "shed-armor-slice-apart": [hit(["self", "stand"]), hit([ALLY_ADJ_STAND], { attack: "ranged" })],
     "shed-armor-vacuum-cut": "manual",

@@ -47,6 +47,14 @@
     "rules": [
       {
         "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jYCtJ5XXGLG1ewAE"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4CXxwx30mBNIYm36"
+      },
+      {
+        "key": "GrantItem",
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.th0mMtjwouUSYluy",
         "predicate": [
           {

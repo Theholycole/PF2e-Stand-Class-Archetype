@@ -1,0 +1,50 @@
+{
+  "_id": "3u6c9rL4xS5h7iCO",
+  "_key": "!items!3u6c9rL4xS5h7iCO",
+  "name": "Duplicate: Peel",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "duplicate-peel",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Peel</strong> <span class=\"action-glyph\">F</span> (free action, once per turn). The copy flies back: the creature takes @Damage[1d6[force]]{1d6 force} damage, no save, ally or enemy alike, and the sticker's effect ends. A willing creature holding a copy can ride the snap-back to the original, up to 60 ft.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Duplicate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

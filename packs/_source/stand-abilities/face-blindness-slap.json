@@ -1,0 +1,50 @@
+{
+  "_id": "b15HfMilVRZ0tgnY",
+  "_key": "!items!b15HfMilVRZ0tgnY",
+  "name": "Face Blindness: Slap",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "face-blindness-slap",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF]{Face Blindness}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Slap</strong> <span class=\"action-glyph\">F</span> (free action, once per turn; trigger: your stand's Strike hits a creature): your stand slaps a paper onto it, which counts as touching your paper. From 5th, a creature that fails or critically fails its save against your slap is also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Face Blindness"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

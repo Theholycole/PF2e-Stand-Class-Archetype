@@ -1,0 +1,50 @@
+{
+  "_id": "ankoFdP9K2Vabxwc",
+  "_key": "!items!ankoFdP9K2Vabxwc",
+  "name": "Face Blindness: Gift",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "face-blindness-gift",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF]{Face Blindness}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Gift</strong> <span class=\"action-glyph\">1</span> (1 action): fold a paper into a small gift and hand, leave or toss it to a creature within 30 ft. Taking it or picking it up touches your paper. In a fight, the toss itself counts as the creature touching your paper, without the touch's damage: it attempts a @Check[will|against:stand]{Will} save, and on a failure it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Face Blindness"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

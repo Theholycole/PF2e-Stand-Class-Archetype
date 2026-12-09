@@ -1,0 +1,50 @@
+{
+  "_id": "t9DU7z8DokrA0h1D",
+  "_key": "!items!t9DU7z8DokrA0h1D",
+  "name": "Living Vehicle: Oil Spray",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-vehicle-oil-spray",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K]{Living Vehicle}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Oil Spray</strong> <span class=\"action-glyph\">1</span> (1 action): the vehicle sprays lamp oil in a @Template[burst|distance:15]{15-ft burst} within 30 ft, dealing @Damage[(min(11,2+1*max(0,floor((@actor.level - 3)/2)+1)))d6[bludgeoning]] damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}). Each creature that fails is soaked in oil for 1 minute or until it spends 2 actions wiping it off.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Vehicle"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}
