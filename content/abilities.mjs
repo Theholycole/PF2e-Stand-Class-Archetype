@@ -50,7 +50,9 @@ const RULES = {
         { key: "Resistance", type: "physical", value: "ternary(gte(@actor.level,13),3,ternary(gte(@actor.level,5),2,1))" },
     ],
     "Still Rain": [{ key: "TempHP", value: "@actor.level", events: { onCreate: true, onTurnStart: true } }],
-    "Devouring Flesh": [{ key: "TempHP", value: 8, events: { onCreate: true, onTurnStart: true } }],
+    "Devouring Flesh": [{ key: "TempHP", value: "max(2,ceil(@actor.level/2))", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09: half your level rounded up, minimum 2; was 8)
+    "Soul Wager": [{ key: "TempHP", value: "@actor.level+3", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09)
+    "Sand Skin": [{ key: "TempHP", value: "@actor.level+1", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09: while the skin is hard)
     "Ice Armor": [{ key: "TempHP", value: "ternary(lt(@actor.level,5),3,7+floor(@actor.level/4))", events: { onCreate: true, onTurnStart: true } }],
     "Iron Blood": [{ key: "TempHP", value: 3, events: { onCreate: true, onTurnStart: true } }],
     "Rage Field": [{ key: "TempHP", value: "ternary(gte(@actor.level,9),2,1)", events: { onCreate: true, onTurnStart: true }, predicate: [{ gte: ["self:level", 5] }] }],
