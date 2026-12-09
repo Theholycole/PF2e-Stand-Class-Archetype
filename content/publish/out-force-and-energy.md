@@ -150,7 +150,7 @@ From White Album · **Price:** the wearer can't swim while wearing it, and it me
 - **5:** **Surge: Freeze the Air** [one-action] (1 action, 1 Stand Point): each creature in a 10-ft emanation takes 3d6 cold damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a critical failure it's slowed 1 for 1 round. You always skate (no action): +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water; the ice melts after 1 minute. **Freeze Liquid** [one-action] (1 action): freeze liquid you or your stand touch in a 10-ft burst solid for 1 minute. This makes a floor you can walk on, a plug in a pipe, or a block around an object. A swimming creature in it is immobilized (Escape against your stand DC).
 - **9:** The armor's resistance to physical damage is 2.
 - **13:** **Shatter Projectile** [reaction] (reaction, once per round; trigger: a projectile would hit you): freeze the incoming projectile so it shatters, and the attack misses. A creature that critically fails against freeze the air is slowed 1 for 1 minute.
-- **17:** **Absolute cold** (always on, no action): a creature that starts its turn adjacent to you attempts a Fortitude save and is slowed 1 on a critical failure.
+- **17:** **Absolute cold** (always on, no action): a creature that starts its turn adjacent to you attempts a Fortitude save and is slowed 1 for 1 round on a critical failure.
 
 **Outside combat**
 - **Skate the waterways (5th):** Skate across rivers, canals or a flooded street with no boat, at +10 ft Speed. The ice melts after 1 minute, so pursuers can't follow your path for long. The higher Speed also raises your exploration travel speed under the normal rules.

@@ -55,7 +55,7 @@ From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it 
 From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always comes true.
 
 - **1:** **Question** (10 minutes): ask one yes-or-no question about the next hour; the GM answers truthfully. Instead of a yes-or-no question, you can ask for a glimpse: the GM describes one moment from the next few minutes, true but incomplete. **Glimpse** [one-action] (1 action): you glimpse what's coming. You, your stand and allies within 30 feet gain a +1 status bonus to attack rolls for 1 minute (and to AC from 13th level). **Foreseen Reroll** [reaction] (reaction, 1 Stand Point; trigger: an ally within 30 feet fails a check): the ally rerolls and uses the higher result.
-- **5:** Your first four Foreseen Rerolls each day cost no Stand Point (still once per round). **Find the Way** (1 minute): name a place, creature or object you know of within 1 mile. You learn its direction and the safest route there, shown on signposts, maps and chance markings around you.
+- **5:** Your first four Foreseen Rerolls each combat cost no Stand Point (still once per round). **Find the Way** (1 minute): name a place, creature or object you know of within 1 mile. You learn its direction and the safest route there, shown on signposts, maps and chance markings around you.
 - **9:** The GM reveals one enemy plan to you.
 - **13:** One Foreseen Reroll covers two allies who fail the same check at once.
 - **17:** Once per day, your Foreseen Reroll can let you and every ally each reroll a check.
@@ -64,7 +64,7 @@ From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always come
 - **Which road? (1st):** Spend 10 minutes to ask "Will the north pass be safe for the next hour?", "Will the left tunnel get us to the vault within the hour?" or "Will the suspect come to the tavern within the hour?" to pick a route or a stakeout.
 - **Pack the right thing (1st):** Before setting out, ask "Will we need rope within the hour?" The answer is true, even if vague.
 - **Card-table omen (1st):** Before a game, ask "Will I win this game within the hour?" The answer always comes true, so cheating or doubling down can still lead to the predicted end.
-- **Second chance (1st):** When an ally within 30 feet fails a check (Climb, Thievery, Diplomacy, Recall Knowledge), Foreseen Reroll [reaction] (reaction, 1 Stand Point; the first four each day are free from 5th) lets them reroll and use the higher result.
+- **Second chance (1st):** When an ally within 30 feet fails a check (Climb, Thievery, Diplomacy, Recall Knowledge), Foreseen Reroll [reaction] (reaction, 1 Stand Point; the first four each combat are free from 5th) lets them reroll and use the higher result.
 - **Find the way (5th):** Spend 1 minute to learn the direction of and safest route to a place, creature or object you know of within 1 mile.
 - **Heist planning (9th):** During an infiltration or investigation, the GM reveals one plan of the opposition, such as where the guards will move.
 - **Misread omen:** The GM can answer truthfully while leaving out the context; the prophecy is vague by its Price.

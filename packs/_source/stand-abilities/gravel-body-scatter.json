@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kcmsuVTPj0mc5rFa]{Gravel Body}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Scatter</strong> <span class=\"action-glyph\">1</span> (1 action): you scatter into a drifting swarm of gravel until you spend 1 action <span class=\"action-glyph\">1</span> to reassemble. While scattered:</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kcmsuVTPj0mc5rFa]{Gravel Body}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Scatter</strong> <span class=\"action-glyph\">1</span> (1 action): you scatter into a drifting swarm of gravel until you</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

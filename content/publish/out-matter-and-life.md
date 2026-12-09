@@ -204,7 +204,7 @@ From Baby Face · **Price:** it needs a target to have touched you or your stand
   - **Cube a Part** [one-action] (1 action, once per turn; Fortitude): when your stand's Strike hits a creature, it can turn one part into cubes: legs (–10-foot status penalty to Speeds, and it falls prone), hands (clumsy 1) or head (stupefied 1). From 1st to 8th level this is part of that Strike (1 action in all); from 9th it takes 1 action after the Strike hits. On a failure, the part stays cubed until the creature, adjacent to the cube, uses an Interact action to push it back in (1 minute at most). On a critical failure, the value is 2 (–20 feet), and it takes two Interact actions, each lowering the value by 1.
   - **Repair Ally** [one-action] (1 action, once per turn, 30 ft): your stand's blocks rebuild an ally's wounds, healing 1d4+1 Hit Points (2d4+1 at 5th, 3d4+2 at 9th, 4d4+2 at 13th, 5d4+3 at 17th).
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point; incapacitation): your stand Strikes, and on a hit the creature attempts a Fortitude save or loses a whole part: its eyes (blinded), its ears (deafened) or its throat (it can't use auditory or linguistic actions, and its spells with those traits are lost). Removing the throat makes the surge cost 2 actions [two-actions] until 9th level. The part stays gone until pushed back in, as a cube: one Interact on a failure, two on a critical failure, 1 minute at most.
-- **9:** **Surge: Cage** [two-actions] (2 actions, 1 Stand Point): your stand traps a creature in a cage of blocks (Reflex). It's grabbed for 1 round on a failure, or restrained for 1 round on a critical failure. Your stand can also turn a willing creature into an object. Your Cube a Part can also take the arms (enfeebled 1, or enfeebled 2 and slowed 1 for 1 round on a critical failure) or the body (drained 1, or drained 2 on a critical failure).
+- **9:** **Surge: Cage** [two-actions] (2 actions, 1 Stand Point): your stand traps a creature in a cage of blocks (Reflex). It's grabbed for 1 round on a failure, or restrained for 1 round on a critical failure. Your stand can also turn a willing creature into an object. Your Cube a Part can also take the arms (enfeebled 1, or enfeebled 2 and slowed 1 for 1 round on a critical failure).
 - **13:** Ending your cube effects costs you no action.
 - **17:** Your stand fully rebuilds a destroyed object. Your surge removes two whole parts at once. Repair Ally takes 2 actions [two-actions].
 
@@ -349,7 +349,7 @@ From Oasis · **Price:** you or your stand must keep touching the ground you liq
 
 From Doctor Wu · **Price:** while scattered you and your stand can't Strike, speak or Interact, and a closed container or sudden barrier can trap your gravel.
 
-- **1:** **Scatter** [one-action] (1 action): you scatter into a drifting swarm of gravel until you spend 1 action [one-action] to reassemble. While scattered:
+- **1:** **Scatter** [one-action] (1 action): you scatter into a drifting swarm of gravel until you **Re-form** [one-action] (1 action) to reassemble. While scattered:
   - You take up your space but can squeeze through any gap a pebble fits.
   - You and your stand gain resistance to physical damage equal to your level, are immune to precision damage, critical hits, grabbed and restrained, and have weakness to area and splash damage equal to half your level (minimum 1).
   - You can drift with a fly Speed of 15 ft that must end each turn within 5 ft of a surface.
