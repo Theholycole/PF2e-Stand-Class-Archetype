@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Fly Home</strong> <span class=\"action-glyph\">1</span> (1 action, once during that minute): the piece flies home as a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft. When your stand restores a broken object, a willing creature holding one of its pieces, you included, can be pulled up to 30 ft toward the rest as it reassembles. A creature that fails against Reassemble is also @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Fly Home</strong> <span class=\"action-glyph\">1</span> (1 action, once during that minute): the piece flies home as a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

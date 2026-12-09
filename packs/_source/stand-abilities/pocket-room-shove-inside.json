@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Igw4gmdNXX79uinP]{Pocket Room}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shove Inside</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): your stand presses the object to a Medium or smaller creature and shoves it into the room (@Check[reflex|against:stand]{Reflex} negates). It's shut inside until the start of your next turn, or until the end of your next turn on a critical failure, and can't affect anything outside. Creatures inside can see and hear what's around the object, as if looking up from its surface.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Igw4gmdNXX79uinP]{Pocket Room}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shove Inside</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): your stand presses the object to a Medium or smaller creature and shoves it into the room (@Check[reflex|against:stand]{Reflex} negates). It's shut inside until the start of your next turn, or until the end of your next turn on a critical failure, and can't affect anything outside.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

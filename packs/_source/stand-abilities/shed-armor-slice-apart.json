@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Slice Apart</strong> <span class=\"action-glyph\">R</span> (reaction, once per combat; trigger: a Strike would hit you or your stand, or a ranged Strike or thrown object would hit an ally adjacent to your stand): your stand slices it apart and reduces the attack's damage by half your level. Out of combat, your stand cuts a door-sized opening through a stone or wooden wall in 1 minute.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N]{Shed Armor}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Slice Apart</strong> <span class=\"action-glyph\">R</span> (reaction, once per combat; trigger: a Strike would hit you or your stand, or a ranged Strike or thrown object would hit an ally adjacent to your stand): your stand slices it apart and reduces the attack's damage by half your level.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

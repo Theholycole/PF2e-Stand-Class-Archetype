@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sand Spray</strong> <span class=\"action-glyph\">1</span> (1 action): your stand flings sand from its own body at a creature within 30 ft (@Check[reflex|against:stand]{Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} until the start of your next turn. This works anywhere, since your stand's body is sand. Your stand can also pack sand around an unattended object of up to 1 Bulk, holding it in place until you release it.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sand Spray</strong> <span class=\"action-glyph\">1</span> (1 action): your stand flings sand from its own body at a creature within 30 ft (@Check[reflex|against:stand]{Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} until the start of your next turn. This works anywhere, since your stand's body is sand.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

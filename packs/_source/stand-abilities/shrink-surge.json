@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Za3JHYpElx9v9823]{Shrink}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): you and your stand shrink to Tiny for 10 minutes. You gain a +2 bonus to Stealth and can squeeze through any gap. Your stand can also shrink an unattended object it cuts (up to the size of a cart or rowboat) to negligible Bulk for up to 1 day.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Za3JHYpElx9v9823]{Shrink}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): you and your stand shrink to Tiny for 10 minutes. You gain a +2 bonus to Stealth and can squeeze through any gap.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

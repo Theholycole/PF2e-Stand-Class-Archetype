@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RVbqtEZUM3jymdf3]{Debt Collector}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Take a Debt</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): take a debt from a creature that lost a bet; it's @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 1}. When you Demand Payment, you learn what valuables the debtor carries and one place it keeps more.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RVbqtEZUM3jymdf3]{Debt Collector}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Take a Debt</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): take a debt from a creature that lost a bet; it's @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 1}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

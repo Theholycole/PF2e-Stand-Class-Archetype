@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7aavzAg1739sYYmH]{Accelerate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Quicken Stand</strong> <span class=\"action-glyph\">1</span> (1 action, once per combat, no Stand Point): your stand is @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} for 1 minute; it can use the extra action only to Stride, Step or Strike. Your stand's first Strike each turn comes at accelerated speed: the target is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against it, and the Strike deals 4 extra damage per weapon damage die.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7aavzAg1739sYYmH]{Accelerate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Quicken Stand</strong> <span class=\"action-glyph\">1</span> (1 action, once per combat, no Stand Point): your stand is @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} for 1 minute; it can use the extra action only to Stride, Step or Strike.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

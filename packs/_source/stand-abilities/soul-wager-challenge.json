@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Challenge</strong> <span class=\"action-glyph\">1</span> (1 action): in combat, challenge a creature within 30 feet. If it refuses, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (your Perception against its Thievery or Deception DC) loses the bet. At the start of each of your turns, you gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Challenge</strong> <span class=\"action-glyph\">1</span> (1 action): in combat, challenge a creature within 30 feet. If it refuses, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (your Perception against its Thievery or Deception DC) loses the bet.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

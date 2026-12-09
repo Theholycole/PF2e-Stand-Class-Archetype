@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe]{Inflate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Balloon Shield</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike targets you or an adjacent ally): inflate the incoming projectile into a harmless balloon, and the Strike misses. The first use each fight costs no Stand Point. A creature your stand's puffing makes @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy} stays @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy} for 1 minute; its @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} and enfeeblement still last 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe]{Inflate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Balloon Shield</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike targets you or an adjacent ally): inflate the incoming projectile into a harmless balloon, and the Strike misses. The first use each fight costs no Stand Point.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

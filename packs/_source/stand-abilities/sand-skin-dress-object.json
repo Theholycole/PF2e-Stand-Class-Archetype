@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Dress Object</strong> <span class=\"action-glyph\">1</span> (1 action): make an unattended object you touch of up to 1 Bulk look like another object of similar size. Anyone who touches the illusion notices the fake. While your skin is hard, at the start of each of your turns you gain temporary Hit Points equal to your level + 1. You have them when combat begins, and they refill rather than stack.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Dress Object</strong> <span class=\"action-glyph\">1</span> (1 action): make an unattended object you touch of up to 1 Bulk look like another object of similar size. Anyone who touches the illusion notices the fake.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

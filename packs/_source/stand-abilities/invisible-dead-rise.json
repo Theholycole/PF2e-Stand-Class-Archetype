@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5IDDCq47CygQvDOV]{Invisible Dead}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rise</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a creature dies within 30 ft of your stand): raise it as a zombie if you have fewer zombies than your limit; from 13th the zombie can Strike as it rises. You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5IDDCq47CygQvDOV]{Invisible Dead}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rise</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a creature dies within 30 ft of your stand): raise it as a zombie if you have fewer zombies than your limit; from 13th the zombie can Strike as it rises.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

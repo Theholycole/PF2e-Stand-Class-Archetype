@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb]{Time Stop}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Stop</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): stop time without spending a charge. When your stopped-time Strikes hit a creature, the blows land all at once: it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} on a critical hit). From 17th level, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} instead (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 3} on a critical hit).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb]{Time Stop}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Stop</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): stop time without spending a charge.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

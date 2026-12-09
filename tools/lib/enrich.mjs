@@ -117,21 +117,32 @@ export function enrichLine(raw, opts = {}) {
 
 /** Markdown block (paragraphs and "- " bullets) -> HTML. */
 export function enrichBlock(md, opts = {}) {
+    // (2026-12-09 Cole 22:08Z: indented "- " lines nest under the item above them — a step's further features, and a "Choose one:"
+    // option list one level deeper — so a level's separate grants read as separate)
     const out = [];
-    let list = null;
+    const ind = [];  // indent of each open list, outermost first
+    let depth = -1;  // open list depth; -1 = none
+    const close = (to) => { while (depth > to) { out.push("</li></ul>"); ind.pop(); depth--; } };
     for (const line of md.split("\n")) {
         const l = line.trim();
         if (!l) {
-            if (list) out.push(`<ul>${list.join("")}</ul>`), (list = null);
+            if (!/^\s/.test(line)) close(-1);
             continue;
         }
         if (l.startsWith("- ")) {
-            (list ??= []).push(`<li>${enrichLine(l.slice(2), opts)}</li>`);
+            const w = line.length - line.trimStart().length;
+            if (depth < 0 || w > ind[depth]) { out.push("<ul>"); ind.push(w); depth++; }
+            else {
+                let d = depth; while (d > 0 && w < ind[d]) d--; close(d);
+                if (w > ind[d]) { out.push("<ul>"); ind.push(w); depth++; }  // shallower than the list just closed, deeper than its parent: a new list under the same item
+                else out.push("</li>");
+            }
+            out.push(`<li>${enrichLine(l.slice(2), opts)}`);
         } else {
-            if (list) out.push(`<ul>${list.join("")}</ul>`), (list = null);
+            close(-1);
             out.push(`<p>${enrichLine(l, opts)}</p>`);
         }
     }
-    if (list) out.push(`<ul>${list.join("")}</ul>`);
-    return out.join("\n");
+    close(-1);
+    return out.join("\n").replace(/\n<\/li>\n/g, "</li>\n");
 }

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UNFEr36AeLvvJcA9]{Cursed Wealth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Slip a Coin</strong> <span class=\"action-glyph\">1</span> (1 action): your stand slips a coin onto a creature it hit this turn, or hands it to a creature that accepts it (@Check[will|against:stand]{Will}). Success: no effect. Failure: a –1 status penalty to checks and DCs for 1 minute. Critical failure: a –2 status penalty instead. Once per turn, your stand can slip the coin on as part of a Strike instead:</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UNFEr36AeLvvJcA9]{Cursed Wealth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Slip a Coin</strong> <span class=\"action-glyph\">1</span> (1 action): your stand slips a coin onto a creature it hit this turn, or hands it to a creature that accepts it (@Check[will|against:stand]{Will}). Success: no effect. Failure: a –1 status penalty to checks and DCs for 1 minute. Critical failure: a –2 status penalty instead.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

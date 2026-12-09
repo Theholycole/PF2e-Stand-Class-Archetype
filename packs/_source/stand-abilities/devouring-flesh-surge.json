@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GJChfa011lJSQA1E]{Devouring Flesh}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the slime engulfs a creature you grab, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[acid]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save). The slime lash's persistent acid damage is 2d6.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GJChfa011lJSQA1E]{Devouring Flesh}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the slime engulfs a creature you grab, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[acid]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

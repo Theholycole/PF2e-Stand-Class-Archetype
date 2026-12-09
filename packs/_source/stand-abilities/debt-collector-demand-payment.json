@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RVbqtEZUM3jymdf3]{Debt Collector}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Demand Payment</strong> <span class=\"action-glyph\">1</span> (1 action): a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d4[force]] damage with no save (2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th). You know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RVbqtEZUM3jymdf3]{Debt Collector}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Demand Payment</strong> <span class=\"action-glyph\">1</span> (1 action): a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d4[force]] damage with no save (2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

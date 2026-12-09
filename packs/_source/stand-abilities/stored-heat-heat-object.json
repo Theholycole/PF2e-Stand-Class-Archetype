@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU]{Stored Heat}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Heat Object</strong> <span class=\"action-glyph\">1</span> (1 action): your stand heats an object of up to 1 Bulk that it touches. A creature holding it takes the same fire damage (3d6 at 9th level) and drops it (@Check[reflex|against:stand]{Reflex} negates the drop). Out of combat the heat can melt wax or lead, dry and cook, soften a seal, or light tinder.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU]{Stored Heat}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Heat Object</strong> <span class=\"action-glyph\">1</span> (1 action): your stand heats an object of up to 1 Bulk that it touches. A creature holding it takes the same fire damage (3d6 at 9th level) and drops it (@Check[reflex|against:stand]{Reflex} negates the drop).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

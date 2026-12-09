@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh]{Erasure}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Swipe</strong> <span class=\"action-glyph\">1</span> (1 action): your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (@Check[fortitude|against:stand]{Fortitude} negates; a creature pulled through erased space is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn), or pull yourself 20 ft toward the stand. Once per turn, your stand's Strike can be an erasing swipe: it ignores the target's item bonus to AC.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh]{Erasure}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Swipe</strong> <span class=\"action-glyph\">1</span> (1 action): your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (@Check[fortitude|against:stand]{Fortitude} negates; a creature pulled through erased space is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn), or pull yourself 20 ft toward the stand.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Binding Strike</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand Strikes and binds the creature it hits with your string. The string cuts for 1d6 extra slashing damage (2d6 from 9th), and the creature is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} until the start of your next turn (@Check[reflex|against:stand]{Reflex} negates). On a critical failure, the string bites in for 1d6 persistent bleed damage. You can hear and speak through the far end of your string as if you stood there.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Binding Strike</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand Strikes and binds the creature it hits with your string. The string cuts for 1d6 extra slashing damage (2d6 from 9th), and the creature is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} until the start of your next turn (@Check[reflex|against:stand]{Reflex} negates). On a critical failure, the string bites in for 1d6 persistent bleed damage.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Zip Open</strong> <span class=\"action-glyph\">1</span> (1 action): your stand places a zipper on a surface up to 5 ft thick and opens a passage through it until your next turn. You can also hide a light item inside a zippered surface. When your stand hits with a Strike, the target attempts a @Check[fortitude|against:stand]{Fortitude} save. On a failure, it drops one held item (a creature holding no weapon is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} for 1 round instead) and is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Zip Open</strong> <span class=\"action-glyph\">1</span> (1 action): your stand places a zipper on a surface up to 5 ft thick and opens a passage through it until your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

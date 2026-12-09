@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yuFrAHG6wko9mKCB]{Scent Tracking}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Pounce</strong> <span class=\"action-glyph\">1</span> (1 action): your stand follows the scent of a creature within 30 ft and pounces where it's about to be (@Check[reflex|against:stand]{Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute, as you smell each move before it makes it. Your stand can break into pieces to follow a scent through any gap an inch wide.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yuFrAHG6wko9mKCB]{Scent Tracking}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Pounce</strong> <span class=\"action-glyph\">1</span> (1 action): your stand follows the scent of a creature within 30 ft and pounces where it's about to be (@Check[reflex|against:stand]{Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute, as you smell each move before it makes it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -153,7 +153,9 @@ function parsePublished() {
             const hits = [...text.matchAll(ACTION_RE)];
             // (2026-12-09 Cole 21:55Z: an indented line with no action of its own — "Choose one:" options, Scatter's rules — is part of the
             // last action in the same step, so its card carries it, right under the action's own text)
-            if (!step && !hits.length) { if (stepLast) stepLast.text += "\n" + text.trim(); continue; }
+            // (2026-12-09 Cole 22:08Z: only an option block — lines after a text ending in ":" such as "Choose one:" or "While scattered:" —
+            // joins the card; an indented line that is a feature of its own, "**Damage Runs Down the Line:** …", stays off it)
+            if (!step && !hits.length) { if (stepLast && stepLast.open) stepLast.text += "\n" + text.trim(); continue; }
             let tail = null;
             hits.forEach((h, i) => {
                 // (2026-12-09: the action's text runs to the next bold label that starts a new sentence — not to a bold word inside its own
@@ -166,7 +168,8 @@ function parsePublished() {
                 if (end < 0 && !tail) tail = entry;  // the first action that runs to the end of the line takes the indented lines after it
                 out.get(ability).push(entry);
             });
-            if (step || hits.length) stepLast = tail ?? stepLast;
+            if (step || hits.length) stepLast = tail ?? (step ? null : stepLast);
+            if (stepLast) stepLast.open = /:\s*$/.test(stepLast.text);
         }
     }
     return out;

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Zip Apart</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): your stand Strikes and zips the target apart. On a hit, the Strike deals @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage instead of its normal damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), and the target attempts the @Check[fortitude|against:stand]{Fortitude} save against dropping a held item. Your stand can unzip its arm and send the hand up to 15 ft beyond its reach to Interact (grab a key ring, pull a lever). A zippered surface can be your own body or a willing creature's.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Zip Apart</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): your stand Strikes and zips the target apart. On a hit, the Strike deals @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage instead of its normal damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), and the target attempts the @Check[fortitude|against:stand]{Fortitude} save against dropping a held item.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

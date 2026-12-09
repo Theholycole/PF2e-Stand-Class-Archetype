@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Shared Invisibility</strong> <span class=\"action-glyph\">2</span> (2 actions, out of combat only): touch a willing ally to make it @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} for 1 minute. This ends at once if it acts hostilely or when initiative is rolled. Objects you make @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} can be up to Bulk 10 and stay @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} for 1 hour while unattended.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Shared Invisibility</strong> <span class=\"action-glyph\">2</span> (2 actions, out of combat only): touch a willing ally to make it @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} for 1 minute. This ends at once if it acts hostilely or when initiative is rolled.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

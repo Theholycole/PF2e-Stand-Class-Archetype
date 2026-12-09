@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF]{Face Blindness}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Slap</strong> <span class=\"action-glyph\">F</span> (free action, once per turn; trigger: your stand's Strike hits a creature): your stand slaps a paper onto it, which counts as touching your paper. From 5th, a creature that fails or critically fails its save against your slap is also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>\n<p><strong>Paper Animal</strong> (1 minute): fold a Tiny paper animal or object that moves and works like what it shows for 10 minutes (a frog hops, a bird flies 30 ft and back, a peel makes a 5-ft square slick). It can't attack.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF]{Face Blindness}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Slap</strong> <span class=\"action-glyph\">F</span> (free action, once per turn; trigger: your stand's Strike hits a creature): your stand slaps a paper onto it, which counts as touching your paper. From 5th, a creature that fails or critically fails its save against your slap is also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

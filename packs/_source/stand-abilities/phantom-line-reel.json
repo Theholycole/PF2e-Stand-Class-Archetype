@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Reel</strong> <span class=\"action-glyph\">1</span> (1 action): attempt an Athletics check against a hooked creature's @Check[fortitude|against:stand]{Fortitude} DC. Success: pull it 10 ft toward you (20 ft on a critical success). The line feels life: while it's out, you sense living creatures within 10 ft of the hook by their heartbeats, as an imprecise sense that passes through walls.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Reel</strong> <span class=\"action-glyph\">1</span> (1 action): attempt an Athletics check against a hooked creature's @Check[fortitude|against:stand]{Fortitude} DC. Success: pull it 10 ft toward you (20 ft on a critical success).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

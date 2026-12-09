@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.63d5JledJYYBzh6d]{Ice Armor}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Freeze the Air</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): each creature in a @Template[emanation|distance:10]{10-ft emanation} takes @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[cold]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), @Check[fortitude|against:stand|basic]{basic Fortitude} save. On a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round. You always skate (no action): +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water; the ice melts after 1 minute.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.63d5JledJYYBzh6d]{Ice Armor}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Freeze the Air</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): each creature in a @Template[emanation|distance:10]{10-ft emanation} takes @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[cold]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), @Check[fortitude|against:stand|basic]{basic Fortitude} save. On a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

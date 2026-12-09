@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0]{Replay}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Replay an Action</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): replay a creature's last action. You learn what it did and to whom, and for 1 round you and allies within 30 ft gain a +2 status bonus to AC and a +1 status bonus to saves against that creature. Your stand can also repeat a task a replayed creature performed in that area (steering a ship, working a lock, a secret knock): for that check you count as trained and gain a +2 circumstance bonus.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0]{Replay}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Replay an Action</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): replay a creature's last action. You learn what it did and to whom, and for 1 round you and allies within 30 ft gain a +2 status bonus to AC and a +1 status bonus to saves against that creature.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
