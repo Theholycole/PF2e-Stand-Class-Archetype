@@ -23,6 +23,7 @@ const link = (pack, slug, label) => `@UUID[${uuidFor(pack, slug)}]{${label}}`;
 const TYPES = [
     {
         name: "Close-Range Power Stand",
+        userSkills: ["athletics", "intimidation"],
         size: "Medium or Small",
         attacks: "fist (bludgeoning), kick (bludgeoning)",
         attributes: "Con +2, Int –1, Wis +1, Cha +1",
@@ -39,6 +40,7 @@ const TYPES = [
     },
     {
         name: "Long-Range Stand",
+        userSkills: ["stealth", "survival"],
         size: "Medium or Small",
         attacks: "tendril (bludgeoning), whip (slashing)",
         attributes: "Con +0, Int +1, Wis +2, Cha +0",
@@ -54,6 +56,7 @@ const TYPES = [
     },
     {
         name: "Automatic Stand",
+        userSkills: ["athletics", "stealth"],
         size: "Small or Tiny",
         attacks: "ram (bludgeoning), bite (piercing)",
         attributes: "Con +3, Int –2, Wis +1, Cha +1",
@@ -73,6 +76,7 @@ const TYPES = [
     },
     {
         name: "Colony Stand",
+        userSkills: ["acrobatics", "thievery"],
         size: "Medium (made of Tiny units)",
         attacks: "many hands (bludgeoning), tiny weapons (piercing)",
         attributes: "Con +1, Int +0, Wis +1, Cha +1",
@@ -88,6 +92,7 @@ const TYPES = [
     },
     {
         name: "Bound Stand",
+        userSkills: ["crafting", "thievery"],
         size: "the size of its vessel (minimum Tiny)",
         attacks: "the vessel's form (blade, wheel, hull)",
         attributes: "Con +2, Int +0, Wis +1, Cha +0",
@@ -104,6 +109,7 @@ const TYPES = [
     },
     {
         name: "Integrated Stand",
+        userSkills: ["acrobatics", "athletics"],
         size: "your size",
         attacks: "fist (bludgeoning), body weapon (as the stand's form)",
         attributes: "Con +2, Int +0, Wis +0, Cha +1",
@@ -120,6 +126,7 @@ const TYPES = [
     },
     {
         name: "Evolving Stand",
+        userSkills: ["occultism", "choice"],
         size: "Medium or Small (each Act can change it)",
         attacks: "fist (bludgeoning), tail (bludgeoning)",
         attributes: "Con +1, Int +1, Wis +1, Cha +0",
@@ -139,6 +146,7 @@ const TYPES = [
         // (2026-12-08 Cole: variant types adopted with their exclusives; as the sim played them: Suicidal uses your own AC plus the
         // Durability guard, Useless is trained in light and medium armor (expert at 13th).)
         name: "Suicidal Stand",
+        userSkills: ["intimidation", "stealth"],
         variant: true,
         size: "Medium or Small",
         attacks: "claw (slashing), grasp (bludgeoning)",
@@ -156,6 +164,7 @@ const TYPES = [
     },
     {
         name: "Useless Stand",
+        userSkills: ["diplomacy", "choice"],
         variant: true,
         size: "Small or Tiny",
         attacks: "none (it can't Strike)",
@@ -308,6 +317,20 @@ const ACTIONS = {
     }),
 };
 
+// (2026-12-09 Cole 00:25Z: stand users are trained in their type's two skills at 1st, like a summoner with its eidolon's — AoN Classes.aspx?ID=77
+// "Trained in one or more skills determined by your eidolon"; Evolving and Useless pick their second.)
+const cap = (w) => w[0].toUpperCase() + w.slice(1);
+function userSkillsText(t) {
+    const [a, b] = t.userSkills;
+    const both = b === "choice" ? `${cap(a)} and one other skill of your choice` : `${cap(a)} and ${cap(b)}`;
+    return `You're trained in ${both}, your stand type's skills, as a summoner is with its eidolon's. If you're already trained in one of them, you become trained in another skill of your choice instead.`;
+}
+function userSkillRules(t) {
+    return t.userSkills.map((sk) => sk === "choice"
+        ? [{ key: "ChoiceSet", choices: { config: "skills" }, flag: "standTypeSkill", prompt: "Choose a skill for your stand type" }, { key: "ActiveEffectLike", mode: "upgrade", path: "system.skills.{item|flags.pf2e.rulesSelections.standTypeSkill}.rank", value: 1 }]
+        : [{ key: "ActiveEffectLike", mode: "upgrade", path: `system.skills.${sk}.rank`, value: 1 }]).flat();
+}
+
 export function standFeatures() {
     const items = [...Object.values(ACTIONS)];
     const typeItems = [];
@@ -322,6 +345,7 @@ export function standFeatures() {
             `<p><strong>Grades</strong> ${t.grades}</p>`,
             `<p><strong>Examples</strong> ${t.examples}</p>`,
             `<hr />${enrichBlockNoDice(t.gameplay)}<hr />`,
+            `<p><strong>Skills (1st)</strong> ${userSkillsText(t)}</p>`,
             `<p><strong>Initial (1st)—${t.initial[0]}</strong> ${enrichBlockNoDice(t.initial[1]).replace(/^<p>|<\/p>$/g, "")}</p>`,
             `<p><strong>${ordinal(t.levels?.seventh ?? 7)}—${t.seventh[0]}</strong> ${enrichBlockNoDice(t.seventh[1]).replace(/^<p>|<\/p>$/g, "")}</p>`,
             `<p><strong>${ordinal(t.levels?.thirteenth ?? 13)}—${t.thirteenth[0]}</strong> ${enrichBlockNoDice(t.thirteenth[1]).replace(/^<p>|<\/p>$/g, "")}</p>`,
@@ -338,6 +362,7 @@ export function standFeatures() {
                 grantAtLevel(uuidFor(P, thirteenth.system.slug), t.levels?.thirteenth ?? 13),
                 ...(t.actions ?? []).map((a) => [].concat(a)).map(([a, lv = 1]) => grantAtLevel(uuidFor(P, a), lv)),
                 { key: "RollOption", domain: "all", option: `stand-type:${slugify(t.name).replace(/-stand$/, "")}` },
+                ...userSkillRules(t),
             ],
         });
         typeItems.push(typeItem);
