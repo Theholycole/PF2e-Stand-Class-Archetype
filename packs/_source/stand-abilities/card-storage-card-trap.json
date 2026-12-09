@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Card Trap</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point; @Check[reflex|against:stand]{Reflex} negates), for 1 round on a failure or until the end of your next turn on a critical failure.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Card Trap</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point; @Check[reflex|against:stand]{Reflex} negates): store an unwilling Small or smaller creature for 1 round on a failure, or until the end of your next turn on a critical failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

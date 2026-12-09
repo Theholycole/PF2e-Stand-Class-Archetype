@@ -159,7 +159,9 @@ From Dragon's Dream · **Price:** the luck is natural and neutral: anyone standi
 - **9:** **Glancing Luck** [reaction] (reaction, once per round for you and your stand; trigger: a creature critically hits you or your stand while the target is in a lucky square): the critical hit becomes a normal hit.
   - **Lucky Extra Die:** Your and your stand's Strikes deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.
 - **13:** While you or your stand are in a lucky square, your critical failures on saves become failures.
-- **17:** The lucky bonus becomes +2 and the unlucky penalty –2, and your Strikes deal two extra weapon damage dice instead of one.
+- **17:** The lucky bonus becomes +2.
+  - **Unlucky Penalty:** The unlucky penalty becomes –2.
+  - **Lucky Extra Dice:** Lucky Extra Die deals two extra weapon damage dice instead of one.
 
 **Outside combat**
 - **Brace before the hazard (1st):** Just before you open a suspicious chest or cross a trapped hall or collapsing bridge, Read the Luck [one-action] (1 action). Allies who stand in the lucky line gain +1 to saves, including a trap's Reflex save.
@@ -194,7 +196,7 @@ From Ticket to Ride · **Price:** your stand's Strikes deal no damage; its luck 
 From Milagroman · **Price:** the coin must stay on the target; a creature that spends an Interact action to throw it away ends the curse.
 
 - **1:** **Slip a Coin** [one-action] (1 action): your stand slips a coin onto a creature it hit this turn, or hands it to a creature that accepts it (Will). Success: no effect. Failure: a –1 status penalty to checks and DCs for 1 minute. Critical failure: a –2 status penalty instead.
-  - Once per turn, your stand can slip the coin on as part of a Strike instead: **Coin Strike** [one-action] (1 action, once per turn): your stand Strikes; on a hit, the target attempts the Will save against Slip a Coin.
+  - **Coin Strike** [one-action] (1 action, once per turn): your stand Strikes and slips the coin on as part of the Strike; on a hit, the target attempts the Will save against Slip a Coin.
 - **5:** **Crushing Wealth** [one-action] (1 action, 1 Stand Point): the money multiplies and crushes the cursed creature for 2d6 bludgeoning damage (basic Will; 3d6 at 9th level, 4d6 at 13th and 5d6 at 17th). On a failure, it's enfeebled 1 from the weight for 1 minute; on a critical failure, it's enfeebled 1 and slowed 1 for 1 minute.
 - **9:** A creature that accepted the coin willingly gets no save.
   - **Hidden Coin:** You can also hide the coin in something the creature then picks up, buys or is handed (it gets the save).

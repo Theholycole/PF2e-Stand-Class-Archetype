@@ -233,7 +233,8 @@ From Ratt · **Price:** your stand must stay still to fire (it can't move in a t
 - **9:** The persistent acid damage is 2d6.
   - **Darts Reach Farther:** Your darts' range is 60 feet, and a dart can bank off one hard surface to reach a target you can see but have no straight line to (ignoring its cover from that surface).
 - **13:** The melting acid eats through armor: while a creature has your persistent acid on it, it takes a –2 status penalty to AC.
-- **17:** The persistent acid damage is 3d6, and darts ignore resistance to acid.
+- **17:** The persistent acid damage is 3d6.
+  - **Acid Ignores Resistance:** Darts ignore resistance to acid.
 
 **Outside combat**
 - **Lock-melter (1st):** Fire a **Dart** [one-action] (1 action) at a padlock, chain, hinge or bars within 30 feet. Roll acid damage against the object's Hardness, then let the persistent acid keep eating at it. You can open a gate quietly from cover.

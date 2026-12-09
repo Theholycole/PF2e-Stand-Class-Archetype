@@ -251,7 +251,9 @@ From Space Trucking · **Price:** you need your deck, and it can be taken.
 - **1:** Your deck holds up to four stored objects, each of up to your storage cap in Bulk: 1 at 1st level.
   - **Store or Draw** [one-action] (1 action): store an object within reach between two cards, or pull one out.
   - **Flick a Card** [one-action] (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (basic Reflex): light 1d4, Bulk 1 1d6, Bulk 2 2d6, Bulk 3 3d6, Bulk 4 4d6, Bulk 6 5d6, Bulk 12 6d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.
-- **5:** Your storage cap is 3 (Small). You can store a Small or smaller creature for up to 1 minute: a willing one with Store or Draw [one-action] (1 action), or an unwilling one with **Card Trap** [one-action] (surge: 1 action, 1 Stand Point; Reflex negates), for 1 round on a failure or until the end of your next turn on a critical failure.
+- **5:** Your storage cap is 3 (Small).
+  - **Store a Willing Creature:** Store or Draw can store a willing Small or smaller creature for up to 1 minute.
+  - **Card Trap** [one-action] (surge: 1 action, 1 Stand Point; Reflex negates): store an unwilling Small or smaller creature for 1 round on a failure, or until the end of your next turn on a critical failure.
   - **Press a Card** [two-actions] (surge: 2 actions, 1 Stand Point): your stand presses a card to a Medium or smaller creature and stores it until the end of your next turn (Reflex negates).
 - **9:** Your storage cap is 4.
   - **Partial Storage:** When a creature succeeds at its Reflex save against one of your storing surges, you can store just its feet or hands instead: it's immobilized, or can't use its hands, until the start of your next turn.
