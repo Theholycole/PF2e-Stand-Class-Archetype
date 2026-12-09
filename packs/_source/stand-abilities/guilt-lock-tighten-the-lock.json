@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9]{Guilt Lock}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Tighten the Lock</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the lock grows: @Damage[(3+1*max(0,floor((@actor.level - 7)/2)+1))d6[mental]] damage (+1d6 at 7th level and every 2 levels after; @Check[will|against:stand|basic]{basic Will}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} for 1 round; on a critical failure, @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9]{Guilt Lock}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Tighten the Lock</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the lock grows: @Damage[(3+1*max(0,floor((@actor.level - 7)/2)+1))d6[mental]] damage (+1d6 at 7th level and every 2 levels after; @Check[will|against:stand|basic]{basic Will}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} and @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} for 1 round; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} and @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} for 1 round.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

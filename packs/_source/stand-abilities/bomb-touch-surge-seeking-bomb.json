@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Seeking Bomb</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): release a seeking bomb, a minion with a 20-ft Speed. It moves to the hottest creature within 60 ft and explodes for @Damage[(6+1*min(1,max(0,@actor.level - 15))+1*min(1,max(0,@actor.level - 18)))d6[force]] damage (7d6 at 16th level, 8d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Seeking Bomb</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): release a seeking bomb, a minion with a 20-ft Speed. It moves to the hottest creature within 60 ft and explodes in your bomb's burst for @Damage[(6+1*min(1,max(0,@actor.level - 15))+1*min(1,max(0,@actor.level - 18)))d6[force]] damage (7d6 at 16th level, 8d6 at 19th), @Check[reflex|against:stand|basic]{basic Reflex} save.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

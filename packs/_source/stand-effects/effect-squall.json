@@ -1,11 +1,11 @@
 {
-  "_id": "cB3MERInqYODgMJQ",
-  "_key": "!items!cB3MERInqYODgMJQ",
-  "name": "Effect: Storm Weather",
+  "_id": "24O67sqP4Dao6aZF",
+  "_key": "!items!24O67sqP4Dao6aZF",
+  "name": "Effect: Squall",
   "type": "effect",
   "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
   "system": {
-    "slug": "effect-storm-weather",
+    "slug": "effect-squall",
     "level": {
       "value": 1
     },
@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Rain or wind: the area is difficult terrain for you, and your ranged attacks take –2 (the weather user chooses who is hindered).</p><p><em>From Weather.</em></p>"
+      "value": "<p>Battered by a squall: –2 circumstance penalty to attack rolls for 1 minute.</p><p><em>From Weather.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -47,11 +47,8 @@
       {
         "key": "FlatModifier",
         "selector": "attack",
-        "type": "status",
-        "value": -2,
-        "predicate": [
-          "item:ranged"
-        ]
+        "type": "circumstance",
+        "value": -2
       }
     ]
   },

@@ -5,7 +5,7 @@
 From Wonder of U · **Price:** it only hits creatures that pursue you, and its power grows slowly. *Friendly fire:* until 13th level, misfortune strikes allies who come toward you too.
 
 - **1:** **Minor accident:** a creature that moves toward you, targets you or Seeks you takes 1d4 bludgeoning damage from a minor accident (basic Reflex; 2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th), once per round. On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute. Misfortune follows your stand too: a creature that targets your stand suffers its own minor accident the same way (once per round, separate from yours). A creature that tries to learn about you (Gather Information, Recall Knowledge, or following your trail) also counts as pursuing you. **Bad Omen** [one-action] (1 action): mark a creature within 30 feet for misfortune, and an accident strikes it at once: the same damage (basic Reflex), with the same effects as a minor accident. On a failure, the marked creature is also off-guard until the start of your next turn. Your stand can look like an ordinary elderly person, and you choose who can see it.
-- **5:** A creature that critically fails against an accident also falls prone. Bad Omen can mark up to two creatures within 30 feet (an accident strikes each). **Major Accident** [reaction] (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes 3d6 bludgeoning damage from a major accident (basic Reflex; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th).
+- **5:** A creature that critically fails against an accident also falls prone. Bad Omen can mark up to two creatures within 30 feet (an accident strikes each). **Major Accident** [reaction] (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes 3d6 bludgeoning damage from a major accident (basic Reflex; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th). On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute.
 - **9:** A creature that fails its save against a major accident also falls prone.
 - **13:** Allies are never targeted.
 - **17:** A critical failure against an accident also leaves the creature immobilized for 1 round.
@@ -37,7 +37,7 @@ From D4C Love Train · **Price:** you must stand in a shaft of light, and it onl
 
 From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it fades if you mark another.
 
-- **1:** **Mark** [one-action] (1 action): mark a creature within 30 feet (Will). It gains weakness to all damage equal to half your level + 1 (minimum 4). On a critical success, the mark has no effect. On a success, the weakness lasts until the start of your next turn. On a failure, it lasts 1 minute. On a failure or critical failure, the creature also glimpses its fate and is frightened 2. **Read the Stone** (10 minutes): your stand's stone reveals whether a creature you can see is fated to die within a day, and its shape hints how. The GM answers truly.
+- **1:** **Mark** [one-action] (1 action): mark a creature within 30 feet (Will). It gains weakness to all damage equal to half your level + 1 (minimum 4). On a critical success, the mark has no effect. On a success, the weakness lasts until the start of your next turn. On a failure or critical failure, it lasts 1 minute. On a failure or critical failure, the creature also glimpses its fate and is frightened 2. **Read the Stone** (10 minutes): your stand's stone reveals whether a creature you can see is fated to die within a day, and its shape hints how. The GM answers truly.
 - **5:** **Sure Mark** [one-action] (1 action, 1 Stand Point): Mark a creature; the mark lasts 1 minute even on a success.
 - **9:** **Ask the Stone** (10 minutes, once per day): your stand's stone answers one yes-or-no question about a creature's fate within the next week. The GM answers truly, but the stone's shape is often cryptic.
 - **13:** A marked creature that critically failed its save is also off-guard to your stand. You can keep two marks (each takes its own action).
@@ -94,10 +94,10 @@ From Osiris · **Price:** the target must agree to the bet.
 From Highway to Hell · **Price:** you take the damage too.
 
 - **1:** **Share Pain** [reaction] (reaction, once per round, no Stand Point; trigger: you take damage): a creature within 30 feet takes half that damage (basic Will). **Share Wounds** [one-action] (1 action): share your wounds with a creature within 30 feet. It takes force damage equal to the Hit Points you're missing, up to a maximum of 1d6 (basic Will; 2d6 at 5th level and 3d6 at 9th). On a critical failure, it also shares your sickness and is sickened 1. You gain 5 temporary Hit Points for 1 minute.
-- **5:** **Share Conditions** (1 Stand Point, as part of Share Wounds): the creature also gets your conditions. A creature that took damage you shared stays linked to you for 1 minute at any distance.
+- **5:** **Share Conditions** [one-action] (surge: 1 action, 1 Stand Point): make a Share Wounds. On a failure, the creature also gets your conditions and is sickened 1; on a critical failure, it gets your conditions and is sickened 2. A creature that took damage you shared stays linked to you for 1 minute at any distance.
 - **9:** Your range becomes 60 feet. Twice per day, when you share damage, you take only half of it.
 - **13:** Share Pain can share with two creatures. Share Wounds can hit two creatures, and its maximum becomes 4d6 (5d6 at 15th level and 6d6 at 19th).
-- **17:** You take only half the damage you share four times per day. Share Wounds can cost 2 actions [two-actions] (2 actions) instead of 1; if it does, its maximum is 10d6 (11d6 at 19th level).
+- **17:** You take only half the damage you share four times per day. **Deep Share** [two-actions] (2 actions): a Share Wounds with a maximum of 10d6 (11d6 at 19th level).
 
 **Outside combat**
 - **Interrogation-proof (1st):** If captors beat or torture you, each time you take damage Share Pain [reaction] (once per round, no Stand Point) hurts one of them within 30 feet (60 feet from 9th) for half the damage (basic Will). Saying so out loud is plain Intimidation, with no extra bonus.
@@ -160,11 +160,11 @@ From Ticket to Ride · **Price:** your stand's Strikes deal no damage; its luck 
 
 From Milagroman · **Price:** the coin must stay on the target; a creature that spends an Interact action to throw it away ends the curse.
 
-- **1:** **Slip a Coin** [one-action] (1 action): your stand slips a coin onto a creature it hit this turn, or hands it to a creature that accepts it (Will). Success: no effect. Failure: a –1 status penalty to checks and DCs for 1 minute. Critical failure: a –2 status penalty instead.
-- **5:** **Crushing Wealth** [one-action] (1 action, 1 Stand Point): the money multiplies and crushes the cursed creature for 2d6 bludgeoning damage (basic Will; 3d6 at 9th level, 4d6 at 13th and 5d6 at 17th). It's enfeebled 1 from the weight while the curse lasts, and on a critical failure it's also slowed 1.
+- **1:** **Slip a Coin** [one-action] (1 action): your stand slips a coin onto a creature it hit this turn, or hands it to a creature that accepts it (Will). Success: no effect. Failure: a –1 status penalty to checks and DCs for 1 minute. Critical failure: a –2 status penalty instead. Once per turn, your stand can slip the coin on as part of a Strike instead: **Coin Strike** [one-action] (1 action, once per turn): your stand Strikes; on a hit, the target attempts the Will save against Slip a Coin.
+- **5:** **Crushing Wealth** [one-action] (1 action, 1 Stand Point): the money multiplies and crushes the cursed creature for 2d6 bludgeoning damage (basic Will; 3d6 at 9th level, 4d6 at 13th and 5d6 at 17th). On a failure, it's enfeebled 1 from the weight for 1 minute; on a critical failure, it's enfeebled 1 and slowed 1 for 1 minute.
 - **9:** A creature that accepted the coin willingly gets no save. You can also hide the coin in something the creature then picks up, buys or is handed (it gets the save).
 - **13:** The curse spreads to anyone the creature passes money to.
-- **17:** On a critical failure against Crushing Wealth, the creature is enfeebled 2 while the curse lasts (and slowed 1).
+- **17:** On a critical failure against Crushing Wealth, the creature is enfeebled 2 instead (and slowed 1) for 1 minute.
 
 **Outside combat**
 - **Poisoned bribe (1st):** Your stand hands a guard, clerk, rival or judge a coin "as a tip." If it fails the Will save, its checks and DCs take –1 for 1 minute, which makes its Perception DC easier to beat with Deception, Stealth or Thievery, or makes it easier to out-argue. From 9th, a coin accepted willingly allows no save.

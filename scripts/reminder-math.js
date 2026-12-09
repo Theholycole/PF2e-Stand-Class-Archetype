@@ -81,6 +81,7 @@ export const RULES = {
     "sand-shaping-surge-scatter": [hit(["stand"])],
     "sand-skin-crumble": [hit(["stand"])],
     "shared-fate-share-pain": [{ on: "damage", who: ["self"] }],
+    "pain-link-surge-pain-flare": [{ on: "damage", who: ["self"] }],  // (2026-12-09: the host takes damage through the link when you do)
     "shed-armor-slice-apart": [hit(["self", "stand"]), hit([ALLY_ADJ_STAND], { attack: "ranged" })],
     "shed-armor-vacuum-cut": "manual",
     "soften-soft-defense": [crit(["self", ALLY_ADJ])],

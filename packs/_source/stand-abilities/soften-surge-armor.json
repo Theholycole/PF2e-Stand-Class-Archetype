@@ -1,0 +1,50 @@
+{
+  "_id": "Nrw6i5zC4q8PZA2E",
+  "_key": "!items!Nrw6i5zC4q8PZA2E",
+  "name": "Soften: Surge: Armor",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "soften-surge-armor",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Armor</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): soften the armor of a creature your stand touches; it takes AC –2 for 3 rounds (@Check[fortitude|against:stand]{Fortitude} negates). A softened object can't be broken.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Soften"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

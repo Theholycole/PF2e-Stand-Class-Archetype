@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Slide Features</strong> <span class=\"action-glyph\">2</span> (2 actions): slide a creature's features off. It's @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} and can't be recognized for 1 minute (@Check[will|against:stand]{Will} negates).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Slide Features</strong> <span class=\"action-glyph\">1</span> (1 action): slide a creature's features off. It's @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} and can't be recognized for 1 minute (@Check[will|against:stand]{Will} negates).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.QwPRENmt31YbRV2V]{Doom Mark}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Mark</strong> <span class=\"action-glyph\">1</span> (1 action): mark a creature within 30 feet (@Check[will|against:stand]{Will}). It gains weakness to all damage equal to half your level + 1 (minimum 4). On a critical success, the mark has no effect. On a success, the weakness lasts until the start of your next turn. On a failure, it lasts 1 minute. On a failure or critical failure, the creature also glimpses its fate and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.QwPRENmt31YbRV2V]{Doom Mark}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Mark</strong> <span class=\"action-glyph\">1</span> (1 action): mark a creature within 30 feet (@Check[will|against:stand]{Will}). It gains weakness to all damage equal to half your level + 1 (minimum 4). On a critical success, the mark has no effect. On a success, the weakness lasts until the start of your next turn. On a failure or critical failure, it lasts 1 minute. On a failure or critical failure, the creature also glimpses its fate and is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

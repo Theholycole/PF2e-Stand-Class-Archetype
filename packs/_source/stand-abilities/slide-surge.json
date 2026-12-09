@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): slide an ally's condition (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened}, @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened} or @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy}, value 1) onto an adjacent enemy (@Check[will|against:stand]{Will} negates). On a critical failure, the slid condition's value is 1 higher.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): slide the fear off you or an ally onto an adjacent enemy (@Check[will|against:stand]{Will} negates). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2}; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 3}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Mend Wound</strong> <span class=\"action-glyph\">2</span> (2 actions): your stand mends a wound on a creature it touches, healing @Damage[(1+1*min(1,max(0,@actor.level - 8)))d6[healing]] Hit Points (2d6 at 9th level; see 13th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Mend Wound</strong> <span class=\"action-glyph\">1</span> (1 action): your stand mends a wound on a creature it touches, healing @Damage[(1+1*min(1,max(0,@actor.level - 8)))d6[healing]] Hit Points (2d6 at 9th level; see 13th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -1,0 +1,50 @@
+{
+  "_id": "cRoQ7NcZU3Ku2O6w",
+  "_key": "!items!cRoQ7NcZU3Ku2O6w",
+  "name": "Shared Fate: Share Conditions",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shared-fate-share-conditions",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Share Conditions</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): make a Share Wounds. On a failure, the creature also gets your conditions and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1}; on a critical failure, it gets your conditions and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2}. A creature that took damage you shared stays linked to you for 1 minute at any distance.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shared Fate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

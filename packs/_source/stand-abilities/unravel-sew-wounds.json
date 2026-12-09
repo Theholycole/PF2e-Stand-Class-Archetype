@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Sew Wounds</strong> <span class=\"action-glyph\">1</span> (1 action, once per round): you sew an ally's wounds closed while you touch it. It heals 3d6 Hit Points each turn, for at most 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Sew Wounds</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): you sew an ally's wounds closed while you touch it. It regains 5d6 Hit Points.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.TDUnJchKVYpEvPkT]{Calamity}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Major Accident</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage from a major accident (@Check[reflex|against:stand|basic]{basic Reflex}; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.TDUnJchKVYpEvPkT]{Calamity}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Major Accident</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage from a major accident (@Check[reflex|against:stand|basic]{basic Reflex}; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th). On a critical failure, it's also @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the end of its next turn and @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 2} for 1 minute.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

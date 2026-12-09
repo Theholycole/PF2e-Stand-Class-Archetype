@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Put this on your stand: +2 status bonus to its Strike damage.</p><p><em>From Lightning.</em></p>"
+      "value": "<p>Put this on your stand: +1 status bonus to its Strike damage for 1 minute.</p><p><em>From Lightning.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -48,7 +48,7 @@
         "key": "FlatModifier",
         "selector": "strike-damage",
         "type": "status",
-        "value": 2
+        "value": 1
       }
     ]
   },

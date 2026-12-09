@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.AJ0SlfFTsBl7Rs08]{Paper Seal}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Fold Away</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; incapacitation): up to two @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened} creatures within 30 ft attempt @Check[will|against:stand]{Will} saves. Failure: @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1} as the paper half-closes on it. Critical failure: sealed for 1 round. A sealed creature is folded into the paper: it can't act or perceive, it can't be targeted or harmed, and when the sealing ends it reappears where the paper is.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.AJ0SlfFTsBl7Rs08]{Paper Seal}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Fold Away</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): up to two @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened} creatures within 30 ft attempt @Check[will|against:stand]{Will} saves. Failure: @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 2} as the paper half-closes on it. Critical failure: sealed for 1 round. A sealed creature is folded into the paper: it can't act or perceive, it can't be targeted or harmed, and when the sealing ends it reappears where the paper is.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -1,0 +1,50 @@
+{
+  "_id": "6MZ0FCRAlcUmNM3W",
+  "_key": "!items!6MZ0FCRAlcUmNM3W",
+  "name": "Shared Fate: Deep Share",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shared-fate-deep-share",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Deep Share</strong> <span class=\"action-glyph\">2</span> (2 actions): a Share Wounds with a maximum of @Damage[(10+1*min(1,max(0,@actor.level - 18)))d6] (11d6 at 19th level).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shared Fate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

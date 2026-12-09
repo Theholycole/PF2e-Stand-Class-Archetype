@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>You're attacking from a square your foe marked as unlucky: –2 status penalty to attack rolls from it.</p><p><em>From Fortune Directions.</em></p>"
+      "value": "<p>You're in an unlucky square: –1 status penalty to attack rolls and saves (–2 from the reader's 17th level). Remove it when you leave the square; the squares last the whole battle.</p><p><em>From Fortune Directions.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -30,9 +30,9 @@
       "previous": null
     },
     "duration": {
-      "value": 1,
-      "unit": "rounds",
-      "expiry": "turn-end",
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null,
       "sustained": false
     },
     "start": {
@@ -45,10 +45,31 @@
     "badge": null,
     "rules": [
       {
+        "key": "ChoiceSet",
+        "flag": "penalty",
+        "prompt": "Penalty (–2 from the reader's 17th level)",
+        "choices": [
+          {
+            "label": "1",
+            "value": 1
+          },
+          {
+            "label": "2",
+            "value": 2
+          }
+        ]
+      },
+      {
         "key": "FlatModifier",
         "selector": "attack",
         "type": "status",
-        "value": -2
+        "value": "-@item.flags.system.rulesSelections.penalty"
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "saving-throw",
+        "type": "status",
+        "value": "-@item.flags.system.rulesSelections.penalty"
       }
     ]
   },

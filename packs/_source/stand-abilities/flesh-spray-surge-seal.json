@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm]{Flesh Spray}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Seal</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; @Check[reflex|against:stand]{Reflex}): on a critical failure, the creature's eyes are sealed (@UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded}) or its mouth is sealed (it can't speak) for 2 rounds.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm]{Flesh Spray}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Seal</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; @Check[reflex|against:stand]{Reflex}): the creature's eyes are sealed (@UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded}) or its mouth is sealed (it can't speak) for 1 round on a failure, or for 2 rounds on a critical failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

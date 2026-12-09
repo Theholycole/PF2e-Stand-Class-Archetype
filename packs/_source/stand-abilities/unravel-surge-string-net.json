@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: String Net</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): a @Template[burst|distance:15]{15-ft burst} (@Check[reflex|against:stand]{Reflex} negates). A creature is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round on a failure, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round on a critical failure.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: String Net</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): a @Template[burst|distance:15]{15-ft burst}. The taut net cuts each creature in it for @Damage[(2+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12)))d6[slashing]] damage (3d6 at 9th level, 4d6 at 13th and above; @Check[reflex|against:stand|basic]{basic Reflex}). A creature is also @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round on a failure, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round on a critical failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

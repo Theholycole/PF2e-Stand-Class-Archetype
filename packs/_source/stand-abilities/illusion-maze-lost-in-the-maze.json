@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Qm1SBLiKWKez6w3a]{Illusion Maze}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Lost in the Maze</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): each creature you choose in a @Template[burst|distance:5]{5-ft burst} within 30 ft attempts a @Check[will|against:stand]{Will} save. On a failure, it's turned around and @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn. On a critical failure, it's also lost in the maze for 1 round: it can only Stride, in a direction you choose.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Qm1SBLiKWKez6w3a]{Illusion Maze}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Lost in the Maze</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; 2 actions from 13th level): each creature you choose in a @Template[burst|distance:5]{5-ft burst} within 30 ft attempts a @Check[will|against:stand]{Will} save. On a failure, it's turned around and @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn. On a critical failure, it's also lost in the maze for 1 round: it can only Stride, in a direction you choose.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -24,7 +24,7 @@ const EFFECTS = {
     "Back Rider": ["Effect: Back Rider"],
     "Air Shots": ["Effect: Air Bubble Wall"],
     Replay: ["Effect: Replayed Action"],
-    Weather: ["Effect: Storm Weather"],
+    Weather: ["Effect: Squall"],
     Lightning: ["Effect: Drained Power"],
     "Iron Blood": ["Effect: Iron Camouflage"],
     "Rage Field": ["Effect: Rage Field"],
@@ -53,7 +53,7 @@ const RULES = {
     "Devouring Flesh": [{ key: "TempHP", value: "max(2,ceil(@actor.level/2))", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09: half your level rounded up, minimum 2; was 8)
     "Soul Wager": [{ key: "TempHP", value: "@actor.level+3", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09)
     "Sand Skin": [{ key: "TempHP", value: "@actor.level+1", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09: while the skin is hard)
-    "Ice Armor": [{ key: "TempHP", value: "ternary(lt(@actor.level,5),3,7+floor(@actor.level/4))", events: { onCreate: true, onTurnStart: true } }],
+    "Ice Armor": [{ key: "TempHP", value: "3+floor(@actor.level/4)*min(1,max(0,@actor.level - 4))", events: { onCreate: true, onTurnStart: true } }],
     "Iron Blood": [{ key: "TempHP", value: 3, events: { onCreate: true, onTurnStart: true } }],
     "Rage Field": [{ key: "TempHP", value: "ternary(gte(@actor.level,9),2,1)", events: { onCreate: true, onTurnStart: true }, predicate: [{ gte: ["self:level", 5] }] }],
     "Scent Tracking": [{ key: "FlatModifier", selector: "survival", type: "circumstance", value: 2, predicate: ["action:track"], label: "Scent Tracking" }],
@@ -212,9 +212,28 @@ function parse() {
     return out;
 }
 
+/** (2026-12-09, Cole 19:26Z "fix … description mismatches") The player-facing ability text, as the book prints it (content/publish/):
+ * the ability item shows this, so its description and its action cards come from one text. */
+function publishedBlocks() {
+    const dir = new URL("./publish/", import.meta.url);
+    const out = new Map();
+    for (const f of fs.readdirSync(dir).filter((f) => /^out-.*\.md$/.test(f)).sort()) {
+        const md = fs.readFileSync(new URL(f, dir), "utf8");
+        for (const m of md.matchAll(/^### (.+)\n([\s\S]*?)(?=^### |(?![\s\S]))/gm)) {
+            const body = m[2].trim();
+            const [first, ...rest] = body.split("\n");
+            out.set(m[1].trim(), { intro: first.trim(), steps: rest.join("\n").trim() });
+        }
+    }
+    return out;
+}
+const PRINTED = publishedBlocks();
+
 export function standAbilities() {
     const granted = [];
-    const items = parse().map((a) => {
+    const items = parse().map((w) => {
+        const p = PRINTED.get(w.name);
+        const a = p ? { ...w, intro: p.intro, steps: p.steps, printed: true } : w;
         const lock = LOCKED[a.name];
         const acts = abilityActions(a.name);
         granted.push(...acts.map((x) => x.item));
@@ -223,7 +242,7 @@ export function standAbilities() {
         const description = [
             `<p><em>${enrichLine(a.intro)}</em></p>`,
             `<p><strong>Theme</strong> ${a.theme}${lock ? ` · <strong>Stand type</strong> ${lock} only` : ""}</p><hr />`,
-            enrichBlock(a.steps, { type: DAMAGE_TYPE[a.name] }),
+            a.printed ? enrichAction(a.steps) : enrichBlock(a.steps, { type: DAMAGE_TYPE[a.name] }),
             effects.length ? `<hr /><p><strong>Effects</strong> ${effects.map(effectLink).join(", ")}</p>` : "",
             `<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>`,
         ].join("\n");

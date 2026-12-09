@@ -73,16 +73,21 @@ const DEFS = [
     {
         name: "Effect: Object Form",
         from: "Shapeshift",
-        text: "You're an object. You can't move or attack. From 5th level you have resistance to all damage equal to your level while shaped.",
+        // (2026-12-09 text check: the book's Object Form gives no resistance (the sim removed it); the Perception DC to spot you is your stand DC)
+        text: "You're a Small object (Medium from 5th, Large from 17th). You can't move or attack, and the Perception DC to spot you equals your stand DC.",
         duration: UNLIMITED,
-        rules: [{ key: "Resistance", type: "all-damage", value: "@actor.level", predicate: [{ gte: ["self:level", 5] }] }],
+        rules: [],
     },
     {
         name: "Effect: Softened Armor",
         from: "Soften",
-        text: "Your armor is rubbery: –2 status penalty to AC. (If the stand softened your weapon instead, its damage is halved; apply that by hand.)",
-        duration: MINUTE,
-        rules: [{ key: "FlatModifier", selector: "ac", type: "status", value: -2 }],
+        // (2026-12-09 text check: the surge lasts 3 rounds; the 13th-level weapon-and-armor surge gives –1)
+        text: "Your armor is rubbery for 3 rounds: –2 status penalty to AC (–1 if the stand softened your weapon and armor together). (If the stand softened your weapon, its damage is halved; apply that by hand.)",
+        duration: { value: 3, unit: "rounds", expiry: "turn-end", sustained: false },
+        rules: [
+            pick("penalty", "Armor only (–2) or weapon and armor (–1)", [2, 1]),
+            { key: "FlatModifier", selector: "ac", type: "status", value: "-@item.flags.system.rulesSelections.penalty" },
+        ],
     },
     {
         // (0.5.2) as the book has it: +1 AC, resistance 1 physical (2 from 9th), cold Strikes, skating from 5th
@@ -137,7 +142,9 @@ const DEFS = [
     {
         name: "Effect: Lucky Direction",
         from: "Fortune Directions",
-        text: "+1 status bonus to attack rolls and saves until the start of your next turn (+2 from 17th level). Put it on you and your stand.",
+        // (2026-12-09 text check: the squares last the whole battle, not 1 turn)
+        text: "You're in a lucky square: +1 status bonus to attack rolls and saves (+2 from the reader's 17th level). Remove it when you leave the square; the squares last the whole battle.",
+        duration: UNLIMITED,
         rules: [
             pick("bonus", "Bonus (+2 from 17th level)", [1, 2]),
             { key: "FlatModifier", selector: "attack", type: "status", value: "@item.flags.system.rulesSelections.bonus" },
@@ -147,8 +154,14 @@ const DEFS = [
     {
         name: "Effect: Unlucky Square",
         from: "Fortune Directions",
-        text: "You're attacking from a square your foe marked as unlucky: –2 status penalty to attack rolls from it.",
-        rules: [{ key: "FlatModifier", selector: "attack", type: "status", value: -2 }],
+        // (2026-12-09 text check: as the book has it, –1 to attack rolls and saves, –2 from the reader's 17th level; the squares last the whole battle)
+        text: "You're in an unlucky square: –1 status penalty to attack rolls and saves (–2 from the reader's 17th level). Remove it when you leave the square; the squares last the whole battle.",
+        duration: UNLIMITED,
+        rules: [
+            pick("penalty", "Penalty (–2 from the reader's 17th level)", [1, 2]),
+            { key: "FlatModifier", selector: "attack", type: "status", value: "-@item.flags.system.rulesSelections.penalty" },
+            { key: "FlatModifier", selector: "saving-throw", type: "status", value: "-@item.flags.system.rulesSelections.penalty" },
+        ],
     },
     {
         name: "Effect: Cursed Wealth",
@@ -181,6 +194,7 @@ const DEFS = [
         from: "Replay",
         // (0.5.2) as the book has it: +1 AC and saves for 1 round; the 5th-level surge gives +2 AC and +1 saves (2 rounds from 9th)
         text: "Against the replayed creature, for 1 round: +1 status bonus to AC and saves, or +2 to AC and +1 to saves from the replayer's 5th-level surge (it lasts 2 rounds from the replayer's 9th level and covers every creature that acted alongside it). The bonus counts only against that creature.",
+        // (2026-12-09 text check: 2 rounds from the replayer's 9th level; PF2e can't limit a bonus to one attacker, so the text says to drop it against others)
         duration: ROUND,
         rules: [
             pick("ac", "Replay (+1 AC) or its surge (+2 AC)", [1, 2]),
@@ -189,18 +203,19 @@ const DEFS = [
         ],
     },
     {
-        name: "Effect: Storm Weather",
+        name: "Effect: Squall",
         from: "Weather",
-        text: "Rain or wind: the area is difficult terrain for you, and your ranged attacks take –2 (the weather user chooses who is hindered).",
+        // (2026-12-09 text check: the cut rain surge's effect replaced by the 5th-level squall)
+        text: "Battered by a squall: –2 circumstance penalty to attack rolls for 1 minute.",
         duration: MINUTE,
-        rules: [{ key: "FlatModifier", selector: "attack", type: "status", value: -2, predicate: ["item:ranged"] }],
+        rules: [{ key: "FlatModifier", selector: "attack", type: "circumstance", value: -2 }],
     },
     {
         name: "Effect: Drained Power",
         from: "Lightning",
-        text: "Put this on your stand: +2 status bonus to its Strike damage.",
+        text: "Put this on your stand: +1 status bonus to its Strike damage for 1 minute.",  // (2026-12-09 text check: +1, was +2)
         duration: MINUTE,
-        rules: [{ key: "FlatModifier", selector: "strike-damage", type: "status", value: 2 }],
+        rules: [{ key: "FlatModifier", selector: "strike-damage", type: "status", value: 1 }],
     },
     {
         name: "Effect: Iron Camouflage",

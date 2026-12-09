@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY]{Parasite}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the parasite attacks, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save), and the host can't Recover from @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened}. You hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).</p>\n<p><strong>17th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the parasite controls one of the host's actions (see Defaults).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY]{Parasite}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): the parasite attacks, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[piercing]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save), and the host can't Recover from @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened}. You hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

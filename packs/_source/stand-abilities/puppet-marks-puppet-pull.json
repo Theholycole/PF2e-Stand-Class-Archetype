@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.aiR7SREaujbbIAxN]{Puppet Marks}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Puppet Pull</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): a marked creature within 30 ft attempts a @Check[will|against:stand]{Will} save. On a failure, it loses its first action on its next turn (@UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}). On a critical failure, it's controlled for 1 round (see Defaults). A creature with four limbs marked is controlled for 1 round (see Defaults; incapacitation), once per minute.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.aiR7SREaujbbIAxN]{Puppet Marks}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Puppet Pull</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): a marked creature within 30 ft attempts a @Check[will|against:stand]{Will} save. On a failure, it loses its first action on its next turn (@UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}). On a critical failure, it's controlled for 1 round (see Defaults). When a creature with four limbs marked fails or critically fails its save against Wrench, it's also controlled for 1 round (see Defaults; incapacitation), once per minute.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

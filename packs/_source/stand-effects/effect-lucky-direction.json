@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>+1 status bonus to attack rolls and saves until the start of your next turn (+2 from 17th level). Put it on you and your stand.</p><p><em>From Fortune Directions.</em></p>"
+      "value": "<p>You're in a lucky square: +1 status bonus to attack rolls and saves (+2 from the reader's 17th level). Remove it when you leave the square; the squares last the whole battle.</p><p><em>From Fortune Directions.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -30,9 +30,9 @@
       "previous": null
     },
     "duration": {
-      "value": 1,
-      "unit": "rounds",
-      "expiry": "turn-end",
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null,
       "sustained": false
     },
     "start": {

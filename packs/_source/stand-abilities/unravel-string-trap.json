@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>String Trap</strong> <span class=\"action-glyph\">1</span> (1 action): a creature within your string's reach is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round (@Check[reflex|against:stand]{Reflex} negates).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh]{Unravel}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>String Trap</strong> <span class=\"action-glyph\">1</span> (1 action): a creature within your string's reach is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round and knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} (@Check[reflex|against:stand]{Reflex} negates).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
