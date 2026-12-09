@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Splash Drop</strong> <span class=\"action-glyph\">1</span> (1 action): a drop of your rain that hit a surface this round strikes up to 2 creatures up to 30 ft beyond your 10-ft zone, dealing @Damage[8d6[bludgeoning]]{8d6 bludgeoning} damage to each, @Check[reflex|against:stand|basic]{basic Reflex} save; a creature that fails is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Splash Drop</strong> <span class=\"action-glyph\">1</span> (1 action): a drop of your rain that hit a surface this round strikes up to 2 creatures up to 30 ft beyond your @Template[emanation|distance:10]{10-ft emanation}, dealing @Damage[8d6[bludgeoning]]{8d6 bludgeoning} damage to each, @Check[reflex|against:stand|basic]{basic Reflex} save; a creature that fails is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

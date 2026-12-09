@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zI6zBv9zi8lUpdFR]{Fog Puppets}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Fog</strong> <span class=\"action-glyph\">1</span> (1 action): fill a 20-ft area within 30 ft with fog for 1 minute. Wounded creatures in it take a –1 status penalty to attack rolls.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zI6zBv9zi8lUpdFR]{Fog Puppets}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Fog</strong> <span class=\"action-glyph\">1</span> (1 action): fill a @Template[burst|distance:20]{20-ft burst} within 30 ft with fog for 1 minute. Wounded creatures in it take a –1 status penalty to attack rolls.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

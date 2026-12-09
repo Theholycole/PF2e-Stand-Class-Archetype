@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Capsule Burst</strong> <span class=\"action-glyph\">1</span> (1 action): you break a capsule in a @Template[burst|distance:20]{20-ft burst}. Each creature in it, including your allies and you, attempts a @Check[fortitude|against:stand]{Fortitude} save. On a failure, the virus bites for @Damage[1d6[poison]]{1d6 poison} damage at once and the creature takes 1d6 persistent poison damage; on a critical failure, it's also @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2}. A success negates it.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Capsule Burst</strong> <span class=\"action-glyph\">1</span> (1 action): you break a capsule in a @Template[burst|distance:20]{20-ft burst} within 30 ft. Each creature in it, including your allies and you, attempts a @Check[fortitude|against:stand]{Fortitude} save. On a failure, the virus bites for @Damage[1d6[poison]]{1d6 poison} damage at once and the creature takes 1d6 persistent poison damage; on a critical failure, it's also @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2}. A success negates it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

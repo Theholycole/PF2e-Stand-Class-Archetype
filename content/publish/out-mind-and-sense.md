@@ -123,16 +123,16 @@ From Man in the Mirror · **Price:** you need a mirror or reflective surface.
 
 From Justice · **Price:** it affects only creatures with an open wound. *Friendly fire:* the fog's penalty also hits wounded allies in it, you and your stand included.
 
-- **1:** **Fog** [one-action] (1 action): fill a 20-ft area within 30 ft with fog for 1 minute. Wounded creatures in it take a –1 status penalty to attack rolls.
+- **1:** **Fog** [one-action] (1 action): fill a 20-ft burst within 30 ft with fog for 1 minute. Wounded creatures in it take a –1 status penalty to attack rolls.
 - **5:** **Puppet Strings** [one-action] (1 action, 1 Stand Point; incapacitation): a wounded creature attempts a Will save. The strings cut in: 8d6 mental damage (13d6 at 9th level, 18d6 at 13th, 23d6 at 17th and 25d6 at 20th; basic Will). On a failure, you control its next action, and it's off-guard until the end of your next turn. On a critical failure, you control its whole next turn, and it's off-guard until the end of your next turn.
-- **9:** The fog fills a 30-ft area.
+- **9:** The fog fills a 30-ft burst.
 - **13:** The fog can make illusions of buildings or crowds.
   - **Two Puppets:** Puppet Strings can control two creatures.
   - **Corpse Puppets:** The fog can work up to six corpses in it like puppets for 1 hour: they walk, carry and say lines you give them, passing for living people (your Deception against their Perception), but they can't attack.
 - **17:** The fog's penalty also applies to AC: wounded creatures can't see the blows coming through the fog.
 
 **Outside combat**
-- **Fog screen:** Lay the fog (20 ft, 30 ft from 9th) for 1 minute over a gate or a narrow pass. Its only rules effect is the penalty to wounded creatures; any concealment is up to the GM.
+- **Fog screen:** Lay the fog (a 20-ft burst, 30-ft from 9th) for 1 minute over a gate or a narrow pass. Its only rules effect is the penalty to wounded creatures; any concealment is up to the GM.
 - **Wounded hand (5th):** Control a wounded captive's next action (Will, incapacitation), for example to make it drop a hidden blade, open its fist, open a door or step aside.
 - **Ghost town (13th):** Use the fog to make illusory buildings or a crowd. Disguise a camp as ruins, make a fake inn to lure pursuers, or fill a street to cover an escape. The Price limits only the puppet control, so the illusion itself works on anyone.
 - **Corpse actors (13th):** For 1 hour, up to six corpses in the fog walk, carry and say your lines, passing for living people (Deception against Perception).
@@ -352,7 +352,7 @@ From Spiderweb Stand · **Price:** existing webs. Your stand spreads webs but ca
   - **Set Stored Web** [one-action] (1 action, Interact; once per fight): set your stored web on a square adjacent to you or within 5 ft of your stand.
   - **Spread** [one-action] (1 action): your stand spreads your webs. Every web within 30 ft of your stand grows by 5 ft (difficult terrain for 1 minute).
   - **Web Travel** [one-action] (1 action, as a Stride): unless it's integrated, your stand can travel through your webs. Instead of moving normally, it appears in a web square, or a square adjacent to one, that you sense within 60 ft of you. This doesn't trigger reactions for leaving its square.
-  - **Spin Web** [one-action] (1 action): your stand spins a web over a 20-ft square (a 10-ft burst) within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of its next turn. On a critical failure, it's immobilized until the start of its next turn, then takes the –10-foot penalty for 1 round.
+  - **Spin Web** [one-action] (1 action): your stand spins a web in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of its next turn. On a critical failure, it's immobilized until the start of its next turn, then takes the –10-foot penalty for 1 round.
 - **5:** **Snap Shut** [two-actions] (2 actions, 1 Stand Point): webs snap shut over creatures you choose in a 20-ft burst within 30 ft and within 30 ft of a web: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex). On a failure, the –10-foot Speed penalty until the start of its next turn. On a critical failure, immobilized until the start of its next turn, then the penalty for 1 round.
 - **9:** You can move a creature's limbs through webs: it drops an item or uses one hand to Interact (open a latch, pull a lever, hand over what it holds).
   - **Snapping Disarm:** A creature that fails or critically fails its save against Snap Shut also drops an item it holds.

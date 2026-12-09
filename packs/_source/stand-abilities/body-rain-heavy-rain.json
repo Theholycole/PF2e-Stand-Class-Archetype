@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Heavy Rain</strong> <span class=\"action-glyph\">1</span> (1 action): heavy rain falls on creatures you choose within 10 ft of you, indoors or out. Each takes the table's heavy-rain damage, bludgeoning, @Check[reflex|against:stand|basic]{basic Reflex} save, and is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} on a critical failure. You can make the drops gentle instead, soaking the area and putting out ordinary fires.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Heavy Rain</strong> <span class=\"action-glyph\">1</span> (1 action): heavy rain falls on creatures you choose in a @Template[emanation|distance:10]{10-ft emanation}, indoors or out. Each takes the table's heavy-rain damage, bludgeoning, @Check[reflex|against:stand|basic]{basic Reflex} save, and is knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} on a critical failure. You can make the drops gentle instead, soaking the area and putting out ordinary fires.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

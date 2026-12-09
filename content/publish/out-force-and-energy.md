@@ -206,7 +206,7 @@ From Stray Cat · **Price:** it needs sunlight (except the air cushion). *Friend
   - **Stand Bubble** [one-action] (1 action): Stray Cat fires a bubble itself as its Strike, range 30 ft, using the stand's attack modifier. A hit deals the same damage, and the target is off-guard and frightened 1.
 - **5:** Your bubbles can wait in place as traps for 1 minute.
   - **Surge: Bubble Volley** [two-actions] (2 actions, 1 Stand Point): fire 3 bubbles at different targets. Each hit deals 36d6 bludgeoning damage (+12d6 at 7th level and every 2 levels after, to 120d6 at 19th).
-- **9:** **Surge: Bubble Wall** [two-actions] (2 actions, 1 Stand Point): raise an air-bubble wall in a 30-ft emanation around you for 1 minute. You and your allies in it get standard cover (+2 circumstance bonus to AC and to Reflex saves) against ranged attacks and areas from outside it.
+- **9:** **Surge: Bubble Wall** [two-actions] (2 actions, 1 Stand Point): air bubbles fill a 30-ft emanation around you for 1 minute. You and your allies in it get standard cover (+2 circumstance bonus to AC and to Reflex saves) against ranged attacks and areas from outside it.
   - **Bubble Cuffs** [two-actions] (2 actions, in sunlight): shape bubbles into cuffs around a creature within 30 ft (Reflex negates), grabbing it for 1 round; or hold an unattended object of up to 1 Bulk floating in place for 1 minute.
 - **13:** The Bubble Volley fires 5 bubbles.
 - **17:** **Bubble Shield** [reaction] (reaction, once per round; trigger: an attack would hit you or your stand): a bubble shield gives a +2 circumstance bonus to AC against that attack.
@@ -217,8 +217,8 @@ At night, indoors or underground, only the air cushion works.
 - **Silent distraction (1st):** In sunlight, pop a bubble against a far object (1 action) to knock a vase over or rattle a shutter. Guards look the wrong way: you can Create a Diversion, or gain a +2 circumstance bonus to your next Stealth check. The bubble is invisible, and nobody sees where it came from.
 - **Unseen warning shot (1st):** An invisible bubble strikes a guard or a bully. They're frightened and off-guard without learning your direction, which unnerves someone before you talk to them or covers a friend's escape. It's still a damaging attack.
 - **Rigging a doorway (5th):** Leave a waiting bubble in a doorway, stairwell or alley mouth as a 1-minute trap. If someone walks into it, you know, and a pursuer runs into it.
-- **Hold it shut (9th):** Use the bubble wall to block a window or corridor for 1 minute.
-- **Crossing open ground (9th):** Raise the bubble wall (surge) to give your side standard cover against ranged attacks and areas for 1 minute while you cross a courtyard watched by archers or escape over a rooftop.
+- **Hold it shut (9th):** Fill a window or corridor with the surge's bubbles to block it for 1 minute.
+- **Crossing open ground (9th):** Fill your emanation with bubbles (surge) to give your side standard cover against ranged attacks and areas for 1 minute while you cross a courtyard watched by archers or escape over a rooftop.
 - *GM note:* none of this works at night or underground.
 
 ### Meteor Call
@@ -274,7 +274,7 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
   - **Through a Wound** [one-action] (1 action, once per turn): a creature your stand damaged this round takes 1d6 bludgeoning damage (2d6 at 3rd level; from 5th, see the table below), basic Fortitude save. On a failure it's sickened 2 for 1 round; on a critical failure it's sickened 2, which lasts until it retches as normal.
   - **Pressure fists:** air packs in behind each blow. The first Strike your stand makes each turn deals 1d6 extra bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
 - **5:** From 5th, Air Pressure and Through a Wound deal the damage in the table below.
-- **5:** **Surge: Pressure Blast** [one-action] (1 action, 1 Stand Point): through an opening, creatures you choose in a 10-ft burst take 8d6 bludgeoning damage (10d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 18d6 at 13th, 20d6 at 15th, 23d6 at 17th and 25d6 at 19th), basic Fortitude save. They're sickened 2 on a failure (3 on a critical failure).
+- **5:** **Surge: Pressure Blast** [one-action] (1 action, 1 Stand Point): through an opening within 30 ft, creatures you choose in a 10-ft burst up to 30 ft behind it take 8d6 bludgeoning damage (10d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 18d6 at 13th, 20d6 at 15th, 23d6 at 17th and 25d6 at 19th), basic Fortitude save. They're sickened 2 on a failure (3 on a critical failure).
   - **Decompression Sickness:** A creature that leaves an area you pressurized this round gets decompression sickness: 2d6 persistent bleed damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), basic Fortitude save, and sickened 1 on a failure.
 - **9:** Your pressure can seal a door for 1 minute; opening it takes an Athletics check against your stand DC.
   - **Pressurize Building** (10 minutes, through an opening): pressurize one closed building or set of rooms for 1 hour. Hollow containers inside crumple, and each creature that stays inside for 10 minutes becomes sickened 1 until it leaves (Fortitude negates; once per creature per hour).
@@ -358,7 +358,7 @@ From Sun · **Price:** in a fight, the sun's heat and rays harm only your foes, 
 
 ### Zero Gravity
 
-From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you) must spit on the target within 15 ft. The vacuum it makes spares you and your allies. *Friendly fire:* weightlessness spreads to allies who grab the target, and a bursting object hits every creature within 10 ft of it, allies included.
+From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you) must spit on the target within 15 ft. The vacuum it makes spares you and your allies. *Friendly fire:* weightlessness spreads to allies who grab the target, and a bursting object hits every creature in a 10-ft burst centered on it, allies included.
 
 - **1:** **Spit** [one-action] (1 action, once per turn before 9th): spit on a creature within 15 ft. It takes the table's spit damage, bludgeoning, basic Reflex save (an unattended object gets no save). On a failure the creature is weightless until the end of your next turn: it's off-guard and can't Step, it can move only by pushing off a solid surface it touches, at half its Speed, and a Shove against it moves it twice as far. It also drifts off the floor and is immobilized for 1 round unless it holds on to something fixed. An object you spit on floats in place.
   - **Weightless Self** [one-action] (1 action): make yourself weightless until you end it ([free-action] free action). While weightless, you can Climb walls and ceilings at your Speed and take no falling damage.
@@ -407,7 +407,7 @@ From Catch the Rainbow · **Price:** it works only in falling rain, or in fallin
 Rain falls in only about 1 fight in 10 unless you or an ally bring it with rain spells.
 
 **Outside combat**
-- **Rain stairs (1st):** Stop the rain in an area (1 action) and walk up the held drops as on ground, to reach a balcony, a rooftop or the top of a wall.
+- **Rain stairs (1st):** Hold the Rain [one-action] (1 action) and walk up the held drops as on ground, to reach a balcony, a rooftop or the top of a wall.
 - **Remote hand (9th):** Send a hand or your mouth out as rain up to 30 ft (1 action) to Interact or speak there, such as turning a key or whispering to someone across a courtyard.
 - **Rain road (17th):** Once per day, while merged, travel up to 1 mile through unbroken rain in 1 minute.
 - *GM note:* without falling rain, or water falling as heavily, it does nothing.
@@ -457,14 +457,14 @@ From Awaking III Leaves · **Price:** an arrow works only where your stand place
 
 From November Rain · **Price:** your rain forms only within 10 ft of your body, falls from your head toward your feet, and loses its power the moment it lands in open water. *Friendly fire:* the broken floor slows allies too.
 
-- **1:** **Heavy Rain** [one-action] (1 action): heavy rain falls on creatures you choose within 10 ft of you, indoors or out. Each takes the table's heavy-rain damage, bludgeoning, basic Reflex save, and is knocked prone on a critical failure. You can make the drops gentle instead, soaking the area and putting out ordinary fires.
+- **1:** **Heavy Rain** [one-action] (1 action): heavy rain falls on creatures you choose in a 10-ft emanation, indoors or out. Each takes the table's heavy-rain damage, bludgeoning, basic Reflex save, and is knocked prone on a critical failure. You can make the drops gentle instead, soaking the area and putting out ordinary fires.
   - **Guided Drop** [one-action] (1 action): guide a single drop at a creature or object within 30 ft that you can see or know is there, such as a stand, parasite or swallowed thing inside a willing host. It takes the table's guided-drop damage, piercing, basic Reflex save, and the drop harms nothing else on the way. From 9th you can guide a drop at each of up to 2 creatures or objects within 30 ft, and from 17th at each of up to 3.
   - **Pinning Drop** [two-actions] (2 actions, from 13th): guide a drop as above, but it deals the table's 2-action drop damage, piercing, and pins: a creature that fails is immobilized for 1 round (on a critical failure it's also off-guard for 1 round).
-- **5:** **Surge: Downpour** [one-action] (1 action, 1 Stand Point): a piercing downpour falls on creatures you choose within 10 ft of you. Each takes the table's downpour damage, piercing, basic Reflex save.
+- **5:** **Surge: Downpour** [one-action] (1 action, 1 Stand Point): a piercing downpour falls on creatures you choose in a 10-ft emanation. Each takes the table's downpour damage, piercing, basic Reflex save.
 - **9:** **Rain Curtain** [reaction] (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you are already raining.
 - **13:** Lie down or lean out and the rain falls sideways: your Heavy Rain and your Downpour can instead fill a 30-ft line from you. The sideways rain deals the guided drop's damage, bludgeoning, and knocks a creature prone on a failure (not only a critical failure). The sideways Downpour deals the downpour's damage and costs 2 actions [two-actions] (still 1 Stand Point). Each use leaves you prone unless you spend 1 action to Stand afterward.
 - **17:** Your rain keeps its power after a splash.
-  - **Splash Drop** [one-action] (1 action): a drop of your rain that hit a surface this round strikes up to 2 creatures up to 30 ft beyond your 10-ft zone, dealing 8d6 bludgeoning damage to each, basic Reflex save; a creature that fails is knocked prone.
+  - **Splash Drop** [one-action] (1 action): a drop of your rain that hit a surface this round strikes up to 2 creatures up to 30 ft beyond your 10-ft emanation, dealing 8d6 bludgeoning damage to each, basic Reflex save; a creature that fails is knocked prone.
   - **Broken Floor:** Your Downpour also breaks a 10-ft square of floor or roof under the rain into difficult terrain.
 
 **Body Rain damage:**
@@ -479,6 +479,6 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
 | 20th | 11d6 | 5d6 | 11d6 | 22d6 |
 
 **Outside combat**
-- **Put out fires (1st):** Make your rain gentle to soak the area within 10 ft of you and put out ordinary fires.
+- **Put out fires (1st):** Make your rain gentle to soak a 10-ft emanation and put out ordinary fires.
 - **Precise drop (1st):** Guide a single drop at a stand, parasite or swallowed thing inside a willing host. It harms nothing else on the way.
 - *GM note:* this ability is built for fights, and your rain loses its power the moment it lands in open water.

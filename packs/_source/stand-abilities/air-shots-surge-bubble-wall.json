@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Bubble Wall</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): raise an air-bubble wall in a @Template[emanation|distance:30]{30-ft emanation} around you for 1 minute. You and your allies in it get standard cover (+2 circumstance bonus to AC and to @Check[reflex|against:stand]{Reflex} saves) against ranged attacks and areas from outside it.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Bubble Wall</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): air bubbles fill a @Template[emanation|distance:30]{30-ft emanation} around you for 1 minute. You and your allies in it get standard cover (+2 circumstance bonus to AC and to @Check[reflex|against:stand]{Reflex} saves) against ranged attacks and areas from outside it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
