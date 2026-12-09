@@ -120,7 +120,7 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
   - **Hear Through Your String:** You can hear and speak through the far end of your string as if you stood there.
 - **5:** The String Trap restrains for 1 round on a critical failure, and the Binding Strike restrains until the start of your next turn on a critical failure.
   - **Surge: String Net** [two-actions] (2 actions, 1 Stand Point): a 15-ft burst. The taut net cuts each creature in it for 2d6 slashing damage (3d6 at 9th level, 4d6 at 13th and above; basic Reflex). A creature is also grabbed for 1 round on a failure, or restrained for 1 round on a critical failure.
-  - **Web:** spend 1 minute stringing a web across an area within your string's reach. Until you leave it, you sense any creature that touches the web, including invisible ones (they're hidden to you, not undetected).
+  - **Web:** spend 1 minute stringing a web in a 20-ft line, 5 ft wide, within your string's reach. Until you leave it, you sense any creature that touches the web, including invisible ones (they're hidden to you, not undetected).
   - **Swing** [one-action] (1 action): anchor your string to a point within its reach and swing or pull yourself there, ignoring gaps and difficult terrain.
 - **9:** Your Lash can catch two creatures (see 1st).
 - **13:** Your string's reach is 30 ft.
@@ -132,7 +132,7 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
 - **String hands (1st):** Reach 15 ft (30 ft from 13th) to Interact: pull a lever across a pit, snag a key from a guard's desk, lift a key ring or lower a string as a climbing line. Pair it with Thievery to Steal or Palm an Object at range, if the GM allows.
 - **Listening line (1st):** Leave the end of your string in a room and hear and speak there as if you stood there.
 - **Securing a captive (1st):** A String Trap [one-action] (1 action) grabs a fleeing suspect for 1 round so the party can catch them. From 5th, it restrains on a critical failure.
-- **Web alarm (5th):** Spend 1 minute stringing a web across an area within reach. Until you leave, you sense anything that touches it, even an invisible intruder.
+- **Web alarm (5th):** Spend 1 minute stringing a web in a 20-ft line, 5 ft wide, within reach. Until you leave, you sense anything that touches it, even an invisible intruder.
 - **Swing line (5th):** Swing [one-action] (1 action) across a chasm or up to a ledge within your string's reach, ignoring gaps.
 - **Stitching wounds (17th):** Sew Wounds [one-action] (1 action) closes an ally's wounds after a fight, healing 5d6 Hit Points.
 - *GM note:* damage to the string is damage to you.
@@ -238,14 +238,14 @@ From Spice Girl · **Price:** touch only; softened things become rubber, and tha
   - **Soften Yourself** [one-action] (1 action): you soften yourself and your stand for 1 minute. You take no damage from a fall or blunt impact, and you gain resistance to physical damage equal to one-quarter your level (rounded up).
 - **9:** **Soft Defense** [reaction] (reaction, 2 Stand Points; trigger: a Strike would critically hit you or an adjacent ally): soften the projectile, weapon or limb. It flattens, and the Strike misses.
 - **13:** **Surge: Weapon and Armor** [two-actions] (2 actions, 2 Stand Points): soften both a creature's weapon and its armor at once; the armor gives AC –1 instead of –2.
-  - **Soften Area** [two-actions] (2 actions): soften a 20-ft area of wall or floor for 1 minute. It's difficult terrain for everyone, and you can push through it like water. Each creature in it when you soften it, your allies included, takes 4d6 bludgeoning damage (5d6 at 17th; basic Reflex), and one that critically fails falls prone.
+  - **Soften Area** [two-actions] (2 actions): soften a 10-ft burst of wall or floor for 1 minute. It's difficult terrain for everyone, and you can push through it like water. Each creature in it when you soften it, your allies included, takes 4d6 bludgeoning damage (5d6 at 17th; basic Reflex), and one that critically fails falls prone.
 - **17:** **Soften Body** [one-action] (1 action): soften a creature's body (Fortitude). It's clumsy 1 and can squeeze, but it also can't hold anything for 1 round.
 
 **Outside combat**
 - **Rubber lockpick (1st):** Soften Object [one-action] (1 action) turns a lock, bar, chain, hinge or grate your stand touches to Hardness 0, so you can bend it aside, break it with no Hardness to overcome, or squeeze something through. This could replace a Thievery check, or give a +2 circumstance bonus to Force Open.
 - **Bouncy seat (1st):** Soften a cushion, seat or crate so it's rubbery and bounces, as a makeshift trampoline or a soft spot to land on. The GM rules the exact height or benefit.
 - **Safety net (5th):** Soften the ground under a fall so creatures landing on it take no damage, for example to jump from a tower or catch a falling ally. Soften Yourself [one-action] (1 action) also protects you from a fall for 1 minute.
-- **Wall passage (13th):** Soften Area [two-actions] (2 actions) on a 20-ft area of wall or floor, then push through it like water to enter a building, escape a cell or pass a sealed door.
+- **Wall passage (13th):** Soften Area [two-actions] (2 actions) on a 10-ft burst of wall or floor, then push through it like water to enter a building, escape a cell or pass a sealed door.
 - *GM note:* the softened wall is still difficult terrain, and anyone can follow you through.
 
 ### Disassemble

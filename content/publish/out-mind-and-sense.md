@@ -82,7 +82,7 @@ From Heaven's Door · **Price:** the target must see your stand or your drawing 
 
 From Moody Blues · **Price:** it only replays the past, and while it does, your stand can't fight.
 
-- **1:** **Replay the Area** (10 minutes): replay what happened in a 30-ft area during the last day. You learn everything that was seen there.
+- **1:** **Replay the Area** (10 minutes): replay what happened in a 30-ft burst during the last day. You learn everything that was seen there.
   - **Replay a Creature** [one-action] (1 action): in a fight, replay a creature's last few seconds. For 1 round, you and allies within 30 ft gain a +1 status bonus to AC and saves against that creature.
 - **5:** Your stand can take the form of a creature it replayed, gaining a +4 bonus to Impersonate it.
   - **Replay an Action** [one-action] (1 action, 1 Stand Point): replay a creature's last action. You learn what it did and to whom, and for 1 round you and allies within 30 ft gain a +2 status bonus to AC and a +1 status bonus to saves against that creature.
@@ -93,7 +93,7 @@ From Moody Blues · **Price:** it only replays the past, and while it does, your
 - **17:** Replay a creature's fight: you know its strongest ability before it uses it.
 
 **Outside combat**
-- **Crime scene:** Spend 10 minutes replaying a 30-ft area from the last day (a week from 13th). You see who came and went, what they carried, where they hid the body, and any code or combination they entered.
+- **Crime scene:** Spend 10 minutes replaying a 30-ft burst from the last day (a week from 13th). You see who came and went, what they carried, where they hid the body, and any code or combination they entered.
 - **Finding a suspect's face:** Replay a room to see what a culprit looked like and did, then use that description for Gather Information or Society checks, which work as normal.
 - **Borrowed face (5th):** Your stand takes the form of someone it replayed, with +4 to Impersonate, to get past a door guard, fool a lookout, or draw a watcher's eye.
 - **Learned motion (5th):** Your stand repeats a task a replayed creature did in that area, such as its secret knock or the way it worked a lock, as trained with a +2 circumstance bonus.
@@ -149,12 +149,12 @@ From Tenore Sax · **Price:** the illusion breaks if a creature touches the wall
 - **13:** Lost in the Maze now costs 2 actions [two-actions]. A creature that fails its save against Lost in the Maze is also lost in the maze for 1 round.
   - **Illusions Carry Sound:** Your illusions also carry sound, wind, warmth and wet, though never smell.
 - **17:** Lost in the Maze has a range of 60 ft.
-  - **Lasting Maze** (10 minutes): hold the maze as a lasting illusion over a whole building or a 60-ft area for 1 hour, with endless hallways and false rooms. Touching a wall still breaks it, for that creature only.
+  - **Lasting Maze** (10 minutes): hold the maze as a lasting illusion over a whole building or a 60-ft burst for 1 hour, with endless hallways and false rooms. Touching a wall still breaks it, for that creature only.
 
 **Outside combat**
 - **False wall:** Spend 2 actions to make a 10-ft corridor illusion that hides a doorway, a side passage or an alcove where the party is hiding, or leads pursuers into a dead end. From 13th it has sound, wind and warmth too. Anyone who touches it breaks it.
 - **Losing pursuers (5th):** Chasers who critically fail against Lost in the Maze (fail, from 13th) can only Stride the way you choose for 1 round. Steer them away from where the party fled. From 17th the range is 60 ft.
-- **Warded rest (17th):** Spend 10 minutes to cover a building or a 60-ft area with endless hallways and false rooms for 1 hour. This protects a rest site or the room where the real treasure is.
+- **Warded rest (17th):** Spend 10 minutes to cover a building or a 60-ft burst with endless hallways and false rooms for 1 hour. This protects a rest site or the room where the real treasure is.
 - *GM note:* the illusion has no smell, so scent-trackers get extra chances to see through it.
 
 ### Guilt Lock
@@ -420,7 +420,7 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 
 From Under World · **Price:** only what really happened on this ground, and nothing in a memory can be changed. Your stand must keep digging: each effect lasts only while you **Sustain** [one-action] (1 action, concentrate) it, and it ends at once if your stand is moved, grabbed or knocked prone, or if you're stunned.
 
-- **1:** **Dig Up an Event** (10 minutes): dig up one event from the last day on a 30-ft area of ground, replayed by earth figures that everyone can see. While you Sustain it, you learn what happened, and you can ask the figures of the people in it up to three questions, which they answer as they would have then.
+- **1:** **Dig Up an Event** (10 minutes): dig up one event from the last day in a 30-ft burst of ground, replayed by earth figures that everyone can see. While you Sustain it, you learn what happened, and you can ask the figures of the people in it up to three questions, which they answer as they would have then.
   - **Dig Up a Blow** [one-action] (1 action): in a fight, the earth replays a blow struck on this ground at a creature within 30 ft: 1d8 bludgeoning damage (2d8 at 3rd level, 3d8 at 7th, 4d8 at 11th and 5d8 from 15th to 20th; basic Reflex).
 - **5:** **Relive the Turn** [one-action] (1 action, 1 Stand Point): trap a creature within 30 ft in its own last turn (Will negates). At 5th–8th level, the earth also replays a blow on it: the same damage as Dig Up a Blow (basic Will). On a failure, it's slowed 1 for 1 round, and on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure, it's also off-guard during that turn.
 - **9:** You can dig up events up to 1 year old.
@@ -430,7 +430,7 @@ From Under World · **Price:** only what really happened on this ground, and not
 - **17:** **Remembered Disaster** [two-actions] (2 actions, no Stand Point; once per combat; incapacitation): trap a creature in a disaster this ground remembers (the GM says what happened here: a collapse, a fire, a flood). It attempts a Will save. Failure: 9d6 damage of the disaster's kind (10d6 at 19th level) and stunned 1. Critical failure: it's caught in the memory for up to 1 minute and takes 9d6 persistent damage of that kind (10d6 at 19th level). While caught, it's out of the fight: it can't be targeted and can't act against anyone. Its only possible action is to look for a way out: each action it spends is an Athletics check against DC 30 (–5 on its second action, –10 on its third), and a success finds a spot where no one died and frees it.
 
 **Outside combat**
-- **Dig up the past:** Spend 10 minutes to replay an event from the last day (the last year from 9th) on a 30-ft area of ground, with earth figures everyone can see. Ask the figures up to three questions, and a crime scene or a ruin gives up its story.
+- **Dig up the past:** Spend 10 minutes to replay an event from the last day (the last year from 9th) in a 30-ft burst of ground, with earth figures everyone can see. Ask the figures up to three questions, and a crime scene or a ruin gives up its story.
 - **Memory cavern (13th):** Open a cavern beneath the area through a spoon, a doorframe or a cup, and hide up to 8 creatures inside it.
 - *GM note:* only what really happened on this ground, and nothing in the memory can be changed. You must Sustain the replay, and it ends if your stand is moved, grabbed or knocked prone. A replay of a violent event can hurt anyone standing in it from 9th level.
 

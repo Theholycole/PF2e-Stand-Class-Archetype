@@ -26,7 +26,7 @@ From Sticky Fingers · Put a zipper on anything and open it.
 
 From The Hand · **Price:** the right hand only, by swipe range.
 
-- **1:** **Swipe** [one-action] (1 action): your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand.
+- **1:** **Swipe** [one-action] (1 action): your stand swipes a line of space, 5 ft wide, within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand.
   - **Erasing Swipe:** Once per turn, your stand's Strike can be an erasing swipe: it ignores the target's item bonus to AC.
 - **5:** **Erasing Strike** [one-action] (surge: 1 action, 1 Stand Point): your stand makes a swipe Strike that ignores the target's item bonus to AC and deals 6d6 force damage instead of its normal damage (+2d6 at 7th level and every 2 levels after). A hit erases a chunk of the target: it's drained 1. On a miss, you still spend the Stand Point. From 13th level, the Strike deals 7d6 force damage (+1d6 at 15th level and every 2 levels after, to 10d6 at 19th), or 14d6 force damage against an off-guard creature (+2d6 at 15th level and every 2 levels after, to 20d6 at 19th).
 - **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
@@ -43,17 +43,17 @@ From The Hand · **Price:** the right hand only, by swipe range.
 
 ### Void
 
-From Cream · **Price:** your stand carries the void. While inside it, your stand can't see or hear (it's blinded and deafened), and it moves only in straight lines. *Friendly fire:* your stand can't see where the void goes, so any ally in its path takes the damage and effects too.
+From Cream · **Price:** your stand carries the void. While your stand is the void, it can't see or hear (it's blinded and deafened), and it moves only in straight lines. *Friendly fire:* your stand can't see where the void goes, so any ally in its path takes the damage and effects too.
 
-- **1:** **Become the Void** [one-action] (1 action): your stand becomes a sphere of void while you stay outside. It's undetected (creatures are off-guard to it), but blinded and deafened.
-  - **Void Pass** [one-action] (1 action): your stand carries the void through creatures in a 30-ft line, 10 ft wide. Creatures and objects in the line take 1d6 force damage (6d6 from 5th level on; basic Reflex). The void passes through creatures only once per round (with this pass or the surge pass).
-  - **Vanish** [two-actions] (2 actions): you vanish into the void yourself instead. You're undetected and can't be targeted, but you're blinded and deafened.
-  - **Leave the Void** [one-action] (1 action): you step out. The void ends after 1 minute.
-  - **Void-Charged Strikes:** While the void is up, your stand's Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target drained 1.
+- **1:** **Become the Void** [one-action] (1 action): your stand becomes the void, a sphere of nothing, for 1 minute while you stay outside. While your stand is the void, it's undetected (creatures are off-guard to it), but blinded and deafened.
+  - **Void Pass** [one-action] (1 action): while your stand is the void, it passes through creatures in a 30-ft line, 10 ft wide. Creatures and objects in the line take 1d6 force damage (6d6 from 5th level on; basic Reflex). The void passes through creatures only once per round (with this pass or the surge pass).
+  - **Vanish** [two-actions] (2 actions): you go inside the void yourself instead. While you're inside the void, you're undetected and can't be targeted, but you're blinded and deafened.
+  - **Leave the Void** [one-action] (1 action): you step out of the void.
+  - **Void-Charged Strikes:** While your stand is the void, its Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target drained 1.
 - **5:** **Surge Pass** [one-action] (surge: 1 action, 1 Stand Point): a Void Pass with more behind it. At 5th–8th level it deals the same 6d6 force damage as a Void Pass; from 9th it deals more instead: 18d6 at 9th–12th, 22d6 at 13th–16th, 28d6 at 17th–19th and 31d6 at 20th (basic Reflex). A creature that fails or critically fails its save is off-guard for 1 round, frightened 1, and slowed 1 for 1 round.
 - **9:** A creature that fails its save against the void loses a piece of itself: it's drained 1, or drained 2 on a critical failure.
-- **13:** **Peek** [one-action] (1 action): look out to see for an instant without leaving the void.
-- **17:** **Move in the Void** [one-action] (1 action): move up to double your Speed inside the void.
+- **13:** **Peek** [one-action] (1 action): look out of the void for an instant without leaving it.
+- **17:** **Move in the Void** [one-action] (1 action): while you're inside the void, move up to double your Speed.
   - **Longer Passes:** In a fight, the void's passes are 60-ft lines, still 10 ft wide.
 
 **Outside combat**

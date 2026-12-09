@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Leave the Void</strong> <span class=\"action-glyph\">1</span> (1 action): you step out. The void ends after 1 minute.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Leave the Void</strong> <span class=\"action-glyph\">1</span> (1 action): you step out of the void.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

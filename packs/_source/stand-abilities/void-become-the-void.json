@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Become the Void</strong> <span class=\"action-glyph\">1</span> (1 action): your stand becomes a sphere of void while you stay outside. It's @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} (creatures are @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to it), but @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded} and @UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{deafened}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Become the Void</strong> <span class=\"action-glyph\">1</span> (1 action): your stand becomes the void, a sphere of nothing, for 1 minute while you stay outside. While your stand is the void, it's @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} (creatures are @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to it), but @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded} and @UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{deafened}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

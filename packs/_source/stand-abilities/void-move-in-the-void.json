@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Move in the Void</strong> <span class=\"action-glyph\">1</span> (1 action): move up to double your Speed inside the void.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Move in the Void</strong> <span class=\"action-glyph\">1</span> (1 action): while you're inside the void, move up to double your Speed.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
