@@ -139,7 +139,7 @@ function parsePublished() {
     const dir = new URL("./publish/", import.meta.url);
     const out = new Map();
     for (const f of fs.readdirSync(dir).filter((f) => /^out-.*\.md$/.test(f)).sort()) {
-        let ability = null, level0 = null;
+        let ability = null, level0 = null, stepLast = null;
         for (const line of fs.readFileSync(new URL(f, dir), "utf8").split("\n")) {
             if (line.startsWith("### ")) { ability = line.slice(4).trim(); out.set(ability, []); level0 = null; continue; }
             const step = line.match(/^- \*\*(\d+):\*\* (.*)$/);
@@ -149,13 +149,24 @@ function parsePublished() {
             if (!step && line.trim() && !/^\s/.test(line)) level0 = null;  // (a blank line inside a step keeps it; an unindented line ends it)
             if (!ability || (!step && !sub)) continue;
             const text = step ? step[2] : sub[1], level = step ? Number(step[1]) : level0;
-            if (step) level0 = level;
+            if (step) { level0 = level; stepLast = null; }
             const hits = [...text.matchAll(ACTION_RE)];
+            // (2026-12-09 Cole 21:55Z: an indented line with no action of its own — "Choose one:" options, Scatter's rules — is part of the
+            // last action in the same step, so its card carries it, right under the action's own text)
+            if (!step && !hits.length) { if (stepLast) stepLast.text += "\n" + text.trim(); continue; }
+            let tail = null;
             hits.forEach((h, i) => {
-                const end = text.slice(h.index + h[0].length).search(/\*\*[^*]+?\*\*/);
+                // (2026-12-09: the action's text runs to the next bold label that starts a new sentence — not to a bold word inside its own
+                // sentence, as in Scatter's "until you **Re-form**")
+                const rest = text.slice(h.index + h[0].length);
+                let end = -1;
+                for (const b of rest.matchAll(/\*\*[^*]+?\*\*/g)) if (/[.:;)]\s*$/.test(rest.slice(0, b.index))) { end = b.index; break; }
                 const seg = end < 0 ? text.slice(h.index) : text.slice(h.index, h.index + h[0].length + end);
-                out.get(ability).push({ name: h[1].trim(), token: h[2], level, text: seg.trim() });
+                const entry = { name: h[1].trim(), token: h[2], level, text: seg.trim() };
+                if (end < 0 && !tail) tail = entry;  // the first action that runs to the end of the line takes the indented lines after it
+                out.get(ability).push(entry);
             });
+            if (step || hits.length) stepLast = tail ?? stepLast;
         }
     }
     return out;

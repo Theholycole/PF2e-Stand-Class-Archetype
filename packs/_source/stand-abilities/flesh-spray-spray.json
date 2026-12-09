@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm]{Flesh Spray}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Spray</strong> <span class=\"action-glyph\">1</span> (1 action): one creature within 30 ft. Choose one:</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm]{Flesh Spray}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Spray</strong> <span class=\"action-glyph\">1</span> (1 action): one creature within 30 ft. Choose one:</p>\n<p><strong>Mend:</strong> you lose up to @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[healing]] Hit Points (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th), and an ally (not you or your stand) regains that many.</p>\n<p><strong>Decompose:</strong> @Damage[(1+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 16)))d6[slashing]] damage (2d6 at 9th level, 3d6 at 17th; @Check[fortitude|against:stand|basic]{basic Fortitude}).</p>\n<p>Out of combat, 10 minutes of field surgery works like Treat Wounds.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
