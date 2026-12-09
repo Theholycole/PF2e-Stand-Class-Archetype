@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Pass</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): a Void Pass that deals more force damage instead: 6d6 at 5th–8th level, 18d6 at 9th–12th, 22d6 at 13th–16th, 28d6 at 17th–19th and 31d6 at 20th (@Check[reflex|against:stand|basic]{basic Reflex}). A creature that fails or critically fails its save is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}, and @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Pass</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): a Void Pass with more behind it. At 5th–8th level it deals the same @Damage[6d6[force]]{6d6 force} damage as a Void Pass; from 9th it deals more instead: 18d6 at 9th–12th, 22d6 at 13th–16th, 28d6 at 17th–19th and 31d6 at 20th (@Check[reflex|against:stand|basic]{basic Reflex}). A creature that fails or critically fails its save is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}, and @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
