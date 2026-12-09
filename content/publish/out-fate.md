@@ -64,7 +64,7 @@ From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it 
 
 From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always comes true.
 
-- **1:** **Question** (10 minutes): ask one yes-or-no question about the next hour; the GM answers truthfully. Instead of a yes-or-no question, you can ask for a glimpse: the GM describes one moment from the next few minutes, true but incomplete.
+- **1:** **Question** (10 minutes): ask one yes-or-no question about the next hour; the GM answers truthfully. Instead of a yes-or-no question, you can ask for a vision: the GM describes one moment from the next few minutes, true but incomplete.
   - **Glimpse** [one-action] (1 action): you glimpse what's coming. You, your stand and allies within 30 feet gain a +1 status bonus to attack rolls for 1 minute (and to AC from 13th level).
   - **Foreseen Reroll** [reaction] (reaction, 1 Stand Point; trigger: an ally within 30 feet fails a check): the ally rerolls and uses the higher result.
 - **5:** Your first four Foreseen Rerolls each combat cost no Stand Point (still once per round).
@@ -135,7 +135,7 @@ From Marilyn Manson · **Price:** only on a creature that lost a wager or owes y
 
 - **1:** **Demand Payment** [one-action] (1 action): a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes 1d4 force damage with no save (2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th).
   - **Catch Cheaters:** You know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
-- **5:** **Take a Debt** [two-actions] (2 actions, 1 Stand Point): take a debt from a creature that lost a bet; it's drained 1.
+- **5:** **Take a Debt** [two-actions] (2 actions, 1 Stand Point): take a debt from a debtor; it's drained 1.
   - **Learn the Valuables:** When you Demand Payment, you learn what valuables the debtor carries and one place it keeps more.
 - **9:** **Ledger:** you know exactly what each debtor owes you. While the debt stands, you know the direction and rough distance to the debtor if it's within 1 mile.
 - **13:** Take a Debt takes an organ instead: drained 2.

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Copy Object</strong> <span class=\"action-glyph\">1</span> (1 action): stick a sticker on an object to make an exact copy of it. Removing the sticker slams the copy back into the original.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Copy Object</strong> <span class=\"action-glyph\">1</span> (1 action): stick a sticker on an object to make an exact copy of it. The copy lasts until you Peel the sticker, which slams the copy back into the original.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -52,14 +52,14 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
   - **Static Jolt** [one-action] (1 action): a creature within 30 ft takes 1d6 electricity damage (3d6 at 5th level, 5d6 at 9th, 6d6 at 13th and 8d6 at 17th), basic Reflex save; no conductor is needed.
   - **Absorb:** when you or your stand would take electricity damage, ignore it and regain that many Hit Points instead.
 - **5:** **Surge: Discharge** [two-actions] (2 actions, 1 Stand Point): a creature touching connected metal or water takes 6d6 electricity damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), basic Fortitude save.
-  - **Carry a Light Item:** Your stand can carry a light item through the wires.
+  - **Carry a Light Item:** Your stand can carry a light item through conductors.
   - **Into the Current** [reaction] (reaction, once per round; trigger: a creature's Strike hits your stand): your stand slips into a battery you carry or a power source within 5 ft and lets the blow pass through the current. Reduce that Strike's damage, after resistances, by 2 (4 from 9th, 6 from 20th). It doesn't work against spells, areas or persistent damage.
 - **9:** The Discharge now costs 1 action [one-action] (still 1 Stand Point).
   - **Drain Power** [one-action] (1 action): your stand's Strikes gain a +1 status bonus to damage for 1 minute.
   - **Drain to Heal** [one-action] (1 action): while your stand is within 30 ft of wires, you regain 6d6 Hit Points (8d6 at 13th level, 10d6 at 17th).
   - **Surge: Conductor Line** [one-action] (1 action, 1 Stand Point; your stand must be inside a wire, cable or pipe within 30 ft): the current runs to you and you release it as a 60-ft line, 5 ft wide. Every creature in the line, allies included, takes 10d6 electricity damage (+2d6 at 11th level and every 2 levels after, to 20d6 at 19th), basic Reflex save. Price: the current also runs through every creature touching those wires, ally or foe.
 - **13:** The Discharge also splashes to creatures within 5 ft of its target.
-- **17:** Your stand can travel up to 1 mile through a line.
+- **17:** Your stand can travel up to 1 mile through a conductor.
   - **Surge: Drag into the Current** [one-action] (1 action, 1 Stand Point): drag a creature into the current. It takes 9d6 electricity damage (10d6 at 19th level), basic Fortitude save. On a failure it's restrained until the end of your next turn; on a critical failure it's restrained for 1 minute. It can Escape against your stand DC.
 
 **Outside combat**
@@ -67,7 +67,7 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 - **Hiding place (1st):** Park your stand inside a metal object such as a lantern post, an iron gate or a pump to keep it out of sight while you wait. Whether observers notice it is the GM's call under the normal Stealth rules.
 - **Drain the source (9th):** Your stand touches a charged item, a lightning trap or a storm-powered device and drains it (Drain Power, 1 action), which may disable it (GM call).
 - **Charging up before a raid (9th):** Drain Power right before a planned confrontation. The +1 status bonus to your stand's Strike damage lasts 1 minute, so time it to the breach.
-- **River courier (17th):** Your stand travels up to a mile through a river or line to scout a distant building, check on an ally, deliver a small item or get out of a sealed area.
+- **River courier (17th):** Your stand travels up to a mile through a conductor, such as a river or line, to scout a distant building, check on an ally, deliver a small item or get out of a sealed area.
 - *GM note:* your stand still has its normal leash range, except for the 1-mile travel at 17th.
 
 ### Weather
@@ -217,7 +217,7 @@ At night, indoors or underground, only the air cushion works.
 - **Silent distraction (1st):** In sunlight, pop a bubble against a far object (1 action) to knock a vase over or rattle a shutter. Guards look the wrong way: you can Create a Diversion, or gain a +2 circumstance bonus to your next Stealth check. The bubble is invisible, and nobody sees where it came from.
 - **Unseen warning shot (1st):** An invisible bubble strikes a guard or a bully. They're frightened and off-guard without learning your direction, which unnerves someone before you talk to them or covers a friend's escape. It's still a damaging attack.
 - **Rigging a doorway (5th):** Leave a waiting bubble in a doorway, stairwell or alley mouth as a 1-minute trap. If someone walks into it, you know, and a pursuer runs into it.
-- **Hold it shut (9th):** Fill a window or corridor with Bubble Wall's bubbles (surge) to block it for 1 minute.
+- **Holding a chokepoint (9th):** Raise Bubble Wall (surge) while you hold a window or corridor: for 1 minute, you and your allies in its 30-ft emanation have standard cover against ranged attacks and areas from outside it.
 - **Crossing open ground (9th):** Fill your emanation with bubbles (Bubble Wall surge) to give your side standard cover against ranged attacks and areas for 1 minute while you cross a courtyard watched by archers or escape over a rooftop.
 - *GM note:* none of this works at night or underground.
 
@@ -230,7 +230,7 @@ From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it 
   - **Meteor heat:** your stand's fists hold a fallen star's heat. Its Strikes deal 1d6 extra fire damage (2d6 at 5th level, 3d6 at 11th, 4d6 at 17th), and a critical hit sets the target smouldering: 1d6 persistent fire damage (2d6 from 13th).
 - **5:** Each time you call a meteorite, choose its size: the 5-ft square (the most damage), a 10-ft burst or a 20-ft burst. The bigger the area, the fewer the dice (table below).
 - **5:** **Surge: Meteor Strike** [two-actions] (2 actions, 1 Stand Point): the meteor lands in a 10-ft burst within 60 ft, hitting every creature in it, allies included. It deals 3d6 damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), half bludgeoning and half fire, basic Reflex save. A creature that fails is frightened 1; on a critical failure it's frightened 2 and knocked prone. Under open sky the surge meteor deals 6d6 (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), its burst is 15 ft, and a creature that fails is also knocked prone and dazzled for 1 round.
-- **9:** The meteor can follow a creature you marked, landing on its new space.
+- **9:** When you call a meteor (Call Meteorite or Meteor Strike), you can choose a creature in its area for it to follow; the meteor lands on that creature's new space.
 - **13:** The surge's burst is 15 ft. Under open sky the surge burst is 20 ft.
 - **17:** Each surge calls two meteors. The second deals half the first's damage; creatures attempt one save for both.
 
@@ -275,7 +275,7 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
   - **Pressure fists:** air packs in behind each blow. The first Strike your stand makes each turn deals 1d6 extra bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
 - **5:** From 5th, Air Pressure and Through a Wound deal the damage in the table below.
 - **5:** **Surge: Pressure Blast** [one-action] (1 action, 1 Stand Point): through an opening within 30 ft, creatures you choose in a 10-ft burst up to 30 ft behind it take 8d6 bludgeoning damage (10d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 18d6 at 13th, 20d6 at 15th, 23d6 at 17th and 25d6 at 19th), basic Fortitude save. They're sickened 2 on a failure (3 on a critical failure).
-  - **Decompression Sickness:** A creature that leaves an area you pressurized this round gets decompression sickness: 2d6 persistent bleed damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), basic Fortitude save, and sickened 1 on a failure.
+  - **Decompression Sickness:** A creature that leaves the burst of your Air Pressure or Pressure Blast this round gets decompression sickness: 2d6 persistent bleed damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), basic Fortitude save, and sickened 1 on a failure.
 - **9:** Your pressure can seal a door for 1 minute; opening it takes an Athletics check against your stand DC.
   - **Pressurize Building** (10 minutes, through an opening): pressurize one closed building or set of rooms for 1 hour. Hollow containers inside crumple, and each creature that stays inside for 10 minutes becomes sickened 1 until it leaves (Fortitude negates; once per creature per hour).
 - **13:** A creature that critically fails against Through a Wound is sickened 3 instead of 2.
@@ -344,10 +344,10 @@ From Sun · **Price:** in a fight, the sun's heat and rays harm only your foes, 
 
 - **1:** **Rise as the Sun** [one-action] (1 action): your stand rises as a small sun 20 ft above its space and burns for 1 minute. **Sustain** [one-action] (1 action): you must concentrate each round to keep it up. Each enemy that ends its turn within a 20-ft emanation of the point under the sun takes 1d4 fire damage per 2 levels you have (minimum 1d4), basic Fortitude save. From 5th, a creature that fails this save is dazzled until the start of your next turn. A creature in shade (standard cover from above) takes no damage.
   - **Out of Combat:** 10 minutes of burning turns a 100-ft emanation into incredible heat (140°F or warmer) for up to 1 hour, dealing moderate fire damage every minute to everyone there without shade or protection.
-- **5:** **Surge: Sun Rays** [one-action] (1 action, 1 Stand Point): the sun fires rays in all directions. Every enemy within 30 ft of the sun's point that isn't behind cover takes 3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Reflex save.
+- **5:** **Surge: Sun Rays** [one-action] (1 action, 1 Stand Point): the sun fires rays in all directions. Every enemy within 30 ft of the point under the sun that isn't behind cover takes 3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Reflex save.
 - **9:** **Sun Ray** [one-action] (1 action): the sun fires one ray at a creature or a held object within 60 ft. A creature takes 3d6 fire damage (4d6 at 13th level, 5d6 at 17th), basic Reflex save, and is dazzled until the start of your next turn on a failure. At a held object, the object takes the same fire damage, and the holder attempts a Reflex save and drops it on a critical failure.
 - **13:** The sun sheds bright light like midday in a 120-ft emanation, and that light counts as sunlight for anything that needs or fears sunlight.
-- **17:** The ray ranges double.
+- **17:** Sun Ray's range doubles (120 ft), and Sun Rays hits every enemy within 60 ft of the point under the sun.
   - **Out of Reach:** At 20th level, the sun hangs out of reach: creatures without a fly Speed or reach of at least 20 ft can't make melee Strikes against your stand while it is the sun.
 
 **Outside combat**
@@ -393,10 +393,10 @@ From Catch the Rainbow · **Price:** it works only in falling rain, or in fallin
 
 - **1:** **Rain-worn body:** your body remembers being rain and gives way where blows land. You gain a +1 circumstance bonus to AC against melee Strikes (+2 from 13th). At the start of each of your turns, you gain temporary Hit Points equal to your level. You have them when combat begins, and they refill rather than stack. This works without rain.
   - **Hold the Rain** [one-action] (1 action): stop the rain in a 20-ft burst (30-ft from 9th) within 30 ft for 1 minute (one held area at a time). The held drops are solid to you, and you can walk on them as on ground, up to the top of the area. A creature you didn't choose that is in the held rain when you hold it, or moves into or within it, is cut by it: 3d6 slashing damage (5d6 at 3rd level, 6d6 at 5th, 8d6 at 7th, 9d6 at 9th, 11d6 at 11th, 12d6 at 13th, 14d6 at 15th, 15d6 at 17th and 17d6 at 19th), basic Reflex save, once per turn.
-  - **Rain Blades** [one-action] (1 action, once per turn): blades of held rain strike up to 4 creatures in the rain within 60 ft, each taking the same slashing damage (basic Reflex save).
+  - **Rain Blades** [one-action] (1 action, once per turn): blades of held rain strike up to 4 creatures in falling rain within 60 ft, each taking the same slashing damage (basic Reflex save).
   - **Rain Passes Through** [reaction] (reaction, once per round; trigger: a melee Strike would hit you): holes open where it lands, and you gain resistance to its physical damage equal to your level.
-  - **Plug Wounds** [one-action] (1 action): plug your wounds with held drops, ending your persistent bleed damage. It's only a stopgap: you can't regain Hit Points from healing until the end of your next turn.
-  - **Catch the Shot** [reaction] (reaction; trigger: a ranged Strike targets you or an adjacent ally): held drops catch it, granting a +2 circumstance bonus to AC against it (as standard cover).
+  - **Plug Wounds** [one-action] (1 action): plug your wounds with drops you hold still from the rain (no Hold the Rain needed), ending your persistent bleed damage. It's only a stopgap: you can't regain Hit Points from healing until the end of your next turn.
+  - **Catch the Shot** [reaction] (reaction; trigger: a ranged Strike targets you or an adjacent ally): drops you hold still from the rain catch it (no Hold the Rain needed), granting a +2 circumstance bonus to AC against it (as standard cover).
 - **9:** **Rain Hand** [one-action] (1 action): send a hand or your mouth out as rain up to 30 ft away, to Interact or speak there until the end of your turn.
 - **13:** **Merge with the Rain** [two-actions] (2 actions): merge with the rain for 1 minute. You're concealed, gain resistance to physical damage equal to half your level, and move at double your Speed through the rain, across gaps and up through the air within it. While merged you can't Strike or use other Stand Abilities.
   - **End Merge** [one-action] (1 action).
@@ -414,7 +414,7 @@ Rain falls in only about 1 fight in 10 unless you or an ally bring it with rain 
 
 ### Stored Heat
 
-From Speed King · **Price:** touch only, and stored heat burns whoever touches the point first, friend or foe: the first creature, ally or foe (other than you and your stand), to make a melee Strike against a creature carrying your heated spot takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and the spot is spent.
+From Speed King · **Price:** touch only, and stored heat burns whoever touches the heated spot first, friend or foe: the first creature, ally or foe (other than you and your stand), to make a melee Strike against a creature carrying your heated spot takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and the spot is spent.
 
 - **1:** **Store Heat** [one-action] (1 action): your stand touches a creature and stores heat in a spot on its body (a heated spot). It takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Fortitude save; on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
   - **Heated Strike** [one-action] (1 action, once per turn): your stand stores the heat as part of a Strike against the creature it hits. The target attempts a Fortitude save, and on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
@@ -430,7 +430,7 @@ From Speed King · **Price:** touch only, and stored heat burns whoever touches 
 **Outside combat**
 - **Heat trap (5th):** Store heat in a coin, page or handle for up to a day. The first creature to touch it, wherever it has gone by then, is burned and carries the heated spot.
 - **Hot hands (9th):** Heat an object of up to 1 Bulk (Heat Object) to melt wax or lead, dry or cook, soften a seal, or light tinder.
-- *GM note:* the stored heat burns whoever touches the point first, friend or foe.
+- *GM note:* the stored heat burns whoever touches the heated spot first, friend or foe.
 
 ### Vector Arrows
 
@@ -447,7 +447,7 @@ From Awaking III Leaves · **Price:** an arrow works only where your stand place
   - **Out of Combat:** The three arrows can carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.
 
 **Outside combat**
-- **Throw and douse (1st):** Send an object of up to 2 Bulk flying 30 ft, or a splash of liquid to douse a torch or knock over a lamp (1 action).
+- **Throw and douse (1st):** Send an object of up to 2 Bulk flying 30 ft (Throw, 1 action), or a splash of liquid to douse a torch or knock over a lamp (Push, 1 action).
 - **Arrow lift (5th):** Place an upward arrow on yourself or a willing ally (Lift, 1 action) for a short flight at half Speed, up a cliff or across a gap.
 - **Expel (9th):** An outward arrow (1 action) pushes a parasite, a stand or a swallowed object out of a willing creature.
 - **Haul out (17th):** The three arrows carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.
@@ -461,9 +461,9 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
   - **Guided Drop** [one-action] (1 action): guide a single drop at a creature or object within 30 ft that you can see or know is there, such as a stand, parasite or swallowed thing inside a willing host. It takes the table's guided-drop damage, piercing, basic Reflex save, and the drop harms nothing else on the way. From 9th you can guide a drop at each of up to 2 creatures or objects within 30 ft, and from 17th at each of up to 3.
   - **Pinning Drop** [two-actions] (2 actions, from 13th): guide a drop as above, but it deals the table's pinning-drop damage, piercing, and pins: a creature that fails is immobilized for 1 round (on a critical failure it's also off-guard for 1 round).
 - **5:** **Surge: Downpour** [one-action] (1 action, 1 Stand Point): a piercing downpour falls on creatures you choose in a 10-ft emanation. Each takes the table's downpour damage, piercing, basic Reflex save.
-- **9:** **Rain Curtain** [reaction] (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you are already raining.
+- **9:** **Rain Curtain** [reaction] (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you used Heavy Rain or Downpour since the start of your last turn.
 - **13:** Lie down or lean out and the rain falls sideways: your Heavy Rain and your Downpour can instead fill a 30-ft line, 5 ft wide, from you. The sideways rain deals the guided drop's damage, bludgeoning, and knocks a creature prone on a failure (not only a critical failure). The sideways Downpour deals the downpour's damage and costs 2 actions [two-actions] (still 1 Stand Point). Each use leaves you prone unless you spend 1 action to Stand afterward.
-- **17:** Your rain keeps its power after a splash.
+- **17:** Your rain keeps its power after it hits a surface (it still loses its power in open water).
   - **Splash Drop** [one-action] (1 action): a drop of your rain that hit a surface this round strikes up to 2 creatures up to 30 ft beyond your 10-ft emanation, dealing 8d6 bludgeoning damage to each, basic Reflex save; a creature that fails is knocked prone.
   - **Broken Floor:** Your Downpour also breaks a 10-ft square of floor or roof under the rain into difficult terrain.
 

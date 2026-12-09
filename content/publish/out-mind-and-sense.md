@@ -9,7 +9,7 @@ From Echoes · Stick written sounds onto things, and they become real. **Price:*
     - **SLIP:** the floor becomes difficult terrain, and a creature that crosses it must succeed at an Acrobatics check against your DC or fall prone.
     - **BOING:** a creature that enters it is pushed 20 ft. A creature that falls onto a BOING mark takes no falling damage and bounces up to 10 ft.
     - A SLIP or BOING floor mark that goes off also deals the same sonic damage as BOOM (basic Reflex) to the creature that set it off.
-    - A mark can instead make any harmless sound you write (a voice, a knock, a bell, a howl of wind) when touched or at your next turn.
+    - A mark can instead make any harmless sound you write (a voice, a knock, a bell, a howl of wind) when touched or at the start of your next turn.
     - A mark can instead be a word or short phrase that the creature keeps hearing for 1 minute. You gain a +1 circumstance bonus to Diplomacy or Intimidation checks against it that match the phrase.
 - **5:** You can keep two marks at once.
   - **Two Floor Marks:** One Place a Mark activity can put SLIP or BOING floor marks under up to two creatures within 30 ft (one each).
@@ -186,8 +186,8 @@ From Surface · **Price:** your stand is the copy of one creature at a time. Tha
 - **5:** **Synchronize** [one-action] (1 action, 1 Stand Point; incapacitation; 30 ft): a deeper Forced Synchronization. The copied creature attempts a Will save. Success: it's unaffected. Failure: it falls prone and makes its own best Strike against itself, as Forced Synchronization, and its next action copies one action of your stand (Stride, Strike, drop an item or drop prone). Critical failure: as a failure, but it copies all your stand's actions on its next turn.
 - **9:** A creature that fails its save against Synchronize is also off-guard to your stand until the end of your next turn.
   - **Impersonate the Copy:** You gain a +4 circumstance bonus to Impersonate the copied creature, and once per 10 minutes your stand truthfully answers one question about what that creature knows.
-- **13:** A synchronized creature moves when your stand Strides, even into hazards. The movement is forced and doesn't trigger reactions.
-- **17:** The copied creature mirrors two actions.
+- **13:** A creature that fails its save against Synchronize moves when your stand Strides, even into hazards. The movement is forced and doesn't trigger reactions.
+- **17:** A creature that fails its save against Synchronize copies two of your stand's actions instead of one.
 
 **Outside combat**
 - **Body double:** Copy someone you touched, and your stand stands in for them at a guard post, in a bed or at a window to fool watchers.
@@ -352,7 +352,7 @@ From Spiderweb Stand · **Price:** existing webs. Your stand spreads webs but ca
   - **Set Stored Web** [one-action] (1 action, Interact; once per fight): set your stored web on a square adjacent to you or within 5 ft of your stand.
   - **Spread** [one-action] (1 action): your stand spreads your webs. Every web within 30 ft of your stand grows by 5 ft (difficult terrain for 1 minute).
   - **Web Travel** [one-action] (1 action, as a Stride): unless it's integrated, your stand can travel through your webs. Instead of moving normally, it appears in a web square, or a square adjacent to one, that you sense within 60 ft of you. This doesn't trigger reactions for leaving its square.
-  - **Spin Web** [one-action] (1 action): your stand spins a web in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of its next turn. On a critical failure, it's immobilized until the start of its next turn, then takes the –10-foot penalty for 1 round.
+  - **Spin Web** [one-action] (1 action): your stand spreads a new web from an existing one, in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of its next turn. On a critical failure, it's immobilized until the start of its next turn, then takes the –10-foot penalty for 1 round.
 - **5:** **Snap Shut** [two-actions] (2 actions, 1 Stand Point): webs snap shut over creatures you choose in a 20-ft burst within 30 ft and within 30 ft of a web: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex). On a failure, the –10-foot Speed penalty until the start of its next turn. On a critical failure, immobilized until the start of its next turn, then the penalty for 1 round.
 - **9:** You can move a creature's limbs through webs: it drops an item or uses one hand to Interact (open a latch, pull a lever, hand over what it holds).
   - **Snapping Disarm:** A creature that fails or critically fails its save against Snap Shut also drops an item it holds.
@@ -446,5 +446,5 @@ From California King Bed · **Price:** the rule must be said aloud or made obvio
 - **17:** On a critical failure, the creature also can't target you with a Strike or a harmful effect until the end of its next turn.
 
 **Outside combat**
-- **Read the room (1st):** State a Rule at a negotiation ("no lies at this table"). Whoever breaks it flinches visibly, and your stand pockets a chess piece of its memory: you learn one fact it knew.
+- **Read the room (1st):** State a Rule at a negotiation ("no lies at this table"). Whoever breaks it flinches visibly, and on a critical failure your stand pockets a chess piece of its memory: you learn one fact it knew.
 - *GM note:* the rule must be simple and clear. The weaker your stand, the more this comes down to choosing the right rule.

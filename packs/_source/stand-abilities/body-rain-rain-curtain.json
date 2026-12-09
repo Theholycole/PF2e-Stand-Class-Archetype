@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Rain Curtain</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you are already raining.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Rain Curtain</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a ranged Strike, a thrown string or a projectile would hit you or a creature within 10 ft of you): a curtain of dense rain gives a +2 circumstance bonus to AC against it. The first use each round costs no action if you used Heavy Rain or Downpour since the start of your last turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

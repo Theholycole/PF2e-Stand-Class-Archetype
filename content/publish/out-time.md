@@ -23,7 +23,7 @@ Time abilities are the rarest in the book.
 
 ### Time Stop
 
-From The World, Star Platinum · **Price:** limited charges; attacks you make in stopped time only land when time resumes, and you can't stop time twice in the same turn (with a charge or Surge Stop).
+From The World, Star Platinum · **Price:** limited charges; Strikes and thrown objects you make in stopped time only land when time resumes, and you can't stop time twice in the same turn (with a charge or Surge Stop).
 
 - **Charges:** you have 1 Time Stop charge (3 charges from 5th level). All spent charges come back when you rest for 10 minutes (Refocusing counts). Charges don't cost Stand Points.
 - **1:** **Stop Time** [free-action] (free action, 1 charge, once per turn): stop time and at once take 1 extra action while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are off-guard against them.
@@ -40,7 +40,7 @@ From The World, Star Platinum · **Price:** limited charges; attacks you make in
 - **Sleight in a frozen moment (1st):** Stop Time [free-action] (free action, 1 charge) in a social or heist scene and use the extra action to Interact while everyone else is frozen: pocket a key, swap a goblet, palm a letter or slide a note into a pocket. No one sees it happen.
 - **Stop the lever-pull (5th):** When an NPC you can see starts an action (ringing an alarm, dropping a vial, pushing someone off a ledge, starting to fall), use Stop in Time [reaction] (reaction, 1 charge) and act before it resolves: Interact to grab the bell rope or the falling person, or Stride into the way (Stride from 9th).
 - **Stolen glance (9th):** Spend a charge to read a page, check an open pocket or count coins on a table, unnoticed.
-- **Slip through a guard line (13th):** Move through creatures' spaces in stopped time; frozen creatures can't take reactions against what you did. Stride past a door guard into the room behind them.
+- **Slip through a guard line (13th):** Move through enemies' spaces in stopped time; frozen creatures can't take reactions against what you did. Stride past a door guard into the room behind them.
 - **Charge budgeting:** Charges come back after a 10-minute rest (Refocusing counts), so you can spend one per scene without using Stand Points.
 - *GM note:* the limit is 1 stopped-time action (2 from 5th, 3 from 17th). A frozen creature still notices the result afterward.
 
@@ -64,7 +64,7 @@ From Mandom · **Price:** you must hold a watch or clock in one hand and turn it
 
 ### Accelerate
 
-From Made in Heaven · **Price:** the aura speeds up everyone else's world but yours and your stand's, so allies in it are hit too.
+From Made in Heaven · **Price:** your Haste Surge and Slow the World speed up everyone else's world but yours and your stand's, so allies in them are hit too.
 
 - **1:** You gain a +10-foot status bonus to Speed.
   - **Quicken Stand** [one-action] (1 action, once per combat, no Stand Point): your stand is quickened for 1 minute; it can use the extra action only to Stride, Step or Strike.

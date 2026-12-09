@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rain Blades</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): blades of held rain strike up to 4 creatures in the rain within 60 ft, each taking the same slashing damage (@Check[reflex|against:stand|basic]{basic Reflex} save).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rain Blades</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): blades of held rain strike up to 4 creatures in falling rain within 60 ft, each taking the same slashing damage (@Check[reflex|against:stand|basic]{basic Reflex} save).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

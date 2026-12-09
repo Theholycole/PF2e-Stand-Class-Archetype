@@ -104,7 +104,7 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 - **9:** Enemies take a –1 circumstance penalty to Reflex saves against the rotten footing.
 - **13:** Allies are immune to your mold.
   - **Surge: Detached Hand** [two-actions] (2 actions, 1 Stand Point): for 1 minute, one of your hands can detach and move on its own up to 20 feet away from you, held to you by mold. It's Tiny, has a Speed of 10 feet, and can Interact but not Strike. It reattaches when the minute ends.
-- **17:** Creatures in the mold that are already infected are slowed 1 while they keep low.
+- **17:** Creatures in the mold that are taking its persistent poison damage are slowed 1 while prone.
 
 **Outside combat**
 - **Hold the stairs (1st):** Stand at the top of a stair, ladder, well or cliff path, or at a cellar door or pit edge, and **Release Mold** [one-action] (1 action; 30 feet, 1 minute). Anyone who comes down after you takes persistent poison, and pursuers who start a turn in it may slip downward. That buys time to escape or to hold a chokepoint, or keeps foes from climbing down into a place you just left.
@@ -126,7 +126,7 @@ From Survivor · **Price:** it can make allies fight each other too. Allies in t
 - **9:** The temporary Hit Points rise to 2.
 - **13:** Allies get a +2 bonus to their saves against your surge.
   - **Three Targets:** Your goad can target up to three creatures, and a creature that fails its save against it must also Strike the nearest creature on its next turn. The first creature each round that fails its save against your goad is frightened 2 (frightened 3 on a critical failure); other targets are frightened 1 (frightened 2 on a critical failure).
-- **17:** Creatures that fail against your surge keep fighting for 1 minute.
+- **17:** A creature that fails against your surge must Strike the nearest creature on its turn for 1 minute.
   - **Back to Two Targets:** Your goad targets up to two creatures (not three).
   - **First Surge Free:** Your first surge each combat costs no Stand Point.
 
@@ -147,7 +147,7 @@ From Yellow Temperance · **Price:** the slime eats anything that touches it, so
   - **Slime Heals You:** The slime heals you for half the acid damage you deal with the lash and the engulf.
   - **Who the Slime Coats:** An integrated stand coats you; any other stand is coated instead (the resistance, retaliation and lash are the stand's).
 - **5:** The slime can take a disguise shape.
-  - **Surge** [two-actions] (2 actions, 1 Stand Point): the slime engulfs a creature you grab, dealing 3d6 acid damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude save).
+  - **Surge** [two-actions] (2 actions, 1 Stand Point): the slime engulfs a creature you or the slime has grabbed, dealing 3d6 acid damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude save).
   - **Heavier Lash Acid:** The slime lash's persistent acid damage is 2d6.
 - **9:** The lash's persistent acid can't end with a flat check. A creature must spend 2 actions scraping it off (taking the persistent damage once more) or be healed with magic.
 - **13:** The slime lash's persistent acid damage is 3d6.
@@ -254,10 +254,10 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
   - **Motion Vision:** In raptor form your stand's vision tracks motion: it gets a +1 circumstance bonus to Perception against creatures that moved this turn, but it can't Seek by sight a creature that hasn't moved since your last turn.
 - **5:** **Surge** [free-action] (free action, 1 Stand Point; once per Strike; trigger: your stand's Strike damages a creature): the creature attempts a Will save (incapacitation). On a failure, it becomes a dinosaur for 2 rounds; on a critical failure, for 1 minute. A dinosaur keeps its level, HP, AC, saves and Perception, but it drops held items, can't cast spells or use manipulate actions, and its only Strikes are jaws (its best Strike's attack bonus and damage, finesse) and talon (same bonus, damage dice one size smaller, agile). Its Speed becomes 40 feet and it's stupefied 2 from its animal mind. It attacks the nearest creature, including its own allies.
 - **9:** **Raptor Minion** [two-actions] (2 actions): you turn a Tiny animal within your stand's reach (a rat or a bird; the GM assumes one is about) into a raptor minion for 1 minute. It uses the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915)'s statistics at the level of the creature a *summon animal* heightened to half your level (rounded up) can summon, built with GM Core's Building Creatures: high AC, attack and Reflex; moderate HP, Fortitude and Perception; low Will; jaws (high damage) and talon (agile, moderate damage); Speed 40 feet (see the Raptor minion table). It has the minion trait. **Command** [one-action] (1 action): your raptor minion takes 2 actions. You can have one raptor minion at a time.
-- **13:** When you Act Together, your stand can give one action of its turn to command a dinosaurified creature within 30 feet to Stride or to Strike a creature you choose (the creature can attempt a Will save each time to refuse). On a failed save, its next turn also obeys: it spends its actions Striking, or Striding toward, creatures you choose.
+- **13:** When you Act Together, your stand can give one action of its turn to command a creature your Surge turned into a dinosaur within 30 feet to Stride or to Strike a creature you choose (the creature can attempt a Will save each time to refuse). On a failed save, its next turn also obeys: it spends its actions Striking, or Striding toward, creatures you choose.
   - **Twin Minions:** Your Raptor Minion action turns two Tiny animals into two raptor minions at once, and one Command action commands both.
   - **Raptor Mount:** Your raptor minion can instead be a willing Large animal (such as your horse) that becomes a raptor you can ride for 1 hour, with a Speed of 40 feet and a climb Speed of 20 feet.
-- **17:** A dinosaurified creature that critically fails stays a dinosaur for 10 minutes.
+- **17:** A creature that critically fails its save against your Surge stays a dinosaur for 10 minutes.
 
 **Raptor minion** (*summon animal* rank = half your level, rounded up):
 
@@ -306,7 +306,7 @@ From Highway Star · **Price:** touch only, and while your stand is split it fol
   - **Draining Strike** [one-action] (1 action; once per turn): instead of drinking, your stand drains the creature it hits with a Strike, dealing 1d6 extra damage, and you regain that many Hit Points.
 - **5:** **Surge** [two-actions] (2 actions, 1 Stand Point): your stand drains deeply from a creature it touches, dealing 2d6 damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th and 6d6 at 20th; basic Fortitude save). You regain Hit Points equal to half the damage dealt (all of it if the creature has a stand). On a critical failure, the creature is fatigued, slowed 1 for 1 round, and can't use Stand Abilities for 1 round.
 - **9:** **Split** [one-action] (1 action): your stand splits into many flat footprints, or pulls back together. While split, it has resistance to physical damage equal to half your level, it can move through any gap 1 inch wide, and it counts as flanking any creature it's adjacent to. While split, it goes only for the creature whose scent it holds: it can Stride toward it, drain it or Strike it.
-- **13:** **Illusory Room** (10 minutes): you raise an illusory room in a doorway, tunnel or alley. Each creature that sees it is shown a scene that draws it in (Will to disbelieve). Your stand learns the scent of each creature that steps inside, and a creature inside is off-guard to your stand's first drain.
+- **13:** **Illusory Room** (10 minutes): you raise an illusory room in a doorway, tunnel or alley. Each creature that sees it is shown a scene that draws it in (Will to disbelieve). Your stand learns the scent of each creature that steps inside, and a creature inside is off-guard to your stand's first Drink, Draining Strike or Surge.
 - **17:** **Scent Jump** [one-action] (1 action; once per 10 minutes): once your stand holds a creature's scent (it entered your Illusory Room, or your stand drained it), your stand can unmanifest and reappear within 30 feet of that creature, as long as it's within 1 mile.
 
 **Outside combat**
@@ -330,5 +330,5 @@ From Sky High · **Price:** your stand steers a swarm of tiny heat-eating flyers
 
 **Outside combat**
 - **Numb the pain (5th):** **Numb Nerves** [free-action] (free action) for 1 minute to gain temporary Hit Points equal to your level, to push through a hazard or an interrogation.
-- **Forced slip (13th):** On a failed Fortitude save, a creature drops an item, speaks a short phrase you choose or makes a gesture, such as letting go of a key or saying a password aloud.
+- **Cold heart (13th):** **Steal Heat** [one-action] (1 action) from a fleeing creature's heart: on a failed save it's slowed 1 for 1 round, so pursuers can catch up.
 - *GM note:* this ability is built for fights. The flyers obey only while you watch them, so every target must be in your line of sight.

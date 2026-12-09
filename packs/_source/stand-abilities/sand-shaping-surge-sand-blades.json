@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Sand Blades</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): a @Template[burst|distance:15]{15-ft burst} within 30 ft that spares creatures you choose. Each other creature takes @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}), and a creature that fails is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} for 1 round. This needs loose sand within 30 ft of your stand.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0]{Sand Shaping}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Sand Blades</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): a @Template[burst|distance:15]{15-ft burst} within 30 ft that spares creatures you choose. Each other creature takes @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}), and a creature that fails is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} for 1 round. This needs loose sand, dust or dry soil within 30 ft of your stand.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

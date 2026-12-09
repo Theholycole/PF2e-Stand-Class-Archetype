@@ -71,7 +71,7 @@ From D4C · **Price:** you must be sandwiched: pressed between two objects, such
 - **5:** You can bring one willing adjacent creature with you when you Dimension Step.
   - **Pull Across** [one-action] (surge: 1 action, 1 Stand Point): pull any creature within range into a parallel world (Will negates). On a failure, it stays there until the end of your next turn. Your first Pull Across each combat costs no Stand Point and has the incapacitation trait, but on a failure the creature is only half-pulled: it's stunned 1 instead (a critical failure works as written).
   - **Parallel Copy** [one-action] (surge: 1 action, 1 Stand Point): bring a parallel copy of up to 2 creatures into this world (each saves separately). When a copy touches its original, both take 6d6 damage (basic Fortitude; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th).
-- **9:** A creature that critically fails its Will save against the parallel world is lost there for 1 minute.
+- **9:** A creature that critically fails its Will save against Pull Across is lost in the parallel world for 1 minute.
   - **Parallel Body:** With 10 minutes while sandwiched, you can bring back the body of a dead parallel you, which anyone examining it takes for yours.
 - **13:** Range becomes 120 ft.
 - **17:** **Halfway Step** [reaction] (reaction, once per round, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into a parallel world. The attack misses.
@@ -132,9 +132,9 @@ From Atom Heart Father · **Price:** you need a photo or drawing of the target.
 - **9:** **Trap in the Picture** [two-actions] (surge: 2 actions, 1 Stand Point): trap a creature in its picture (Will, incapacitation). On a failure, it's paralyzed for 1 round. On a critical failure, it's paralyzed for 2 rounds and immobilized for 1 minute.
   - **Seal a Place:** Once per day, a picture of a place (made in 10 minutes) can seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.
 - **13:** Picture range becomes 5 miles.
-  - **Trap Two:** Trap in the Picture can trap up to two creatures in the same picture at once.
+  - **Trap Two:** Trap in the Picture can trap up to two creatures in the same picture at once (each saves separately).
   - **Faster Tear:** Tear the Picture now costs 1 action [one-action] (still 1 Stand Point).
-- **17:** Trap in the Picture can trap up to four creatures in the same picture at once.
+- **17:** Trap in the Picture can trap up to four creatures in the same picture at once (each saves separately).
   - **Double Corner:** Tear a Corner affects up to two creatures in the same picture.
 
 **Outside combat**
@@ -149,21 +149,21 @@ From Achtung Baby · **Price:** only you, your stand and objects you touch. You 
 
 - **1:** **Vanish** [two-actions] (2 actions; concentrate): you become invisible until you attack, for up to 1 minute.
   - **Invisible Stand** [two-actions] (surge: 2 actions, 1 Stand Point): your stand becomes invisible for 1 minute or until it attacks.
-  - **Unseen Advantage:** A creature is off-guard to you and to your stand while it can't see you (the invisible condition: you're hidden from it, and it needs a DC 11 flat check to target you).
+  - **Unseen Advantage:** A creature is off-guard to you and to your stand while it can't see you. While you're invisible, you're undetected by every creature, except one that could see you when you became invisible: you're hidden from it until you succeed at Sneak, and a successful Seek makes you hidden from it again until you Sneak again. A creature you're hidden from needs a DC 11 flat check to target you; one you're undetected by must guess your square and then succeed at a DC 11 flat check (the GM rolls in secret).
   - **Vanish an Object** [two-actions] (2 actions): make an unattended object you touch, of up to Bulk 5, invisible for 1 minute.
 - **5:** Sneak attack: your Strikes and your stand's against a creature you're hidden from or undetected by deal 2d6 extra precision damage.
   - **Isolation** [two-actions] (surge: 2 actions, 1 Stand Point): one creature within 30 ft becomes invisible to its own allies for 3 rounds (Will save; a critical success negates). Its allies can't flank with it, and it gains no flanking.
 - **9:** Your stand's Invisible Stand surge doesn't end when it attacks and lasts 1 minute, but you must Sustain it. **Sustain** [one-action] (1 action): at the start of each of your turns, or it ends.
 - **13:** **Shared Invisibility** [two-actions] (2 actions, out of combat only): touch a willing ally to make it invisible for 1 minute. This ends at once if it acts hostilely or when initiative is rolled.
   - **Larger Objects:** Objects you make invisible can be up to Bulk 10 and stay invisible for 1 hour while unattended.
-- **17:** Your invisibility lasts 10 minutes.
+- **17:** Vanish lasts up to 10 minutes.
   - **No Tracks:** You and your stand leave no tracks while you stay invisible.
 
 **Outside combat**
-- **Sneak in (1st):** Vanish [two-actions] (2 actions; concentrate) for up to 1 minute (10 minutes at 17th) and Sneak past the gate. You're undetected, not unnoticed: you still Sneak past guards with Stealth checks, and a guard who hears or smells you can Seek you.
+- **Sneak in (1st):** Vanish [two-actions] (2 actions; concentrate) for up to 1 minute (10 minutes at 17th) and Sneak past the gate. Guards who didn't see you vanish have you undetected, not unnoticed: you still Sneak past them with Stealth checks. A guard who watched you vanish has you hidden until you succeed at Sneak, and a guard who hears or smells you can Seek you, which makes you hidden from it until you Sneak again.
 - **Invisible scout (1st):** Invisible Stand [two-actions] (surge: 2 actions, 1 Stand Point) makes only your stand invisible for 1 minute, so you can send it around a corner while you stay put.
 - **Escort an ally (13th):** Shared Invisibility [two-actions] (2 actions) turns one willing ally invisible for 1 minute, so you can smuggle a witness out or bring a companion along. It ends when initiative is rolled.
-- *GM note:* it only covers you, your stand and objects you touch. Invisible creatures are undetected, so noise and footprints still give you away (until 17th, when you leave no tracks): use Sneak as normal, and creatures can Seek you.
+- *GM note:* it only covers you, your stand and objects you touch. Invisible creatures are undetected, except to a creature that saw them become invisible, which has them hidden until they succeed at Sneak. Noise and footprints still give you away (until 17th, when you leave no tracks): use Sneak as normal, and a successful Seek makes you hidden until you Sneak again.
 
 ### Pocket Room
 
@@ -207,7 +207,7 @@ From Burning Down the House · **Price:** only objects that were destroyed or lo
 
 ### Folded Distance
 
-From Green, Green Grass of Home · **Price:** only inside a zone you marked beforehand.
+From Green, Green Grass of Home · **Price:** only inside your zone.
 
 - **1:** **Mark a Zone** (1 minute): mark a 20-foot burst as your zone. Inside it, you and your stand move at double your Speed.
   - **Quick Zone** [one-action] (1 action, in combat): make your zone a 10-foot emanation around your stand instead; it lasts 1 minute.
@@ -223,11 +223,11 @@ From Green, Green Grass of Home · **Price:** only inside a zone you marked befo
 - **Escape lane (1st):** Mark a 20-foot burst (40 ft at 13th) at an exit, chokepoint, market square or workshop. Inside it you and your stand move at double Speed, for timed chases, races, the last stretch of an escape, or hauling goods back and forth.
 - **Crowd herding (5th):** Your zone is difficult terrain (greater difficult terrain at 17th) for creatures you treat as enemies, so pursuers or a mob slow down while you and your allies cross at full speed. Mark it around a camp or doorway to slow anyone rushing in.
 - **Slip through a crack (5th):** A willing creature in your zone can shrink to Tiny near your stand to fit through a tiny opening.
-- **Fetch (9th):** Draw In [two-actions] (surge: 2 actions, 1 Stand Point) drags a reluctant or fleeing creature in your zone to your stand so you can question it (Fortitude negates).
+- **Fetch (9th):** Draw In [two-actions] (2 actions) drags a reluctant or fleeing creature in your zone to your stand so you can question it (Fortitude negates).
 
 ### Grid Teleport
 
-From Chocolate Disco · **Price:** only inside a grid you drew beforehand.
+From Chocolate Disco · **Price:** only inside your grid.
 
 - **1:** **Draw a Grid** (1 minute): draw a 30-foot square of 5-foot squares (6 by 6).
   - **Quick Grid** [one-action] (1 action, in combat): draw a 15-foot square grid (3 by 3) centered on your stand instead; it lasts 1 minute.

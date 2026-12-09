@@ -12,7 +12,7 @@ From Crazy Diamond · Fix what is broken, but never yourself.
   - **Restored Pieces Return:** When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
 - **5:** Homing repair: your stand touches a piece of a creature (a drop of its blood, a shard of its armor). For 1 minute you know the creature's direction. **Fly Home** [one-action] (1 action, once during that minute): the piece flies home as a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft.
   - **Ride the Reassembly:** When your stand restores a broken object, a willing creature holding one of its pieces, you included, can be pulled up to 30 ft toward the rest as it reassembles.
-  - **Reassemble Leaves Off-Guard:** A creature that fails against Reassemble is also off-guard for 1 round.
+  - **Reassemble Leaves Off-Guard:** A creature that fails against Reassemble (the 2-action Reassemble or the Reassembling Strike) is also off-guard for 1 round.
 - **9:** Healing also ends one of persistent damage, enfeebled, clumsy or drained 1.
   - **Crate trap:** when a creature fails or critically fails against Reassemble (the 2-action Reassemble or the Reassembling Strike), your stand restores the broken pieces around it and boxes it in: it's also clumsy 1 for 1 round.
 - **13:** The surge heals two creatures.
@@ -86,13 +86,13 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target. *Friendl
 
 From Kiss · **Price:** the reunion. Every creature carrying one of your stickers, ally or enemy, takes the reunion damage when its copy flies back and fuses with its original with great force. Stickers go on by touch.
 
-- **1:** **Copy Object** [one-action] (1 action): stick a sticker on an object to make an exact copy of it. Removing the sticker slams the copy back into the original.
+- **1:** **Copy Object** [one-action] (1 action): stick a sticker on an object to make an exact copy of it. The copy lasts until you Peel the sticker, which slams the copy back into the original.
   - **Stickers on creatures:** your stand can sticker any creature, ally or enemy, and you can keep up to 2 creature stickers at once. **Sticker Strike** [one-action] (1 action, once per turn): your stand Strikes an enemy and, on a hit, places a sticker on it as part of that Strike; the creature is off-guard until the sticker comes off. **Sticker an Ally** [one-action] (1 action): place a sticker on you or a willing creature (not your stand). Once per turn this is free instead, as part of your stand's Sticker Strike, hit or miss.
   - **Limb sticker:** a duplicate limb sprouts. On you or a willing creature, the creature is quickened, and it can use the extra action only to Strike or Stride. On an enemy, by the limb you pick: hands, clumsy 1; arms, enfeebled 1; legs, a –10-foot status penalty to Speeds.
   - **Other parts** (head, eyes, ears, nose, mouth): a +1 circumstance bonus (willing) or –1 circumstance penalty (enemy) to Perception or a skill tied to that part; or a willing creature grows a copy of a hand (to Interact only), a nose or a mouth.
   - **Reunion:** a sticker comes off at the end of your next turn, or sooner with **Peel** [free-action] (free action, once per turn). The copy flies back: the creature takes 1d6 force damage, no save, ally or enemy alike, and the sticker's effect ends. A willing creature holding a copy can ride the snap-back to the original, up to 60 ft.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): your stand Strikes, and as part of that Strike sticks a duplicate-body sticker on the creature it hits. It counts as a limb sticker. Its reunion deals 6d6 force damage in all, no save (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th).
-- **9:** Your stand can place the free enemy sticker twice a turn, and you can keep up to 3 creature stickers at once.
+- **9:** Your stand can use Sticker Strike twice a turn, and you can keep up to 3 creature stickers at once.
   - **Stronger Reunion:** Reunion damage is 2d6, and riding the snap-back reaches 120 ft.
   - **Snap-Back Knocks Prone:** When a sticker on an enemy comes off (the duplicate-body sticker too), the copy slams back so hard that the creature falls prone.
 - **13:** Enemy limb stickers give clumsy 2, enfeebled 2, or a –20-foot status penalty to Speeds.
@@ -100,11 +100,11 @@ From Kiss · **Price:** the reunion. Every creature carrying one of your sticker
   - **Stronger Reunion:** Reunion damage is 3d6.
 
 **Outside combat**
-- **Copy a key or document (1st):** A sticker copies a key, letter or token. Hand the copy over, then peel the sticker and it flies back to the original, vanishing from someone else's pocket.
-- **Spare tools on demand (1st):** Copy a rope, plank, lantern or crowbar so two people can use one at once, then remove the sticker to merge them.
-- **Decoy object (1st):** Copy a statue, purse or document and leave one copy where it was while the other leaves with you. Removing the sticker later recombines them.
-- **Remote trigger (1st):** Carry the copy of a door bar, lever or latch away from a locked room. When you peel the sticker, the copy snaps back to the original, and whatever it rests on gets jolted (GM's call).
-- **Ride the snap-back (1st):** Stick a copy of an object you hold on a far ledge or a thrown crossbow bolt; peel the sticker and ride it back to the original, up to 60 ft (120 ft from 9th).
+- **Copy a key or document (1st):** A sticker copies a key, letter or token. Hand the copy over, then Peel the sticker and it flies back to the original, vanishing from someone else's pocket.
+- **Spare tools on demand (1st):** Copy a rope, plank, lantern or crowbar so two people can use one at once, then Peel the sticker to merge them.
+- **Decoy object (1st):** Copy a statue, purse or document and leave one copy where it was while the other leaves with you. Peeling the sticker later recombines them.
+- **Remote trigger (1st):** Carry the copy of a door bar, lever or latch away from a locked room. When you Peel the sticker, the copy snaps back to the original, and whatever it rests on gets jolted (GM's call).
+- **Ride the snap-back (1st):** Stick a copy of an object you hold on a far ledge or a thrown crossbow bolt; Peel the sticker and ride it back to the original, up to 60 ft (120 ft from 9th).
 - **Extra senses (1st):** A sticker on a willing scout's eyes or ears gives a +1 circumstance bonus to Perception while it lasts.
 - **Extra stride (1st):** A limb sticker on yourself makes you quickened, and the extra action can Stride. That helps in a chase or a race to a closing gate, but the reunion still deals its force damage to you.
 - *GM note:* copies snap back together, so they can't make permanent extra gold or consumables.
@@ -132,7 +132,7 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
 - **String hands (1st):** Reach 15 ft (30 ft from 13th) to Interact: pull a lever across a pit, snag a key from a guard's desk, lift a key ring or lower a string as a climbing line. Pair it with Thievery to Steal or Palm an Object at range, if the GM allows.
 - **Listening line (1st):** Leave the end of your string in a room and hear and speak there as if you stood there.
 - **Securing a captive (1st):** A String Trap [one-action] (1 action) grabs a fleeing suspect for 1 round so the party can catch them. From 5th, it restrains on a critical failure.
-- **Web alarm (5th):** Spend 1 minute stringing a web in a 20-ft line, 5 ft wide, within your string's reach. Until you leave it, you sense anything that touches it, even an invisible intruder.
+- **Web alarm (5th):** Spend 1 minute stringing a web in a 20-ft line, 5 ft wide, within your string's reach. Until you leave it, you sense any creature that touches it, even an invisible intruder.
 - **Swing line (5th):** Swing [one-action] (1 action) across a chasm or up to a ledge within your string's reach, ignoring gaps.
 - **Stitching wounds (17th):** Sew Wounds [one-action] (1 action) closes an ally's wounds after a fight, healing 5d6 Hit Points.
 - *GM note:* damage to the string is damage to you.
@@ -207,9 +207,9 @@ From Earth Wind and Fire · **Price:** you turn into objects or a person (Decept
 
 - **1:** **Object Form** [one-action] (1 action): become a Small object. You can't move or attack, and the Perception DC to spot you equals your stand DC.
   - **Living Tool** [two-actions] (2 actions): become a weapon, shield or tool in an adjacent ally's hand. While it holds you, it gets a +1 circumstance bonus to AC and a +2 circumstance bonus to damage, for 1 minute.
-  - **Lunge** [two-actions] (2 actions, once per turn): while you're shaped or held, your stand lunges out from beside you and Strikes, and the target is off-guard against it.
+  - **Lunge** [two-actions] (2 actions, once per turn): while you're in Object Form or Person Form or held as a Living Tool, your stand lunges out from beside you and Strikes, and the target is off-guard against it.
 - **5:** You can become a Medium object.
-  - **Surge** [free-action] (free action, 1 Stand Point): leave object form with a free Strike by your stand against an adjacent creature.
+  - **Surge** [free-action] (free action, 1 Stand Point): leave object form (including a Living Tool) with a free Strike by your stand against an adjacent creature.
 - **9:** **Person Form** [one-action] (1 action): you take a Small or Medium humanoid's look and voice. This replaces a disguise kit and the 10 minutes Impersonate takes. To pass as a specific person, you still Impersonate with Deception as normal.
 - **13:** You can become a cart or small boat that up to four allies can ride, and you move it at your Speed.
   - **Heavier Lunge:** Your stand's Lunge deals one extra weapon damage die.
@@ -266,7 +266,7 @@ From Baby Face · **Price:** it needs a target to have touched you or your stand
 
 **Outside combat**
 - **Instant scaffolding (1st):** Your stand breaks a crate, cart, table, door or rubble into blocks and rebuilds them as a 5-ft ladder or barrier, so you can climb a ledge, reach a window, seal a corridor or hide behind it without a check. The Price still applies: the object must have touched you or your stand, which a stand Strike on it satisfies.
-- **Hidden cache (1st):** Break an object into blocks and rebuild it into a hollow piece of furniture or wall that hides small items. Searching it needs a Perception check against your class DC.
+- **Hidden cache (1st):** Break an object into blocks and rebuild it into a hollow piece of furniture or wall that hides small items. Searching it needs a Perception check against your stand DC.
 - **Field repair (1st):** Between fights, Repair Ally [one-action] (1 action) patches an ally's wounds.
 - **Restoration (17th):** Fully rebuild a destroyed object, such as a broken bridge section, a smashed cart wheel or a shattered heirloom, provided it has touched you or your stand. GM note: this can't restore magic.
 
@@ -368,11 +368,11 @@ From 200 Balloons · **Price:** touch only, and balloons are fragile.
 
 From The Fool · **Price:** it can only shape loose sand, dust or dry soil within 30 ft of your stand, and its shapes are crude: they can't do fine work such as picking a lock or writing.
 
-- **1:** **Thicken Sand** [one-action] (1 action): thicken the sand under a creature within 30 ft that is within 15 ft of loose ground. It takes 1d6 bludgeoning damage (2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th; basic Reflex). On a failure, it's immobilized until the start of your next turn; on a critical failure, it's restrained until the start of your next turn.
+- **1:** **Thicken Sand** [one-action] (1 action): thicken the sand under a creature within 30 ft that is within 15 ft of loose sand, dust or dry soil. It takes 1d6 bludgeoning damage (2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th; basic Reflex). On a failure, it's immobilized until the start of your next turn; on a critical failure, it's restrained until the start of your next turn.
   - **Sand Spray** [one-action] (1 action): your stand flings sand from its own body at a creature within 30 ft (Reflex). On a failure, it's dazzled until the start of your next turn. This works anywhere, since your stand's body is sand.
   - **Pack Sand:** Your stand can also pack sand around an unattended object of up to 1 Bulk, holding it in place until you release it.
 - **5:** **Surge: Scatter** [reaction] (reaction, once per round, 1 Stand Point; trigger: a Strike hits your stand): your stand bursts into sand and reforms in its space. The damage your stand would share with you from that Strike is reduced by your level.
-  - **Surge: Sand Blades** [two-actions] (2 actions, 1 Stand Point): a 15-ft burst within 30 ft that spares creatures you choose. Each other creature takes 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex), and a creature that fails is dazzled for 1 round. This needs loose sand within 30 ft of your stand.
+  - **Surge: Sand Blades** [two-actions] (2 actions, 1 Stand Point): a 15-ft burst within 30 ft that spares creatures you choose. Each other creature takes 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex), and a creature that fails is dazzled for 1 round. This needs loose sand, dust or dry soil within 30 ft of your stand.
 - **9:** **Sand Dome** [two-actions] (2 actions): raise a sand dome over a 10-ft burst within 30 ft until the start of your next turn. Creatures inside gain a +2 circumstance bonus to AC against attacks from outside. With a surge (1 Stand Point), it lasts 1 minute.
 - **13:** **Surge: Sand Double** [two-actions] (2 actions, 1 Stand Point): shape a Medium sand double of a creature you've seen, with matching colors, within 30 ft, for 1 minute. It moves when your stand moves and can't attack. A creature that sees it must succeed at a Perception check against your stand DC to notice the fake. A Strike against it only scatters it, and it reforms at the start of your next turn. While your double of yourself stands within 10 ft of you, creatures that haven't seen through it treat you as concealed.
 - **17:** **Glider** [one-action] (1 action): your sand forms a glider that carries you and up to three adjacent allies for 1 minute. It has a fly Speed of 25 ft, but it must end each turn lower than it started or land. Creatures on it take no falling damage.
@@ -423,7 +423,7 @@ From Oasis · **Price:** you or your stand must keep touching the ground you liq
 
 **Outside combat**
 - **Hardened trap (1st):** Liquefy [one-action] (1 action) the ground under trespassers, then break contact: the area hardens and holds them fast in the stone until they Escape against your stand DC.
-- **Swim through stone (5th):** Burrow through earth or stone, undetected by anyone above, listening to the creatures on the ground within 30 ft.
+- **Swim through stone (5th):** Burrow through your liquid ground, undetected by anyone above, listening to the creatures on or in the liquid ground within 30 ft.
 - **Sink a structure (9th):** In 1 minute, sink a gate, stair or cart up to 10 ft across into the ground.
 - *GM note:* you can't see while under the ground, so you need someone above or your own hearing to guide you.
 
@@ -499,7 +499,7 @@ From Big Mouth Strikes Again · **Price:** your skin takes 8 rounds (about 45 se
 - **9:** Borrowed voice: once you've heard a creature speak for 1 minute, your shaped body can copy its voice too, so your voice no longer gives an impersonation away.
   - **Lasting Disguised Objects:** A disguised object keeps its look for up to 1 day if no one touches it.
 - **13:** **Grit Eye** [one-action] (1 action): send one of your eyes off as drifting grit, up to 60 ft (Speed 20 ft; it can squeeze through any gap). You see through it, and it can enter a willing or unconscious creature's mouth to look inside. It comes back as a free action [free-action]; while it's away, you're dazzled.
-- **17:** You can drag a restrained creature 10 ft as you Stride.
+- **17:** You can drag a creature restrained by your Skin Prison 10 ft as you Stride.
 
 **Outside combat**
 - **Full impersonation (1st):** Shape your whole body into a Medium creature you've seen, down to its fingerprints, for a +4 status bonus to Impersonate it. Your voice stays your own until 9th, when you can copy a voice you've heard for 1 minute.

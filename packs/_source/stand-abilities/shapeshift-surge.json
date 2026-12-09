@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.9n3Eh8nM4B9CF19x]{Shapeshift}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): leave object form with a free Strike by your stand against an adjacent creature.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.9n3Eh8nM4B9CF19x]{Shapeshift}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): leave object form (including a Living Tool) with a free Strike by your stand against an adjacent creature.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
