@@ -97,9 +97,9 @@ const DUR_RESIST = { A: 2, B: 1 };
 // Potential: bonus evolution feats [at 1st, at 11th].
 const POTENTIAL = { A: [2, 0], B: [1, 1], C: [1, 0], D: [0, 1], E: [0, 0] };
 
-// (2026-12-10 type cuts) close-range and colony: user's and stand's AC 1 lower, half the ghostly resistance; suicidal: a quarter of it; bound: Strikes
+// (2026-12-10 type cuts) close-range and colony: AC 1 lower and half the ghostly resistance; suicidal: a quarter of it; bound: Strikes
 // 1 lower; useless: the user's own AC 1 lower.
-const TYPE_CUT = { "close-range-power-stand": { ac: 1, userAC: 1, resist: 0.5 }, "colony-stand": { ac: 1, userAC: 1, resist: 0.5 }, "suicidal-stand": { resist: 0.25 }, "bound-stand": { hit: 1 }, "useless-stand": { userAC: 1 } };
+const TYPE_CUT = { "close-range-power-stand": { ac: 1, resist: 0.5 }, "colony-stand": { ac: 1, resist: 0.5 }, "suicidal-stand": { resist: 0.25 }, "bound-stand": { hit: 1 }, "useless-stand": { userAC: 1 } };
 
 /** Problems with a grade spread for a stand type (empty when legal). */
 export function gradeProblems(type, grades) {
