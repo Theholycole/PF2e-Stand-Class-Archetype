@@ -43,7 +43,9 @@ export const RULES = {
     "stand-duo": [{ on: "attack", outcome: "hit", by: "stand", attackerEnemy: false }],
     // type features
     "blinding-speed": [{ on: "move", kind: "entersStandReach", standNearSelf: 10 }],
+    "flow-reversal": [hit(["self", { ally: 30, from: "stand" }]), { on: "check", fail: true, who: ["self"], checkTypes: ["attack-roll"] }],
     "lucky-streak": [fails(["self"], { checkTypes: ["attack-roll", "saving-throw"], margin: 2 })],
+    "vessel-guard": [hit(["self"])],
     // Stand Ability actions
     "air-shots-bubble-shield": [hit(["self", "stand"])],
     "body-rain-rain-curtain": [hit(["self", { ally: 10, from: "self" }], { attack: "ranged" })],

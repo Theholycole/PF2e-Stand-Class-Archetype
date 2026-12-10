@@ -11,7 +11,7 @@
     "content": "<p><em>Integrated Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.051EHK7i1ptDua1n]{Second Skin}</p><hr />\n<p>While merged, you gain +1 status bonus to Athletics.</p><p>@UUID[Compendium.pf2e-stand-class-archetype.stand-effects.Item.UjnqU1DsMfqyPxNH]{Effect: Worn Stand} includes this bonus once you're 7th level.</p>",
     "format": 1
   },
-  "sort": 2800,
+  "sort": 2900,
   "ownership": {
     "default": -1
   },

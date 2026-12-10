@@ -11,7 +11,7 @@
     "content": "<p><em>Useless Stand feature, 7th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.5xMhAdqJ37esu6CP]{Lucky Streak} · Action: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.QCKUhy4iSUKVuPtu]{Lucky Streak}</p><hr />\n<p><strong>Frequency</strong> once per combat (twice from 15th level, but not twice in the same round).</p>\n<p>When you fail an attack roll or a saving throw by 2 or less, the stand cheers and you reroll it (fortune); you must use the second result.</p><h3>The action</h3>\n<p><strong>Frequency</strong> once per round; once per combat (twice per combat from 15th level)</p>\n<p><strong>Trigger</strong> You fail an attack roll or a saving throw by 2 or less.</p>\n<p>The stand cheers and you reroll the triggering roll. You must use the second result.</p>",
     "format": 1
   },
-  "sort": 3900,
+  "sort": 4000,
   "ownership": {
     "default": -1
   },
