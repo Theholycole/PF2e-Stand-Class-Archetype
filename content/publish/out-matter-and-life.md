@@ -139,7 +139,7 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
 
 ### Fix in Place
 
-From Kraft Work · **Price:** touch only, and anything you fix also stops your stand's hand.
+From Kraft Work · **Price:** touch only. While something is fixed, your stand's hand is stuck to it. Your stand can fix only one thing at a time, can't Catch, and must stay within reach of it or the fix ends. It can still Strike with its other hand, and you let go with Release Fix.
 
 - **1:** **Fix** [one-action] (1 action): an object your stand touches stops in place (it can't move, even in the air) until you release it with **Release Fix** [free-action] (free action) or for 1 minute. Or your stand fixes a limb of a creature it touches (Fortitude). On a failure, the creature is off-guard and immobilized for 1 round. On a critical failure, it's immobilized for 1 round and off-guard for 1 minute.
   - **Fixing Strike** [one-action] (1 action, once per turn): your stand Strikes and fixes a limb of the creature it hits, as above.
@@ -149,7 +149,7 @@ From Kraft Work · **Price:** touch only, and anything you fix also stops your s
     - **Bomb:** its range starts at 60 ft instead of 30 ft. Its splash follows the bomb rules: on a failure or critical failure, it also hits creatures within 5 ft of the target; on a success, it hits only the target; on a critical success, there's no splash.
 - **5:** **Catch** [reaction] (reaction; trigger: a ranged Strike would hit you or an ally within 30 ft of your stand): your stand stops the projectile (this is an Interact), and the Strike misses.
   - **Surge** [one-action] (1 action, 1 Stand Point): your stand Strikes, and a creature it hits is immobilized and off-guard for 1 round (Fortitude negates).
-- **9:** Your surge can fix up to two creatures your stand hits this turn (one save each).
+- **9:** Your surge can fix up to two creatures your stand hits this turn (one save each). This is the one time your stand can keep two things fixed at once.
 - **13:** **Fix Yourself** [one-action] (1 action): your stand fixes your clothing in place relative to the space you're in, so you can stand on air. You can't be moved, Shoved, Tripped or knocked prone against your will until you move again.
 - **17:** A creature that critically fails against your surge is immobilized for 1 minute (Fix and the Fixing Strike still immobilize for 1 round).
 
@@ -159,7 +159,6 @@ From Kraft Work · **Price:** touch only, and anything you fix also stops your s
 - **Pinning a hand (1st):** Fix [one-action] (1 action) a creature's limb (Fortitude) to stop it grabbing an item or slamming a door; it's immobilized for 1 round on a failure.
 - **Catching a falling object (5th):** Catch [reaction] (reaction) stops a projectile that would hit you or an ally within 30 ft of your stand. Out of combat, Fix can already stop any object your stand can touch as it falls.
 - **Stand on air (13th):** Fix Yourself [one-action] (1 action) to stand still on air, perch at a window, or resist being blown or pushed.
-- *GM note:* whatever you fix also stops your stand's hand, so you can hold only one anchor at a time.
 
 ### Wish Golems
 
