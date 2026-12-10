@@ -1,5 +1,6 @@
 // PF2e Stand Class Archetype: registers the Stand trait, adds a "Spend Stand Point" button to Stand Ability surges,
 // and links a stand actor to its user (Manifest Stand places or removes the stand's token; the two share Hit Points).
+import { registerLinkSpells } from "./link-spells.js";
 import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
@@ -9,6 +10,8 @@ import { registerReminderSettings } from "./reminders.js";
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
 const FEATURES = `Compendium.${MODULE_ID}.stand-features.Item`;
+
+registerLinkSpells();
 
 Hooks.once("init", () => {
     const label = "Stand";
