@@ -11,7 +11,7 @@ From Killer Queen · Turn what your stand touches into a bomb. · **Price:** the
   - **Detonate Creature** [one-action] (1 action): the armed creature takes your bomb's damage with no save, or double damage if it critically failed the save to be armed.
   - **Out of Combat:** When you Detonate [one-action] (1 action) an armed unattended object or a corpse, you can do it silently, vaporizing it completely without harming anything around it and leaving no trace.
 - **9:** You can keep two bombs armed. When your stand Strikes, it can arm both the object at its target's feet and the one at its own feet.
-  - **Bigger Bursts** (no action): your bursts are now 10 ft.
+  - **Bigger Bursts** (passive): your bursts are now 10 ft.
 - **13:** Arming a creature bomb no longer costs a Stand Point (it is still 1 action).
   - **Surge: Seeking Bomb** [one-action] (1 action, 1 Stand Point): release a seeking bomb, a minion with a 20-ft Speed. It moves to the hottest creature within 60 ft and explodes in your bomb's burst for 6d6 force damage (7d6 at 16th level, 8d6 at 19th), basic Reflex save.
 - **17:** Your bursts are now 15 ft. Detonating one bomb detonates all of them. A creature caught in several bursts takes the damage once, plus 1d6 for each extra burst.
@@ -33,8 +33,8 @@ From Magician's Red · **Price:** full power needs the target in your stand's li
 - **5:** **Surge: Fire Cone or Cross Fire Hurricane** [one-action] (1 action, 2 Stand Points): either a 30-ft cone from your stand's space, or a 15-ft burst within 30 ft. Each creature in the area takes 5d6 fire damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), basic Reflex save. Either area spares creatures you choose. A creature that fails also takes the ankh's 1d6 persistent fire damage.
 - **9:** You gain imprecise heat sense with a range of 50 ft. It senses breathing, warm creatures and stands, even invisible ones.
 - **13:** Your Flame surge now costs 2 actions [two-actions] (still 2 Stand Points).
-  - **Living flame** (no action): you and your stand burn as living flame. A creature that hits you or your stand with a melee Strike takes 2d6 fire damage (at most once per round for each of you).
-- **17:** **Twin ankhs** (no action): each Fire Ankh action can target up to 2 creatures within 30 ft. Each takes the ankh's 5d6 fire damage (basic Reflex save).
+  - **Living flame** (passive): you and your stand burn as living flame. A creature that hits you or your stand with a melee Strike takes 2d6 fire damage (at most once per round for each of you).
+- **17:** **Twin ankhs** (passive): each Fire Ankh action can target up to 2 creatures within 30 ft. Each takes the ankh's 5d6 fire damage (basic Reflex save).
 
 **Outside combat**
 - **Controlled fire (1st):** Your stand lights campfires, torches or fuses, or burns through ropes and nets within 30 ft with Fire Ankh [one-action] (1 action). It chooses what it burns, dealing the ankh's damage to the object's HP.
@@ -50,9 +50,9 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 
 - **1:** Your stand travels through conductors. The first Strike it makes from inside one deals 1d6 extra electricity damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
   - **Static Jolt** [one-action] (1 action): a creature within 30 ft takes 1d6 electricity damage (3d6 at 5th level, 5d6 at 9th, 6d6 at 13th and 8d6 at 17th), basic Reflex save; no conductor is needed.
-  - **Absorb** (no action): whenever you or your stand would take electricity damage, you ignore it and regain that many Hit Points instead.
+  - **Absorb** (passive): whenever you or your stand would take electricity damage, you ignore it and regain that many Hit Points instead.
 - **5:** **Surge: Discharge** [two-actions] (2 actions, 1 Stand Point): a creature touching connected metal or water takes 6d6 electricity damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), basic Fortitude save.
-  - **Carry a Light Item** (no action): your stand can carry a light item through conductors.
+  - **Carry a Light Item** (passive): your stand can carry a light item through conductors.
   - **Into the Current** [reaction] (reaction, once per round; trigger: a creature's Strike hits your stand): your stand slips into a battery you carry or a power source within 5 ft and lets the blow pass through the current. Reduce that Strike's damage, after resistances, by 2 (4 from 9th, 6 from 20th). It doesn't work against spells, areas or persistent damage.
 - **9:** The Discharge now costs 1 action [one-action] (still 1 Stand Point).
   - **Drain Power** [one-action] (1 action): your stand's Strikes gain a +1 status bonus to damage for 1 minute.
@@ -86,7 +86,7 @@ From Weather Report · **Price:** it needs open sky for anything beyond fog and 
   - **Oxygen Overdose** [two-actions] (2 actions, only in an enclosed space with walls and a ceiling): flood a 10-ft burst within 30 ft with oxygen. Each creature in it attempts a Fortitude save. Failure: sickened 1, and slowed 1 for 1 round. Critical failure: sickened 2, and slowed 1 for 1 round.
 - **13:** Your hail can come as freezing fog. It deals the hail's damage, and on a failure the target is clumsy 1 and takes a –10-ft status penalty to its Speeds until the start of your next turn, instead of being off-guard. On a critical failure, both last 1 minute.
 - **17:** **Heavy Weather** [one-action] (1 action, outdoors, once per day): call Hail that brings heavy weather: on a failure the target is off-guard, stupefied 2 and slowed 1 until the start of your next turn.
-  - **Lightning Strike Forks** (no action): the Lightning Strike costs 2 actions again [two-actions] (still 2 Stand Points), and it forks to up to 3 creatures.
+  - **Lightning Strike Forks** (passive): the Lightning Strike costs 2 actions again [two-actions] (still 2 Stand Points), and it forks to up to 3 creatures.
 
 **Outside combat**
 - **Cover of fog (1st):** Raise Fog [two-actions] (2 actions) as a 15-ft burst for 1 minute that makes everything in it concealed. Use it to Hide or Sneak, screen an ally from a watcher, give someone privacy, or cover a getaway.
@@ -124,9 +124,9 @@ From C-Moon · **Price:** gravity points away from you, so it pushes allies near
 - **5:** **Surge: Inside Out** [one-action] (1 action, 1 Stand Point): a creature your stand hits turns inside out. It takes 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. It's sickened 1 on a failure and stunned 1 on a critical failure.
   - **Object Inside Out** [one-action] (1 action): your stand turns an unattended object of up to 1 Bulk inside out with a touch, bursting open a box, lock or door panel; a second touch (1 action) turns it back the right way, intact.
 - **9:** Your Push moves creatures 10 ft, and a creature that critically fails against it falls prone.
-  - **Wall Walking** (no action): you can walk on walls.
+  - **Wall Walking** (passive): you can walk on walls.
 - **13:** Your Push affects a 20-ft emanation.
-  - **Stronger Stun** (no action): a target that fails its save against Inside Out is stunned 1 instead of sickened 1, and stunned 2 instead of stunned 1 on a critical failure.
+  - **Stronger Stun** (passive): a target that fails its save against Inside Out is stunned 1 instead of sickened 1, and stunned 2 instead of stunned 1 on a critical failure.
 - **17:** **Surge: Reverse Gravity** [two-actions] (2 actions, 1 Stand Point): reverse gravity in a 30-ft emanation for 1 round. Creatures you choose there (Reflex negates) fall upward 20 ft, then fall back, taking falling damage and landing prone.
 
 **Outside combat**
@@ -161,7 +161,7 @@ From Bastet · **Price:** the target must touch your trap first.
 From Horus · **Price:** it needs moisture in the air (not in deserts or dry places).
 
 - **1:** **Ice Shard** [one-action] (1 action): an ice shard with a range of 30 ft deals 1d6 cold damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save. On a failure the target takes a –10-ft status penalty to its Speed until the start of your next turn and is clumsy 1 for 1 round, numb with cold. On a critical failure it's also immobilized for 1 round.
-  - **Talon ice** (no action): even in dry air, your stand's claws or fists are coated in ice, giving it a +1 status bonus to its Strike damage (+2 from 9th).
+  - **Talon ice** (passive): even in dry air, your stand's claws or fists are coated in ice, giving it a +1 status bonus to its Strike damage (+2 from 9th).
 - **5:** **Surge: Wall of Ice** [two-actions] (2 actions, 1 Stand Point): raise a wall of ice 20 ft long (Hardness 5, 20 HP per 5-ft section) that lasts 1 minute.
   - **Surge: Ice Spears** [one-action] (1 action, 1 Stand Point): ice spears erupt in a 10-ft burst under creatures you choose. Each takes 3d6 cold damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Reflex save, and a creature that fails is immobilized for 1 round.
 - **9:** A creature that fails against an Ice Shard is also immobilized for 1 round.
@@ -180,14 +180,14 @@ From Horus · **Price:** it needs moisture in the air (not in deserts or dry pla
 
 From White Album · **Price:** the wearer can't swim while wearing it, and it melts in heat. *Friendly fire:* the cold doesn't spare allies beside you. Allies in your Freeze the Air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).
 
-- **1:** Ice armor forms as your stand manifests and stays while it does (no action). It gives a +1 circumstance bonus to AC and resistance 1 to physical damage, and a creature that hits you with a melee Strike takes cold damage equal to a quarter of your level (minimum 1). While you wear it, your Strikes deal 1d6 extra cold damage (2d6 from 13th). An integrated stand armors you; any other stand wears the ice itself (the AC, cold Strikes, aura and skating apply to the stand). At the start of each of your turns, you gain temporary Hit Points: 3 at 1st–4th level, then 3 plus 1 per 4 levels you have (4 at 5th, 5 at 9th, 6 at 13th, 7 at 17th, 8 at 20th). You have them when combat begins, and they refill rather than stack.
+- **1:** Ice armor forms as your stand manifests and stays while it does (passive). It gives a +1 circumstance bonus to AC and resistance 1 to physical damage, and a creature that hits you with a melee Strike takes cold damage equal to a quarter of your level (minimum 1). While you wear it, your Strikes deal 1d6 extra cold damage (2d6 from 13th). An integrated stand armors you; any other stand wears the ice itself (the AC, cold Strikes, aura and skating apply to the stand). At the start of each of your turns, you gain temporary Hit Points: 3 at 1st–4th level, then 3 plus 1 per 4 levels you have (4 at 5th, 5 at 9th, 6 at 13th, 7 at 17th, 8 at 20th). You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge: Freeze the Air** [one-action] (1 action, 1 Stand Point): each creature in a 10-ft emanation takes 3d6 cold damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a critical failure it's slowed 1 for 1 round.
-  - **You always skate** (no action): +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water; the ice melts after 1 minute.
+  - **You always skate** (passive): +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water; the ice melts after 1 minute.
   - **Freeze Liquid** [one-action] (1 action): freeze liquid you or your stand touch in a 10-ft burst solid for 1 minute. This makes a floor you can walk on, a plug in a pipe, or a block around an object. A swimming creature in it is immobilized (Escape against your stand DC).
 - **9:** The armor's resistance to physical damage is 2.
 - **13:** **Shatter Projectile** [reaction] (reaction, once per round; trigger: a projectile would hit you): freeze the incoming projectile so it shatters, and the attack misses.
-  - **Lasting Chill** (no action): a creature that critically fails against Freeze the Air is slowed 1 for 1 minute.
-- **17:** **Absolute cold** (no action): always on; a creature that starts its turn adjacent to you attempts a Fortitude save and is slowed 1 for 1 round on a critical failure.
+  - **Lasting Chill** (passive): a creature that critically fails against Freeze the Air is slowed 1 for 1 minute.
+- **17:** **Absolute cold** (passive): a creature that starts its turn adjacent to you attempts a Fortitude save and is slowed 1 for 1 round on a critical failure.
 
 **Outside combat**
 - **Skate the waterways (5th):** Skate across rivers, canals or a flooded street with no boat, at +10 ft Speed. The ice melts after 1 minute, so pursuers can't follow your path for long. The higher Speed also raises your exploration travel speed under the normal rules.
@@ -201,7 +201,7 @@ From White Album · **Price:** the wearer can't swim while wearing it, and it me
 
 From Stray Cat · **Price:** it needs sunlight (except the air cushion). *Friendly fire:* a waiting bubble hits whoever walks into it.
 
-- **1:** **Air cushion** (no action): your stand keeps a pocket of compressed air around you, day or night. You have resistance 1 to physical damage (2 from 5th, 3 from 13th), and at the start of each of your turns it heals you 4 Hit Points. The resistance and the healing are yours only, not the stand's.
+- **1:** **Air cushion** (passive): your stand keeps a pocket of compressed air around you, day or night. You have resistance 1 to physical damage (2 from 5th, 3 from 13th), and at the start of each of your turns it heals you 4 Hit Points. The resistance and the healing are yours only, not the stand's.
   - **Air Bubbles** [one-action] (1 action, in sunlight): invisible air bubbles fly at up to 2 creatures within 30 ft (3 from 9th). Make an attack roll against each; a hit deals 6d6 bludgeoning damage (+3d6 at 3rd level and every 2 levels after, to 33d6 at 19th). The target doesn't see where it came from: it's off-guard until the start of your next turn and frightened 1.
   - **Stand Bubble** [one-action] (1 action): Stray Cat fires a bubble itself as its Strike, range 30 ft, using the stand's attack modifier. A hit deals the same damage, and the target is off-guard and frightened 1.
 - **5:** Your bubbles can wait in place as traps for 1 minute.
@@ -226,8 +226,8 @@ At night, indoors or underground, only the air cushion works.
 From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it can't reach underground. *Friendly fire:* an ally who steps under the falling meteor is hit.
 
 - **1:** **Call Meteorite** [two-actions] (2 actions): call a meteorite on a 5-ft square within 60 ft. It lands at the start of your next turn and deals the meteorite damage in the table below, half bludgeoning and half fire (basic Reflex save). A creature that fails is frightened 1 (frightened 2 on a critical failure). Under open sky it deals the table's open-sky damage instead, and a creature that critically fails is knocked prone. Indoors, it must punch through the roof or a wall first: it lands at the start of your turn after next, and its square or area becomes difficult terrain from the rubble. It can't reach underground. Your meteors burn up harmlessly just before they would hit you, unless something solid between you and the meteor takes the impact first. When your meteorite lands, each creature within 5 ft of its square takes fire splash damage: 1 (2 at 5th level, 3 at 11th, 4 at 17th), allies included.
-  - **Meteor aura** (no action): your stand shields your side from your own meteors. Your allies within 30 ft of your stand have resistance equal to 1½ × your level (rounded down) against your meteors (meteorite, splash and surge), applied once against each meteor's total. A meteor this resistance reduces to 0 damage imposes none of its conditions.
-  - **Meteor heat** (no action): your stand's fists hold a fallen star's heat. Its Strikes deal 1d6 extra fire damage (2d6 at 5th level, 3d6 at 11th, 4d6 at 17th), and a critical hit sets the target smouldering: 1d6 persistent fire damage (2d6 from 13th).
+  - **Meteor aura** (passive): your stand shields your side from your own meteors. Your allies within 30 ft of your stand have resistance equal to 1½ × your level (rounded down) against your meteors (meteorite, splash and surge), applied once against each meteor's total. A meteor this resistance reduces to 0 damage imposes none of its conditions.
+  - **Meteor heat** (passive): your stand's fists hold a fallen star's heat. Its Strikes deal 1d6 extra fire damage (2d6 at 5th level, 3d6 at 11th, 4d6 at 17th), and a critical hit sets the target smouldering: 1d6 persistent fire damage (2d6 from 13th).
 - **5:** Each time you call a meteorite, choose its size: the 5-ft square (the most damage), a 10-ft burst or a 20-ft burst. The bigger the area, the fewer the dice (table below).
 - **5:** **Surge: Meteor Strike** [two-actions] (2 actions, 1 Stand Point): the meteor lands in a 10-ft burst within 60 ft, hitting every creature in it, allies included. It deals 3d6 damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), half bludgeoning and half fire, basic Reflex save. A creature that fails is frightened 1; on a critical failure it's frightened 2 and knocked prone. Under open sky the surge meteor deals 6d6 (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), its burst is 15 ft, and a creature that fails is also knocked prone and dazzled for 1 round.
 - **9:** When you call a meteor (Call Meteorite or Meteor Strike), you can choose a creature in its area for it to follow; the meteor lands on that creature's new space.
@@ -272,10 +272,10 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 
 - **1:** **Air Pressure** [one-action] (1 action): change the air pressure through an opening within 30 ft. Creatures you choose in a 15-ft burst up to 30 ft behind it take 1d6 bludgeoning damage (2d6 at 3rd level; from 5th, see the table below), basic Fortitude save. On a failure a creature is sickened 2, and off-guard for 1 round; on a critical failure it's sickened 3.
   - **Through a Wound** [one-action] (1 action, once per turn): a creature your stand damaged this round takes 1d6 bludgeoning damage (2d6 at 3rd level; from 5th, see the table below), basic Fortitude save. On a failure it's sickened 2 for 1 round; on a critical failure it's sickened 2, which lasts until it retches as normal.
-  - **Pressure fists** (no action): air packs in behind each blow. The first Strike your stand makes each turn deals 1d6 extra bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
+  - **Pressure fists** (passive): air packs in behind each blow. The first Strike your stand makes each turn deals 1d6 extra bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
 - **5:** From 5th, Air Pressure and Through a Wound deal the damage in the table below.
 - **5:** **Surge: Pressure Blast** [one-action] (1 action, 1 Stand Point): through an opening within 30 ft, creatures you choose in a 10-ft burst up to 30 ft behind it take 8d6 bludgeoning damage (10d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 18d6 at 13th, 20d6 at 15th, 23d6 at 17th and 25d6 at 19th), basic Fortitude save. They're sickened 2 on a failure (3 on a critical failure).
-  - **Decompression Sickness** (no action): a creature that leaves the burst of your Air Pressure or Pressure Blast this round gets decompression sickness: 2d6 persistent bleed damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), basic Fortitude save, and sickened 1 on a failure.
+  - **Decompression Sickness** (passive): a creature that leaves the burst of your Air Pressure or Pressure Blast this round gets decompression sickness: 2d6 persistent bleed damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), basic Fortitude save, and sickened 1 on a failure.
 - **9:** **Seal a Door** [one-action] (1 action): your pressure seals a door for 1 minute; opening it takes an Athletics check against your stand DC.
   - **Pressurize Building** (10 minutes, through an opening): pressurize one closed building or set of rooms for 1 hour. Hollow containers inside crumple, and each creature that stays inside for 10 minutes becomes sickened 1 until it leaves (Fortitude negates; once per creature per hour).
 - **13:** A creature that critically fails against Through a Wound is sickened 3 instead of 2.
@@ -307,12 +307,12 @@ From Silver Chariot · **Price:** your stand sees only what you see (if you're b
   - **Launched Blade** [one-action] (1 action, once per turn): your stand launches its blade at a creature within 60 ft. This is a ranged Strike with your stand's attack modifier that deals 2d6 piercing damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th) instead of its normal damage.
 - **5:** **Surge: Full Launch** [one-action] (1 action, 1 Stand Point): your stand launches its blade at a creature within 60 ft. This is a ranged Strike with your stand's attack modifier that deals 6d6 piercing damage (+2d6 at 7th level and every 2 levels after, to 16d6 at 15th) instead of its normal damage. The blade can ricochet off one hard surface on the way, which ignores cover from that surface.
   - **Thrust** [one-action] (1 action): your stand thrusts through a 15-ft line, 5 ft wide. Make one Strike and compare the result to the AC of each creature in the line; it deals 2d6 piercing damage (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th) in addition to the Strike's damage. It counts as one attack for the multiple attack penalty. The thrust can also skewer up to three projectiles or small loose objects in the line out of the air.
-- **9:** **Afterimages** (no action): while its armor is shed, your stand is concealed (DC 5 flat check) against the first attack made against it each round.
+- **9:** **Afterimages** (passive): while its armor is shed, your stand is concealed (DC 5 flat check) against the first attack made against it each round.
 - **13:** Your stand's blade cuts through stone and steel in an instant. Its blade Strikes ignore Hardness up to your level and ignore up to half your level of resistance to slashing and piercing.
   - **Slice Apart** [reaction] (reaction, once per combat; trigger: a Strike would hit you or your stand, or a ranged Strike or thrown object would hit an ally adjacent to your stand): your stand slices it apart and reduces the attack's damage by half your level.
   - **Cut a Doorway** (1 minute): out of combat, your stand cuts a door-sized opening through a stone or wooden wall.
 - **17:** **Vacuum Cut** [reaction] (reaction, once per round; trigger: an area effect of fire, smoke, gas or wind would include you or an ally within 30 ft of your stand): cut a vacuum through it. Either exclude up to two creatures from the area, or move the area up to 10 ft in a direction you choose (an ally's fire can be steered this way too).
-  - **Afterimage Flanking** (no action): while its armor is shed, your stand's afterimages also let it count as occupying a second space within 10 ft of it for flanking.
+  - **Afterimage Flanking** (passive): while its armor is shed, your stand's afterimages also let it count as occupying a second space within 10 ft of it for flanking.
 
 **Outside combat**
 - **Fireproof armor (1st):** While armored, your stand has fire resistance equal to half your level (minimum 1), which helps around fire hazards and burning rooms.
@@ -327,11 +327,11 @@ From Dark Blue Moon, Geb · **Price:** away from water your power fades. Everyth
 
 - **1:** **Razor Scales** [one-action] (1 action): your stand throws razor scales at up to two creatures within 30 ft (three from 5th). Each takes 2d6 slashing damage (3d6 at 5th level, 4d6 at 9th, 5d6 at 13th and 6d6 at 17th), basic Reflex save. From 9th, a creature that fails is off-guard for 1 round. This works on land too.
 - **5:** **Surge: Whirlpool** [two-actions] (2 actions, 1 Stand Point): spin a whirlpool in a 15-ft burst of water within 30 ft for 1 minute. Each creature in it takes 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th) when it forms, basic Reflex save. The whirlpool is greater difficult terrain for swimmers. Like a current, it pulls each creature in it 10 ft toward its center at the end of that creature's turn; the creature attempts a Reflex save, and on a failure it's off-guard for 1 round (on a critical failure it's also knocked prone).
-  - **Barnacle** (no action, once per turn): when your stand hits a creature with a Strike, it can fix a barnacle on it (Fortitude negates). The creature is enfeebled 1 while the barnacle stays on.
+  - **Barnacle** (passive, once per turn): when your stand hits a creature with a Strike, it can fix a barnacle on it (Fortitude negates). The creature is enfeebled 1 while the barnacle stays on.
   - **Tug** [one-action] (1 action, once per turn): tug the barnacled limb to pull the creature 5 ft toward the nearest water (only the tug needs water).
 - **9:** Pulling a barnacle off takes 2 actions (Interact) and deals 3d6 piercing damage to the creature (4d6 at 13th level, 5d6 at 17th).
 - **13:** In or under water, your stand has a swim Speed equal to twice its Speed, you can hold your breath ten times as long as normal, and a creature in the water is off-guard to your stand's Strikes unless it has a swim Speed.
-- **17:** **Antlion pit** (no action): your whirlpool fills with your scales. A creature that starts its turn in the whirlpool, or enters it, takes 5d6 slashing damage, basic Reflex save, and a creature that fails can't move out of the whirlpool that turn.
+- **17:** **Antlion pit** (passive): your whirlpool fills with your scales. A creature that starts its turn in the whirlpool, or enters it, takes 5d6 slashing damage, basic Reflex save, and a creature that fails can't move out of the whirlpool that turn.
 
 **Outside combat**
 - **Whirlpool trap (5th):** Spin a whirlpool with Surge: Whirlpool [two-actions] (2 actions, 1 Stand Point) in a pond, river or flooded hold. It drags swimmers and small boats toward its center every turn for 1 minute.
@@ -348,7 +348,7 @@ From Sun · **Price:** in a fight, the sun's heat and rays harm only your foes, 
 - **9:** **Sun Ray** [one-action] (1 action): the sun fires one ray at a creature or a held object within 60 ft. A creature takes 3d6 fire damage (4d6 at 13th level, 5d6 at 17th), basic Reflex save, and is dazzled until the start of your next turn on a failure. At a held object, the object takes the same fire damage, and the holder attempts a Reflex save and drops it on a critical failure.
 - **13:** The sun sheds bright light like midday in a 120-ft emanation, and that light counts as sunlight for anything that needs or fears sunlight.
 - **17:** Sun Ray's range doubles (120 ft), and Sun Rays hits every enemy within 60 ft of the point under the sun.
-  - **Out of Reach** (no action): at 20th level, the sun hangs out of reach: creatures without a fly Speed or reach of at least 20 ft can't make melee Strikes against your stand while it is the sun.
+  - **Out of Reach** (passive): at 20th level, the sun hangs out of reach: creatures without a fly Speed or reach of at least 20 ft can't make melee Strikes against your stand while it is the sun.
 
 **Outside combat**
 - **Heat siege (1st):** After Heat Siege (10 minutes of burning), a 100-ft emanation is incredible heat for up to 1 hour. Anyone without shade or protection there takes fire damage every minute.
@@ -367,9 +367,9 @@ From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you
 - **9:** **Toggle Weight** [free-action] (free action): end or restart weightlessness on any creature or object within 60 ft that you made weightless in the last minute.
   - **Burst** [one-action] (1 action, once per turn): an air-filled object (a wineskin, a barrel, a bladder) within 30 ft bursts, dealing 3d6 piercing damage (4d6 at 13th level, 5d6 at 17th) to each creature within 10 ft of it, basic Reflex save.
 - **13:** Weightlessness on a creature lasts up to 1 minute, but from its second turn on it attempts a Reflex save at the end of each of its turns to end it.
-  - **Wider Vacuum** (no action): your vacuum is a 20-ft burst.
+  - **Wider Vacuum** (passive): your vacuum is a 20-ft burst.
 - **17:** A creature that critically fails its save against your vacuum is suffocating for 1 round: it is stunned 2.
-  - **Spit Change** (no action): your spit now makes a creature off-guard only on a critical failure (it's still weightless and immobilized on a failure).
+  - **Spit Change** (passive): your spit now makes a creature off-guard only on a critical failure (it's still weightless and immobilized on a failure).
 
 **Zero Gravity damage:**
 
@@ -391,7 +391,7 @@ From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you
 
 From Catch the Rainbow · **Price:** it works only in falling rain, or in falling water as heavy as rain, such as a waterfall's spray. Without rain, this Stand Ability does nothing (except the rain-worn body).
 
-- **1:** **Rain-worn body** (no action): your body remembers being rain and gives way where blows land. You gain a +1 circumstance bonus to AC against melee Strikes (+2 from 13th). At the start of each of your turns, you gain temporary Hit Points equal to your level. You have them when combat begins, and they refill rather than stack. This works without rain.
+- **1:** **Rain-worn body** (passive): your body remembers being rain and gives way where blows land. You gain a +1 circumstance bonus to AC against melee Strikes (+2 from 13th). At the start of each of your turns, you gain temporary Hit Points equal to your level. You have them when combat begins, and they refill rather than stack. This works without rain.
   - **Hold the Rain** [one-action] (1 action): stop the rain in a 20-ft burst (30-ft from 9th) within 30 ft for 1 minute (one held area at a time). The held drops are solid to you, and you can walk on them as on ground, up to the top of the area. A creature you didn't choose that is in the held rain when you hold it, or moves into or within it, is cut by it: 3d6 slashing damage (5d6 at 3rd level, 6d6 at 5th, 8d6 at 7th, 9d6 at 9th, 11d6 at 11th, 12d6 at 13th, 14d6 at 15th, 15d6 at 17th and 17d6 at 19th), basic Reflex save, once per turn.
   - **Rain Blades** [one-action] (1 action, once per turn): blades of held rain strike up to 4 creatures in falling rain within 60 ft, each taking the same slashing damage (basic Reflex save).
   - **Rain Passes Through** [reaction] (reaction, once per round; trigger: a melee Strike would hit you): holes open where it lands, and you gain resistance to its physical damage equal to your level.
@@ -418,7 +418,7 @@ From Speed King · **Price:** touch only, and stored heat burns whoever touches 
 
 - **1:** **Store Heat** [one-action] (1 action): your stand touches a creature and stores heat in a spot on its body (a heated spot). It takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Fortitude save; on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
   - **Heated Strike** [one-action] (1 action, once per turn): your stand stores the heat as part of a Strike against the creature it hits. The target attempts a Fortitude save, and on a critical failure the spot keeps burning, dealing 1d6 persistent fire damage.
-  - **One Spot at a Time** (no action): you can keep only one heated spot at a time.
+  - **One Spot at a Time** (passive): you can keep only one heated spot at a time.
 - **5:** The heat stays however far it goes.
   - **Heat Trap** [one-action] (1 action): your stand stores heat in one point on an unattended object (a coin, a page, a handle) for up to 1 day. The first creature that touches the point, wherever the object is by then, takes the same fire damage (basic Reflex save) and carries the heated spot.
   - **Surge: Release Heat** [one-action] (1 action, 1 Stand Point): release all the heat in a heated spot a creature carries, at any distance. It takes 3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save, and it's sickened 1 on a critical failure.
@@ -442,7 +442,7 @@ From Awaking III Leaves · **Price:** an arrow works only where your stand place
   - **Surge: Debris Cluster** [two-actions] (2 actions, 1 Stand Point): your stand fires a cluster of arrowed debris at a creature within 30 ft. It takes 5d6 bludgeoning damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), basic Reflex save, and is pushed 10 ft on a failure; on a critical failure it's also knocked prone.
 - **9:** **Expel** [one-action] (1 action): your stand places an outward arrow on you or a willing creature it touches. One foreign thing inside it is pushed out: a poison or disease that a stand gave it gets a new save with a +2 circumstance bonus, and a stand, parasite or swallowed object inside it is expelled.
 - **13:** **Surge: Opposing Arrow** [reaction] (reaction, 1 Stand Point; trigger: a ranged Strike or physical projectile would hit you or an adjacent ally): set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point.
-  - **Stack arrows** (no action): your Throw and your Push can use two arrows in the same direction, which doubles the distance (a 60-ft throw, a 20-ft push) and makes the thrown object deal 8d6 bludgeoning damage (10d6 at 17th level).
+  - **Stack arrows** (passive): your Throw and your Push can use two arrows in the same direction, which doubles the distance (a 60-ft throw, a 20-ft push) and makes the thrown object deal 8d6 bludgeoning damage (10d6 at 17th level).
 - **17:** **Surge: Three Arrows** [two-actions] (2 actions, 1 Stand Point): your stand sets three arrows around a 15-ft burst within 30 ft. Each creature you choose inside takes 9d6 bludgeoning damage (10d6 at 19th level) as its momentum leaves by the shortest route, basic Fortitude save, and on a failure it's pushed out of the area that way. Until the start of your next turn, any ranged Strike made into or out of the area takes a –2 circumstance penalty.
   - **Out of Combat:** Out of combat, Surge: Three Arrows [two-actions] (2 actions, 1 Stand Point) can carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.
 
@@ -465,7 +465,7 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
 - **13:** Lie down or lean out and the rain falls sideways: your Heavy Rain and your Downpour can instead fill a 30-ft line, 5 ft wide, from you. The sideways rain deals the guided drop's damage, bludgeoning, and knocks a creature prone on a failure (not only a critical failure). The sideways Downpour deals the downpour's damage and costs 2 actions [two-actions] (still 1 Stand Point). Each use leaves you prone unless you spend 1 action to Stand afterward.
 - **17:** Your rain keeps its power after it hits a surface (it still loses its power in open water).
   - **Splash Drop** [one-action] (1 action): a drop of your rain that hit a surface this round strikes up to 2 creatures up to 30 ft beyond your 10-ft emanation, dealing 8d6 bludgeoning damage to each, basic Reflex save; a creature that fails is knocked prone.
-  - **Broken Floor** (no action): your Downpour also breaks a 10-ft square of floor or roof under the rain into difficult terrain.
+  - **Broken Floor** (passive): your Downpour also breaks a 10-ft square of floor or roof under the rain into difficult terrain.
 
 **Body Rain damage:**
 

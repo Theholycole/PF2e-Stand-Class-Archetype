@@ -7,7 +7,7 @@ From King Crimson · Erase a moment; you alone move through it.
 - **1:** **Skip** [reaction] (reaction; trigger: an attack or effect you can see targets you or your stand): the target of the attack or effect (you or your stand) Strides up to half its Speed. The attack or effect resolves against its old space and misses. Creatures don't see the move. You and your stand share your Skips: only one of you can Skip each round. After a Skip, you can't attack or take reactions until your next turn. Your first Skip each combat costs no Stand Point; after that, each Skip costs 1 Stand Point.
 - **5:** At the start of each combat, you glimpse the future: roll initiative twice and take the higher result.
   - **Erased Moment** [one-action] (1 action, 1 Stand Point; your first Erased Moment each combat costs no Stand Point): erase the next moment, and your stand Strikes through it. The Strike deals 3d6 bludgeoning damage instead of its normal damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th). The target can't use reactions against this Strike and is off-guard to it. On a hit, the missing moment leaves the target frightened 2.
-  - **Epitaph** (no action; once per 10 minutes): when a hazard or a hidden creature you haven't noticed would target you, your stand automatically shows it to you a moment early, and you can Skip [reaction] (reaction) against it as if you could see it.
+  - **Epitaph** (passive; once per 10 minutes): when a hazard or a hidden creature you haven't noticed would target you, your stand automatically shows it to you a moment early, and you can Skip [reaction] (reaction) against it as if you could see it.
 - **9:** After a Skip, the creature whose attack or effect you skipped is off-guard to your stand's Strikes until the end of your next turn.
 - **13:** Skip moves you up to your full Speed, and you can carry one adjacent ally with you.
   - **Foreseen Failure** [reaction] (reaction, once per 10 minutes; trigger: an enemy succeeds at a saving throw against an effect from you or an ally): the enemy rerolls the save and uses the lower result.
@@ -29,9 +29,9 @@ From The World, Star Platinum · **Price:** limited charges; Strikes and thrown 
 - **1:** **Stop Time** [free-action] (free action, 1 charge, once per turn): stop time and at once take 1 extra action while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are off-guard against them.
 - **5:** Stopped time lasts 2 actions. From 5th to 8th level, both must be Strikes or thrown objects; from 9th level, one of them can be a Stride.
   - **Stop in Time** [reaction] (reaction, 1 charge; trigger: a creature you can see starts an action): stop time; your stopped-time actions happen before its action resolves.
-  - **Initiative Edge** (no action): you always gain a +1 status bonus to initiative.
+  - **Initiative Edge** (passive): you always gain a +1 status bonus to initiative.
   - **Surge Stop** [free-action] (free action, 1 Stand Point): stop time without spending a charge.
-  - **Blows Land at Once** (no action): whenever your stopped-time Strikes hit a creature, the blows land all at once: it's frightened 1 (frightened 2 on a critical hit). From 17th level, it's frightened 2 instead (frightened 3 on a critical hit).
+  - **Blows Land at Once** (passive): whenever your stopped-time Strikes hit a creature, the blows land all at once: it's frightened 1 (frightened 2 on a critical hit). From 17th level, it's frightened 2 instead (frightened 3 on a critical hit).
 - **9:** **Stolen Glance** [free-action] (free action, 1 charge; outside combat): use your stopped-time actions to glance at the world: read a page, check what's in an open pocket or count the coins on a table. No one notices you looked.
 - **13:** In stopped time you can move through enemies' spaces, and a frozen creature can't take reactions against what you did there.
 - **17:** Stopped time lasts 3 actions, but no more than 2 of them can be Strikes or thrown objects.
@@ -68,7 +68,7 @@ From Made in Heaven · **Price:** your Haste Surge and Slow the World speed up e
 
 - **1:** You gain a +10-foot status bonus to Speed.
   - **Quicken Stand** [one-action] (1 action, once per combat, no Stand Point): your stand is quickened for 1 minute; it can use the extra action only to Stride, Step or Strike.
-  - **Accelerated First Strike** (no action): your stand's first Strike each turn automatically comes at accelerated speed: the target is off-guard against it, and the Strike deals 4 extra damage per weapon damage die.
+  - **Accelerated First Strike** (passive): your stand's first Strike each turn automatically comes at accelerated speed: the target is off-guard against it, and the Strike deals 4 extra damage per weapon damage die.
 - **5:** **Haste Surge** [one-action] (1 action, 1 Stand Point): you and your stand are quickened for 1 minute; the extra action can be used only to Stride, Step or Strike. Every other creature in a 10-foot emanation except your stand, allies included, attempts a Will save; on a failure it takes a –10-foot penalty to Speed for 1 round.
   - **Accelerated Strike** [one-action] (1 action, 1 Stand Point): your stand Strikes at accelerated speed. The Strike deals 13d6 bludgeoning damage instead of its normal damage (17d6 at 7th level, 21d6 at 9th, 25d6 at 11th, 26d6 at 15th, 28d6 at 19th and 31d6 at 20th), and the target is off-guard against it. On a hit, the target is also frightened 1, off-guard and slowed 1 for 1 round. On a critical hit, it's instead stunned 1 and slowed 2 for 1 round.
 - **9:** The Haste Surge emanation is 20 feet, and creatures that fail the save are also off-guard to you.
@@ -88,18 +88,18 @@ From Made in Heaven · **Price:** your Haste Surge and Slow the World speed up e
 
 From Bites the Dust · **Price:** it only works through a willing ally who keeps your secret, and only one bomb between rests. *Friendly fire:* Rewind the Round drags allies back too.
 
-- **1:** **Plant a Bomb** (no action): plant a bomb in a willing ally (the bomb's host). It comes back when you rest for 10 minutes (Refocusing counts). The first enemy that Strikes or targets that ally takes 1d6 force damage with no save (+1d6 at 3rd level and every 2 levels after, to 4d6 at 7th; from 9th level it deals 10d6 instead, +2d6 at 11th and every 2 levels after, to 20d6 at 19th). Then the bomb is gone. You can instead set the bomb to go off on the first creature that questions the ally about you or learns your identity from them.
+- **1:** **Plant a Bomb** (passive): plant a bomb in a willing ally (the bomb's host). It comes back when you rest for 10 minutes (Refocusing counts). The first enemy that Strikes or targets that ally takes 1d6 force damage with no save (+1d6 at 3rd level and every 2 levels after, to 4d6 at 7th; from 9th level it deals 10d6 instead, +2d6 at 11th and every 2 levels after, to 20d6 at 19th). Then the bomb is gone. You can instead set the bomb to go off on the first creature that questions the ally about you or learns your identity from them.
 - **5:** **Rewind the Round** [reaction] (reaction, 1 Stand Point, once per combat; trigger: an ally drops to 0 Hit Points, or a foe's critical hit lands on you, your stand or an ally): every creature returns to the space and Hit Points it had at the start of the round, and the triggering drop or critical hit never happens. Conditions, spent actions and used resources stay as they are. *Friendly fire:* your allies are dragged back too.
 - **9:** When something sets off the bomb, you can choose whether it goes off.
 - **13:** You can use Rewind the Round twice per combat.
-  - **Bomb Host Reroll** (no action): whenever a creature's effect sets off the bomb, the bomb's host can reroll one save or check against that effect and keep the better result.
+  - **Bomb Host Reroll** (passive): whenever a creature's effect sets off the bomb, the bomb's host can reroll one save or check against that effect and keep the better result.
   - **Out of Combat:** Once per day, outside combat, Rewind the Round can instead turn back up to 10 minutes for everyone within 30 feet; only the bomb's host remembers what happened.
 - **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn.
-  - **Damage Comes Around Again** (no action): a creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
+  - **Damage Comes Around Again** (passive): a creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
 
 **Outside combat**
-- **Secret keeper (1st):** Plant a Bomb (no action) in a willing ally who knows your secret, set to go off on the first creature that questions them about you or learns your identity from them.
-- **Bodyguard for a parley (1st):** Before a negotiation, Plant a Bomb (no action) in the ally who'll do the talking. The first enemy that Strikes or targets them (a charm spell, a Grapple, a Demoralize) takes the bomb's damage. From 9th level, you can let a harmless targeting pass without spending the bomb.
+- **Secret keeper (1st):** Plant a Bomb (passive) in a willing ally who knows your secret, set to go off on the first creature that questions them about you or learns your identity from them.
+- **Bodyguard for a parley (1st):** Before a negotiation, Plant a Bomb (passive) in the ally who'll do the talking. The first enemy that Strikes or targets them (a charm spell, a Grapple, a Demoralize) takes the bomb's damage. From 9th level, you can let a harmless targeting pass without spending the bomb.
 - **Resist the interrogator (13th):** When a hostile Intimidation or mental spell sets off the bomb during an interrogation, your ally rerolls one save or check against it and keeps the better result.
 - **Undo a bad scene (13th):** Once per day, outside combat, turn back up to 10 minutes for everyone within 30 feet, such as a fumbled meeting or a botched break-in. Only the bomb's host remembers what happened.
 - *GM note:* in combat, Rewind the Round only resets spaces and Hit Points; conditions, spent actions and used resources stay.
@@ -109,7 +109,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 From Glory Days · **Price:** only ammunition you shoot from a mundane bow, crossbow or sling you wield, and slowed shots fly only in a straight line. *Friendly fire:* a hanging shot hits the first creature to step in, ally or foe.
 
 - **1:** **Slowed Shot** [one-action] (1 action): make a ranged Strike with your weapon and slow the shot. Roll the attack now, but apply the result at the start of your next turn, and only if the target is still in the shot's straight line (it can move out of the line). The target is off-guard against the shot and can't use reactions against it. On a hit, it's off-guard for 1 round. Unless it succeeds at a Perception check against your stand DC, it doesn't notice the shot until it lands.
-  - **Out of Combat** (no action): your slowed shots always leave no trace of where they came from, and your stand gathers up the spent ammunition.
+  - **Out of Combat** (passive): your slowed shots always leave no trace of where they came from, and your stand gathers up the spent ammunition.
 - **5:** **Volley** [two-actions] (2 actions, 1 Stand Point): loose several slowed shots from different angles that land together at the start of your next turn on a creature and every foe within 5 feet of it (a 5-foot burst that hits only foes). Each takes 6d6 piercing damage (basic Reflex; +2d6 at 7th level and every 2 levels after, to 16d6 at 15th). On a failure or critical failure, it's off-guard until the end of that turn. A creature must stay in the area it occupied to be hit; a creature that moves more than 10 feet before the shots land takes half damage.
 - **9:** **Hanging Guard** [one-action] (1 action): leave up to two slowed shots hanging in the air in squares adjacent to you or your stand for 1 minute. When a creature enters one of those squares, or a foe starts its turn in one, the shot hits it: 3d6 piercing damage (basic Reflex; 4d6 at 13th level and 5d6 at 17th), and the shot is spent.
 - **13:** Your hanging shots can wait anywhere within 30 feet along a straight line from you (in a corridor, a doorway, a stair) for up to 10 minutes. A creature that critically fails against one is also off-guard until the end of its turn.

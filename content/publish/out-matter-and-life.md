@@ -9,12 +9,12 @@ From Crazy Diamond · Fix what is broken, but never yourself.
   - **Surge** [two-actions] (2 actions, 1 Stand Point): heal a creature 1d8 + your key attribute modifier (+1d8 at 4th level and every 4 levels after, to 6d8 at 20th). Restore's healing can't target you or your stand.
   - **Reassemble** [two-actions] (2 actions): when your stand restores a broken object, it can fuse a creature it touches into it (Reflex). On a failure, the creature is immobilized for 1 round. On a critical failure, it's restrained and off-guard (its joints fused wrong) for 1 round.
   - **Reassembling Strike** [one-action] (1 action, once per turn): your stand Strikes and can Reassemble the creature it hits, breaking and fixing it in one blow. The Strike deals one extra weapon damage die (two from 17th).
-  - **Restored Pieces Return** (no action): When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
+  - **Restored Pieces Return** (passive): When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
 - **5:** **Homing Repair** [one-action] (1 action): your stand touches a piece of a creature (a drop of its blood, a shard of its armor). For 1 minute you know the creature's direction. **Fly Home** [one-action] (1 action, once during that minute): the piece flies home as a ranged Strike with your stand's attack modifier and Strike damage, range 60 ft.
-  - **Ride the Reassembly** (no action): When your stand restores a broken object, a willing creature holding one of its pieces, you included, can be pulled up to 30 ft toward the rest as it reassembles.
-  - **Reassemble Leaves Off-Guard** (no action): A creature that fails against Reassemble (the 2-action Reassemble or the Reassembling Strike) is also off-guard for 1 round.
+  - **Ride the Reassembly** (passive): When your stand restores a broken object, a willing creature holding one of its pieces, you included, can be pulled up to 30 ft toward the rest as it reassembles.
+  - **Reassemble Leaves Off-Guard** (passive): A creature that fails against Reassemble (the 2-action Reassemble or the Reassembling Strike) is also off-guard for 1 round.
 - **9:** Healing also ends one of persistent damage, enfeebled, clumsy or drained 1.
-  - **Crate trap** (no action): when a creature fails or critically fails against Reassemble (the 2-action Reassemble or the Reassembling Strike), your stand restores the broken pieces around it and boxes it in: it's also clumsy 1 for 1 round.
+  - **Crate trap** (passive): when a creature fails or critically fails against Reassemble (the 2-action Reassemble or the Reassembling Strike), your stand restores the broken pieces around it and boxes it in: it's also clumsy 1 for 1 round.
 - **13:** The surge heals two creatures.
   - **Bigger Mends:** Mend Wound heals 4d6 Hit Points (5d6 at 17th).
 - **17:** **Bring Back** [two-actions] (2 actions, once per day): your stand can restore a creature that died since your last turn to 1 HP, if its body is intact and your stand can touch it.
@@ -33,12 +33,12 @@ From Crazy Diamond · Fix what is broken, but never yourself.
 From Gold Experience · Pour life into objects and too much life into foes.
 
 - **1:** **Give Life** [two-actions] (2 actions): your stand turns an unattended object into either a Tiny animal minion or a plant. The animal lasts 1 minute, you command it with 1 action, and you can have one at a time. The plant grows up to 20 ft of vine or trunk in a round, can be climbed or tied like rope, and withers after 1 minute.
-  - **Critical Hits Stupefy** (no action): When your stand critically hits, the target is stupefied 1 until the end of its next turn.
+  - **Critical Hits Stupefy** (passive): When your stand critically hits, the target is stupefied 1 until the end of its next turn.
 - **5:** **Surge** [two-actions] (2 actions, 1 Stand Point): grow a living patch onto a wound, healing 4d8 + your key attribute modifier (+1d8 at 6th level and every 2 levels after, to 12d8 at 20th). This can target you.
 - **9:** You can keep two animals.
   - **Out of Combat:** Your surge heal can also replace a lost finger, eye or limb with one grown from an object you hold.
 - **13:** Your animals can be Small or Medium.
-  - **Animals Return Damage** (no action): A creature that damages one of your animals takes half that damage back.
+  - **Animals Return Damage** (passive): A creature that damages one of your animals takes half that damage back.
 - **17:** Your animals gain your stand's Strike.
   - **Surge: Overload** [two-actions] (2 actions, 1 Stand Point): your stand's next hit overloads the target's senses (Will; incapacitation). On a failure it's slowed 1 and stupefied 2 for 1 round; on a critical failure it's slowed 2 and stupefied 2 for 1 round.
 
@@ -60,13 +60,13 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target. *Friendl
     - *Friction:* the creature falls prone and is off-guard for 1 round (Reflex negates); on a critical failure it falls prone and is off-guard for 1 minute.
     - *Sound:* the creature is silenced for 1 round, whatever it rolls on its Will save. On a failure, it's also off-guard for 1 minute; on a critical failure, it's also off-guard and deafened for 1 minute.
     - *Water:* the creature is sickened 1, or sickened 2 on a critical failure (Fortitude negates). The sickened condition lasts until it drinks or retches, as normal.
-  - **Stolen Sounds Keep** (no action): a stolen sound or smell stays in its bubble for up to 1 minute. With **Pop Bubble** [one-action] (1 action), you pop the bubble anywhere within its float range to release it there, letting you Create a Diversion from that spot.
+  - **Stolen Sounds Keep** (passive): a stolen sound or smell stays in its bubble for up to 1 minute. With **Pop Bubble** [one-action] (1 action), you pop the bubble anywhere within its float range to release it there, letting you Create a Diversion from that spot.
 - **5:** Bubbles float 40 ft, and each Bubble action releases two bubbles at different creatures.
   - **Steal Sight:** You can steal sight (Fortitude negates): dazzled for 1 round on a failure, or blinded for 1 round on a critical failure.
   - **Surge** [two-actions] (2 actions, 1 Stand Point): release a single bubble whose stolen property lasts 1 minute. Stolen sight leaves the creature blinded for 1 round, then dazzled for the rest of the minute (blinded for the whole minute on a critical failure). A surge water bubble is released at up to two creatures, each at a different one, and stolen water leaves a creature sickened 2 and enfeebled 2 for 1 minute (sickened 3 and enfeebled 3 for 1 minute on a critical failure). Stolen sound leaves it silenced for the minute, whatever it rolls on its Will save, and off-guard for the minute on a failure or critical failure.
   - **Steal Heat or Flame:** You can also steal heat or flame from an object, putting out a torch, campfire or burning door for 1 round (1 minute with a surge).
 - **9:** Steal scent: a bubble can steal the smell of a creature or object for 1 hour (an unwilling creature attempts a Fortitude save to negate). Anything tracking by scent loses its trail.
-  - **Keep Stolen Sounds** (no action): You can keep up to three stolen sounds or smells in their bubbles for 1 hour and release them later.
+  - **Keep Stolen Sounds** (passive): You can keep up to three stolen sounds or smells in their bubbles for 1 hour and release them later.
 - **13:** Your bubbles pass through walls and cover up to 1 ft thick, and ignore cover.
   - **Surge Steals Two:** A surge bubble can steal two properties at once.
   - **Three Bubbles:** Each Bubble action releases three bubbles.
@@ -87,17 +87,17 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target. *Friendl
 From Kiss · **Price:** the reunion. Every creature carrying one of your stickers, ally or enemy, takes the reunion damage when its copy flies back and fuses with its original with great force. Stickers go on by touch.
 
 - **1:** **Copy Object** [one-action] (1 action): stick a sticker on an object to make an exact copy of it. The copy lasts until you Peel the sticker, which slams the copy back into the original.
-  - **Stickers on creatures** (no action): your stand can sticker any creature, ally or enemy, and you can keep up to 2 creature stickers at once. **Sticker Strike** [one-action] (1 action, once per turn): your stand Strikes an enemy and, on a hit, places a sticker on it as part of that Strike; the creature is off-guard until the sticker comes off. **Sticker an Ally** [one-action] (1 action): place a sticker on you or a willing creature (not your stand). Once per turn this is free instead, as part of your stand's Sticker Strike, hit or miss.
-  - **Limb sticker** (no action): a duplicate limb sprouts. On you or a willing creature, the creature is quickened, and it can use the extra action only to Strike or Stride. On an enemy, by the limb you pick: hands, clumsy 1; arms, enfeebled 1; legs, a –10-foot status penalty to Speeds.
-  - **Other parts** (no action; head, eyes, ears, nose, mouth): a +1 circumstance bonus (willing) or –1 circumstance penalty (enemy) to Perception or a skill tied to that part; or a willing creature grows a copy of a hand (to Interact only), a nose or a mouth.
-  - **Reunion** (no action): a sticker comes off at the end of your next turn, or sooner with **Peel** [free-action] (free action, once per turn). The copy flies back: the creature takes 1d6 force damage, no save, ally or enemy alike, and the sticker's effect ends. A willing creature holding a copy can ride the snap-back to the original, up to 60 ft.
+  - **Stickers on creatures** (passive): your stand can sticker any creature, ally or enemy, and you can keep up to 2 creature stickers at once. **Sticker Strike** [one-action] (1 action, once per turn): your stand Strikes an enemy and, on a hit, places a sticker on it as part of that Strike; the creature is off-guard until the sticker comes off. **Sticker an Ally** [one-action] (1 action): place a sticker on you or a willing creature (not your stand). Once per turn this is free instead, as part of your stand's Sticker Strike, hit or miss.
+  - **Limb sticker** (passive): a duplicate limb sprouts. On you or a willing creature, the creature is quickened, and it can use the extra action only to Strike or Stride. On an enemy, by the limb you pick: hands, clumsy 1; arms, enfeebled 1; legs, a –10-foot status penalty to Speeds.
+  - **Other parts** (passive; head, eyes, ears, nose, mouth): a +1 circumstance bonus (willing) or –1 circumstance penalty (enemy) to Perception or a skill tied to that part; or a willing creature grows a copy of a hand (to Interact only), a nose or a mouth.
+  - **Reunion** (passive): a sticker comes off at the end of your next turn, or sooner with **Peel** [free-action] (free action, once per turn). The copy flies back: the creature takes 1d6 force damage, no save, ally or enemy alike, and the sticker's effect ends. A willing creature holding a copy can ride the snap-back to the original, up to 60 ft.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): your stand Strikes, and as part of that Strike sticks a duplicate-body sticker on the creature it hits. It counts as a limb sticker. Its reunion deals 6d6 force damage in all, no save (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th).
 - **9:** Your stand can use Sticker Strike twice a turn, and you can keep up to 3 creature stickers at once.
-  - **Stronger Reunion** (no action): Reunion damage is 2d6, and riding the snap-back reaches 120 ft.
-  - **Snap-Back Knocks Prone** (no action): When a sticker on an enemy comes off (the duplicate-body sticker too), the copy slams back so hard that the creature falls prone.
+  - **Stronger Reunion** (passive): Reunion damage is 2d6, and riding the snap-back reaches 120 ft.
+  - **Snap-Back Knocks Prone** (passive): When a sticker on an enemy comes off (the duplicate-body sticker too), the copy slams back so hard that the creature falls prone.
 - **13:** Enemy limb stickers give clumsy 2, enfeebled 2, or a –20-foot status penalty to Speeds.
 - **17:** Sticker an Ally is free twice a turn, and you can keep up to 4 creature stickers at once.
-  - **Stronger Reunion** (no action): Reunion damage is 3d6.
+  - **Stronger Reunion** (passive): Reunion damage is 3d6.
 
 **Outside combat**
 - **Copy a key or document (1st):** Copy Object [one-action] (1 action) copies a key, letter or token. Hand the copy over, then Peel [free-action] (free action) the sticker and it flies back to the original, vanishing from someone else's pocket.
@@ -117,7 +117,7 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
   - **String Trap** [one-action] (1 action): a creature within your string's reach is grabbed for 1 round and knocked prone (Reflex negates).
   - **Lash** [one-action] (1 action): taut string lashes a creature (up to two from 9th) within your string's reach for 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and above; basic Reflex). On a failure the string tangles it: it's off-guard for 1 round. On a critical failure it's grabbed for 1 round.
   - **Binding Strike** [one-action] (1 action, once per turn): your stand Strikes and binds the creature it hits with your string. The string cuts for 1d6 extra slashing damage (2d6 from 9th), and the creature is grabbed until the start of your next turn (Reflex negates). On a critical failure, the string bites in for 1d6 persistent bleed damage.
-  - **Hear Through Your String** (no action): You can hear and speak through the far end of your string as if you stood there.
+  - **Hear Through Your String** (passive): You can hear and speak through the far end of your string as if you stood there.
 - **5:** The String Trap restrains for 1 round on a critical failure, and the Binding Strike restrains until the start of your next turn on a critical failure.
   - **Surge: String Net** [two-actions] (2 actions, 1 Stand Point): a 15-ft burst. The taut net cuts each creature in it for 2d6 slashing damage (3d6 at 9th level, 4d6 at 13th and above; basic Reflex). A creature is also grabbed for 1 round on a failure, or restrained for 1 round on a critical failure.
   - **Web** (1 minute): string a web in a 20-ft line, 5 ft wide, within your string's reach. Until you leave it, you sense any creature that touches the web, including invisible ones (they're hidden to you, not undetected).
@@ -143,7 +143,7 @@ From Kraft Work · **Price:** touch only, and anything you fix also stops your s
 
 - **1:** **Fix** [one-action] (1 action): an object your stand touches stops in place (it can't move, even in the air) until you release it with **Release Fix** [free-action] (free action) or for 1 minute. Or your stand fixes a limb of a creature it touches (Fortitude). On a failure, the creature is off-guard and immobilized for 1 round. On a critical failure, it's immobilized for 1 round and off-guard for 1 minute.
   - **Fixing Strike** [one-action] (1 action, once per turn): your stand Strikes and fixes a limb of the creature it hits, as above.
-  - **Stored Momentum** (no action): Stopped objects keep stored momentum.
+  - **Stored Momentum** (passive): Stopped objects keep stored momentum.
   - **Launch** [one-action] (1 action): release a stopped object at a creature within 30 ft of your stand for 1d6 force damage (4d6 at 5th level, 6d6 at 9th and above; basic Reflex).
 - **5:** **Catch** [reaction] (reaction; trigger: a ranged Strike would hit you or an ally within 30 ft of your stand): your stand stops the projectile (this is an Interact), and the Strike misses.
   - **Surge** [one-action] (1 action, 1 Stand Point): your stand Strikes, and a creature it hits is immobilized and off-guard for 1 round (Fortitude negates).
@@ -167,7 +167,7 @@ From Judgement · **Price:** the golem takes the shape of what the target wishes
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point; 2 Stand Points from 13th): build a golem of what a creature wishes for. It attacks that creature, which is off-guard to it (Will negates the off-guard).
   - **Out of Combat:** The golem can be a clay copy of the person or object its target wishes for, matching its look, weight, feel and voice. Anyone examining it must succeed at a Perception check against your stand DC to notice the fake, and it crumbles after 1 hour.
 - **9:** You can have two golems. Golems are Medium and use your stand's Strike without its weapon specialization damage. When one command makes both golems Strike, the second golem's Strike deals half damage. Each golem's Strike deals 4 less damage than your stand's (its flat damage bonus drops by 4, to no less than 0).
-  - **Golems of Known People** (no action): A golem shaped like a person its target knows has that person's voice and memories: while the target is adjacent to that golem, it takes a –1 circumstance penalty to Will saves and is off-guard to your stand.
+  - **Golems of Known People** (passive): A golem shaped like a person its target knows has that person's voice and memories: while the target is adjacent to that golem, it takes a –1 circumstance penalty to Will saves and is off-guard to your stand.
 - **13:** One of your golems can be Large (reach 10 ft).
 - **17:** A creature facing its golem is also fascinated for 1 round (Will negates).
 
@@ -186,11 +186,11 @@ From Khnum · **Price:** only faces; voice and body stay yours. *Friendly fire:*
   - **Trusted Face** [one-action] (1 action; mental, visual): in combat, flash a face that a creature within 30 ft trusts or fears (Will negates). It hesitates: off-guard for 1 round, and frightened 1 on a critical failure.
   - **Masked Strike** [one-action] (1 action, once per turn): your stand Strikes from behind a friendly face, and the target is off-guard against that Strike.
 - **5:** You can also change a willing ally's face, and your Trusted Face can fool up to 2 creatures at once.
-  - **Crits Frighten** (no action): A creature your stand's Masked Strike critically hits is frightened 1.
+  - **Crits Frighten** (passive): A creature your stand's Masked Strike critically hits is frightened 1.
   - **Surge** [two-actions] (2 actions, 1 Stand Point): the face change lasts 1 day; or, in combat, the false face holds for every creature in a 20-ft burst within 30 ft that sees it. A creature that fails is off-guard for 1 round; on a critical failure, it's off-guard for 1 minute and frightened 1.
 - **9:** The surge's false-face burst is 30 ft.
 - **13:** You change your voice too.
-  - **Critical Failure Stupefies** (no action): A creature that critically fails against your Trusted Face is also stupefied 1 for 1 round.
+  - **Critical Failure Stupefies** (passive): A creature that critically fails against your Trusted Face is also stupefied 1 for 1 round.
 - **17:** **Shifting Face** [reaction] (reaction; trigger: a creature looks at you): change your face, ending a gaze or visual-recognition effect.
 
 **Outside combat**
@@ -234,7 +234,7 @@ From Spice Girl · **Price:** touch only; softened things become rubber, and tha
   - **Sinking Ground** [two-actions] (2 actions): soften the ground under a creature your stand touches. It sinks and snaps back up, taking 2d6 bludgeoning damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th; basic Reflex).
   - **Surge: Weapon** [two-actions] (2 actions, 1 Stand Point): soften the weapon of a creature your stand touches; its weapon damage is halved for 3 rounds (Fortitude negates).
   - **Surge: Armor** [one-action] (1 action, 1 Stand Point): soften the armor of a creature your stand touches; it takes AC –2 for 3 rounds (Fortitude negates).
-  - **Softened Objects Unbreakable** (no action): A softened object can't be broken.
+  - **Softened Objects Unbreakable** (passive): A softened object can't be broken.
   - **Soften Yourself** [one-action] (1 action): you soften yourself and your stand for 1 minute. You take no damage from a fall or blunt impact, and you gain resistance to physical damage equal to one-quarter your level (rounded up).
 - **9:** **Soft Defense** [reaction] (reaction, 2 Stand Points; trigger: a Strike would critically hit you or an adjacent ally): soften the projectile, weapon or limb. It flattens, and the Strike misses.
 - **13:** **Surge: Weapon and Armor** [two-actions] (2 actions, 2 Stand Points): soften both a creature's weapon and its armor at once; the armor gives AC –1 instead of –2.
@@ -275,9 +275,9 @@ From Baby Face · **Price:** it needs a target to have touched you or your stand
 From Limp Bizkit · **Price:** you need corpses nearby, and the zombies are weak.
 
 - **1:** **Raise Zombie** [one-action] (1 action): raise one invisible zombie from a corpse within 30 ft. It's a minion that you command with 1 action, and it lasts 1 minute. You can have two zombies. Your zombies use Moderate attack and damage for their level (GM Core), not Low.
-  - **Remembered Dead** (no action): Limp Bizkit remembers the dead: a corpse your stand has touched in the last day counts as within 30 ft for raising, so you can start a fight with bodies ready (a graveyard, a battlefield, victims you prepared).
+  - **Remembered Dead** (passive): Limp Bizkit remembers the dead: a corpse your stand has touched in the last day counts as within 30 ft for raising, so you can start a fight with bodies ready (a graveyard, a battlefield, victims you prepared).
   - **Rise** [reaction] (reaction, once per round; trigger: a creature dies within 30 ft of your stand): raise it as a zombie if you have fewer zombies than your limit; from 13th the zombie can Strike as it rises.
-  - **Sense Your Dead** (no action): You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.
+  - **Sense Your Dead** (passive): You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.
   - **Dead Hands** [one-action] (1 action): unseen hands of the dead grip a creature within 30 ft of your stand (Reflex). On a failure, it's off-guard until the start of your next turn, grabbed for 1 round and frightened 1. On a critical failure, it's restrained for 1 round and frightened 1.
 - **5:** You can have three zombies.
   - **Surge** [one-action] (1 action, 1 Stand Point, once per turn; you need a zombie): one of your zombies lashes out at a creature within 60 ft of you, an extra attack with a +2 circumstance bonus. On a hit it deals 2d6 bludgeoning damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), and on a critical hit the creature is also grabbed for 1 round.
@@ -308,7 +308,7 @@ From Cream Starter · **Price:** the spray runs on flesh: mending costs your own
 - **13:** **Flesh Mask** (10 minutes): disguise a creature's face, as the Disguise skill use.
   - **Surge: Manipulate Body** [one-action] (1 action, 1 Stand Point; incapacitation; Fortitude): the creature is clumsy 2 for 1 round. On a critical failure, it's clumsy 2 for 1 minute and you choose its first action on its next turn.
 - **17:** **Seal Breathing** [one-action] (1 action; Fortitude): on a failure, the creature can't speak and is slowed 1 for 1 round; on a critical failure, it can't speak for 1 round and is slowed 1 for 2 rounds.
-  - **Severed Hand** (no action): A critical failure against Decompose severs a hand: the creature drops what it holds, and the hand is useless for 1 minute.
+  - **Severed Hand** (passive): A critical failure against Decompose severs a hand: the creature drops what it holds, and the hand is useless for 1 minute.
 
 **Outside combat**
 - **Field surgery (1st):** Between fights, Spray [one-action] (1 action) closes an ally's wound with your own flesh: you lose up to 1d6 Hit Points (more at higher levels) and the ally regains that many. Then rest or Treat Wounds yourself. Field Surgery (10 minutes) also works like Treat Wounds.
@@ -351,7 +351,7 @@ From 200 Balloons · **Price:** touch only, and balloons are fragile.
   - **Burst** [one-action] (1 action): your stand overinflates a balloon and bursts it against a creature within 30 ft for 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Reflex). On a critical failure, the bang knocks it prone and leaves it off-guard for 1 round.
   - **Inflate and Pop** [one-action] (1 action): your stand can inflate and pop a lock, latch or hinge it touches, breaking it open (as a success to Force Open).
 - **5:** **Surge: Balloon Shield** [reaction] (reaction, 1 Stand Point; trigger: a ranged Strike targets you or an adjacent ally): inflate the incoming projectile into a harmless balloon, and the Strike misses. The first use each fight costs no Stand Point.
-  - **Lasting Clumsy** (no action): A creature your stand's puffing makes clumsy stays clumsy for 1 minute; its off-guard and enfeeblement still last 1 round.
+  - **Lasting Clumsy** (passive): A creature your stand's puffing makes clumsy stays clumsy for 1 minute; its off-guard and enfeeblement still last 1 round.
 - **9:** **Inflate Weapon** [one-action] (1 action): inflate a creature's held weapon. It's harmless for 1 round (Reflex negates).
 - **13:** You can burst two balloons with one Burst action, at different creatures.
   - **Float an Ally** [one-action] (1 action): you can inflate a willing ally to float (fly Speed 15 ft) for 1 minute.
@@ -392,9 +392,9 @@ From Wheel of Fortune, Strength · **Price:** your stand does nothing without a 
   - **Oil Spray** [one-action] (1 action): the vehicle sprays lamp oil in a 15-ft burst within 30 ft, dealing 2d6 bludgeoning damage (+1d6 at 3rd level and every 2 levels after, to 11d6 at 19th; basic Reflex). Each creature that fails is soaked in oil for 1 minute or until it spends 2 actions wiping it off.
   - **Surge: Sparks** [one-action] (1 action, 1 Stand Point): sparks fly from the vehicle's frame. Each soaked creature within 60 ft takes 2d6 fire damage (+2d6 at 3rd level and every 2 levels after, to 20d6 at 19th; basic Reflex) and 1d6 persistent fire damage on a failure, and the oil burns away.
   - **Hurled Wheel** [one-action] (1 action): with no vehicle, your stand briefly possesses a small rolling object (a barrel, a loose wheel) and sends it at a creature within 30 ft. It takes 1d6 bludgeoning damage (2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th; basic Reflex), and it's knocked prone only on a critical failure.
-  - **Vehicle Destroyed** (no action): If the vehicle is destroyed, your stand unmanifests.
+  - **Vehicle Destroyed** (passive): If the vehicle is destroyed, your stand unmanifests.
 - **5:** Your stand keeps the vehicle steady and tireless: it needs no fuel, rest or repair from ordinary travel, and passengers aboard can write, read and rest as if on solid ground.
-  - **Sense Your Vehicles** (no action): While you're within 1 mile of a vehicle you possessed today, you know whether it's moving and whether anyone is aboard.
+  - **Sense Your Vehicles** (passive): While you're within 1 mile of a vehicle you possessed today, you know whether it's moving and whether anyone is aboard.
 - **9:** **Reshape** [one-action] (1 action): reshape the vehicle to fit the ground until you change it again. Flatten it to pass through a gap half its width, turn its wheels to drive up and between walls, or grow spikes to climb a cliff or steep slope at half Speed.
 - **13:** **Repair Vehicle** (10 minutes): your stand repairs the vehicle, restoring Hit Points equal to 5 × your level, which removes the broken condition once its Hit Points are above the Broken Threshold.
   - **Out of Combat:** Your voice can come from any other vehicle within 1 mile that you know of, and you hear what is said aboard it.
@@ -412,7 +412,7 @@ From Wheel of Fortune, Strength · **Price:** your stand does nothing without a 
 From Oasis · **Price:** you or your stand must keep touching the ground you liquefy. The moment contact breaks, the whole area hardens again, and anything in it is held fast in the stone (immobilized until it Escapes against your stand DC). While under the ground, you can't see. *Friendly fire:* when contact breaks, allies in the liquid ground are trapped too.
 
 - **1:** **Liquefy** [one-action] (1 action): liquefy earth or stone in a 10-ft burst that touches you or your stand. This liquid ground lasts 1 minute while contact holds and is difficult terrain for creatures you don't choose. A creature that starts its turn in it attempts a Reflex save. On a failure, it sinks to the knees and is immobilized until it Escapes (your stand DC) or the area hardens; on a critical failure, it's also off-guard.
-  - **Rebound punch** (no action): once per turn, a melee Strike by your stand (or by you, while merged) made while standing on your liquid ground gains a +1 circumstance bonus to damage per weapon damage die, as the fist bounces back off the ground, and a creature it hits is off-guard until the start of your next turn as its footing sloshes (knocked prone on a critical hit).
+  - **Rebound punch** (passive): once per turn, a melee Strike by your stand (or by you, while merged) made while standing on your liquid ground gains a +1 circumstance bonus to damage per weapon damage die, as the fist bounces back off the ground, and a creature it hits is off-guard until the start of your next turn as its footing sloshes (knocked prone on a critical hit).
 - **5:** You can swim through your liquid ground: burrow Speed 15 ft within it (hold your breath, as for burrowing). While under, you're undetected to creatures above ground and you can't see, but you hear creatures on or in the liquid ground within 30 ft as an imprecise sense.
   - **Surge: Spikes** [one-action] (1 action, 1 Stand Point): spit liquid ground that hardens into spikes, as a 15-ft cone or a hail falling in a 10-ft burst within 60 ft, sparing you, your stand and your allies. It deals 3d6 piercing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex).
 - **9:** At the start of its turn, a creature immobilized in your liquid ground is squeezed for 3d6 bludgeoning damage (4d6 at 13th level, 5d6 at 17th; no save).
@@ -437,7 +437,7 @@ From Doctor Wu · **Price:** while scattered you and your stand can't Strike, sp
     - You can drift with a fly Speed of 15 ft that must end each turn within 5 ft of a surface.
     - A creature that seals you in a container (Interact, then a successful Athletics check against your stand DC) traps you until you succeed at an Athletics check [one-action] (1 action) against its Fortitude DC.
   - **Gravel Breath** [one-action] (1 action; once per turn, no limit while you're scattered): while scattered or by scattering one hand, your gravel gets into the breathing of a creature within 30 ft. It takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Fortitude) as it coughs, and it's sickened 1 on a critical failure.
-  - **Temporary Hit Points** (no action): Until 9th level, at the start of each of your turns you gain temporary Hit Points equal to 4 plus 1 per 4 levels you have (4 at 1st, 5 at 5th, 6 at 8th). You have them when combat begins, and they refill rather than stack.
+  - **Temporary Hit Points** (passive): Until 9th level, at the start of each of your turns you gain temporary Hit Points equal to 4 plus 1 per 4 levels you have (4 at 1st, 5 at 5th, 6 at 8th). You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge: Gravel Burst** [two-actions] (2 actions, 1 Stand Point): fill a 10-ft emanation with gravel. Creatures you choose take 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude) and are sickened 1 on a failure.
 - **9:** Your gravel can carry one dose of an inhaled or ingested poison you hold (or a sleeping draught). The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your Gravel Burst surge can deliver it to every creature that fails.
 - **13:** **Surge: Fuse** [two-actions] (2 actions, 1 Stand Point; incapacitation): your gravel enters a creature that's sickened by it and fuses with its bones (Fortitude). On a failure, it's immobilized and off-guard for 1 round; on a critical failure, it's paralyzed for 1 round. While your gravel is fused in it, you share its space and can't be targeted separately. You leave when the effect ends or when it succeeds at a Fortitude save at the end of its turn.
@@ -474,7 +474,7 @@ From The Hustle, Walking Heart · **Price:** your muscles grip and shake only wh
 - **1:** Your skin grips: you can Interact with an object that's touching your body even when your hands are full (take a dagger off a table you're leaning on, catch a coin in your sleeve), and you gain a climb Speed equal to half your Speed on rough surfaces.
   - **Clamp** [reaction] (reaction, once per round; trigger: a melee Strike hits you): your muscles clamp onto the weapon or limb and crush it for 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Reflex). On a failure, you grab the attacker until the end of its next turn; on a critical failure, it's restrained until the end of its next turn.
   - **Surge: Vibrating Fist** [one-action] (1 action, 1 Stand Point): your stand's fist vibrates into a creature it hits. On a hit, the target attempts a Fortitude save or is enfeebled 2 for 1 round. From 5th level, this surge costs 2 actions [two-actions] and deals 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th) instead of the Strike's normal damage.
-  - **Temporary Hit Points** (no action): At the start of each of your turns, you gain 4 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
+  - **Temporary Hit Points** (passive): At the start of each of your turns, you gain 4 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
 - **5:** **Cut Loose** [one-action] (1 action): vibrate a blade or edge you hold against something tied or wrapped around you or an adjacent ally. You or the ally can then Escape with a +2 circumstance bonus, and an ordinary rope, wire or string is cut.
 - **9:** **Convulse** [one-action] (1 action): send the vibration through a creature you or your stand are touching, or through an object it holds. Its muscles convulse, dealing 3d6 bludgeoning damage (4d6 at 13th level, 5d6 at 17th; basic Fortitude). On a failure or critical failure, one of its arms seizes and it can't use that hand for 1 round (a creature holding no weapon is enfeebled 1 for 1 round instead), and on a critical failure it's also immobilized for 1 round.
 - **13:** Your muscles turn to stone: a creature that hits you with an unarmed attack, bite or claw takes 4d6 bludgeoning damage (5d6 at 17th; basic Fortitude), once per round per creature.
@@ -491,13 +491,13 @@ From Big Mouth Strikes Again · **Price:** your skin takes 8 rounds (about 45 se
 
 - **1:** **Shape Body** (10 minutes, or [two-actions] 2 actions once your skin is hard): shape your whole body to look like a Medium creature you've seen, down to its fingerprints and build. You gain a +4 status bonus to Deception to Impersonate it; your voice stays yours.
   - **Dress Object** [one-action] (1 action): make an unattended object you touch of up to 1 Bulk look like another object of similar size. Anyone who touches the illusion notices the fake.
-  - **Temporary Hit Points** (no action): While your skin is hard, at the start of each of your turns you gain temporary Hit Points equal to your level + 1. You have them when combat begins, and they refill rather than stack.
+  - **Temporary Hit Points** (passive): While your skin is hard, at the start of each of your turns you gain temporary Hit Points equal to your level + 1. You have them when combat begins, and they refill rather than stack.
 - **5:** **Camouflage Arm** [one-action] (1 action): camouflage one of your arms or your stand's arm into the background. The next Strike made with it before the end of your next turn is against a target that's off-guard to it.
   - **Surge: Camouflage** [two-actions] (2 actions, 1 Stand Point): camouflage your whole body for 1 minute. You can Hide and Sneak without cover, with a +2 circumstance bonus to Stealth, until you attack.
   - **Surge: Skin Prison** [two-actions] (2 actions, 1 Stand Point; incapacitation): your skin pours over a creature adjacent to you or your stand and hardens (Reflex). It's restrained for 1 round on a failure, or for 1 minute on a critical failure (Escape against your stand DC).
   - **Crumble** [reaction] (reaction, once per round; trigger: a Strike would hit your stand): your stand crumbles the struck part apart and gains a +1 circumstance bonus to AC against it. The first use each combat costs no Stand Point; after that it's a surge (1 Stand Point).
 - **9:** Borrowed voice: once you've heard a creature speak for 1 minute, your shaped body can copy its voice too, so your voice no longer gives an impersonation away.
-  - **Lasting Disguised Objects** (no action): A disguised object keeps its look for up to 1 day if no one touches it.
+  - **Lasting Disguised Objects** (passive): A disguised object keeps its look for up to 1 day if no one touches it.
 - **13:** **Grit Eye** [one-action] (1 action): send one of your eyes off as drifting grit, up to 60 ft (Speed 20 ft; it can squeeze through any gap). You see through it, and it can enter a willing or unconscious creature's mouth to look inside. It comes back with **Recall Eye** [free-action] (free action); while it's away, you're dazzled.
 - **17:** You can drag a creature restrained by your Skin Prison 10 ft as you Stride.
 
@@ -515,8 +515,8 @@ From Notorious B.I.G. · **Price:** you hunt whatever moves, ally or foe, and yo
 - **1:** **The Hunt** [reaction] (reaction, once per round; trigger: a creature within 60 ft moves, including a Step, or moves into your reach): you rush to a space adjacent to it (this movement doesn't trigger reactions) and Strike it. The Strike deals 1d6 extra damage, and a hit heals you Hit Points equal to your level as you eat. If an ally triggers it, you still rush to it, but the Strike is your choice.
   - **Surge: Feeding Frenzy** [two-actions] (2 actions, 1 Stand Point): Stride twice toward a creature that moved since your last turn, then Strike it. On a hit, it's grabbed until the end of your next turn.
 - **5:** The Hunt no longer uses your reaction: it triggers once per round for each creature that moves, and its Strike deals 4d6 extra damage (+2d6 at 9th level and every 4 levels after, to 10d6 at 17th).
-  - **Strikes on Movers** (no action): Your Strikes against a creature that moved on its last turn deal 6d6 extra damage (+3d6 at 9th level and every 4 levels after, to 15d6 at 17th); this adds to the Hunt's extra damage.
-  - **Frenzy Temporary Hit Points** (no action): A Feeding Frenzy hit also gives you temporary Hit Points equal to your level for 1 minute.
+  - **Strikes on Movers** (passive): Your Strikes against a creature that moved on its last turn deal 6d6 extra damage (+3d6 at 9th level and every 4 levels after, to 15d6 at 17th); this adds to the Hunt's extra damage.
+  - **Frenzy Temporary Hit Points** (passive): A Feeding Frenzy hit also gives you temporary Hit Points equal to your level for 1 minute.
 - **9:** Each hit from the Hunt or Feeding Frenzy makes you bigger: +1 status bonus to your Strike damage for the rest of the fight (maximum +3).
 - **13:** You gain a +10-ft status bonus to Speed while you Stride toward a creature that triggered the Hunt.
 - **17:** When Undying Remnant brings you back, you reform adjacent to the creature that moved fastest within 60 ft and can Strike it right away (the Hunt's extra damage applies).

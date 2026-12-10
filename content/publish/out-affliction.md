@@ -8,7 +8,7 @@ From Little Feet · Your stand's blows shrink whatever they hit.
   - **Shrinking Pinch** [one-action] (1 action): your stand pinches a creature within 30 feet down to size without a Strike. The squeeze deals 1d6 bludgeoning damage (2d6 at 5th level, its maximum; basic Fortitude save). On a failure, the creature is enfeebled as above (but not off-guard); on a critical failure, it suffers the same effects as above. From 5th to 8th level, your stand can use Shrinking Pinch only once per turn.
 - **5:** A critical failure also makes the target clumsy 1 for 1 minute.
   - **Surge** [two-actions] (2 actions, 1 Stand Point): you and your stand shrink to Tiny for 10 minutes. You gain a +2 bonus to Stealth and can squeeze through any gap.
-  - **Shrink an Object** (no action): when your stand cuts an unattended object (up to the size of a cart or rowboat), it can also shrink it to negligible Bulk for up to 1 day.
+  - **Shrink an Object** (passive): when your stand cuts an unattended object (up to the size of a cart or rowboat), it can also shrink it to negligible Bulk for up to 1 day.
   - **Regrow** [free-action] (free action): you return such an object to full size, if there's room for it.
 - **9:** Your surge can shrink one willing adjacent ally along with you.
 - **13:** Shrinking now stacks once more on a later hit, up to two sizes, and lasts 1 minute. A failure's enfeebled 1 lasts until the end of your next turn (it lasts 1 minute only on a critical failure).
@@ -36,7 +36,7 @@ From The Grateful Dead · **Price:** weaker against cold creatures, and it stops
   - **Surge** [one-action] (1 action, 1 Stand Point): your stand's touch ages a creature rapidly, dealing 6d4 damage (+2d4 at 7th level and every 2 levels after, to 20d4 at 19th; basic Fortitude save). On a failure, it's also drained 1 and slowed 1 for 1 round. On a critical failure, it's drained 1 and slowed 1 for 1 minute.
 - **9:** The aura is a 30-foot emanation.
 - **13:** **Age an Object** (10 minutes): you age a nonmagical object of up to 2 Bulk by decades. You can rust a lock until it gives, rot a rope, ripen or spoil food, or yellow paper and ink so a document passes as old (+2 circumstance bonus to Deception or Society checks to pass off a forgery as old).
-  - **Know True Age** (no action): when you touch a creature, you automatically know its true age.
+  - **Know True Age** (passive): when you touch a creature, you automatically know its true age.
 - **17:** A creature that critically fails its save against the aura is also slowed 1 for 1 round.
 
 **Outside combat**
@@ -52,11 +52,11 @@ From The Grateful Dead · **Price:** weaker against cold creatures, and it stops
 From Purple Haze · **Price:** the virus hits allies and you too. Only your surge's aimed capsules (9th) can spare them, and the virus those capsules leave behind still can't.
 
 - **1:** **Capsule Burst** [one-action] (1 action): you break a capsule in a 20-foot burst within 30 ft. Each creature in it, including your allies and you, attempts a Fortitude save. On a failure, the virus bites for 1d6 poison damage at once and the creature takes 1d6 persistent poison damage; on a critical failure, it's also sickened 2. A success negates it.
-  - **Lingering virus** (no action): each burst automatically leaves its virus in an area of the burst's size for 1 minute, until you kill it (13th) or it's exposed to sunlight. A creature that moves through the area takes the bite: 1d6 poison damage (basic Fortitude save), and on a critical failure it's sickened 2 (sickened 3 from 13th). It affects every creature, you and your allies included.
+  - **Lingering virus** (passive): each burst automatically leaves its virus in an area of the burst's size for 1 minute, until you kill it (13th) or it's exposed to sunlight. A creature that moves through the area takes the bite: 1d6 poison damage (basic Fortitude save), and on a critical failure it's sickened 2 (sickened 3 from 13th). It affects every creature, you and your allies included.
   - **Capsule Fist** [one-action] (1 action): your stand's fist breaks a capsule on one creature it hits or touches, so only that creature is exposed. The bite's 1d6 poison damage is a basic Fortitude save, and a failure also brings the persistent poison damage and sickened as above.
   - **Damage by Level:** Each of these amounts (the bite at once, the persistent poison and the lingering virus's bite) rolls fewer dice but hits harder as you level: 1d6 at 1st level, 1d6+2 at 5th, 2d6+2 at 9th, 2d6+4 at 13th and 3d6+4 at 17th. The surge uses the same amount.
 - **5:** You know where each of your lingering virus areas is and how long it has left.
-  - **Spot Disease or Poison** (no action): by looking at a creature or object within 10 feet, you can tell whether it carries a disease or poison, and you get a +2 circumstance bonus to Medicine checks to identify it.
+  - **Spot Disease or Poison** (passive): by looking at a creature or object within 10 feet, you can tell whether it carries a disease or poison, and you get a +2 circumstance bonus to Medicine checks to identify it.
 - **9:** Capsule bursts are 25 feet.
   - **Surge** [two-actions] (2 actions, 1 Stand Point): you break three capsules at once, each in a different burst. Your stand aims these capsules, so their bursts spare any creatures you choose, such as you and your allies. The lingering virus they leave still bites every creature, as usual.
 - **13:** The virus has adapted: a critical failure leaves a creature sickened 3, and a failure against a capsule's bite (burst, surge or fist) leaves it sickened 1 for 1 round.
@@ -77,14 +77,14 @@ From Purple Haze · **Price:** the virus hits allies and you too. Only your surg
 From Metallica · **Price:** fails on creatures without blood (constructs, most undead).
 
 - **1:** **Iron Razors** [one-action] (1 action): you pull iron from the blood of a creature within 30 feet as razors, dealing 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Fortitude save). On a critical failure, it also takes 1d6 persistent bleed damage.
-  - **Iron Loss** (no action): each time a creature fails a save against Iron Blood, its iron loss increases by 1. Iron loss 1: sickened 1. Iron loss 2: also slowed 1, as its blood can't carry air. Iron loss 3: it's suffocating. It can't recover from sickened or slowed, and at the end of each of its turns it attempts a Fortitude save against your stand DC or falls unconscious until it regains Hit Points. Iron loss decreases by 1 at the end of each minute, and ends when the creature is healed with magic.
-  - **Temporary Hit Points** (no action): at the start of each of your turns, you automatically gain 3 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
+  - **Iron Loss** (passive): each time a creature fails a save against Iron Blood, its iron loss increases by 1. Iron loss 1: sickened 1. Iron loss 2: also slowed 1, as its blood can't carry air. Iron loss 3: it's suffocating. It can't recover from sickened or slowed, and at the end of each of its turns it attempts a Fortitude save against your stand DC or falls unconscious until it regains Hit Points. Iron loss decreases by 1 at the end of each minute, and ends when the creature is healed with magic.
+  - **Temporary Hit Points** (passive): at the start of each of your turns, you automatically gain 3 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge** [two-actions] (2 actions, 1 Stand Point): you tear the iron out in a rush, dealing 3d6 slashing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th) to a creature within 30 feet; on a failure, it's sickened 2.
   - **Forge Iron** [one-action] (1 action): you draw iron from the ground, stone or nearby metal to form a simple iron item of light Bulk (a scalpel, needles, staples, a key blank, a short length of wire) that lasts 1 hour.
 - **9:** The iron items you form can be up to 1 Bulk (a crowbar, manacles, a grappling hook, a set of picks that counts as a thieves' toolkit) and last 1 day.
 - **13:** Your surge can target two creatures within 30 feet.
-  - **Iron camouflage** (no action): you can always Hide [one-action] (1 action) against metal or stone walls without cover, with a +2 circumstance bonus to Stealth.
-  - **Clumsy on a Failure** (no action): a creature that fails Iron Blood's save is automatically also clumsy 1 for 1 round.
+  - **Iron camouflage** (passive): you can always Hide [one-action] (1 action) against metal or stone walls without cover, with a +2 circumstance bonus to Stealth.
+  - **Clumsy on a Failure** (passive): a creature that fails Iron Blood's save is automatically also clumsy 1 for 1 round.
 - **17:** A target that critically fails is also drained 1.
 
 **Outside combat**
@@ -100,7 +100,7 @@ From Green Day · **Price:** it only triggers on creatures that move downward.
 - **1:** **Release Mold** [one-action] (1 action): you release mold in a 30-foot emanation for 1 minute. A creature that moves to a lower position (stepping down, falling, going prone) takes 1d6 persistent poison damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th). The mold also rots the footing: an enemy that starts its turn in the mold attempts a Reflex save. On a failure, it slips downward (triggering the mold); on a critical failure, it also falls prone.
   - **Surge** [one-action] (1 action, 1 Stand Point): while your mold is released, the footing rots at once. Every enemy in the mold attempts the Reflex save against the rotten footing now.
 - **5:** Prone counts as moving down, so the mold triggers when creatures fall prone.
-  - **Rotten Footing Trips** (no action): an enemy that fails its Reflex save against the rotten footing falls prone.
+  - **Rotten Footing Trips** (passive): an enemy that fails its Reflex save against the rotten footing falls prone.
 - **9:** Enemies take a –1 circumstance penalty to Reflex saves against the rotten footing.
 - **13:** Allies are immune to your mold.
   - **Surge: Detached Hand** [two-actions] (2 actions, 1 Stand Point): for 1 minute, one of your hands can detach and move on its own up to 20 feet away from you, held to you by mold. It's Tiny, has a Speed of 10 feet, and can Interact but not Strike. It reattaches when the minute ends.
@@ -122,7 +122,7 @@ From Survivor · **Price:** it can make allies fight each other too. Allies in t
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): each enemy in the field attempts a Will save. On a failure, it must Strike the nearest creature on its turn for 1 round; on a critical failure, for 1 minute. Allies in the field attempt the save too, with the same results.
   - **Stronger Goad:** Your goad now deals 2d6 mental damage (3d6 at 7th level, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).
   - **Stronger Field:** An enemy that fails its save against the field is frightened 2 (frightened 3 on a critical failure). The field is a 30-foot burst.
-  - **The rage you stir steels you** (no action): at the start of each of your turns, you automatically gain 1 temporary Hit Point.
+  - **The rage you stir steels you** (passive): at the start of each of your turns, you automatically gain 1 temporary Hit Point.
 - **9:** The temporary Hit Points rise to 2.
 - **13:** Allies get a +2 bonus to their saves against your surge.
   - **Three Targets:** Your goad can target up to three creatures, and a creature that fails its save against it must also Strike the nearest creature on its next turn. The first creature each round that fails its save against your goad is frightened 2 (frightened 3 on a critical failure); other targets are frightened 1 (frightened 2 on a critical failure).
@@ -142,10 +142,10 @@ From Survivor · **Price:** it can make allies fight each other too. Allies in t
 
 From Yellow Temperance · **Price:** the slime eats anything that touches it, so allies keep their distance: while the slime armor is on, your allies can't end their turn adjacent to you.
 
-- **1:** **Slime armor** is always on while you're conscious (no action). You have resistance to physical damage equal to half your level, and a creature that hits you in melee takes acid damage equal to half your level. At the start of each of your turns, the slime armor gives you temporary Hit Points equal to half your level (rounded up, minimum 2; you have them from the start of a fight).
+- **1:** **Slime armor** is always on while you're conscious (passive). You have resistance to physical damage equal to half your level, and a creature that hits you in melee takes acid damage equal to half your level. At the start of each of your turns, the slime armor gives you temporary Hit Points equal to half your level (rounded up, minimum 2; you have them from the start of a fight).
   - **Slime Lash** [one-action] (1 action; once per round): the slime lashes a creature within 20 feet, dealing 1d6 acid damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Fortitude save). On a failure, it also takes 1d6 persistent acid damage; on a critical failure, it's also grabbed by the slime until the end of your next turn.
-  - **Slime Heals You** (no action): the slime automatically heals you for half the acid damage you deal with the lash and the engulf.
-  - **Who the Slime Coats** (no action): an integrated stand coats you; any other stand is coated instead (the resistance, retaliation and lash are the stand's).
+  - **Slime Heals You** (passive): the slime automatically heals you for half the acid damage you deal with the lash and the engulf.
+  - **Who the Slime Coats** (passive): an integrated stand coats you; any other stand is coated instead (the resistance, retaliation and lash are the stand's).
 - **5:** **Disguise Shape** (10 minutes; as part of Impersonate): the slime can take a disguise shape.
   - **Surge** [two-actions] (2 actions, 1 Stand Point): the slime engulfs a creature you or the slime has grabbed, dealing 3d6 acid damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude save).
   - **Heavier Lash Acid:** The slime lash's persistent acid damage is 2d6.
@@ -169,7 +169,7 @@ From Empress · **Price:** it needs a touch to the target's blood (an open wound
 - **5:** The parasite grows into a talking face: the host takes a –2 penalty to Deception and Stealth and is enfeebled 1 while it lives.
   - **Heavier Feeding:** The parasite's feeding bleed is 2d6 (3d6 at 7th level, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).
   - **Surge** [one-action] (1 action, 1 Stand Point): the parasite attacks, dealing 3d6 piercing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude save), and the host can't Recover from sickened.
-  - **Hear and Speak Through It** (no action): you always hear what the parasite hears and can speak through its mouth, and it can take simple Interact [one-action] (1 action) actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).
+  - **Hear and Speak Through It** (passive): you always hear what the parasite hears and can speak through its mouth, and it can take simple Interact [one-action] (1 action) actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).
 - **9:** Cutting the parasite out takes a –2 penalty to the Medicine check, and the host takes piercing damage as at 1st (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th) when it's cut out.
 - **13:** You can have two parasites at once.
   - **The parasites have grown:** a critical failure makes the target sickened 3.
@@ -207,11 +207,11 @@ From Lovers · **Price:** you have to take damage for it to work; the host only 
 From Aqua Necklace · **Price:** the target must drink or breathe your stand's water or vapor.
 
 - **1:** **Enter** [one-action] (1 action): your stand enters up to two creatures that drink your water or breathe your vapor (within a 10-foot burst within 30 feet; your stand enters only the creatures you choose). Each attempts a Fortitude save (a success negates it). On a failure, it's sickened 1 for 1 minute. On a critical failure, it's sickened 2 and takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th) as your stand thrashes inside. Your stand stays inside (the creature is infected) for 1 minute or until you call it back with a **Recall** [free-action] (free action), and it can't act elsewhere meanwhile. The creature can spend 2 actions to retch it out (a Fortitude save against your stand DC; it's expelled on a success), or an adjacent ally can do so with a Medicine check against your stand DC. A creature can attempt to retch your stand out only once per infection.
-  - **Bottled Stand** (no action): whenever your stand is expelled or called back, a creature holding a sealable container (a bottle, a glove) can Interact to trap it. Your stand can't manifest until you **Break Free** [one-action] (1 action) by succeeding at an Athletics check against the trapper's Fortitude DC.
+  - **Bottled Stand** (passive): whenever your stand is expelled or called back, a creature holding a sealable container (a bottle, a glove) can Interact to trap it. Your stand can't manifest until you **Break Free** [one-action] (1 action) by succeeding at an Athletics check against the trapper's Fortitude DC.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): your stand attacks from inside a creature, dealing 2d6 bludgeoning damage (basic Fortitude save). On a critical failure, the creature is also slowed 1 for 1 round.
   - **Threat from Inside** [two-actions] (2 actions, 1 Stand Point; auditory, mental; once per round): against a creature your stand is inside, you make a short demand (stop, let go, step away). The creature chooses the lesser harm: it spends its first action on its next turn obeying you, or it takes 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Fortitude save).
 - **9:** The creature can't eat or drink while infected.
-  - **Speak Through It** (no action): while inside a creature, your stand can speak with its mouth.
+  - **Speak Through It** (passive): while inside a creature, your stand can speak with its mouth.
   - **Lash Out** [reaction] (reaction; trigger: the creature or anyone else tries to retch your stand out of it or attacks you): you make the creature attempt its Fortitude save against your Surge.
 - **13:** On a critical failure against your Surge, you choose the creature's first action on its next turn.
 - **17:** Your Surge gains the incapacitation trait. On a failure, the creature is controlled for 1 round; on a critical failure, it's controlled for 1 minute (the slowed 1 and the 13th-level choice of action still apply). Retching your stand out (2 actions) ends the control.
@@ -249,9 +249,9 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
 
 - **1:** **Raptor Form** [one-action] (1 action): your stand becomes a raptor until you change it back (**Change Back** [one-action] (1 action)). It uses its own stand stats with these changes, based on the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915): Speed 40 feet, low-light vision and imprecise scent 30 feet. Its primary attack becomes jaws (finesse) and its secondary becomes talon (agile, finesse), with their normal dice.
   - It can use **Leaping Charge** [one-action] (1 action): it Strides, ignoring difficult terrain, then makes a jaws Strike with a +2 circumstance bonus to hit.
-  - **Tearing Strikes** (no action): in raptor form its Strikes automatically tear, dealing 1d6 extra damage on a hit (3d6 from 5th level, 4d6 from 9th, 5d6 from 17th), and a creature it critically hits turns partly dinosaur for 1 round: confused and stupefied 2.
-  - **Form Limits** (no action): in raptor form it can't Interact or use any Stand Ability other than Dinosaurify. An integrated stand turns you into the raptor instead.
-  - **Motion Vision** (no action): in raptor form your stand's vision always tracks motion: it gets a +1 circumstance bonus to Perception against creatures that moved this turn, but it can't Seek by sight a creature that hasn't moved since your last turn.
+  - **Tearing Strikes** (passive): in raptor form its Strikes automatically tear, dealing 1d6 extra damage on a hit (3d6 from 5th level, 4d6 from 9th, 5d6 from 17th), and a creature it critically hits turns partly dinosaur for 1 round: confused and stupefied 2.
+  - **Form Limits** (passive): in raptor form it can't Interact or use any Stand Ability other than Dinosaurify. An integrated stand turns you into the raptor instead.
+  - **Motion Vision** (passive): in raptor form your stand's vision always tracks motion: it gets a +1 circumstance bonus to Perception against creatures that moved this turn, but it can't Seek by sight a creature that hasn't moved since your last turn.
 - **5:** **Surge** [free-action] (free action, 1 Stand Point; once per Strike; trigger: your stand's Strike damages a creature): the creature attempts a Will save (incapacitation). On a failure, it becomes a dinosaur for 2 rounds; on a critical failure, for 1 minute. A dinosaur keeps its level, HP, AC, saves and Perception, but it drops held items, can't cast spells or use manipulate actions, and its only Strikes are jaws (its best Strike's attack bonus and damage, finesse) and talon (same bonus, damage dice one size smaller, agile). Its Speed becomes 40 feet and it's stupefied 2 from its animal mind. It attacks the nearest creature, including its own allies.
 - **9:** **Raptor Minion** [two-actions] (2 actions): you turn a Tiny animal within your stand's reach (a rat or a bird; the GM assumes one is about) into a raptor minion for 1 minute. It uses the [Velociraptor](https://2e.aonprd.com/Monsters.aspx?ID=2915)'s statistics at the level of the creature a *summon animal* heightened to half your level (rounded up) can summon, built with GM Core's Building Creatures: high AC, attack and Reflex; moderate HP, Fortitude and Perception; low Will; jaws (high damage) and talon (agile, moderate damage); Speed 40 feet (see the Raptor minion table). It has the minion trait. **Command** [one-action] (1 action): your raptor minion takes 2 actions. You can have one raptor minion at a time.
 - **13:** **Command the Dinosaur** [one-action] (1 action of your stand's turn, when you Act Together): your stand commands a creature your Surge turned into a dinosaur within 30 feet to Stride or to Strike a creature you choose (the creature can attempt a Will save each time to refuse). On a failed save, its next turn also obeys: it spends its actions Striking, or Striding toward, creatures you choose.
@@ -282,15 +282,15 @@ From Sethan · **Price:** only a creature standing in your shadow (you need ligh
 
 - **1:** Your stand is your shadow. Your shadow stretches up to 30 feet, but only in a line directly away from the main light source; otherwise it reaches only adjacent creatures.
   - **Shadow Strike** [one-action] (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn.
-  - **Drag the Shadow** (no action): once per turn, when your stand's melee Strike or your shadow's Strike hits, it drags the foe's shadow: the foe is off-guard until the start of your next turn. Only one Strike a turn can do this.
-  - **Briefly Younger** (no action): once per turn, when your shadow's Strike hits, the creature attempts a Fortitude save against your stand DC (no Stand Point). On a failure, it's enfeebled 1 until the end of your next turn, its body briefly younger (a regression). From 17th, the 17th-level free save takes the place of this one.
+  - **Drag the Shadow** (passive): once per turn, when your stand's melee Strike or your shadow's Strike hits, it drags the foe's shadow: the foe is off-guard until the start of your next turn. Only one Strike a turn can do this.
+  - **Briefly Younger** (passive): once per turn, when your shadow's Strike hits, the creature attempts a Fortitude save against your stand DC (no Stand Point). On a failure, it's enfeebled 1 until the end of your next turn, its body briefly younger (a regression). From 17th, the 17th-level free save takes the place of this one.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): a creature in your shadow grows younger (it's regressed), taking force damage: 11d6 at 5th level (14d6 at 7th, 18d6 at 9th, 21d6 at 11th, 25d6 at 13th and 28d6 from 15th; basic Fortitude save). On a failure, it's enfeebled 2 and clumsy 2 for 1 minute, its body a child's, and it's frightened 1 and off-guard for 1 round. On a critical failure, it's enfeebled 3 and clumsy 2 for 1 minute and frightened 2, and it shrinks one size (minimum Small). A creature that stays in your shadow at the start of its next turn attempts the save again, and its values rise by 1 on a failure (maximum enfeebled 3).
 - **9:** Your surge can regress up to 2 creatures in your shadow.
   - **The mind follows the body:** a creature that fails against your surge is also stupefied 1 and can't Recall Knowledge. On a critical failure, it also can't use reactions for 1 round.
 - **13:** A creature that critically fails against your surge is regressed to before it had its powers. For 1 round it can't Cast a Spell or use Stand Abilities, and a stand it has unmanifests.
 - **17:** Your shadow moves on its own. It can stay anywhere within 30 feet of you and rise from a wall or floor to make its Strike there, and a creature beside it is in your shadow.
-  - **Free Save** (no action): a creature that ends its turn in your shadow attempts your Surge's save without you spending a Stand Point, once per creature per round. This free save deals 5d6 force damage (6d6 at 19th level) instead of the surge's damage, and it regresses the creature only on a critical failure (a success or failure does nothing). This works on allies standing in your shadow too.
-  - **No Light Needed** (no action): at 17th, your shadow's reach no longer depends on the light.
+  - **Free Save** (passive): a creature that ends its turn in your shadow attempts your Surge's save without you spending a Stand Point, once per creature per round. This free save deals 5d6 force damage (6d6 at 19th level) instead of the surge's damage, and it regresses the creature only on a critical failure (a success or failure does nothing). This works on allies standing in your shadow too.
+  - **No Light Needed** (passive): at 17th, your shadow's reach no longer depends on the light.
 
 *GM note:* the main light is the brightest light source the user can see. Outdoors in daytime, the GM picks the sun's side at the start of the scene. The player may always ask which way their shadow falls. With no clear main light, the shadow reaches adjacent creatures only; in darkness there is no shadow.
 

@@ -4,9 +4,9 @@
 
 From Wonder of U · **Price:** it only hits creatures that pursue you, and its power grows slowly. *Friendly fire:* until 13th level, misfortune strikes allies who come toward you too.
 
-- **1:** **Minor accident** (no action): automatically, a creature that moves toward you, targets you or Seeks you takes 1d4 bludgeoning damage from a minor accident (basic Reflex; 2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th), once per round. On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute. Misfortune follows your stand too: a creature that targets your stand suffers its own minor accident the same way (once per round, separate from yours). A creature that tries to learn about you (Gather Information, Recall Knowledge, or following your trail) also counts as pursuing you.
+- **1:** **Minor accident** (passive): automatically, a creature that moves toward you, targets you or Seeks you takes 1d4 bludgeoning damage from a minor accident (basic Reflex; 2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th), once per round. On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute. Misfortune follows your stand too: a creature that targets your stand suffers its own minor accident the same way (once per round, separate from yours). A creature that tries to learn about you (Gather Information, Recall Knowledge, or following your trail) also counts as pursuing you.
   - **Bad Omen** [one-action] (1 action): mark a creature within 30 feet for misfortune, and an accident strikes it at once: the same damage (basic Reflex), with the same effects as a minor accident. On a failure, the marked creature is also off-guard until the start of your next turn.
-  - **Elderly Disguise** (no action): your stand can look like an ordinary elderly person, and you choose who can see it.
+  - **Elderly Disguise** (passive): your stand can look like an ordinary elderly person, and you choose who can see it.
 - **5:** A creature that critically fails against an accident also falls prone.
   - **Mark Up to Two:** Bad Omen can mark up to two creatures within 30 feet (an accident strikes each).
   - **Major Accident** [reaction] (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes 3d6 bludgeoning damage from a major accident (basic Reflex; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th). On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute.
@@ -89,14 +89,14 @@ From Osiris · **Price:** the target must agree to the bet.
 
 - **1:** **Bet** (1 minute): propose a bet, settled by an opposed check you both agree on. If the target agrees and loses, it takes a –1 penalty to checks against you for 1 day.
   - **Challenge** [one-action] (1 action): in combat, challenge a creature within 30 feet. If it refuses, it's off-guard to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (your Perception against its Thievery or Deception DC) loses the bet.
-  - **Temporary Hit Points** (no action): at the start of each of your turns, you automatically gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.
+  - **Temporary Hit Points** (passive): at the start of each of your turns, you automatically gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge Bet** [two-actions] (2 actions, 1 Stand Point): make your bet as a surge. If the target loses, it's stunned 1.
 - **9:** Your stand holds the stakes: an item put up in a bet sits inside it, unharmed and out of reach, until the bet is settled.
-  - **Spot Lies About Terms** (no action): you always gain a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
+  - **Spot Lies About Terms** (passive): you always gain a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
 - **13:** The loser's soul goes into a coin: it's unconscious for 1 minute (Will negates; incapacitation).
   - **Refusal Costs Reactions:** A creature that refuses your Challenge also can't use reactions against you or your stand until the start of your next turn.
   - **Bet on a Fight:** You can bet on a fight's outcome; the bet is settled when the fight ends.
-  - **Out of Combat** (no action): outside a fight, a creature that bet its soul and lost stays in the coin until it wins a bet against you or you free it (incapacitation).
+  - **Out of Combat** (passive): outside a fight, a creature that bet its soul and lost stays in the coin until it wins a bet against you or you free it (incapacitation).
 - **17:** **Question the Soul** (10 minutes): question a soul held in your coin, up to three questions a day, each answered truly unless the soul succeeds at a Will save against your stand DC.
 
 **Outside combat**
@@ -114,7 +114,7 @@ From Highway to Hell · **Price:** you take the damage too.
 
 - **1:** **Share Pain** [reaction] (reaction, once per round, no Stand Point; trigger: you take damage): a creature within 30 feet takes half that damage (basic Will). **Share Wounds** [one-action] (1 action): share your wounds with a creature within 30 feet. It takes force damage equal to the Hit Points you're missing, up to a maximum of 1d6 (basic Will; 2d6 at 5th level and 3d6 at 9th). On a critical failure, it also shares your sickness and is sickened 1. You gain 5 temporary Hit Points for 1 minute.
 - **5:** **Share Conditions** [one-action] (surge: 1 action, 1 Stand Point): make a Share Wounds. On a failure, the creature also gets your conditions and is sickened 1; on a critical failure, it gets your conditions and is sickened 2.
-  - **Shared Damage Links** (no action): a creature that took damage you shared stays linked to you for 1 minute at any distance.
+  - **Shared Damage Links** (passive): a creature that took damage you shared stays linked to you for 1 minute at any distance.
 - **9:** Your range becomes 60 feet.
   - **Twice-Daily Half Damage** [free-action] (free action, twice per day; trigger: you share damage): you take only half of it.
 - **13:** Share Pain can share with two creatures.
@@ -134,12 +134,12 @@ From Highway to Hell · **Price:** you take the damage too.
 From Marilyn Manson · **Price:** only on a creature that lost a wager or owes you.
 
 - **1:** **Demand Payment** [one-action] (1 action): a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes 1d4 force damage with no save (2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th).
-  - **Catch Cheaters** (no action): you always know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
+  - **Catch Cheaters** (passive): you always know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
 - **5:** **Take a Debt** [two-actions] (2 actions, 1 Stand Point): take a debt from a debtor; it's drained 1.
-  - **Learn the Valuables** (no action): whenever you Demand Payment, you learn what valuables the debtor carries and one place it keeps more.
-- **9:** **Ledger** (no action): you always know exactly what each debtor owes you. While the debt stands, you know the direction and rough distance to the debtor if it's within 1 mile.
+  - **Learn the Valuables** (passive): whenever you Demand Payment, you learn what valuables the debtor carries and one place it keeps more.
+- **9:** **Ledger** (passive): you always know exactly what each debtor owes you. While the debt stands, you know the direction and rough distance to the debtor if it's within 1 mile.
 - **13:** Take a Debt takes an organ instead: drained 2.
-  - **Frightening Collection** (no action): a creature that pays in damage is automatically also frightened 1 by the collection.
+  - **Frightening Collection** (passive): a creature that pays in damage is automatically also frightened 1 by the collection.
   - **Two Debtors:** Demand Payment and Take a Debt can each target two creatures.
 - **17:** **Take a Soul** [two-actions] (2 actions, 1 Stand Point; incapacitation): take a debtor's soul. It attempts a Will save: on a failure it's stunned 1; on a critical failure, it's unconscious for 1 minute.
 
@@ -157,7 +157,7 @@ From Dragon's Dream · **Price:** the luck is natural and neutral: anyone standi
 - **1:** **Read the Luck** [one-action] (1 action; concentrate): you find a lucky line and an unlucky line, each the squares along a 15-foot-wide line out to 30 feet in one of the 8 directions. The lucky line is where most of your side stands; the unlucky line is where most of your foes stand. You and your allies learn them. A creature in a lucky square gains a +1 status bonus to attack rolls and saves; a creature in an unlucky square takes a –1 status penalty to them instead. The squares last the whole battle and can't be moved or overwritten; a later reading only adds new lines.
 - **5:** **Lucky Reroll** [reaction] (reaction, 1 Stand Point; fortune; trigger: you or your stand fail an attack roll or a save while in a lucky square): reroll and use the new result.
 - **9:** **Glancing Luck** [reaction] (reaction, once per round for you and your stand; trigger: a creature critically hits you or your stand while the target is in a lucky square): the critical hit becomes a normal hit.
-  - **Lucky Extra Die** (no action): your and your stand's Strikes automatically deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.
+  - **Lucky Extra Die** (passive): your and your stand's Strikes automatically deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.
 - **13:** While you or your stand are in a lucky square, your critical failures on saves become failures.
 - **17:** The lucky bonus becomes +2.
   - **Unlucky Penalty:** The unlucky penalty becomes –2.
@@ -173,11 +173,11 @@ From Dragon's Dream · **Price:** the luck is natural and neutral: anyone standi
 From Ticket to Ride · **Price:** your stand's Strikes deal no damage; its luck arrives in strange ways and can't be aimed precisely.
 
 - **1:** **Glancing Blow** [reaction] (reaction, 1 Stand Point, once per round; trigger: a critical hit lands on you or your stand): the critical hit becomes a normal hit.
-  - **Tear Cutter** (no action): whenever your stand's Strike hits, the target gets 1 bad luck (2 on a critical hit).
+  - **Tear Cutter** (passive): whenever your stand's Strike hits, the target gets 1 bad luck (2 on a critical hit).
   - **Give Luck** [two-actions] (2 actions): your stand touches a willing ally (not itself) to give it 1 luck. Each point of luck is a +1 status bonus to attack rolls, AC and saving throws; each point of bad luck is a –1 status penalty to them. A creature can have up to 2 points (3 from 9th level, 4 from 17th). They last 1 minute; a new point restarts the minute and keeps the points.
 - **5:** **It Just Works Out** [reaction] (reaction, 1 Stand Point, once per round; trigger: you fail a check): the failure becomes a success.
 - **9:** **Lost and Found** [free-action] (free action, once per day): a message or small object you hid that was destroyed turns up again.
-  - **Bad Luck Trips** (no action): a creature with 3 or more bad luck that critically fails a saving throw falls prone (if it's already prone, it's dazzled for 1 round instead).
+  - **Bad Luck Trips** (passive): a creature with 3 or more bad luck that critically fails a saving throw falls prone (if it's already prone, it's dazzled for 1 round instead).
 - **13:** When a hit gives bad luck, one more creature within 10 feet of the target also gets it.
   - **Luck at Range:** You can Give Luck to an ally within 30 feet instead of by touch.
 - **17:** **Once-a-Day Miracle** [reaction] (reaction, once per day; trigger: a check critically fails): turn the critical failure into a critical success.
