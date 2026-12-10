@@ -22,7 +22,7 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 
 | Level | Summoner | Stand User |
 |---|---|---|
-| 1 | Ancestry and background, attribute boosts, initial proficiencies, eidolon, summoner spellcasting, spell repertoire, link spells, evolution feat; Act Together and Manifest Eidolon (3 actions) | Your eidolon is a **stand** of one of seven types, with six grades. **One Stand Ability** replaces summoner spellcasting and the spell repertoire. **Link spells** use **Stand Points** instead of Focus Points (2, maximum 3). You can't take Magical Understudy, Magical Adept, Magical Master or Share Eidolon Magic: your stand has no magic beyond its Stand Ability and your link spells. Master Summoner, Legendary Summoner, Ostentatious Arrival, Magical Onslaught and Effortless Concentration need spell slots, spells or cantrips you don't have, so they're unavailable to you. **Manifest Stand** takes 1 action. Act Together, the evolution feat and the rest are the same; you also gain Share Senses. Your type's 1st-level feature, and you're trained in your type's two skills (the eidolon's skills). |
+| 1 | Ancestry and background, attribute boosts, initial proficiencies, eidolon, summoner spellcasting, spell repertoire, link spells, evolution feat; Act Together and Manifest Eidolon (3 actions) | Your eidolon is a **stand** of one of seven types, with six grades. **One Stand Ability** replaces summoner spellcasting and the spell repertoire. **Link spells** use **Stand Points** instead of Focus Points (2, maximum 3). You can't take Magical Understudy, Magical Adept, Magical Master or Share Eidolon Magic: your stand has no magic beyond its Stand Ability and your link spells. Master Summoner, Legendary Summoner, Ostentatious Arrival, Magical Onslaught and Effortless Concentration need spell slots, spells or cantrips you don't have, so they're unavailable to you, and so is Meld into Eidolon. A few other feats change (see Summoner Feats and Stands). **Manifest Stand** takes 1 action. Act Together, the evolution feat and the rest are the same; you also gain Share Senses. Your type's 1st-level feature, and you're trained in your type's two skills (the eidolon's skills). |
 | 2 | Skill feat, summoner feat | Your summoner feat must be **Stand User Dedication** |
 | 3 | 2nd-rank spells, general feat, shared vigilance, signature spells, skill increase | No spells or signature spells; the rest is the same |
 | 4 | Skill feat, summoner feat | Same |
@@ -42,6 +42,21 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 | 18 | Skill feat, summoner feat | Same |
 | 19 | Eidolon defensive mastery, general feat, instant manifestation, skill increase | **Stand Instinct** replaces instant manifestation; the rest is the same |
 | 20 | Attribute boosts, skill feat, summoner feat | Same; Stand Apex is a 20th-level feat option |
+
+## Summoner Feats and Stands
+
+You can take any other summoner feat you qualify for, but these change for a Stand User.
+
+| Feat | Level | With a stand |
+|---|---|---|
+| Meld into Eidolon | 1 | You can't take it. |
+| Reactive Dismissal | 4 | You can't take it with a suicidal stand: there's no user to dismiss it. |
+| Tandem Movement | 4 | While an integrated stand is merged with you, you Stride once, together, instead of twice. |
+| Tandem Strike | 6 | You can't use it while your stand acts from your own space, such as a merged integrated stand or a bound stand whose vessel you hold. |
+| Boost Summons | 8 | Creatures your Stand Ability or a stand feat makes, raises or transforms (golems, raptor minions, zombies, sub-stands and the like) aren't summoned creatures for this feat. |
+| Merciless Rend | 10 | Only your stand's Strikes count. Both must deal slashing damage themselves; extra slashing damage from a Stand Ability doesn't count. |
+| Transpose | 10 | It works only while you and your stand are within 100 feet of each other. |
+| Summoner's Call | 12 | It works only while you and your stand are within 100 feet of each other. |
 
 ## Type Features and Expert Stand
 

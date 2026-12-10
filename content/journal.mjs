@@ -176,7 +176,7 @@ function standUserJournal() {
 
     const overview = [
         "<p>The Stand User is a summoner class archetype: your eidolon is a stand. This journal covers the class archetype, what the grades mean, and every class and type feature. Stand Abilities and stand types have their own journals; feats are in the Stand Feats compendium.</p>",
-        sec("Class Archetype Rules"), sec("Power Has a Price"), sec("Stand User Progression"), sec("Type Features and Expert Stand"), sec("Stand Types: Common Rules"),
+        sec("Class Archetype Rules"), sec("Power Has a Price"), sec("Stand User Progression"), sec("Summoner Feats and Stands"), sec("Type Features and Expert Stand"), sec("Stand Types: Common Rules"),
         "<p>Beyond the seven stand types there are two variant types, Suicidal and Useless (see the Stand Types journal).</p>",
     ].join("\n");
     // (Cole 12-08 "a page on what grades A to E mean for each stat") one section per stat, A to E, from the book's grade rules
