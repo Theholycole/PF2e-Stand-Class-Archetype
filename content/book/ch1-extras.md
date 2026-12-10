@@ -22,7 +22,7 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 
 | Level | Summoner | Stand User |
 |---|---|---|
-| 1 | Ancestry and background, attribute boosts, initial proficiencies, eidolon, summoner spellcasting, spell repertoire, link spells, evolution feat; Act Together and Manifest Eidolon (3 actions) | Your eidolon is a **stand** of one of seven types, with six grades. **One Stand Ability** replaces summoner spellcasting and the spell repertoire. Link spells use **Stand Points** (2, maximum 3). **Manifest Stand** takes 1 action. Act Together, the evolution feat and the rest are the same; you also gain Share Senses. Your type's 1st-level feature, and you're trained in your type's two skills (the eidolon's skills). |
+| 1 | Ancestry and background, attribute boosts, initial proficiencies, eidolon, summoner spellcasting, spell repertoire, link spells, evolution feat; Act Together and Manifest Eidolon (3 actions) | Your eidolon is a **stand** of one of seven types, with six grades. **One Stand Ability** replaces summoner spellcasting and the spell repertoire. **Link spells** use **Stand Points** instead of Focus Points (2, maximum 3). You can't take Magical Understudy, Magical Adept, Magical Master or Share Eidolon Magic: your stand has no magic beyond its Stand Ability and your link spells. **Manifest Stand** takes 1 action. Act Together, the evolution feat and the rest are the same; you also gain Share Senses. Your type's 1st-level feature, and you're trained in your type's two skills (the eidolon's skills). |
 | 2 | Skill feat, summoner feat | Your summoner feat must be **Stand User Dedication** |
 | 3 | 2nd-rank spells, general feat, shared vigilance, signature spells, skill increase | No spells or signature spells; the rest is the same |
 | 4 | Skill feat, summoner feat | Same |
@@ -51,34 +51,7 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 
 ## Stand Attacks and Grade Effects
 
-The stand uses the eidolon's two unarmed attacks. Its primary attack is one of four forms: 1d8 with disarm, nonlethal, shove or trip; 1d6 with fatal d10; 1d6 with forceful and sweep; or 1d6 with deadly d8 and finesse. Its secondary attack is 1d6 with agile and finesse. The Power grade shifts the primary attack's die: one size up at A, no change at B and C, one size down at D and E. The evolving stand's Acts and Growing Spirit can change its grades as you level.
-
-A stand has six stats, each graded A (best) to E. At creation, give it one A, one B, two C, one D and one E; its stand type can require or forbid some grades.
-
-| Grade | A | B | C | D | E |
-|---|---|---|---|---|---|
-| Power | +1 step | — | — | −1 step | −1 step |
-| Speed | +2 init<br>+10 ft | +1 init<br>+5 ft | 0 init | −1 init | −2 init |
-| Range | 1 mile | 500 ft | 100 ft | 30 ft | 10 ft |
-| Durability | +2 AC<br>+2 resist<br>+2 guard | +1 AC<br>+1 resist<br>+1 guard | 0 AC | −1 AC | −2 AC |
-| Precision | +1 | +0 | +0 | +0 | −1 |
-| Potential | 2 feats | 1+1 feats | 1 feat | 0+1 feat | none |
-
-**Power** steps the primary attack's die size. **Speed:** *init* is your initiative; *ft* adds to your stand's 25-ft Speed. **Range** is the tether. **Durability:** *AC* is your stand's AC, *resist* its ghostly resistance, *guard* a circumstance bonus to your AC while it's adjacent. **Precision** applies to stand Strikes and your stand DC. **Potential** gives bonus evolution feats at 1st level (+ 1 more at 11th); each must be one you could take at the level you gain it.
-
-**Grades by stand type**
-
-| Type | Must be A | Limits |
-|---|---|---|
-| Close-range | Power or Speed | Range not A or B |
-| Long-range | Range, Precision | Power C or lower |
-| Automatic | — | Durability B, Precision E |
-| Colony | Speed | Power D or lower |
-| Bound | — | Durability A or B; Speed not A |
-| Integrated | — | Range E; Durability not E |
-| Evolving | Potential | Fixed start (below) |
-
-Close-range: beyond 10 ft of you, Power counts one step lower. Long-range: spread A, A, C, C, C, E; Durability rises to B at 17th. Automatic: Precision rises to D at 13th. Colony: Power can be C from 11th. Evolving: starts Precision B, Power D, Durability D, Speed C, Range E, Potential A; Act Two raises Power to A, Act Three raises Durability one step.
+The stand uses the eidolon's two unarmed attacks. Its primary attack is one of four forms: 1d8 with disarm, nonlethal, shove or trip; 1d6 with fatal d10; 1d6 with forceful and sweep; or 1d6 with deadly d8 and finesse. Its secondary attack is 1d6 with agile and finesse. The Power grade shifts the primary attack's die: one size up at A, no change at B and C, one size down at D and E. All six grades are defined under Stand User Dedication.
 
 ## Stand Types: Common Rules
 
@@ -92,3 +65,37 @@ Your stand's grades work as follows, on top of the Power, Range and Durability g
 - **Durability.** Your stand's AC is +2 at A, +1 at B, −1 at D and −2 at E. Its ghostly resistance goes up by 2 at A and by 1 at B. The guard bonus to your AC (+2 at A, +1 at B) still applies while it's adjacent to you (a one-body stand, merged or held, counts as adjacent).
 - **Precision.** Your stand's Strikes and your stand DC get +1 at A and −1 at E (+0 at B, C and D).
 - **Potential.** Your stand gains bonus evolution feats: two at 1st level at A; one at 1st and one at 11th at B; one at 1st at C; one at 11th at D; none at E. A bonus evolution feat must be one you could take at the level you gain it.
+
+## Stand Grades Defined
+
+Your stand has six stats: Power, Speed, Range, Durability, Precision and Potential. Each is graded A (best), B, C, D or E. At creation, give it one A, one B, two C, one D and one E; your stand type can require or forbid some grades (see the table below). Every grade does the following.
+
+- **Power** sets the size of your stand's primary attack die. **A:** one size up (1d6 becomes 1d8, 1d8 becomes 1d10). **B** and **C:** no change. **D** and **E:** one size down.
+- **Speed** adjusts your initiative and your stand's Speed (base 25 feet). **A:** +2 initiative, +10 feet. **B:** +1 initiative, +5 feet. **C:** no change. **D:** −1 initiative. **E:** −2 initiative.
+- **Range** is your stand's tether, the farthest it can be from you. **A:** 1 mile. **B:** 500 feet. **C:** 100 feet. **D:** 30 feet. **E:** 10 feet. It can't willingly go beyond it; if forced beyond it, it unmanifests.
+- **Durability** adjusts your stand's AC and ghostly resistance, and lets it guard you. **A:** +2 AC, +2 ghostly resistance, and +2 circumstance bonus to your AC while it's adjacent to you (guard). **B:** +1 AC, +1 ghostly resistance, +1 guard. **C:** no change. **D:** −1 AC. **E:** −2 AC. A stand that shares your space as one body (merged or held) counts as adjacent.
+- **Precision** adjusts your stand's Strikes and your stand DC. **A:** +1. **B**, **C** and **D:** +0. **E:** −1.
+- **Potential** grants bonus evolution feats. **A:** two at 1st level. **B:** one at 1st and one at 11th. **C:** one at 1st. **D:** one at 11th. **E:** none. Each must be one you could take at the level you gain it.
+
+| Grade | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Power | +1 step | — | — | −1 step | −1 step |
+| Speed | +2 init<br>+10 ft | +1 init<br>+5 ft | 0 init | −1 init | −2 init |
+| Range | 1 mile | 500 ft | 100 ft | 30 ft | 10 ft |
+| Durability | +2 AC<br>+2 resist<br>+2 guard | +1 AC<br>+1 resist<br>+1 guard | 0 AC | −1 AC | −2 AC |
+| Precision | +1 | +0 | +0 | +0 | −1 |
+| Potential | 2 feats | 1+1 feats | 1 feat | 0+1 feat | none |
+
+**Grades by stand type**
+
+| Type | Must be A | Limits |
+|---|---|---|
+| Close-range | Power or Speed | Range not A or B |
+| Long-range | Range, Precision | Power C or lower |
+| Automatic | — | Durability B, Precision E |
+| Colony | Speed | Power D or lower |
+| Bound | — | Durability A or B; Speed not A |
+| Integrated | — | Range E; Durability not E |
+| Evolving | Potential | Fixed start (below) |
+
+Close-range: beyond 10 ft of you, Power counts one step lower. Long-range: spread A, A, C, C, C, E; Durability rises to B at 17th. Automatic: Precision rises to D at 13th. Colony: Power can be C from 11th. Evolving: starts Precision B, Power D, Durability D, Speed C, Range E, Potential A; Act Two raises Power to A, Act Three raises Durability one step. The evolving stand's Acts and Growing Spirit can change its grades as you level.
