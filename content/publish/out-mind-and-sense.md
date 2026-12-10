@@ -267,6 +267,7 @@ From Talking Head · **Price:** your stand must touch the target's tongue (an op
 From Bohemian Rhapsody · **Price:** the target must know the story.
 
 - **1:** **Pull a Character** [one-action] (1 action): pull a story character out of a book as a Small minion that lasts 1 minute.
+  - **Living Performance:** Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to Create a Diversion.
   - **Command** [one-action] (1 action): command one of your characters (each character once per turn; from 13th, one Command can command your second and third characters together, each attacking a different creature).
   - **How Characters Fight:** Until 5th level, your characters fight with low attack and damage for your level. From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but roll only one damage die (two from 13th level), and a character's critical hit leaves its target off-guard until the start of your next turn.
 - **5:** You can have two characters.

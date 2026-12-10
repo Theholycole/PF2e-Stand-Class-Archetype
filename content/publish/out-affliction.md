@@ -278,12 +278,12 @@ From Scary Monsters · **Price:** it needs a wound from your stand first.
 
 ### Shadow Youth
 
-From Sethan · **Price:** only a creature standing in your shadow (you need light to cast one), and if you're knocked out, every regression ends at once.
+From Sethan · **Price:** only a creature standing in your shadow (you need light to cast one), and if you're knocked out, every regression ends at once (Briefly Younger's included).
 
 - **1:** Your stand is your shadow. Your shadow stretches up to 30 feet, but only in a line directly away from the main light source; otherwise it reaches only adjacent creatures.
-  - **Shadow Strike** [one-action] (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn. Once per turn, when your shadow's Strike hits, the creature is off-guard until the start of your next turn.
-  - **Drag the Shadow:** Once per turn, when your stand's melee Strike hits, it drags the foe's shadow: the foe is off-guard until the start of your next turn.
-  - **Briefly Younger:** Once per turn, when your shadow's Strike hits, the creature attempts a Fortitude save against your stand DC (no Stand Point). On a failure, it's enfeebled 1 until the end of your next turn, its body briefly younger. From 17th, the 17th-level free save takes the place of this one.
+  - **Shadow Strike** [one-action] (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn.
+  - **Drag the Shadow:** Once per turn, when your stand's melee Strike or your shadow's Strike hits, it drags the foe's shadow: the foe is off-guard until the start of your next turn. Only one Strike a turn can do this.
+  - **Briefly Younger:** Once per turn, when your shadow's Strike hits, the creature attempts a Fortitude save against your stand DC (no Stand Point). On a failure, it's enfeebled 1 until the end of your next turn, its body briefly younger (a regression). From 17th, the 17th-level free save takes the place of this one.
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point): a creature in your shadow grows younger (it's regressed), taking force damage: 11d6 at 5th level (14d6 at 7th, 18d6 at 9th, 21d6 at 11th, 25d6 at 13th and 28d6 from 15th; basic Fortitude save). On a failure, it's enfeebled 2 and clumsy 2 for 1 minute, its body a child's, and it's frightened 1 and off-guard for 1 round. On a critical failure, it's enfeebled 3 and clumsy 2 for 1 minute and frightened 2, and it shrinks one size (minimum Small). A creature that stays in your shadow at the start of its next turn attempts the save again, and its values rise by 1 on a failure (maximum enfeebled 3).
 - **9:** Your surge can regress up to 2 creatures in your shadow.
   - **The mind follows the body:** a creature that fails against your surge is also stupefied 1 and can't Recall Knowledge. On a critical failure, it also can't use reactions for 1 round.

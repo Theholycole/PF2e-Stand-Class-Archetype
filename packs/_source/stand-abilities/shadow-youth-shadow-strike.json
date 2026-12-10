@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shadow Strike</strong> <span class=\"action-glyph\">1</span> (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn. Once per turn, when your shadow's Strike hits, the creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Shadow Strike</strong> <span class=\"action-glyph\">1</span> (1 action): your shadow stretches along the ground to a creature it can reach, and the shadow of the weapon you hold Strikes it, using your stand's attack modifier and that weapon's damage die. The creature is now in your shadow until the start of your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

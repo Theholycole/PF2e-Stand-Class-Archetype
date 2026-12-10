@@ -206,7 +206,7 @@ From Khnum · **Price:** only faces; voice and body stay yours. *Friendly fire:*
 From Earth Wind and Fire · **Price:** you turn into objects or a person (Deception as for a disguise), and you can't attack in object form.
 
 - **1:** **Object Form** [one-action] (1 action): become a Small object. You can't move or attack, and the Perception DC to spot you equals your stand DC.
-  - **Living Tool** [two-actions] (2 actions): become a weapon, shield or tool in an adjacent ally's hand. While it holds you, it gets a +1 circumstance bonus to AC and a +2 circumstance bonus to damage, for 1 minute.
+  - **Living Tool** [two-actions] (2 actions): become a weapon, shield or tool in an adjacent ally's hand (not your own stand's). While it holds you, it gets a +1 circumstance bonus to AC and a +2 circumstance bonus to damage, for 1 minute.
   - **Lunge** [two-actions] (2 actions, once per turn): while you're in Object Form or Person Form or held as a Living Tool, your stand lunges out from beside you and Strikes, and the target is off-guard against it.
 - **5:** You can become a Medium object.
   - **Surge** [free-action] (free action, 1 Stand Point): leave object form (including a Living Tool) with a free Strike by your stand against an adjacent creature.
