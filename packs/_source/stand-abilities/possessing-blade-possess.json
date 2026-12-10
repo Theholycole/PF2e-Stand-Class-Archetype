@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Possess</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind. The creature attempts a @Check[will|against:stand]{Will} save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the possession ends.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Possess</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, and the blade speaks into its mind. The creature attempts a @Check[will|against:stand]{Will} save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the possession ends.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

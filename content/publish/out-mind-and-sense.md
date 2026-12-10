@@ -37,7 +37,7 @@ From Whitesnake · Pull a disc of memory, skill or will out of a creature.
 
 - **1:** **Tear Out a Disc** [one-action] (1 action): your stand touches a creature and tears out a disc: 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will). On a failure, the creature forgets one action of your choice that it has used this fight and can't use it for 1 round; on a critical failure, for 1 minute.
   - **Skill Disc** [one-action] (1 action): insert a skill disc into an ally, making them trained in one skill you know for 10 minutes.
-- **5:** Reading a disc you pulled gives you one Recall Knowledge result about that creature, with no roll.
+- **5:** **Read a Disc** [one-action] (1 action): reading a disc you pulled gives you one Recall Knowledge result about that creature, with no roll.
   - **Command Disc** [two-actions] (2 actions, 1 Stand Point): rip a disc out and push a command disc in its place: 3d6 mental damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Will). On a failure, the creature obeys one short command, as the *command* spell.
   - **Out of Combat** (passive): Outside a fight, a disc you pull on a failure can instead hold one memory of your choice (an event of up to 1 hour). The creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.
 - **9:** Your command discs can hold any command the *command* spell allows. You can insert one into a creature you pulled a disc from this fight without touching it again, if it's within 30 ft.
@@ -400,7 +400,8 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 
 - **1:** Once per turn, a blade Strike by your stand (or by a blade your stand inhabits) can pass through a barrier up to 1 ft thick to hit a creature on the far side whose position you know. The barrier doesn't block the Strike and gives no cover against it, and nothing the blade passes through is harmed. The target is still hidden or undetected to you if you can't see it.
   - **Blade Grows Sharper** (passive): Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.
-- **5:** **Possess** [one-action] (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, or a creature picks up or draws your blade, and the blade speaks into its mind. The creature attempts a Will save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the possession ends.
+- **5:** **Possess** [one-action] (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, and the blade speaks into its mind. The creature attempts a Will save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the possession ends.
+  - **Blade Snare** [reaction] (reaction, 1 Stand Point; incapacitation; trigger: a creature picks up or draws your blade): use Possess on that creature, with no action and no reach needed.
   - **The blade remembers** (passive): when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus (+1 from 13th) to AC and saves against that same Strike or ability from that creature for the rest of the fight.
 - **9:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +4), until the fight ends.
   - **Blade memory** [one-action] (1 action): touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day).
@@ -411,7 +412,7 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 
 **Outside combat**
 - **Cut through, harm nothing:** Your stand's blade passes through a door or wall up to 1 ft thick to strike a creature on the far side whose position you know, and the barrier isn't harmed.
-- **Sword trap (5th):** Leave the blade where someone will pick it up or draw it. Whoever does so must resist its voice or fall under its control.
+- **Sword trap (5th):** Leave the blade where someone will pick it up or draw it. Whoever does so triggers Blade Snare [reaction] (reaction, 1 Stand Point) and must resist its voice or fall under its control.
 - **Wound reading (9th):** Use Blade memory [one-action] (1 action): touch the blade to a victim's wound to learn what kind of weapon made it and roughly when, within the last day.
 - **Whispering blade (9th):** Hand the blade to an ally and speak into their mind through it, in any language you know.
 - **Wielder memory (13th):** Use The blade remembers its wielders [one-action] (1 action): touch the blade to learn the names and faces of the last three creatures that held it, and roughly when each did.

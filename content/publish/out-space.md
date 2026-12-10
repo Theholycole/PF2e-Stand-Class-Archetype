@@ -130,7 +130,7 @@ From Atom Heart Father · **Price:** you need a photo or drawing of the target.
   - **Tear a Corner** [one-action] (1 action): tear a corner of a quick picture. Its creature takes 1d6 damage (basic Will; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
 - **5:** **Tear the Picture** [two-actions] (surge: 2 actions, 1 Stand Point; once per day per picture): tear part of the picture. The creature takes 3d6 damage (basic Will; +1d6 at 7th level and every 2 levels after, to 8d6 at 15th; from 17th, 18d6 damage, 20d6 at 19th).
 - **9:** **Trap in the Picture** [two-actions] (surge: 2 actions, 1 Stand Point): trap a creature in its picture (Will, incapacitation). On a failure, it's paralyzed for 1 round. On a critical failure, it's paralyzed for 2 rounds and immobilized for 1 minute.
-  - **Seal a Place:** Once per day, a picture of a place (made in 10 minutes) can seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.
+  - **Seal a Place** [one-action] (1 action, once per day): hold up a picture of a place you made (10 minutes, as Make a Picture) while you're in that place to seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.
 - **13:** Picture range becomes 5 miles.
   - **Trap Two** (passive): Trap in the Picture can trap up to two creatures in the same picture at once (each saves separately).
   - **Faster Tear** (passive): Tear the Picture now costs 1 action [one-action] (still 1 Stand Point).
@@ -169,18 +169,18 @@ From Achtung Baby · **Price:** only you, your stand and objects you touch. You 
 
 From Mr. President · **Price:** you need a small object to hold the room, and it can be stolen. Binding a room takes 10 minutes, so in combat you can only use a room bound beforehand. If the object is broken or something is pried from it, everyone inside is thrown out beside it.
 
-- **1:** **Bind the Room** (10 minutes): bind an extradimensional room (10-ft cube) to a small object. Creatures and items can enter by touching it.
+- **1:** **Bind the Room** (10 minutes): bind an extradimensional room (10-ft cube) to a small object. Creatures and items can enter by touching it (Interact [one-action], 1 action).
   - **Shove Inside** [one-action] (surge: 1 action, 1 Stand Point): your stand presses the object to a Medium or smaller creature and shoves it into the room (Reflex negates). It's shut inside until the start of your next turn, or until the end of your next turn on a critical failure, and can't affect anything outside.
   - **View From Inside** (passive): creatures inside can see and hear what's around the object, as if looking up from its surface.
 - **5:** The room is a 20-ft cube and has light and air.
 - **9:** Resting in it counts as safe, and it holds up to eight creatures.
   - **Partial Pull** (passive): once per turn, when your stand hits a creature with a Strike, it can press the object to it and pull part of its body toward the room: the creature stays outside but is off-guard until the start of your next turn.
-- **13:** You can bind the room to a second object and travel between the two.
+- **13:** You can bind the room to a second object and travel between the two: enter one object and step out of the other with a single Interact [one-action] (1 action).
 - **17:** Creatures inside are hidden from all divinations.
   - **Double Shove** (passive): Shove Inside can shove up to two creatures within your stand's reach into the room with one use.
 
 **Outside combat**
-- **Hidden cargo (1st):** Bind the Room (10 minutes) to a small object and stash gear, loot or contraband inside. Anyone can enter by touching the object.
+- **Hidden cargo (1st):** Bind the Room (10 minutes) to a small object and stash gear, loot or contraband inside. Anyone can enter by touching the object (Interact [one-action], 1 action).
 - **Mobile hideout (1st):** Let an animal companion, mount or trusted ally carry the object. The party enters by touching it and rides along unseen.
 - **Smuggle the party (1st):** Carry gear, contraband or allies past a checkpoint inside the room while one person holds the object. At 9th, the room holds eight creatures and counts as a safe place to rest, so you can camp even in hostile territory.
 - **Portal (13th):** Bind the Room (10 minutes) to a second object and travel between the two: leave one at a safe house and carry the other.
@@ -263,7 +263,7 @@ From Space Trucking · **Price:** you need your deck, and it can be taken.
 
 **Outside combat**
 - **Hidden pockets (1st):** Store or Draw [one-action] (1 action) to store a letter, a key, a weapon or contraband up to your storage cap in Bulk between cards and walk it through a search; pull it out with another Store or Draw [one-action] (1 action). A search of your gear finds only a deck. Use Deception or Stealth against the searcher's Perception.
-- **Press and extract (1st):** Crushing a stored herb or fruit between the cards yields its juice or sap for Crafting or Medicine.
+- **Press and extract (1st):** Store or Draw [one-action] (1 action) to crush a stored herb or fruit between the cards, which yields its juice or sap for Crafting or Medicine.
 - **Smuggle a person (5th):** Store or Draw [one-action] (1 action) to store a willing Small creature (Medium at 13th, Large at 17th) to sneak them past guards or hide a child or familiar when guards sweep the room. Out of combat, a willing creature can stay stored for up to 1 hour.
 - *GM note:* the deck can be taken, so confiscating it also confiscates its contents.
 

@@ -1,0 +1,50 @@
+{
+  "_id": "Sf702QFWKZyoMayw",
+  "_key": "!items!Sf702QFWKZyoMayw",
+  "name": "Photo Prison: Seal a Place",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "photo-prison-seal-a-place",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.2YxKVbT5GdvdXRsJ]{Photo Prison}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Seal a Place</strong> <span class=\"action-glyph\">1</span> (1 action, once per day): hold up a picture of a place you made (10 minutes, as Make a Picture) while you're in that place to seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Photo Prison"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

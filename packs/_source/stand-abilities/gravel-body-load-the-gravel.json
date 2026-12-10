@@ -1,0 +1,50 @@
+{
+  "_id": "wMq4wr6hokWlbmGG",
+  "_key": "!items!wMq4wr6hokWlbmGG",
+  "name": "Gravel Body: Load the Gravel",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "gravel-body-load-the-gravel",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kcmsuVTPj0mc5rFa]{Gravel Body}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Load the Gravel</strong> <span class=\"action-glyph\">1</span> (1 action; Interact): load one dose of an inhaled or ingested poison you hold (or a sleeping draught) into your gravel. The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your Gravel Burst surge can deliver it to every creature that fails.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Gravel Body"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

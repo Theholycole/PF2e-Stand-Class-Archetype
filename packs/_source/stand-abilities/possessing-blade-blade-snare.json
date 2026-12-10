@@ -1,0 +1,50 @@
+{
+  "_id": "GlMoiAa5q6bxpAqP",
+  "_key": "!items!GlMoiAa5q6bxpAqP",
+  "name": "Possessing Blade: Blade Snare",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "possessing-blade-blade-snare",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Blade Snare</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; incapacitation; trigger: a creature picks up or draws your blade): use Possess on that creature, with no action and no reach needed.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Possessing Blade"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

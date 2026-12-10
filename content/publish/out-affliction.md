@@ -169,7 +169,7 @@ From Empress · **Price:** it needs a touch to the target's blood (an open wound
 - **5:** The parasite grows into a talking face: the host takes a –2 penalty to Deception and Stealth and is enfeebled 1 while it lives.
   - **Heavier Feeding:** The parasite's feeding bleed is 2d6 (3d6 at 7th level, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).
   - **Surge** [one-action] (1 action, 1 Stand Point): the parasite attacks, dealing 3d6 piercing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude save), and the host can't Recover from sickened.
-  - **Hear and Speak Through It** (passive): you always hear what the parasite hears and can speak through its mouth, and it can take simple Interact [one-action] (1 action) actions within the host's reach (snatch a dagger, knock over a lamp, plant an item on the host).
+  - **Hear and Speak Through It** (passive): you always hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach, each costing you 1 action [one-action] (snatch a dagger, knock over a lamp, plant an item on the host).
 - **9:** Cutting the parasite out takes a –2 penalty to the Medicine check, and the host takes piercing damage as at 1st (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th) when it's cut out.
 - **13:** You can have two parasites at once.
   - **The parasites have grown:** a critical failure makes the target sickened 3.

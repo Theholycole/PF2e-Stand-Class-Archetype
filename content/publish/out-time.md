@@ -93,7 +93,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **9:** When something sets off the bomb, you can choose whether it goes off.
 - **13:** You can use Rewind the Round twice per combat.
   - **Bomb Host Reroll** (passive): whenever a creature's effect sets off the bomb, the bomb's host can reroll one save or check against that effect and keep the better result.
-  - **Out of Combat:** Once per day, outside combat, Rewind the Round can instead turn back up to 10 minutes for everyone within 30 feet; only the bomb's host remembers what happened.
+  - **Undo the Scene** [free-action] (free action, 1 Stand Point, once per day, outside combat): turn back up to 10 minutes for everyone within 30 feet; only the bomb's host remembers what happened.
 - **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn.
   - **Damage Comes Around Again** (passive): a creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
 
@@ -101,7 +101,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **Secret keeper (1st):** Plant a Bomb (passive) in a willing ally who knows your secret, set to go off on the first creature that questions them about you or learns your identity from them.
 - **Bodyguard for a parley (1st):** Before a negotiation, Plant a Bomb (passive) in the ally who'll do the talking. The first enemy that Strikes or targets them (a charm spell, a Grapple, a Demoralize) takes the bomb's damage. From 9th level, you can let a harmless targeting pass without spending the bomb.
 - **Resist the interrogator (13th):** When a hostile Intimidation or mental spell sets off the bomb during an interrogation, your ally rerolls one save or check against it and keeps the better result.
-- **Undo a bad scene (13th):** Once per day, outside combat, turn back up to 10 minutes for everyone within 30 feet, such as a fumbled meeting or a botched break-in. Only the bomb's host remembers what happened.
+- **Undo a bad scene (13th):** Use Undo the Scene [free-action] (free action, 1 Stand Point, once per day) to turn back up to 10 minutes for everyone within 30 feet, such as a fumbled meeting or a botched break-in. Only the bomb's host remembers what happened.
 - *GM note:* in combat, Rewind the Round only resets spaces and Hit Points; conditions, spent actions and used resources stay.
 
 ### Slow Shot

@@ -211,7 +211,7 @@ From Earth Wind and Fire · **Price:** you turn into objects or a person (Decept
 - **5:** You can become a Medium object.
   - **Surge** [free-action] (free action, 1 Stand Point): leave object form (including a Living Tool) with a free Strike by your stand against an adjacent creature.
 - **9:** **Person Form** [one-action] (1 action): you take a Small or Medium humanoid's look and voice. This replaces a disguise kit and the 10 minutes Impersonate takes. To pass as a specific person, you still Impersonate with Deception as normal.
-- **13:** You can become a cart or small boat that up to four allies can ride, and you move it at your Speed.
+- **13:** **Cart Form** [one-action] (1 action): become a cart or small boat that up to four allies can ride. Unlike Object Form, you can move it at your Speed (you still can't attack).
   - **Heavier Lunge:** Your stand's Lunge deals one extra weapon damage die.
 - **17:** You can become a Large object.
 
@@ -220,7 +220,7 @@ From Earth Wind and Fire · **Price:** you turn into objects or a person (Decept
 - **Living tool (1st):** Living Tool [two-actions] (2 actions) makes you a tool in an adjacent ally's hand, such as a rope, crowbar, key or lantern, so the ally has the tool they need, and you get smuggled past a gate as their gear. The ability's own bonuses cover only AC and damage; any bonus to a skill check is the GM's call.
 - **Larger objects (5th):** Object Form [one-action] (1 action) makes you a Medium object, such as a crate, chair or barrel. From 17th, it makes you a Large object, such as a wardrobe, to hide in more places or block a passage.
 - **Borrowed face (9th):** Person Form [one-action] (1 action) takes a humanoid's look and voice, with no disguise kit and no 10-minute Impersonate. Fooling people who know the real person still takes Deception.
-- **Living vehicle (13th):** Become a cart or small boat that carries up to four allies at your Speed, for travel, hauling gear or a river crossing.
+- **Living vehicle (13th):** Cart Form [one-action] (1 action) turns you into a cart or small boat that carries up to four allies at your Speed, for travel, hauling gear or a river crossing.
 - *GM note:* you can't move or attack while in object form, so someone must carry you.
 
 ### Soften
@@ -244,7 +244,7 @@ From Spice Girl · **Price:** touch only; softened things become rubber, and tha
 **Outside combat**
 - **Rubber lockpick (1st):** Soften Object [one-action] (1 action) turns a lock, bar, chain, hinge or grate your stand touches to Hardness 0, so you can bend it aside, break it with no Hardness to overcome, or squeeze something through. This could replace a Thievery check, or give a +2 circumstance bonus to Force Open.
 - **Bouncy seat (1st):** Soften Object [one-action] (1 action) a cushion, seat or crate so it's rubbery and bounces, as a makeshift trampoline or a soft spot to land on. The GM rules the exact height or benefit.
-- **Safety net (5th):** Soften the ground under a fall so creatures landing on it take no damage, for example to jump from a tower or catch a falling ally. Soften Yourself [one-action] (1 action) also protects you from a fall for 1 minute.
+- **Safety net (5th):** Soften Object [one-action] (1 action) on a 5-ft patch of floor or ground your stand touches so creatures landing on it take no damage, for example to jump from a tower or catch a falling ally. Soften Yourself [one-action] (1 action) also protects you from a fall for 1 minute.
 - **Wall passage (13th):** Soften Area [two-actions] (2 actions) on a 10-ft burst of wall or floor, then push through it like water to enter a building, escape a cell or pass a sealed door.
 - *GM note:* the softened wall is still difficult terrain, and anyone can follow you through.
 
@@ -439,7 +439,7 @@ From Doctor Wu · **Price:** while scattered you and your stand can't Strike, sp
   - **Gravel Breath** [one-action] (1 action; once per turn, no limit while you're scattered): while scattered or by scattering one hand, your gravel gets into the breathing of a creature within 30 ft. It takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Fortitude) as it coughs, and it's sickened 1 on a critical failure.
   - **Temporary Hit Points** (passive): Until 9th level, at the start of each of your turns you gain temporary Hit Points equal to 4 plus 1 per 4 levels you have (4 at 1st, 5 at 5th, 6 at 8th). You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge: Gravel Burst** [two-actions] (2 actions, 1 Stand Point): fill a 10-ft emanation with gravel. Creatures you choose take 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude) and are sickened 1 on a failure.
-- **9:** Your gravel can carry one dose of an inhaled or ingested poison you hold (or a sleeping draught). The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your Gravel Burst surge can deliver it to every creature that fails.
+- **9:** **Load the Gravel** [one-action] (1 action; Interact): load one dose of an inhaled or ingested poison you hold (or a sleeping draught) into your gravel. The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your Gravel Burst surge can deliver it to every creature that fails.
 - **13:** **Surge: Fuse** [two-actions] (2 actions, 1 Stand Point; incapacitation): your gravel enters a creature that's sickened by it and fuses with its bones (Fortitude). On a failure, it's immobilized and off-guard for 1 round; on a critical failure, it's paralyzed for 1 round. While your gravel is fused in it, you share its space and can't be targeted separately. You leave when the effect ends or when it succeeds at a Fortitude save at the end of its turn.
 - **17:** **Surge: Control** [two-actions] (2 actions, 1 Stand Point): while your gravel is fused in a creature, control one of its actions on its next turn (see Defaults). The action can be one taken through its own stand or companion.
 
