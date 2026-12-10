@@ -56,7 +56,8 @@ export const RULES = {
     "erasure-erase-projectile": [targeted([ALLY_ADJ_STAND], { attack: "ranged" })],
     // (12-10, Cole 00:14Z "add action costs to every ability": newly costed reactions and free actions)
     "fix-in-place-release-fix": null,
-    "loop-undo-the-scene": null,
+    "loop-undo-the-scene": [fails(["self", { ally: 30, from: "self" }])],
+    "soften-safety-net": "manual",
     "possessing-blade-blade-snare": "manual",
     "lie-curse-let-one-truth-out": null,
     "lucky-break-lost-and-found": null,

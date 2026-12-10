@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4lYZvlauy1LGriVI]{Loop}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Undo the Scene</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point, once per day, outside combat): turn back up to 10 minutes for everyone within 30 feet; only the bomb's host remembers what happened.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4lYZvlauy1LGriVI]{Loop}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Undo the Scene</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point, once per day, outside combat; trigger: you or an ally fails a check): turn back up to 10 minutes for everyone within 30 feet; only the bomb's host remembers what happened.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

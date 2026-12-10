@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.9n3Eh8nM4B9CF19x]{Shapeshift}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Cart Form</strong> <span class=\"action-glyph\">1</span> (1 action): become a cart or small boat that up to four allies can ride. Unlike Object Form, you can move it at your Speed (you still can't attack).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.9n3Eh8nM4B9CF19x]{Shapeshift}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Cart Form</strong> <span class=\"action-glyph\">1</span> (1 action): become a cart or small boat that up to four allies can ride. As in Object Form, you can't move or attack on your own; the cart or boat moves only when others push, pull or row it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
