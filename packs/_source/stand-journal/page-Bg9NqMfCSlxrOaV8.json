@@ -8,7 +8,7 @@
     "level": 1
   },
   "text": {
-    "content": "<p><em>Colony Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.qB4z7DV2OFc9MNVq]{Many Hands}</p><hr />\n<p>The stand can share spaces with other creatures, flank from inside an enemy's space, and Interact twice with a single action as long as both are within its reach. It has weakness to area damage equal to half your level (minimum 1). From 7th level, Spread Thin: the stand's ghostly resistance against bludgeoning, piercing and slashing damage (area damage included) increases by a quarter of your level (minimum 1). Its small bodies are frail: the stand's AC is 1 lower, and all its resistances, Spread Thin included, are halved (minimum 1).</p>",
+    "content": "<p><em>Colony Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.qB4z7DV2OFc9MNVq]{Many Hands}</p><hr />\n<p>The stand can share spaces with other creatures, flank from inside an enemy's space, and Interact twice with a single action as long as both are within its reach. It has weakness to area damage equal to half your level (minimum 1). From 7th level, Spread Thin: the stand's ghostly resistance against bludgeoning, piercing and slashing damage (area damage included) increases by a quarter of your level (minimum 1). Its small bodies are frail and leave you open: your AC and the stand's AC are 1 lower, and all its resistances, Spread Thin included, are halved (minimum 1).</p>",
     "format": 1
   },
   "sort": 2100,
