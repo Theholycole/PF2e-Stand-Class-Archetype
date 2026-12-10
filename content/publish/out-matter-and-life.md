@@ -143,8 +143,10 @@ From Kraft Work · **Price:** touch only, and anything you fix also stops your s
 
 - **1:** **Fix** [one-action] (1 action): an object your stand touches stops in place (it can't move, even in the air) until you release it with **Release Fix** [free-action] (free action) or for 1 minute. Or your stand fixes a limb of a creature it touches (Fortitude). On a failure, the creature is off-guard and immobilized for 1 round. On a critical failure, it's immobilized for 1 round and off-guard for 1 minute.
   - **Fixing Strike** [one-action] (1 action, once per turn): your stand Strikes and fixes a limb of the creature it hits, as above.
-  - **Stored Momentum** (passive): Stopped objects keep stored momentum.
-  - **Launch** [one-action] (1 action): release a stopped object at a creature within 30 ft of your stand for 1d6 force damage (4d6 at 5th level, 6d6 at 9th and above; basic Reflex).
+  - **Stored Momentum** (passive): a stopped object stores the force of every blow. Each Strike or Shove against it hits or succeeds automatically, doesn't harm or move it, and adds 1 momentum (up to 3). You, your stand and anyone else can add momentum this way. Launching or releasing the object spends all its momentum.
+  - **Launch** [one-action] (1 action): release a stopped object at a creature within 30 ft of your stand for 1d6 force damage (4d6 at 5th level, 6d6 at 9th and above; basic Reflex). Each momentum adds 30 ft to the range. You can deal the object's own damage type instead of force, such as piercing for an arrow or fire for alchemist's fire.
+  - **Loaded Launch** (passive): you can Launch a bomb or a piece of activated magical ammunition, which is used up. For the item's effects, a failed save counts as a hit and a critical failure as a critical hit. Launch's damage replaces the item's own damage, except splash and persistent damage.
+    - **Bomb:** its range starts at 60 ft instead of 30 ft. Its splash follows the bomb rules: on a failure or critical failure, it also hits creatures within 5 ft of the target; on a success, it hits only the target; on a critical success, there's no splash.
 - **5:** **Catch** [reaction] (reaction; trigger: a ranged Strike would hit you or an ally within 30 ft of your stand): your stand stops the projectile (this is an Interact), and the Strike misses.
   - **Surge** [one-action] (1 action, 1 Stand Point): your stand Strikes, and a creature it hits is immobilized and off-guard for 1 round (Fortitude negates).
 - **9:** Your surge can fix up to two creatures your stand hits this turn (one save each).
