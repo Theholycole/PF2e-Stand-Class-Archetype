@@ -7,7 +7,7 @@ From King Crimson · Erase a moment; you alone move through it.
 - **1:** **Skip** [reaction] (reaction; trigger: an attack or effect you can see targets you or your stand): the target of the attack or effect (you or your stand) Strides up to half its Speed. The attack or effect resolves against its old space and misses. Creatures don't see the move. You and your stand share your Skips: only one of you can Skip each round. After a Skip, you can't attack or take reactions until your next turn. Your first Skip each combat costs no Stand Point; after that, each Skip costs 1 Stand Point.
 - **5:** At the start of each combat, you glimpse the future: roll initiative twice and take the higher result.
   - **Erased Moment** [one-action] (1 action, 1 Stand Point; your first Erased Moment each combat costs no Stand Point): erase the next moment, and your stand Strikes through it. The Strike deals 3d6 bludgeoning damage instead of its normal damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th). The target can't use reactions against this Strike and is off-guard to it. On a hit, the missing moment leaves the target frightened 2.
-  - **Epitaph:** once per 10 minutes, when a hazard or a hidden creature you haven't noticed would target you, your stand shows it to you a moment early, and you can Skip against it as if you could see it.
+  - **Epitaph** (no action; once per 10 minutes): when a hazard or a hidden creature you haven't noticed would target you, your stand automatically shows it to you a moment early, and you can Skip [reaction] (reaction) against it as if you could see it.
 - **9:** After a Skip, the creature whose attack or effect you skipped is off-guard to your stand's Strikes until the end of your next turn.
 - **13:** Skip moves you up to your full Speed, and you can carry one adjacent ally with you.
   - **Foreseen Failure** [reaction] (reaction, once per 10 minutes; trigger: an enemy succeeds at a saving throw against an effect from you or an ally): the enemy rerolls the save and uses the lower result.
@@ -16,8 +16,8 @@ From King Crimson · Erase a moment; you alone move through it.
 Time abilities are the rarest in the book.
 
 **Outside combat**
-- **Unseen slip-past (1st):** When a guard tries to Grapple or arrest you, casts a spell at you, or a visible trap's dart or a thrown net is aimed at you, Skip [reaction]: you Stride half your Speed and the effect resolves against your old space. Onlookers don't see you move, so if you end behind cover you can Hide or Sneak on your turn. It can also get you past a checkpoint or a closing door when someone tries to stop you.
-- **Pull a friend out (13th):** Your Skip carries one adjacent ally, so skipping an arrest attempt can move a companion out of reach too.
+- **Unseen slip-past (1st):** When a guard tries to Grapple or arrest you, casts a spell at you, or a visible trap's dart or a thrown net is aimed at you, Skip [reaction] (reaction): you Stride half your Speed and the effect resolves against your old space. Onlookers don't see you move, so if you end behind cover you can Hide or Sneak on your turn. It can also get you past a checkpoint or a closing door when someone tries to stop you.
+- **Pull a friend out (13th):** Your Skip [reaction] (reaction) carries one adjacent ally, so skipping an arrest attempt can move a companion out of reach too.
 - **Glimpse the future (5th):** If a scene turns into a fight (an ambush, a parley gone wrong), you roll initiative twice and take the higher. Describe it as a flash of foresight just before the trouble starts.
 - *GM note:* Skip needs an attack or effect that targets you, so it isn't a general teleport.
 
@@ -29,17 +29,17 @@ From The World, Star Platinum · **Price:** limited charges; Strikes and thrown 
 - **1:** **Stop Time** [free-action] (free action, 1 charge, once per turn): stop time and at once take 1 extra action while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are off-guard against them.
 - **5:** Stopped time lasts 2 actions. From 5th to 8th level, both must be Strikes or thrown objects; from 9th level, one of them can be a Stride.
   - **Stop in Time** [reaction] (reaction, 1 charge; trigger: a creature you can see starts an action): stop time; your stopped-time actions happen before its action resolves.
-  - **Initiative Edge:** You gain a +1 status bonus to initiative.
+  - **Initiative Edge** (no action): you always gain a +1 status bonus to initiative.
   - **Surge Stop** [free-action] (free action, 1 Stand Point): stop time without spending a charge.
-  - **Blows Land at Once:** When your stopped-time Strikes hit a creature, the blows land all at once: it's frightened 1 (frightened 2 on a critical hit). From 17th level, it's frightened 2 instead (frightened 3 on a critical hit).
-- **9:** Outside combat, you can spend a charge to use your stopped-time actions to glance at the world: read a page, check what's in an open pocket or count the coins on a table. No one notices you looked.
+  - **Blows Land at Once** (no action): whenever your stopped-time Strikes hit a creature, the blows land all at once: it's frightened 1 (frightened 2 on a critical hit). From 17th level, it's frightened 2 instead (frightened 3 on a critical hit).
+- **9:** **Stolen Glance** [free-action] (free action, 1 charge; outside combat): use your stopped-time actions to glance at the world: read a page, check what's in an open pocket or count the coins on a table. No one notices you looked.
 - **13:** In stopped time you can move through enemies' spaces, and a frozen creature can't take reactions against what you did there.
 - **17:** Stopped time lasts 3 actions, but no more than 2 of them can be Strikes or thrown objects.
 
 **Outside combat**
 - **Sleight in a frozen moment (1st):** Stop Time [free-action] (free action, 1 charge) in a social or heist scene and use the extra action to Interact while everyone else is frozen: pocket a key, swap a goblet, palm a letter or slide a note into a pocket. No one sees it happen.
 - **Stop the lever-pull (5th):** When an NPC you can see starts an action (ringing an alarm, dropping a vial, pushing someone off a ledge, starting to fall), use Stop in Time [reaction] (reaction, 1 charge) and act before it resolves: Interact to grab the bell rope or the falling person, or Stride into the way (Stride from 9th).
-- **Stolen glance (9th):** Spend a charge to read a page, check an open pocket or count coins on a table, unnoticed.
+- **Stolen glance (9th):** **Stolen Glance** [free-action] (free action, 1 charge): read a page, check an open pocket or count coins on a table, unnoticed.
 - **Slip through a guard line (13th):** Move through enemies' spaces in stopped time; frozen creatures can't take reactions against what you did. Stride past a door guard into the room behind them.
 - **Charge budgeting:** Charges come back after a 10-minute rest (Refocusing counts), so you can spend one per scene without using Stand Points.
 - *GM note:* the limit is 1 stopped-time action (2 from 5th, 3 from 17th). A frozen creature still notices the result afterward.
@@ -51,15 +51,15 @@ From Mandom · **Price:** you must hold a watch or clock in one hand and turn it
 - **1:** **Rewind** [reaction] (reaction, 1 Stand Point; trigger: a creature within 30 ft succeeds or fails at a check): the creature rerolls the check and must use the second result. Everyone affected remembers the rewound moment, but only you know it was your doing. From 13th level, Rewind has 1 Stand Point of its own each combat, beyond your Stand Points, usable only for Rewind.
 - **5:** You can use Rewind on your own checks.
   - **Heartbeat** [reaction] (reaction, 1 Stand Point, once per combat; trigger: a Strike hits an ally within range): turn the watch back a heartbeat. The ally gains a +2 circumstance bonus to AC against that Strike, which can turn the hit into a miss. You can also use Heartbeat once per combat when a Strike hits you or your stand; this is a separate use from the ally one.
-- **9:** Once per day, when you use Rewind, you can instead undo the creature's last action (this still costs 1 Stand Point). The creature returns to where it was and gets back any action it spent, but it must choose a different action.
+- **9:** **Undo Action** [reaction] (reaction, 1 Stand Point, once per day; trigger: as Rewind, used in its place): when you use Rewind, you can instead undo the creature's last action. The creature returns to where it was and gets back any action it spent, but it must choose a different action.
 - **13:** Rewind's range becomes 60 ft.
 - **17:** **Six-Second Rewind** [reaction] (reaction, 2 Stand Points, once per day; trigger: a creature's turn begins): rewind 6 seconds for you and your allies. You and each ally within 30 ft return to the space and Hit Points you each had at the start of your last turn.
 
 **Outside combat**
 - **Second take (5th):** Rewind [reaction] (reaction, 1 Stand Point) your own failed Deception, Diplomacy, Thievery or Disable a Device check and reroll. Everyone remembers the rewound moment, but only you know you caused it.
-- **Get the trackers lost (1st):** When a rival or pursuer within 30 ft succeeds at a Survival check to Sense Direction or Track, or a guard succeeds at a Perception check against your Stealth, Rewind it; it must use the second roll.
-- **Undo the alarm (9th):** Once per day, when you'd Rewind a creature, undo its last action instead: the sentry who just stepped toward the alarm bell returns to where it was, gets the action back and must choose a different action.
-- **Reset a sprung trap (17th):** In a hazard encounter, once per day, use Six-Second Rewind (2 Stand Points): you and each ally within 30 ft return to the space and Hit Points you had at the start of your last turn.
+- **Get the trackers lost (1st):** When a rival or pursuer within 30 ft succeeds at a Survival check to Sense Direction or Track, or a guard succeeds at a Perception check against your Stealth, Rewind [reaction] (reaction, 1 Stand Point) it; it must use the second roll.
+- **Undo the alarm (9th):** Once per day, when you'd Rewind a creature, use **Undo Action** [reaction] (reaction, 1 Stand Point) to undo its last action instead: the sentry who just stepped toward the alarm bell returns to where it was, gets the action back and must choose a different action.
+- **Reset a sprung trap (17th):** In a hazard encounter, once per day, use Six-Second Rewind [reaction] (reaction, 2 Stand Points): you and each ally within 30 ft return to the space and Hit Points you had at the start of your last turn.
 - *GM note:* every use is a reaction that costs Stand Points and needs a free hand holding a watch or clock, so it is limited, not free.
 
 ### Accelerate
@@ -68,7 +68,7 @@ From Made in Heaven · **Price:** your Haste Surge and Slow the World speed up e
 
 - **1:** You gain a +10-foot status bonus to Speed.
   - **Quicken Stand** [one-action] (1 action, once per combat, no Stand Point): your stand is quickened for 1 minute; it can use the extra action only to Stride, Step or Strike.
-  - **Accelerated First Strike:** Your stand's first Strike each turn comes at accelerated speed: the target is off-guard against it, and the Strike deals 4 extra damage per weapon damage die.
+  - **Accelerated First Strike** (no action): your stand's first Strike each turn automatically comes at accelerated speed: the target is off-guard against it, and the Strike deals 4 extra damage per weapon damage die.
 - **5:** **Haste Surge** [one-action] (1 action, 1 Stand Point): you and your stand are quickened for 1 minute; the extra action can be used only to Stride, Step or Strike. Every other creature in a 10-foot emanation except your stand, allies included, attempts a Will save; on a failure it takes a –10-foot penalty to Speed for 1 round.
   - **Accelerated Strike** [one-action] (1 action, 1 Stand Point): your stand Strikes at accelerated speed. The Strike deals 13d6 bludgeoning damage instead of its normal damage (17d6 at 7th level, 21d6 at 9th, 25d6 at 11th, 26d6 at 15th, 28d6 at 19th and 31d6 at 20th), and the target is off-guard against it. On a hit, the target is also frightened 1, off-guard and slowed 1 for 1 round. On a critical hit, it's instead stunned 1 and slowed 2 for 1 round.
 - **9:** The Haste Surge emanation is 20 feet, and creatures that fail the save are also off-guard to you.
@@ -78,9 +78,9 @@ From Made in Heaven · **Price:** your Haste Surge and Slow the World speed up e
 
 **Outside combat**
 - **Faster travel and scouting (1st):** The +10-foot status bonus to Speed is always on, so it raises your travel speed and your Speed in chases. The party still moves at its slowest member's pace.
-- **Quick hands (1st):** Use your stand's quickened action from Quicken Stand to Stride ahead and scout a corridor. From 13th, it can be any action, such as an extra Interact while working a lock.
+- **Quick hands (1st):** Use your stand's quickened action from Quicken Stand [one-action] (1 action, once per combat) to Stride ahead and scout a corridor. From 13th, it can be any action, such as an extra Interact while working a lock.
 - **Catch the runner (5th):** When a foot chase becomes an encounter, Haste Surge [one-action] (1 action, 1 Stand Point) and use the extra action to Stride.
-- **Shake off pursuers (5th):** The same Haste Surge makes every other creature within 10 feet (20 feet from 9th) save or take a –10-foot Speed penalty for 1 round. Use it at a doorway while fleeing. Allies in the emanation are hit too.
+- **Shake off pursuers (5th):** The same Haste Surge [one-action] (1 action, 1 Stand Point) makes every other creature within 10 feet (20 feet from 9th) save or take a –10-foot Speed penalty for 1 round. Use it at a doorway while fleeing. Allies in the emanation are hit too.
 - **Age the elements (9th):** Once per day, use Fast-Forward (1 minute) to let up to 8 hours pass for objects and elements within 30 feet: dry fresh mortar, melt an ice wall, let a fire burn out or ripen a harvest.
 - *GM note:* Fast-Forward speeds up objects and elements only, never the creatures in it, so it can't shorten a task that someone has to work at, such as crafting.
 
@@ -92,14 +92,14 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 - **5:** **Rewind the Round** [reaction] (reaction, 1 Stand Point, once per combat; trigger: an ally drops to 0 Hit Points, or a foe's critical hit lands on you, your stand or an ally): every creature returns to the space and Hit Points it had at the start of the round, and the triggering drop or critical hit never happens. Conditions, spent actions and used resources stay as they are. *Friendly fire:* your allies are dragged back too.
 - **9:** When something sets off the bomb, you can choose whether it goes off.
 - **13:** You can use Rewind the Round twice per combat.
-  - **Bomb Host Reroll:** When a creature's effect sets off the bomb, the bomb's host can reroll one save or check against that effect and keep the better result.
+  - **Bomb Host Reroll** (no action): whenever a creature's effect sets off the bomb, the bomb's host can reroll one save or check against that effect and keep the better result.
   - **Out of Combat:** Once per day, outside combat, Rewind the Round can instead turn back up to 10 minutes for everyone within 30 feet; only the bomb's host remembers what happened.
 - **17:** When the bomb goes off, the triggering creature loses its remaining actions this turn.
-  - **Damage Comes Around Again:** A creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
+  - **Damage Comes Around Again** (no action): a creature the bomb damaged before a rewind takes that damage again when the same moment comes around.
 
 **Outside combat**
-- **Secret keeper (1st):** Plant the bomb in a willing ally who knows your secret, set to go off on the first creature that questions them about you or learns your identity from them.
-- **Bodyguard for a parley (1st):** Before a negotiation, plant the bomb in the ally who'll do the talking. The first enemy that Strikes or targets them (a charm spell, a Grapple, a Demoralize) takes the bomb's damage. From 9th level, you can let a harmless targeting pass without spending the bomb.
+- **Secret keeper (1st):** Plant a Bomb (no action) in a willing ally who knows your secret, set to go off on the first creature that questions them about you or learns your identity from them.
+- **Bodyguard for a parley (1st):** Before a negotiation, Plant a Bomb (no action) in the ally who'll do the talking. The first enemy that Strikes or targets them (a charm spell, a Grapple, a Demoralize) takes the bomb's damage. From 9th level, you can let a harmless targeting pass without spending the bomb.
 - **Resist the interrogator (13th):** When a hostile Intimidation or mental spell sets off the bomb during an interrogation, your ally rerolls one save or check against it and keeps the better result.
 - **Undo a bad scene (13th):** Once per day, outside combat, turn back up to 10 minutes for everyone within 30 feet, such as a fumbled meeting or a botched break-in. Only the bomb's host remembers what happened.
 - *GM note:* in combat, Rewind the Round only resets spaces and Hit Points; conditions, spent actions and used resources stay.
@@ -109,7 +109,7 @@ From Bites the Dust · **Price:** it only works through a willing ally who keeps
 From Glory Days · **Price:** only ammunition you shoot from a mundane bow, crossbow or sling you wield, and slowed shots fly only in a straight line. *Friendly fire:* a hanging shot hits the first creature to step in, ally or foe.
 
 - **1:** **Slowed Shot** [one-action] (1 action): make a ranged Strike with your weapon and slow the shot. Roll the attack now, but apply the result at the start of your next turn, and only if the target is still in the shot's straight line (it can move out of the line). The target is off-guard against the shot and can't use reactions against it. On a hit, it's off-guard for 1 round. Unless it succeeds at a Perception check against your stand DC, it doesn't notice the shot until it lands.
-  - **Out of Combat:** Your slowed shots leave no trace of where they came from, and your stand gathers up the spent ammunition.
+  - **Out of Combat** (no action): your slowed shots always leave no trace of where they came from, and your stand gathers up the spent ammunition.
 - **5:** **Volley** [two-actions] (2 actions, 1 Stand Point): loose several slowed shots from different angles that land together at the start of your next turn on a creature and every foe within 5 feet of it (a 5-foot burst that hits only foes). Each takes 6d6 piercing damage (basic Reflex; +2d6 at 7th level and every 2 levels after, to 16d6 at 15th). On a failure or critical failure, it's off-guard until the end of that turn. A creature must stay in the area it occupied to be hit; a creature that moves more than 10 feet before the shots land takes half damage.
 - **9:** **Hanging Guard** [one-action] (1 action): leave up to two slowed shots hanging in the air in squares adjacent to you or your stand for 1 minute. When a creature enters one of those squares, or a foe starts its turn in one, the shot hits it: 3d6 piercing damage (basic Reflex; 4d6 at 13th level and 5d6 at 17th), and the shot is spent.
 - **13:** Your hanging shots can wait anywhere within 30 feet along a straight line from you (in a corridor, a doorway, a stair) for up to 10 minutes. A creature that critically fails against one is also off-guard until the end of its turn.

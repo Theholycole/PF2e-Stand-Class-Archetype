@@ -1,0 +1,50 @@
+{
+  "_id": "uAfiyNfnfzrFvVhX",
+  "_key": "!items!uAfiyNfnfzrFvVhX",
+  "name": "Zippers: Hide a Light Item",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "zippers-hide-a-light-item",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Hide a Light Item</strong> <span class=\"action-glyph\">1</span> (1 action; Interact): you can also hide a light item inside a zippered surface.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Zippers"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

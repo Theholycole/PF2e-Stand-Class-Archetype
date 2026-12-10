@@ -1,0 +1,50 @@
+{
+  "_id": "d1qn2dgbx5aVnKQ6",
+  "_key": "!items!d1qn2dgbx5aVnKQ6",
+  "name": "Lucky Break: Lost and Found",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lucky-break-lost-and-found",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Lost and Found</strong> <span class=\"action-glyph\">F</span> (free action, once per day): a message or small object you hid that was destroyed turns up again.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lucky Break"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

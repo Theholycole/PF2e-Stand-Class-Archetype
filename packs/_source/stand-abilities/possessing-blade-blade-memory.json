@@ -1,0 +1,50 @@
+{
+  "_id": "58AzmOCGCw06HEWy",
+  "_key": "!items!58AzmOCGCw06HEWy",
+  "name": "Possessing Blade: Blade memory",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "possessing-blade-blade-memory",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Blade memory</strong> <span class=\"action-glyph\">1</span> (1 action): touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Possessing Blade"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "dxWNj9voUIUE2Zl8",
+  "_key": "!items!dxWNj9voUIUE2Zl8",
+  "name": "Zippers: Unzipped Arm",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "zippers-unzipped-arm",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Unzipped Arm</strong> <span class=\"action-glyph\">1</span> (1 action; Interact): your stand unzips its arm and sends the hand up to 15 ft beyond its reach to Interact (grab a key ring, pull a lever).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Zippers"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

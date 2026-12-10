@@ -1,0 +1,50 @@
+{
+  "_id": "anEqPxO0tG33Zj0d",
+  "_key": "!items!anEqPxO0tG33Zj0d",
+  "name": "Back Rider: Jump to Another Back",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "back-rider-jump-to-another-back",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH]{Back Rider}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Jump to Another Back</strong> <span class=\"action-glyph\">1</span> (1 action): if another creature sees the back of the creature your stand rides, you can move your stand onto that creature's back instead (no save).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Back Rider"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

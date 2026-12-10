@@ -1,0 +1,50 @@
+{
+  "_id": "gp8BZz4vZR24fg28",
+  "_key": "!items!gp8BZz4vZR24fg28",
+  "name": "Lie Curse: Let One Truth Out",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lie-curse-let-one-truth-out",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.J6UP6tppLqo4ZxR5]{Lie Curse}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Let One Truth Out</strong> <span class=\"action-glyph\">F</span> (free action): while a creature is cursed, you can let its next statement come out true.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lie Curse"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

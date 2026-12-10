@@ -1,0 +1,50 @@
+{
+  "_id": "mrkYzCJpTgoz2Vct",
+  "_key": "!items!mrkYzCJpTgoz2Vct",
+  "name": "Dinosaurify: Command the Dinosaur",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dinosaurify-command-the-dinosaur",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Command the Dinosaur</strong> <span class=\"action-glyph\">1</span> (1 action of your stand's turn, when you Act Together): your stand commands a creature your Surge turned into a dinosaur within 30 feet to Stride or to Strike a creature you choose (the creature can attempt a @Check[will|against:stand]{Will} save each time to refuse). On a failed save, its next turn also obeys: it spends its actions Striking, or Striding toward, creatures you choose.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dinosaurify"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

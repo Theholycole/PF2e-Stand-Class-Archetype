@@ -1,0 +1,50 @@
+{
+  "_id": "tsaUZwLrT8bWGHP1",
+  "_key": "!items!tsaUZwLrT8bWGHP1",
+  "name": "Shared Fate: Twice-Daily Half Damage",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shared-fate-twice-daily-half-damage",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Twice-Daily Half Damage</strong> <span class=\"action-glyph\">F</span> (free action, twice per day; trigger: you share damage): you take only half of it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shared Fate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

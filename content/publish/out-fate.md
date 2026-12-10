@@ -4,9 +4,9 @@
 
 From Wonder of U · **Price:** it only hits creatures that pursue you, and its power grows slowly. *Friendly fire:* until 13th level, misfortune strikes allies who come toward you too.
 
-- **1:** **Minor accident:** a creature that moves toward you, targets you or Seeks you takes 1d4 bludgeoning damage from a minor accident (basic Reflex; 2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th), once per round. On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute. Misfortune follows your stand too: a creature that targets your stand suffers its own minor accident the same way (once per round, separate from yours). A creature that tries to learn about you (Gather Information, Recall Knowledge, or following your trail) also counts as pursuing you.
+- **1:** **Minor accident** (no action): automatically, a creature that moves toward you, targets you or Seeks you takes 1d4 bludgeoning damage from a minor accident (basic Reflex; 2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th), once per round. On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute. Misfortune follows your stand too: a creature that targets your stand suffers its own minor accident the same way (once per round, separate from yours). A creature that tries to learn about you (Gather Information, Recall Knowledge, or following your trail) also counts as pursuing you.
   - **Bad Omen** [one-action] (1 action): mark a creature within 30 feet for misfortune, and an accident strikes it at once: the same damage (basic Reflex), with the same effects as a minor accident. On a failure, the marked creature is also off-guard until the start of your next turn.
-  - **Elderly Disguise:** Your stand can look like an ordinary elderly person, and you choose who can see it.
+  - **Elderly Disguise** (no action): your stand can look like an ordinary elderly person, and you choose who can see it.
 - **5:** A creature that critically fails against an accident also falls prone.
   - **Mark Up to Two:** Bad Omen can mark up to two creatures within 30 feet (an accident strikes each).
   - **Major Accident** [reaction] (reaction, 1 Stand Point; trigger: a creature moves toward you or targets you): the creature takes 3d6 bludgeoning damage from a major accident (basic Reflex; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th). On a critical failure, it's also off-guard until the end of its next turn and clumsy 2 for 1 minute.
@@ -29,16 +29,16 @@ From D4C Love Train · **Price:** you must stand in a shaft of light, and it onl
   - **Cast Off** [one-action] (1 action; once per turn before 9th level): cast the misfortune you've gathered onto a creature within 30 feet. It takes 1d6 force damage (basic Will; 2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th). Only a critical failure makes it off-guard (for 1 minute).
   - **Bad Luck Sheds** [one-action] (1 action; you don't need a shaft of light): shake a little gathered misfortune onto a creature within 30 feet. It takes 1d6 force damage (basic Will; 2d6 at 3rd level, 4d6 at 5th and 6d6 at 7th). On a failure or critical failure, it's off-guard until the start of your next turn.
 - **5:** If the creature fails its Will save against Redirect, all of the damage goes to it.
-  - **Good Fortune Drifts:** While you stand in a shaft of light, good fortune drifts to you: once per 10 minutes, an unattended, unfixed object you name within 30 feet rolls, blows or slides to your feet.
+  - **Good Fortune Drifts** [one-action] (1 action, once per 10 minutes): while you stand in a shaft of light, good fortune drifts to you: an unattended, unfixed object you name within 30 feet rolls, blows or slides to your feet.
 - **9:** When you Redirect, you can also redirect one condition you would gain from the same effect.
   - **Two Cast Targets:** Cast Off can target two creatures at once.
 - **13:** Your range becomes 60 feet.
 - **17:** Redirect can send the damage to two creatures; the share is split between them.
 
 **Outside combat**
-- **Hazard scout in the light (1st):** Lead the way across trapped or crumbling ground in sunlight, or under a lit window or skylight. When a trap, a fall or a collapse damages you, Redirect [reaction] three quarters of it (all of it from 5th on a failed save) to a creature within 30 feet, such as a pursuer or a hostile guard (Will negates).
-- **Shrug off a hazard's side effect (9th):** If a damaging trap or hazard would also give you a condition (a poison needle that sickens, a blast that deafens), redirect one condition along with the damage.
-- **Good fortune drifts (5th):** In a shaft of light, once per 10 minutes, call an unattended, unfixed object within 30 feet to your feet: a dropped key, a coin purse on a table, a rope end.
+- **Hazard scout in the light (1st):** Lead the way across trapped or crumbling ground in sunlight, or under a lit window or skylight. When a trap, a fall or a collapse damages you, Redirect [reaction] (reaction) three quarters of it (all of it from 5th on a failed save) to a creature within 30 feet, such as a pursuer or a hostile guard (Will negates).
+- **Shrug off a hazard's side effect (9th):** If a damaging trap or hazard would also give you a condition (a poison needle that sickens, a blast that deafens), Redirect [reaction] (reaction) one condition along with the damage.
+- **Good fortune drifts (5th):** In a shaft of light, use Good Fortune Drifts [one-action] (1 action, once per 10 minutes) to call an unattended, unfixed object within 30 feet to your feet: a dropped key, a coin purse on a table, a rope end.
 - *GM note:* the target must be a creature in range, and the redirection never prevents the misfortune. Don't let players dump bad luck onto random bystanders for free outside a fight.
 
 ### Doom Mark
@@ -56,8 +56,8 @@ From Rolling Stones · **Price:** only one mark at a time (two at 13th), and it 
 **Outside combat**
 - **Read the doomed (1st):** Read the Stone (10 minutes) to learn whether a creature you can see, such as a sick patron, a duellist or a condemned prisoner, is fated to die within a day, and get a hint of how.
 - **Ask about a fate (9th):** Once per day, Ask the Stone (10 minutes) a yes-or-no question about a creature's fate within the next week: "Will the duke survive the journey?"
-- **Break the guardian (1st):** Mark an animated door or a construct guardian so the party breaks through it faster.
-- **Clean end (1st):** Mark a hunted animal, or a creature already beyond saving (a mortally wounded mount, a beast caught in a trap), so one blow ends it quickly.
+- **Break the guardian (1st):** Mark [one-action] (1 action) an animated door or a construct guardian so the party breaks through it faster.
+- **Clean end (1st):** Mark [one-action] (1 action) a hunted animal, or a creature already beyond saving (a mortally wounded mount, a beast caught in a trap), so one blow ends it quickly.
 - *GM note:* the mark targets creatures only, so plain doors and walls aren't valid targets.
 
 ### Prophecy
@@ -71,12 +71,12 @@ From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always come
   - **Find the Way** (1 minute): name a place, creature or object you know of within 1 mile. You learn its direction and the safest route there, shown on signposts, maps and chance markings around you.
 - **9:** The GM reveals one enemy plan to you.
 - **13:** One Foreseen Reroll covers two allies who fail the same check at once.
-- **17:** Once per day, your Foreseen Reroll can let you and every ally each reroll a check.
+- **17:** **Foreseen for All** [reaction] (reaction, once per day, at Foreseen Reroll's cost; trigger: as Foreseen Reroll, used in its place): your Foreseen Reroll can let you and every ally each reroll a check.
 
 **Outside combat**
 - **Which road? (1st):** Use Question (10 minutes) to ask "Will the north pass be safe for the next hour?", "Will the left tunnel get us to the vault within the hour?" or "Will the suspect come to the tavern within the hour?" to pick a route or a stakeout.
-- **Pack the right thing (1st):** Before setting out, ask "Will we need rope within the hour?" The answer is true, even if vague.
-- **Card-table omen (1st):** Before a game, ask "Will I win this game within the hour?" The answer always comes true, so cheating or doubling down can still lead to the predicted end.
+- **Pack the right thing (1st):** Before setting out, use Question (10 minutes) to ask "Will we need rope within the hour?" The answer is true, even if vague.
+- **Card-table omen (1st):** Before a game, use Question (10 minutes) to ask "Will I win this game within the hour?" The answer always comes true, so cheating or doubling down can still lead to the predicted end.
 - **Second chance (1st):** When an ally within 30 feet fails a check (Climb, Thievery, Diplomacy, Recall Knowledge), Foreseen Reroll [reaction] (reaction, 1 Stand Point; the first four each combat are free from 5th) lets them reroll and use the higher result.
 - **Find the way (5th):** Use Find the Way (1 minute) to learn the direction of and safest route to a place, creature or object you know of within 1 mile.
 - **Heist planning (9th):** During an infiltration or investigation, the GM reveals one plan of the opposition, such as where the guards will move.
@@ -89,23 +89,23 @@ From Osiris · **Price:** the target must agree to the bet.
 
 - **1:** **Bet** (1 minute): propose a bet, settled by an opposed check you both agree on. If the target agrees and loses, it takes a –1 penalty to checks against you for 1 day.
   - **Challenge** [one-action] (1 action): in combat, challenge a creature within 30 feet. If it refuses, it's off-guard to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (your Perception against its Thievery or Deception DC) loses the bet.
-  - **Temporary Hit Points:** At the start of each of your turns, you gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.
+  - **Temporary Hit Points** (no action): at the start of each of your turns, you automatically gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge Bet** [two-actions] (2 actions, 1 Stand Point): make your bet as a surge. If the target loses, it's stunned 1.
 - **9:** Your stand holds the stakes: an item put up in a bet sits inside it, unharmed and out of reach, until the bet is settled.
-  - **Spot Lies About Terms:** You gain a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
+  - **Spot Lies About Terms** (no action): you always gain a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
 - **13:** The loser's soul goes into a coin: it's unconscious for 1 minute (Will negates; incapacitation).
   - **Refusal Costs Reactions:** A creature that refuses your Challenge also can't use reactions against you or your stand until the start of your next turn.
   - **Bet on a Fight:** You can bet on a fight's outcome; the bet is settled when the fight ends.
-  - **Out of Combat:** Outside a fight, a creature that bet its soul and lost stays in the coin until it wins a bet against you or you free it (incapacitation).
-- **17:** You can question a soul held in your coin: up to three questions a day, each answered truly unless the soul succeeds at a Will save against your stand DC.
+  - **Out of Combat** (no action): outside a fight, a creature that bet its soul and lost stays in the coin until it wins a bet against you or you free it (incapacitation).
+- **17:** **Question the Soul** (10 minutes): question a soul held in your coin, up to three questions a day, each answered truly unless the soul succeeds at a Will save against your stand DC.
 
 **Outside combat**
 - **Gambling-hall hustle (1st):** Bet (1 minute): offer a game settled by an opposed check you both agree on: dice or cards (Deception against Perception, or Games Lore), arm wrestling (Athletics), or a drinking contest (Fortitude, only if both agree). If the target loses, it takes –1 to checks against you for a day, including its Perception against your lies and its resistance to your Intimidation or Diplomacy in a later negotiation.
 - **Create a debt (1st):** A lost wager makes the target a debtor for Debt Collector, so the bet sets up a later collection.
 - **Honest stakes (9th):** Put the stakes inside your stand so neither side can grab them before the bet is settled, and catch lies about the terms more easily.
 - **Bet with an informant (13th):** An informant who bets its soul and loses drops unconscious while its soul sits in a coin (Will negates, incapacitation), which gives you time to slip away or search the room.
-- **Bookmaking (13th):** Bet a rival on the outcome of an arena match or a pit fight between others. It's settled when the fight ends.
-- **Question the coin (17th):** Ask a soul held in your coin up to three questions a day; it answers truly unless it succeeds at a Will save.
+- **Bookmaking (13th):** Bet (1 minute) a rival on the outcome of an arena match or a pit fight between others. It's settled when the fight ends.
+- **Question the coin (17th):** **Question the Soul** (10 minutes): ask a soul held in your coin up to three questions a day; it answers truly unless it succeeds at a Will save.
 - *GM note:* any stakes the two of you name beyond the item your stand holds are enforced only in roleplay. The ability itself grants the –1, the held stakes and (from 13th) the coin that holds the loser's soul.
 
 ### Shared Fate
@@ -114,17 +114,17 @@ From Highway to Hell · **Price:** you take the damage too.
 
 - **1:** **Share Pain** [reaction] (reaction, once per round, no Stand Point; trigger: you take damage): a creature within 30 feet takes half that damage (basic Will). **Share Wounds** [one-action] (1 action): share your wounds with a creature within 30 feet. It takes force damage equal to the Hit Points you're missing, up to a maximum of 1d6 (basic Will; 2d6 at 5th level and 3d6 at 9th). On a critical failure, it also shares your sickness and is sickened 1. You gain 5 temporary Hit Points for 1 minute.
 - **5:** **Share Conditions** [one-action] (surge: 1 action, 1 Stand Point): make a Share Wounds. On a failure, the creature also gets your conditions and is sickened 1; on a critical failure, it gets your conditions and is sickened 2.
-  - **Shared Damage Links:** A creature that took damage you shared stays linked to you for 1 minute at any distance.
+  - **Shared Damage Links** (no action): a creature that took damage you shared stays linked to you for 1 minute at any distance.
 - **9:** Your range becomes 60 feet.
-  - **Twice-Daily Half Damage:** Twice per day, when you share damage, you take only half of it.
+  - **Twice-Daily Half Damage** [free-action] (free action, twice per day; trigger: you share damage): you take only half of it.
 - **13:** Share Pain can share with two creatures.
   - **Two Wound Targets:** Share Wounds can hit two creatures, and its maximum becomes 4d6 (5d6 at 15th level and 6d6 at 19th).
 - **17:** You take only half the damage you share four times per day.
   - **Deep Share** [two-actions] (2 actions): a Share Wounds with a maximum of 10d6 (11d6 at 19th level).
 
 **Outside combat**
-- **Interrogation-proof (1st):** If captors beat or torture you, each time you take damage Share Pain [reaction] (once per round, no Stand Point) hurts one of them within 30 feet (60 feet from 9th) for half the damage (basic Will). Saying so out loud is plain Intimidation, with no extra bonus.
-- **Share the fall (1st):** When a pursuer is within range and you take damage from a trap, a fall or a hazard, Share Pain [reaction] so they take half the damage.
+- **Interrogation-proof (1st):** If captors beat or torture you, each time you take damage Share Pain [reaction] (reaction, once per round, no Stand Point) hurts one of them within 30 feet (60 feet from 9th) for half the damage (basic Will). Saying so out loud is plain Intimidation, with no extra bonus.
+- **Share the fall (1st):** When a pursuer is within range and you take damage from a trap, a fall or a hazard, Share Pain [reaction] (reaction) so they take half the damage.
 - **Hostage standoff (1st):** Hold a blade to your own throat and threaten a guard or kidnapper within range. Coerce or Make an Impression gets real weight, because the threat is real.
 - **Self-harm as a weapon (1st):** Share Pain triggers on any damage you take, including damage you deal yourself. Check with your GM that this reading holds; if it does, cutting yourself in front of a fleeing thief shares the cut.
 - *GM note:* the damage hits you too. This is leverage, not a free attack.
@@ -134,19 +134,19 @@ From Highway to Hell · **Price:** you take the damage too.
 From Marilyn Manson · **Price:** only on a creature that lost a wager or owes you.
 
 - **1:** **Demand Payment** [one-action] (1 action): a creature that owes you (it lost a Soul Wager, took your money, agreed to a debt, or damaged you or your stand this fight) hands over an item of your choice, or takes 1d4 force damage with no save (2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th).
-  - **Catch Cheaters:** You know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
+  - **Catch Cheaters** (no action): you always know when a creature cheats on a bet or debt with you, and a caught cheater owes you at once.
 - **5:** **Take a Debt** [two-actions] (2 actions, 1 Stand Point): take a debt from a debtor; it's drained 1.
-  - **Learn the Valuables:** When you Demand Payment, you learn what valuables the debtor carries and one place it keeps more.
-- **9:** **Ledger:** you know exactly what each debtor owes you. While the debt stands, you know the direction and rough distance to the debtor if it's within 1 mile.
+  - **Learn the Valuables** (no action): whenever you Demand Payment, you learn what valuables the debtor carries and one place it keeps more.
+- **9:** **Ledger** (no action): you always know exactly what each debtor owes you. While the debt stands, you know the direction and rough distance to the debtor if it's within 1 mile.
 - **13:** Take a Debt takes an organ instead: drained 2.
-  - **Frightening Collection:** A creature that pays in damage is also frightened 1 by the collection.
+  - **Frightening Collection** (no action): a creature that pays in damage is automatically also frightened 1 by the collection.
   - **Two Debtors:** Demand Payment and Take a Debt can each target two creatures.
 - **17:** **Take a Soul** [two-actions] (2 actions, 1 Stand Point; incapacitation): take a debtor's soul. It attempts a Will save: on a failure it's stunned 1; on a critical failure, it's unconscious for 1 minute.
 
 **Outside combat**
-- **Collect the debt (1st):** A merchant, fence, noble or crime boss who agreed to a debt and won't pay can be made to hand over an item of your choice or take the damage (and be frightened 1 from 13th). It's a strong threat for Intimidation, and you can carry it out in 1 action.
-- **Recover stolen goods (1st):** A pickpocket who lifted your purse "took your money," so it's a debtor. Catch them within range and Demand Payment for the item you name.
-- **Settle a Soul Wager (1st):** After a mark loses your Soul Wager, demand the stake (their deed, their ring, the map). From 5th, Take a Debt [two-actions] (2 actions, 1 Stand Point) leaves them drained 1.
+- **Collect the debt (1st):** A merchant, fence, noble or crime boss who agreed to a debt and won't pay can be made to hand over an item of your choice or take the damage (and be frightened 1 from 13th). It's a strong threat for Intimidation, and you can carry it out with Demand Payment [one-action] (1 action).
+- **Recover stolen goods (1st):** A pickpocket who lifted your purse "took your money," so it's a debtor. Catch them within range and Demand Payment [one-action] (1 action) for the item you name.
+- **Settle a Soul Wager (1st):** After a mark loses your Soul Wager, Demand Payment [one-action] (1 action) for the stake (their deed, their ring, the map). From 5th, Take a Debt [two-actions] (2 actions, 1 Stand Point) leaves them drained 1.
 - **Find the debtor (9th):** Your Ledger tells you the direction and rough distance to anyone who owes you within 1 mile, which makes a skipped debt easy to chase down.
 - *GM note:* the GM decides who counts as owing you. A handshake deal agreed under false pretences might not count.
 
@@ -157,7 +157,7 @@ From Dragon's Dream · **Price:** the luck is natural and neutral: anyone standi
 - **1:** **Read the Luck** [one-action] (1 action; concentrate): you find a lucky line and an unlucky line, each the squares along a 15-foot-wide line out to 30 feet in one of the 8 directions. The lucky line is where most of your side stands; the unlucky line is where most of your foes stand. You and your allies learn them. A creature in a lucky square gains a +1 status bonus to attack rolls and saves; a creature in an unlucky square takes a –1 status penalty to them instead. The squares last the whole battle and can't be moved or overwritten; a later reading only adds new lines.
 - **5:** **Lucky Reroll** [reaction] (reaction, 1 Stand Point; fortune; trigger: you or your stand fail an attack roll or a save while in a lucky square): reroll and use the new result.
 - **9:** **Glancing Luck** [reaction] (reaction, once per round for you and your stand; trigger: a creature critically hits you or your stand while the target is in a lucky square): the critical hit becomes a normal hit.
-  - **Lucky Extra Die:** Your and your stand's Strikes deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.
+  - **Lucky Extra Die** (no action): your and your stand's Strikes automatically deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.
 - **13:** While you or your stand are in a lucky square, your critical failures on saves become failures.
 - **17:** The lucky bonus becomes +2.
   - **Unlucky Penalty:** The unlucky penalty becomes –2.
@@ -173,22 +173,22 @@ From Dragon's Dream · **Price:** the luck is natural and neutral: anyone standi
 From Ticket to Ride · **Price:** your stand's Strikes deal no damage; its luck arrives in strange ways and can't be aimed precisely.
 
 - **1:** **Glancing Blow** [reaction] (reaction, 1 Stand Point, once per round; trigger: a critical hit lands on you or your stand): the critical hit becomes a normal hit.
-  - **Tear Cutter:** a stand Strike that hits gives the target 1 bad luck (2 on a critical hit).
+  - **Tear Cutter** (no action): whenever your stand's Strike hits, the target gets 1 bad luck (2 on a critical hit).
   - **Give Luck** [two-actions] (2 actions): your stand touches a willing ally (not itself) to give it 1 luck. Each point of luck is a +1 status bonus to attack rolls, AC and saving throws; each point of bad luck is a –1 status penalty to them. A creature can have up to 2 points (3 from 9th level, 4 from 17th). They last 1 minute; a new point restarts the minute and keeps the points.
 - **5:** **It Just Works Out** [reaction] (reaction, 1 Stand Point, once per round; trigger: you fail a check): the failure becomes a success.
-- **9:** Once per day, a message or small object you hid that was destroyed turns up again.
-  - **Bad Luck Trips:** A creature with 3 or more bad luck that critically fails a saving throw falls prone (if it's already prone, it's dazzled for 1 round instead).
+- **9:** **Lost and Found** [free-action] (free action, once per day): a message or small object you hid that was destroyed turns up again.
+  - **Bad Luck Trips** (no action): a creature with 3 or more bad luck that critically fails a saving throw falls prone (if it's already prone, it's dazzled for 1 round instead).
 - **13:** When a hit gives bad luck, one more creature within 10 feet of the target also gets it.
   - **Luck at Range:** You can Give Luck to an ally within 30 feet instead of by touch.
-- **17:** Once per day, turn a critical failure into a critical success.
+- **17:** **Once-a-Day Miracle** [reaction] (reaction, once per day; trigger: a check critically fails): turn the critical failure into a critical success.
   - **Help an Ally:** It Just Works Out can also help an ally within 30 feet.
 
 **Outside combat**
 - **It just works out (5th):** It Just Works Out [reaction] (reaction, 1 Stand Point) turns a failed check into a success: a slipped Climb, a botched Thievery on a lock, a fumbled Deception at a checkpoint, a failed Escape. The GM describes it as a coincidence, such as a branch catching you or the lock falling apart.
 - **Lucky companion (1st):** Give Luck [two-actions] (2 actions) to a scout or climber before a risky crossing: +1 to attack rolls, AC and saves for 1 minute.
-- **Shake a pursuer (1st):** In a chase, your stand Strikes the lead pursuer (no damage) to give it bad luck, so it stumbles.
-- **Lost and found (9th):** Once per day, a hidden message or small object of yours that was destroyed turns up again.
-- **Once-a-day miracle (17th):** Turn a critical failure on any check into a critical success, once per day.
+- **Shake a pursuer (1st):** In a chase, your stand Strikes [one-action] (1 action) the lead pursuer (no damage) to give it bad luck, so it stumbles.
+- **Lost and found (9th):** Lost and Found [free-action] (free action, once per day): a hidden message or small object of yours that was destroyed turns up again.
+- **Once-a-day miracle (17th):** Once-a-Day Miracle [reaction] (reaction, once per day): turn a critical failure on any check into a critical success.
 - *GM note:* the luck shows up as coincidence (slipping on spilled liquid, a lost note turning up), never as a direct hit.
 
 ### Cursed Wealth
@@ -199,13 +199,13 @@ From Milagroman · **Price:** the coin must stay on the target; a creature that 
   - **Coin Strike** [one-action] (1 action, once per turn): your stand Strikes and slips the coin on as part of the Strike; on a hit, the target attempts the Will save against Slip a Coin.
 - **5:** **Crushing Wealth** [one-action] (1 action, 1 Stand Point): the money multiplies and crushes the cursed creature for 2d6 bludgeoning damage (basic Will; 3d6 at 9th level, 4d6 at 13th and 5d6 at 17th). On a failure, it's enfeebled 1 from the weight for 1 minute; on a critical failure, it's enfeebled 1 and slowed 1 for 1 minute.
 - **9:** A creature that accepted the coin willingly gets no save.
-  - **Hidden Coin:** You can also hide the coin in something the creature then picks up, buys or is handed (it gets the save).
+  - **Hidden Coin:** Slip a Coin [one-action] (1 action) can also hide the coin in something the creature then picks up, buys or is handed (it gets the save).
 - **13:** The curse spreads to anyone the creature passes money to.
 - **17:** On a critical failure against Crushing Wealth, the creature is enfeebled 2 instead (and slowed 1) for 1 minute.
 
 **Outside combat**
-- **Poisoned bribe (1st):** Your stand hands a guard, clerk, rival or judge a coin "as a tip." If it fails the Will save, its checks and DCs take –1 for 1 minute, which makes its Perception DC easier to beat with Deception, Stealth or Thievery, or makes it easier to out-argue. From 9th, a coin accepted willingly allows no save.
-- **Rig the contest (1st):** Before a Soul Wager or any opposed check, have your stand hand your rival a "good-luck coin." If it accepts and fails, the –1 (–2 on a critical failure) weighs on its roll. From 5th, Crushing Wealth [one-action] (1 action, 1 Stand Point) also leaves it enfeebled 1, which hurts an arm-wrestling Athletics check.
-- **Hidden coin (9th):** Hide the coin in a purse, a payment or a gift the target picks up, buys or is handed (it still gets the save).
+- **Poisoned bribe (1st):** With Slip a Coin [one-action] (1 action), your stand hands a guard, clerk, rival or judge a coin "as a tip." If it fails the Will save, its checks and DCs take –1 for 1 minute, which makes its Perception DC easier to beat with Deception, Stealth or Thievery, or makes it easier to out-argue. From 9th, a coin accepted willingly allows no save.
+- **Rig the contest (1st):** Before a Soul Wager or any opposed check, have your stand Slip a Coin [one-action] (1 action) to your rival as a "good-luck coin." If it accepts and fails, the –1 (–2 on a critical failure) weighs on its roll. From 5th, Crushing Wealth [one-action] (1 action, 1 Stand Point) also leaves it enfeebled 1, which hurts an arm-wrestling Athletics check.
+- **Hidden coin (9th):** Slip a Coin [one-action] (1 action) hidden in a purse, a payment or a gift the target picks up, buys or is handed (it still gets the save).
 - **Follow the money (13th):** If the cursed creature pays someone, such as a fence, a contact or a boss paying his crew, the curse spreads to them too, softening up a whole deal or gang.
 - *GM note:* anyone who notices the coin can throw it away with an Interact action and end the curse.

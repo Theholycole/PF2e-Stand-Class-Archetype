@@ -1,0 +1,50 @@
+{
+  "_id": "P4xlbZ2JAenzEjZ5",
+  "_key": "!items!P4xlbZ2JAenzEjZ5",
+  "name": "Restore: Bring Back",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "restore-bring-back",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Bring Back</strong> <span class=\"action-glyph\">2</span> (2 actions, once per day): your stand can restore a creature that died since your last turn to 1 HP, if its body is intact and your stand can touch it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Restore"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -30,7 +30,7 @@
       "value": []
     },
     "description": {
-      "value": "<p><em>From The World, Star Platinum · <strong>Price:</strong> limited charges; Strikes and thrown objects you make in stopped time only land when time resumes, and you can't stop time twice in the same turn (with a charge or Surge Stop).</em></p>\n<p><strong>Theme</strong> Time</p><hr />\n<ul>\n<li><strong>Charges:</strong> you have 1 Time Stop charge (3 charges from 5th level). All spent charges come back when you rest for 10 minutes (Refocusing counts). Charges don't cost Stand Points.</li>\n<li><strong>1:</strong> <strong>Stop Time</strong> <span class=\"action-glyph\">F</span> (free action, 1 charge, once per turn): stop time and at once take 1 extra action while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against them.</li>\n<li><strong>5:</strong> Stopped time lasts 2 actions. From 5th to 8th level, both must be Strikes or thrown objects; from 9th level, one of them can be a Stride.\n<ul>\n<li><strong>Stop in Time</strong> <span class=\"action-glyph\">R</span> (reaction, 1 charge; trigger: a creature you can see starts an action): stop time; your stopped-time actions happen before its action resolves.</li>\n<li><strong>Initiative Edge:</strong> You gain a +1 status bonus to initiative.</li>\n<li><strong>Surge Stop</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): stop time without spending a charge.</li>\n<li><strong>Blows Land at Once:</strong> When your stopped-time Strikes hit a creature, the blows land all at once: it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} on a critical hit). From 17th level, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} instead (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 3} on a critical hit).\n</li></ul></li>\n<li><strong>9:</strong> Outside combat, you can spend a charge to use your stopped-time actions to glance at the world: read a page, check what's in an open pocket or count the coins on a table. No one notices you looked.</li>\n<li><strong>13:</strong> In stopped time you can move through enemies' spaces, and a frozen creature can't take reactions against what you did there.</li>\n<li><strong>17:</strong> Stopped time lasts 3 actions, but no more than 2 of them can be Strikes or thrown objects.\n</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul>\n<li><strong>Sleight in a frozen moment (1st):</strong> Stop Time <span class=\"action-glyph\">F</span> (free action, 1 charge) in a social or heist scene and use the extra action to Interact while everyone else is frozen: pocket a key, swap a goblet, palm a letter or slide a note into a pocket. No one sees it happen.</li>\n<li><strong>Stop the lever-pull (5th):</strong> When an NPC you can see starts an action (ringing an alarm, dropping a vial, pushing someone off a ledge, starting to fall), use Stop in Time <span class=\"action-glyph\">R</span> (reaction, 1 charge) and act before it resolves: Interact to grab the bell rope or the falling person, or Stride into the way (Stride from 9th).</li>\n<li><strong>Stolen glance (9th):</strong> Spend a charge to read a page, check an open pocket or count coins on a table, unnoticed.</li>\n<li><strong>Slip through a guard line (13th):</strong> Move through enemies' spaces in stopped time; frozen creatures can't take reactions against what you did. Stride past a door guard into the room behind them.</li>\n<li><strong>Charge budgeting:</strong> Charges come back after a 10-minute rest (Refocusing counts), so you can spend one per scene without using Stand Points.</li>\n<li><em>GM note:</em> the limit is 1 stopped-time action (2 from 5th, 3 from 17th). A frozen creature still notices the result afterward.\n</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
+      "value": "<p><em>From The World, Star Platinum · <strong>Price:</strong> limited charges; Strikes and thrown objects you make in stopped time only land when time resumes, and you can't stop time twice in the same turn (with a charge or Surge Stop).</em></p>\n<p><strong>Theme</strong> Time</p><hr />\n<ul>\n<li><strong>Charges:</strong> you have 1 Time Stop charge (3 charges from 5th level). All spent charges come back when you rest for 10 minutes (Refocusing counts). Charges don't cost Stand Points.</li>\n<li><strong>1:</strong> <strong>Stop Time</strong> <span class=\"action-glyph\">F</span> (free action, 1 charge, once per turn): stop time and at once take 1 extra action while every other creature is frozen. Strikes and thrown objects made in stopped time hang in the air and hit when time resumes, and their targets are @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} against them.</li>\n<li><strong>5:</strong> Stopped time lasts 2 actions. From 5th to 8th level, both must be Strikes or thrown objects; from 9th level, one of them can be a Stride.\n<ul>\n<li><strong>Stop in Time</strong> <span class=\"action-glyph\">R</span> (reaction, 1 charge; trigger: a creature you can see starts an action): stop time; your stopped-time actions happen before its action resolves.</li>\n<li><strong>Initiative Edge</strong> (no action): you always gain a +1 status bonus to initiative.</li>\n<li><strong>Surge Stop</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): stop time without spending a charge.</li>\n<li><strong>Blows Land at Once</strong> (no action): whenever your stopped-time Strikes hit a creature, the blows land all at once: it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} on a critical hit). From 17th level, it's @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} instead (@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 3} on a critical hit).\n</li></ul></li>\n<li><strong>9:</strong> <strong>Stolen Glance</strong> <span class=\"action-glyph\">F</span> (free action, 1 charge; outside combat): use your stopped-time actions to glance at the world: read a page, check what's in an open pocket or count the coins on a table. No one notices you looked.</li>\n<li><strong>13:</strong> In stopped time you can move through enemies' spaces, and a frozen creature can't take reactions against what you did there.</li>\n<li><strong>17:</strong> Stopped time lasts 3 actions, but no more than 2 of them can be Strikes or thrown objects.\n</li></ul>\n<p><strong>Outside combat</strong></p>\n<ul>\n<li><strong>Sleight in a frozen moment (1st):</strong> Stop Time <span class=\"action-glyph\">F</span> (free action, 1 charge) in a social or heist scene and use the extra action to Interact while everyone else is frozen: pocket a key, swap a goblet, palm a letter or slide a note into a pocket. No one sees it happen.</li>\n<li><strong>Stop the lever-pull (5th):</strong> When an NPC you can see starts an action (ringing an alarm, dropping a vial, pushing someone off a ledge, starting to fall), use Stop in Time <span class=\"action-glyph\">R</span> (reaction, 1 charge) and act before it resolves: Interact to grab the bell rope or the falling person, or Stride into the way (Stride from 9th).</li>\n<li><strong>Stolen glance (9th):</strong> <strong>Stolen Glance</strong> <span class=\"action-glyph\">F</span> (free action, 1 charge): read a page, check an open pocket or count coins on a table, unnoticed.</li>\n<li><strong>Slip through a guard line (13th):</strong> Move through enemies' spaces in stopped time; frozen creatures can't take reactions against what you did. Stride past a door guard into the room behind them.</li>\n<li><strong>Charge budgeting:</strong> Charges come back after a 10-minute rest (Refocusing counts), so you can spend one per scene without using Stand Points.</li>\n<li><em>GM note:</em> the limit is 1 stopped-time action (2 from 5th, 3 from 17th). A frozen creature still notices the result afterward.\n</li></ul>\n\n<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>",
       "gm": ""
     },
     "publication": {
@@ -164,6 +164,41 @@
                     "gte": [
                       "self:level",
                       9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RoDfl4tr5Lh0HudF",
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      13
                     ]
                   }
                 ]

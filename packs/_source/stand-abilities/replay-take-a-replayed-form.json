@@ -1,0 +1,50 @@
+{
+  "_id": "pEPfPFLC29IsZ2uU",
+  "_key": "!items!pEPfPFLC29IsZ2uU",
+  "name": "Replay: Take a Replayed Form",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "replay-take-a-replayed-form",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0]{Replay}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Take a Replayed Form</strong> <span class=\"action-glyph\">1</span> (1 action): your stand takes the form of a creature it replayed, gaining a +4 bonus to Impersonate it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Replay"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

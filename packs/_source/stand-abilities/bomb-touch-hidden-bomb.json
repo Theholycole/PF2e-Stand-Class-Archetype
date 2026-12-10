@@ -1,0 +1,50 @@
+{
+  "_id": "QmC7m7NEyYtYcj93",
+  "_key": "!items!QmC7m7NEyYtYcj93",
+  "name": "Bomb Touch: Hidden Bomb",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "bomb-touch-hidden-bomb",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Hidden Bomb</strong> <span class=\"action-glyph\">1</span> (1 action, once per day): hide a bomb in a willing creature for 1 day. The first creature that learns your identity from that creature is armed with your creature bomb (no save), which you can detonate as normal.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Bomb Touch"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

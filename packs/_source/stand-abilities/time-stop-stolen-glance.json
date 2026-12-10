@@ -1,0 +1,50 @@
+{
+  "_id": "RoDfl4tr5Lh0HudF",
+  "_key": "!items!RoDfl4tr5Lh0HudF",
+  "name": "Time Stop: Stolen Glance",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "time-stop-stolen-glance",
+    "category": "offensive",
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb]{Time Stop}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Stolen Glance</strong> <span class=\"action-glyph\">F</span> (free action, 1 charge; outside combat): use your stopped-time actions to glance at the world: read a page, check what's in an open pocket or count the coins on a table. No one notices you looked.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Time Stop"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

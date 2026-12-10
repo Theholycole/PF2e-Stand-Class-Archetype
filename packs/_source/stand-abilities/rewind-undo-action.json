@@ -1,0 +1,50 @@
+{
+  "_id": "z6iTOO91iKNPSVSy",
+  "_key": "!items!z6iTOO91iKNPSVSy",
+  "name": "Rewind: Undo Action",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "rewind-undo-action",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eXtgjtOcgBs21Yr3]{Rewind}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Undo Action</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per day; trigger: as Rewind, used in its place): when you use Rewind, you can instead undo the creature's last action. The creature returns to where it was and gets back any action it spent, but it must choose a different action.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Rewind"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "dQakapLE22tra1fE",
+  "_key": "!items!dQakapLE22tra1fE",
+  "name": "Redirect Misfortune: Good Fortune Drifts",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "redirect-misfortune-good-fortune-drifts",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g4P8gEcUduPulDuV]{Redirect Misfortune}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Good Fortune Drifts</strong> <span class=\"action-glyph\">1</span> (1 action, once per 10 minutes): while you stand in a shaft of light, good fortune drifts to you: an unattended, unfixed object you name within 30 feet rolls, blows or slides to your feet.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Redirect Misfortune"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}
