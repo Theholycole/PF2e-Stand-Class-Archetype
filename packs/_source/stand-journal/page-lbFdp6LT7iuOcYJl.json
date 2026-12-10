@@ -11,7 +11,7 @@
     "content": "<p><em>Suicidal Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.HRIAVlhLodSFa314]{Undying Remnant}</p><hr />\n<p>Once per day, when you would drop to 0 Hit Points, you scatter instead: you leave the map and reform at the start of your next turn in a space within 30 feet, with half your Hit Points. From 17th level, you reform with three quarters of your Hit Points.</p>",
     "format": 1
   },
-  "sort": 3700,
+  "sort": 3600,
   "ownership": {
     "default": -1
   },

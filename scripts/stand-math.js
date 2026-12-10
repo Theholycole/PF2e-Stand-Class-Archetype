@@ -97,6 +97,10 @@ const DUR_RESIST = { A: 2, B: 1 };
 // Potential: bonus evolution feats [at 1st, at 11th].
 const POTENTIAL = { A: [2, 0], B: [1, 1], C: [1, 0], D: [0, 1], E: [0, 0] };
 
+// (2026-12-10 type cuts) close-range and colony: AC 1 lower and half the ghostly resistance; suicidal: a quarter of it; bound: Strikes
+// 1 lower; useless: the user's own AC 1 lower.
+const TYPE_CUT = { "close-range-power-stand": { ac: 1, resist: 0.5 }, "colony-stand": { ac: 1, resist: 0.5 }, "suicidal-stand": { resist: 0.25 }, "bound-stand": { hit: 1 }, "useless-stand": { userAC: 1 } };
+
 /** Problems with a grade spread for a stand type (empty when legal). */
 export function gradeProblems(type, grades) {
     const out = [];
@@ -161,6 +165,7 @@ export function standStats(b) {
     }
     if (b.type === "automatic-stand" && lv >= 13 && g.precision === "E") g.precision = "D";
     if (b.type === "long-range-stand" && lv >= 17 && GRADES.indexOf(g.durability) > 1) g.durability = "B";
+    const cut = TYPE_CUT[b.type] ?? {};
     const a = attributes(b);
     // (2026-12-07 core cut C) stand unarmed attacks: expert at 7th, master at 15th (an eidolon's are 5th and 13th)
     const unarmed = PROF[rank(lv, [[1, 1], [7, 2], [15, 3]])];
@@ -177,15 +182,15 @@ export function standStats(b) {
         const finesse = traits.includes("finesse");
         const attr = finesse ? Math.max(a.str, a.dex) : a.str;
         const bonus = a.str + spec;
-        return { name, bonus: lv + unarmed + attr + prec + actBonus, damage: `1d${die}${bonus ? (bonus > 0 ? "+" : "") + bonus : ""}`, damageType, traits: ["unarmed", ...traits] };
+        return { name, bonus: lv + unarmed + attr + prec + actBonus - (cut.hit ?? 0), damage: `1d${die}${bonus ? (bonus > 0 ? "+" : "") + bonus : ""}`, damageType, traits: ["unarmed", ...traits] };
     };
     const primaryTraits = [...p.traits, ...(b.primary.form === "maneuver" ? [b.primary.maneuver ?? "shove"] : [])];
     return {
         level: lv,
         attributes: a,
         // (2026-12-07 core cut C: 1 lower than an eidolon's at every level; Durability A +2 … E −2)
-        ac: 10 + lv + defense + Math.min(a.dex, cap) + itemAC - 1 + (DUR_AC[g.durability] ?? 0),
-        resistance: Math.max(1, Math.floor(lv / 2)) + (DUR_RESIST[g.durability] ?? 0),
+        ac: 10 + lv + defense + Math.min(a.dex, cap) + itemAC - 1 + (DUR_AC[g.durability] ?? 0) - (cut.ac ?? 0),
+        resistance: Math.max(1, Math.floor((Math.max(1, Math.floor(lv / 2)) + (DUR_RESIST[g.durability] ?? 0)) * (cut.resist ?? 1))),
         grades: g,
         saves: {
             fortitude: lv + PROF[rank(lv, [[1, 2], [11, 3]])] + a.con,
@@ -198,7 +203,7 @@ export function standStats(b) {
             strike(b.primary.name || "Primary", die, primaryTraits, b.primary.damageType),
             strike(b.secondary.name || "Secondary", 6, ["agile", "finesse"], b.secondary.damageType),
         ],
-        user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: prec },
+        user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: prec, acCut: cut.userAC ?? 0 },
         power: { die, dieDown, forceful: p.traits.includes("forceful"), pointBlank: b.type === "close-range-power-stand" },
         tether: TETHER[g.range],
         potential: POTENTIAL[g.potential] ?? [0, 0],

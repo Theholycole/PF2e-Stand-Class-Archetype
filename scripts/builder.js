@@ -276,6 +276,9 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     } else {
         await stand.update({ name: b.name, img: b.img, system, flags, "prototypeToken.name": b.name });
     }
+    // (2026-12-10 type cuts) The Ghostly Stand Body's own resistance (half the level) would win over a halved one: it follows the build's.
+    const ghost = stand.items.find((i) => i.slug === "ghostly-stand-body");
+    if (ghost) await ghost.update({ "system.rules": ghost.toObject().system.rules.map((r) => (r.key === "Resistance" ? { ...r, value: stats.resistance } : r)) });
     // Replace the strikes this builder made before.
     const old = stand.items.filter((i) => i.type === "melee" && i.getFlag(MODULE_ID, "builder"));
     if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
@@ -366,6 +369,7 @@ async function userEffect(user, b, stats) {
         rules.push({ key: "FlatModifier", selector: "ac", type: "status", value: A ? 2 : 1, predicate: ["worn-stand"], label: "Stand Armor" });
         rules.push({ key: "Resistance", type: "physical", value: A ? "@actor.level" : "max(1,floor(@actor.level/2))", predicate: ["worn-stand"] });
     }
+    if (stats.user.acCut) rules.push({ key: "FlatModifier", selector: "ac", value: -stats.user.acCut, label: "Useless stand underfoot" });
     if (stats.user.standDC) rules.push({ key: "FlatModifier", selector: "stand", value: stats.user.standDC, label: `Stand Precision ${b.grades.precision}` });
     const desc = `<p>From your stand's grades: ${STATS.map((s) => `${STAT_LABELS[s]} ${b.grades[s]}`).join(", ")}. Tether ${stats.tether}.</p>`;
     await user.createEmbeddedDocuments("Item", [

@@ -11,7 +11,7 @@
     "content": "<p><em>Evolving Stand feature, 1st level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.uhRDe2A2b9T0h17L]{Growing Spirit}</p><hr />\n<p>When you gain a level, you can retrain one evolution feat or swap two of your stand's stat grades.</p>",
     "format": 1
   },
-  "sort": 3100,
+  "sort": 3000,
   "ownership": {
     "default": -1
   },

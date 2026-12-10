@@ -11,7 +11,7 @@
     "content": "<p><em>Integrated Stand feature, 13th level</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.gPaUTmEAY5E4ViIT]{Full Merge}</p><hr />\n<p>Once per turn, when you Act Together, you and the stand can split the actions any way you like (for example 2 and 2, or 3 and 1), and the stand gains 1 extra action that turn, but the stand can't leave your space that round.</p>",
     "format": 1
   },
-  "sort": 3000,
+  "sort": 2900,
   "ownership": {
     "default": -1
   },

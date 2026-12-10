@@ -11,7 +11,7 @@
     "content": "<p><em>Evolving Stand action</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.ANbdZAkKEpMkF9nB]{Switch Acts}</p><hr />\n<p><strong>Requirements</strong> You have an evolving stand with at least two Acts.</p>\n<p>Your stand changes to another Act it has unlocked. Only the current Act's Stand Ability works until you switch again; the stand's stat grades can change with it.</p>",
     "format": 1
   },
-  "sort": 3400,
+  "sort": 3300,
   "ownership": {
     "default": -1
   },

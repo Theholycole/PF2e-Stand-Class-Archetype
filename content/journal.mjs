@@ -239,7 +239,7 @@ function standUserJournal() {
     const byLevel = [
         "<p>Every Stand User feature at the level you gain it. <strong>Class</strong> is what every Stand User gets (\"Same\" means the summoner's feature as written, with \"eidolon\" meaning your stand). <strong>Your type</strong> lists each stand type's own features; you get only your type's.</p>",
         `<table><thead><tr><th>Level</th><th>Class</th><th>Your type</th></tr></thead><tbody>${prog.map(([lv, , su]) => `<tr><td><strong>${lv}</strong></td><td>${inline(su)}</td><td>${typeFeat(Number(lv)).join("<br>") || "—"}</td></tr>`).join("")}</tbody></table>`,
-        "<p>Type actions (Mark, Feed the Program, Vessel Guard, Switch Acts, Leave Host, Read the Flow and the rest) come with the feature that grants them.</p>",
+        "<p>Type actions (Mark, Feed the Program, Switch Acts, Leave Host, Read the Flow and the rest) come with the feature that grants them.</p>",
     ].join("\n");
     const all = [["Contents", index], ["Features by Level", byLevel], ["Overview", overview], ["What the Grades Mean", grades], ...core.map(corePage), ...typePages];
     return journal(E, "Stand User", all.map(([n, c], i) => page(E, n, c, i * 100)), 0);

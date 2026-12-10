@@ -11,7 +11,7 @@
     "content": "<p><em>Suicidal Stand action</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.Cq8xUg1aJ75K74d0]{Leave Host}</p><hr />\n<p><strong>Requirements</strong> You are inside a host with Possession.</p>\n<p>You leave the host into an adjacent space.</p>",
     "format": 1
   },
-  "sort": 3800,
+  "sort": 3700,
   "ownership": {
     "default": -1
   },

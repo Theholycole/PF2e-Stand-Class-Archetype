@@ -29,7 +29,7 @@ test("grade spread and type limits", () => {
 test("1st-level close-range stand", () => {
     const s = standStats({ ...base, level: 1 });
     assert.deepEqual(s.attributes, { str: 4, dex: 2, con: 2, int: -1, wis: 1, cha: 1 });
-    assert.equal(s.ac, 10 + 1 + 2 + 2 + 2 - 1); // trained unarmored, Dex 2 (cap 3), +2 item (Str key), −1 (stand), Durability C
+    assert.equal(s.ac, 10 + 1 + 2 + 2 + 2 - 1 - 1); // trained unarmored, Dex 2 (cap 3), +2 item (Str key), −1 (stand), −1 (close-range), Durability C
     assert.equal(s.resistance, 1);
     assert.equal(s.saves.fortitude, 1 + 4 + 2); // expert
     assert.equal(s.saves.reflex, 1 + 2 + 2); // trained
@@ -40,7 +40,7 @@ test("1st-level close-range stand", () => {
     assert.deepEqual(s.strikes[0].traits, ["unarmed", "shove"]);
     assert.equal(s.strikes[1].damage, "1d6+4");
     assert.equal(s.speed, 30); // Speed B +5
-    assert.deepEqual(s.user, { initiative: 1, guard: 0, standDC: 0 });
+    assert.deepEqual(s.user, { initiative: 1, guard: 0, standDC: 0, acCut: 0 });
     assert.equal(s.tether, "100 feet");
 });
 
@@ -60,10 +60,21 @@ test("boosts, specialization and proficiency steps", () => {
 
 test("Dex key, finesse attack, Power E and the user's effects", () => {
     const s = standStats({ ...base, type: "colony-stand", key: "dex", level: 1, grades: { power: "E", speed: "A", range: "C", durability: "B", precision: "C", potential: "D" }, primary: { form: "deadly", name: "Hands", damageType: "bludgeoning" } });
-    assert.equal(s.ac, 10 + 1 + 2 + 4 + 1 - 1 + 1); // Dex 4 (cap 4), +1 item, −1 (stand), Durability B +1
-    assert.equal(s.resistance, 1 + 1);
+    assert.equal(s.ac, 10 + 1 + 2 + 4 + 1 - 1 + 1 - 1); // Dex 4 (cap 4), +1 item, −1 (stand), Durability B +1, −1 (colony)
+    assert.equal(s.resistance, 1); // half of 1 + 1 (colony)
     assert.equal(s.strikes[0].bonus, 1 + 2 + 4); // finesse uses Dex
     assert.equal(s.strikes[0].damage, "1d4+2"); // d6 down to d4, Str 2 damage
-    assert.deepEqual(s.user, { initiative: 2, guard: 1, standDC: 0 });
+    assert.deepEqual(s.user, { initiative: 2, guard: 1, standDC: 0, acCut: 0 });
     assert.deepEqual(s.potential, [0, 1]);
+});
+
+test("type cuts (2026-12-10)", () => {
+    const at = (type) => standStats({ ...base, type, level: 12 }), plain = at("integrated-stand");
+    assert.equal(at("close-range-power-stand").ac, plain.ac - 1);
+    assert.equal(at("close-range-power-stand").resistance, Math.floor(plain.resistance / 2));
+    assert.equal(at("colony-stand").resistance, Math.floor(plain.resistance / 2));
+    assert.equal(at("suicidal-stand").resistance, Math.max(1, Math.floor(plain.resistance / 4)));
+    assert.equal(at("suicidal-stand").ac, plain.ac);
+    assert.equal(at("bound-stand").strikes[0].bonus, plain.strikes[0].bonus - 1);
+    assert.equal(at("useless-stand").user.acCut, 1);
 });

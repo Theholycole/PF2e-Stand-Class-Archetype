@@ -11,7 +11,7 @@
     "content": "<p><em>Useless Stand action</em> · Item: @UUID[Compendium.pf2e-stand-class-archetype.stand-features.Item.qUZT2Eeu379YwqCS]{Read the Flow}</p><hr />\n<p><strong>Requirements</strong> You have a useless stand.</p>\n<p>Your stand's action when you Act Together, or your own action: the stand points out a lucky line. Choose a creature within 30 feet of the stand. You or one ally gets a +1 circumstance bonus to the next attack roll or skill check against it before the start of your next turn (+2 with Feng Shui Fighter).</p>\n<p><strong>Price (Dragon's Dream)</strong> If you use Read the Flow on the same creature two turns in a row, that creature gets a +1 circumstance bonus to its next attack roll against you.</p>",
     "format": 1
   },
-  "sort": 4200,
+  "sort": 4100,
   "ownership": {
     "default": -1
   },
