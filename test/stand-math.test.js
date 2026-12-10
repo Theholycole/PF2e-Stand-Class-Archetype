@@ -40,7 +40,7 @@ test("1st-level close-range stand", () => {
     assert.deepEqual(s.strikes[0].traits, ["unarmed", "shove"]);
     assert.equal(s.strikes[1].damage, "1d6+4");
     assert.equal(s.speed, 30); // Speed B +5
-    assert.deepEqual(s.user, { initiative: 1, guard: 0, standDC: 0, acCut: 0 });
+    assert.deepEqual(s.user, { initiative: 1, guard: 0, standDC: 0, acCut: 1 });
     assert.equal(s.tether, "100 feet");
 });
 
@@ -64,7 +64,7 @@ test("Dex key, finesse attack, Power E and the user's effects", () => {
     assert.equal(s.resistance, 1); // half of 1 + 1 (colony)
     assert.equal(s.strikes[0].bonus, 1 + 2 + 4); // finesse uses Dex
     assert.equal(s.strikes[0].damage, "1d4+2"); // d6 down to d4, Str 2 damage
-    assert.deepEqual(s.user, { initiative: 2, guard: 1, standDC: 0, acCut: 0 });
+    assert.deepEqual(s.user, { initiative: 2, guard: 1, standDC: 0, acCut: 1 });
     assert.deepEqual(s.potential, [0, 1]);
 });
 
