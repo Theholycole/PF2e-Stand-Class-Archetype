@@ -3,7 +3,7 @@
   "_key": "!items!g57b6avAP6vRQLz4",
   "name": "Paper Seal: Unfold",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "paper-seal-unfold",
     "category": "offensive",

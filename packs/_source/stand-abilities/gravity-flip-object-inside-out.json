@@ -3,7 +3,7 @@
   "_key": "!items!taQ2fMQ3lL76mRpJ",
   "name": "Gravity Flip: Object Inside Out",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "gravity-flip-object-inside-out",
     "category": "offensive",

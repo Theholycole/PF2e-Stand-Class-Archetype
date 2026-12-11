@@ -3,7 +3,7 @@
   "_key": "!items!pt2llMYjiTp54zht",
   "name": "Air Shots: Surge: Bubble Volley",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "air-shots-surge-bubble-volley",
     "category": "offensive",

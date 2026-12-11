@@ -3,7 +3,7 @@
   "_key": "!items!WaLkkmDLN4ec7u3d",
   "name": "Sand Skin: Surge: Skin Prison",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "sand-skin-surge-skin-prison",
     "category": "offensive",

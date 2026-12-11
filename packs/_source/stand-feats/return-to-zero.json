@@ -3,7 +3,7 @@
   "_key": "!items!siQzURW7En0Ob6kN",
   "name": "Return to Zero",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "return-to-zero",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!m1YLwRpijsA9NmiH",
   "name": "Internal Attack: Recall",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "internal-attack-recall",
     "category": "offensive",

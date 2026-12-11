@@ -3,7 +3,7 @@
   "_key": "!items!b15HfMilVRZ0tgnY",
   "name": "Face Blindness: Slap",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "face-blindness-slap",
     "category": "offensive",

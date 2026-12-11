@@ -3,7 +3,7 @@
   "_key": "!items!1AJNsD4tSjrFLnom",
   "name": "Bomb Touch: Killer Queen's Touch",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "bomb-touch-killer-queens-touch",
     "category": "offensive",

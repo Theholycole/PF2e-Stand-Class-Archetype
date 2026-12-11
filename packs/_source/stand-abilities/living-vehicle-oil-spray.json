@@ -3,7 +3,7 @@
   "_key": "!items!t9DU7z8DokrA0h1D",
   "name": "Living Vehicle: Oil Spray",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "living-vehicle-oil-spray",
     "category": "offensive",

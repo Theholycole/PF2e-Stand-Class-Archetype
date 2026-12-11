@@ -3,7 +3,7 @@
   "_key": "!items!8Sme7o6XLYIEloq2",
   "name": "Dinosaurify: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "dinosaurify-surge",
     "category": "offensive",

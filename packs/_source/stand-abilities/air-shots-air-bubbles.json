@@ -3,7 +3,7 @@
   "_key": "!items!MxuOD9rLVHx12Zlg",
   "name": "Air Shots: Air Bubbles",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "air-shots-air-bubbles",
     "category": "offensive",

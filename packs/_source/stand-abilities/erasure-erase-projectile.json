@@ -3,7 +3,7 @@
   "_key": "!items!DkDugENDn77N5pO8",
   "name": "Erasure: Erase Projectile",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "erasure-erase-projectile",
     "category": "offensive",

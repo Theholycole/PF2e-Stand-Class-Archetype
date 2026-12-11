@@ -3,7 +3,7 @@
   "_key": "!items!8DHSV3aTmabED6N5",
   "name": "Fortune Directions: Lucky Reroll",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "fortune-directions-lucky-reroll",
     "category": "offensive",

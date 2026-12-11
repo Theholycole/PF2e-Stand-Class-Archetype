@@ -3,7 +3,7 @@
   "_key": "!items!Y0BGUdfa7P31O1AR",
   "name": "Flesh Spray: Surge: Manipulate Body",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "flesh-spray-surge-manipulate-body",
     "category": "offensive",

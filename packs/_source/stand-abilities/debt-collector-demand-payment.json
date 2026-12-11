@@ -3,7 +3,7 @@
   "_key": "!items!vXu457chGfDT41nn",
   "name": "Debt Collector: Demand Payment",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "debt-collector-demand-payment",
     "category": "offensive",

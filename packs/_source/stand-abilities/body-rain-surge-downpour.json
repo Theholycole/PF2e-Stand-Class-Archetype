@@ -3,7 +3,7 @@
   "_key": "!items!Z7lrJ0P0AEBsPa5L",
   "name": "Body Rain: Surge: Downpour",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "body-rain-surge-downpour",
     "category": "offensive",

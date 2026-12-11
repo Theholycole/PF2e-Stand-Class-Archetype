@@ -3,7 +3,7 @@
   "_key": "!items!W1ZzyH30i4h1CoQm",
   "name": "Memory Discs: Spell Disc",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "memory-discs-spell-disc",
     "category": "offensive",

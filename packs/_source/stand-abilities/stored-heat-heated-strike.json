@@ -3,7 +3,7 @@
   "_key": "!items!wa57erheLMDZ2Ikm",
   "name": "Stored Heat: Heated Strike",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "stored-heat-heated-strike",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!8f6zrWTRXgUHWoD6",
   "name": "Still Rain: Hold the Rain",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "still-rain-hold-the-rain",
     "category": "offensive",

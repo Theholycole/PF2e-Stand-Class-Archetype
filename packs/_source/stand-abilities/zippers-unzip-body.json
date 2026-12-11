@@ -3,7 +3,7 @@
   "_key": "!items!5GP54KHY1eH68NZx",
   "name": "Zippers: Unzip Body",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "zippers-unzip-body",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!4R0k1wlBIZo4wFlF",
   "name": "Shapeshift: Living Tool",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "shapeshift-living-tool",
     "category": "offensive",

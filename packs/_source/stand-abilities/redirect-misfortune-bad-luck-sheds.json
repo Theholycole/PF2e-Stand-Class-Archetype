@@ -3,7 +3,7 @@
   "_key": "!items!iF1y2LSvWfTrYtT8",
   "name": "Redirect Misfortune: Bad Luck Sheds",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "redirect-misfortune-bad-luck-sheds",
     "category": "offensive",

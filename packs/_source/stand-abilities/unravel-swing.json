@@ -3,7 +3,7 @@
   "_key": "!items!3vnXCUSqbiiPc7xI",
   "name": "Unravel: Swing",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "unravel-swing",
     "category": "offensive",

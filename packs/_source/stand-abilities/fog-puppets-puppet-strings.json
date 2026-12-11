@@ -3,7 +3,7 @@
   "_key": "!items!xnItb6Z4HfB1V64l",
   "name": "Fog Puppets: Puppet Strings",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "fog-puppets-puppet-strings",
     "category": "offensive",

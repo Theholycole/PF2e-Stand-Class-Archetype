@@ -3,7 +3,7 @@
   "_key": "!items!3u6c9rL4xS5h7iCO",
   "name": "Duplicate: Peel",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "duplicate-peel",
     "category": "offensive",

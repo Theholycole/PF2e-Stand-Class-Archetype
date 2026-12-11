@@ -3,7 +3,7 @@
   "_key": "!items!Ew4yWf8oKEbUZtnY",
   "name": "Time Stop: Stop in Time",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "time-stop-stop-in-time",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!9ybN1I06LbD5YdM3",
   "name": "Shapeshift: Lunge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "shapeshift-lunge",
     "category": "offensive",

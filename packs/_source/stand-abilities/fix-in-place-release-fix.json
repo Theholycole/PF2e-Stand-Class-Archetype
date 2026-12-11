@@ -3,7 +3,7 @@
   "_key": "!items!CL0jQvC80zUnYzI5",
   "name": "Fix in Place: Release Fix",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "fix-in-place-release-fix",
     "category": "offensive",

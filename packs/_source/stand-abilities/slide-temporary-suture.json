@@ -3,7 +3,7 @@
   "_key": "!items!oJ7n5W1VAF4M4tyd",
   "name": "Slide: Temporary Suture",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "slide-temporary-suture",
     "category": "offensive",

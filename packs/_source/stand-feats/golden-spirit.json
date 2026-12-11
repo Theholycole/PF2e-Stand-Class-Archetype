@@ -3,7 +3,7 @@
   "_key": "!items!nFGaPi9VR13euqMA",
   "name": "Golden Spirit",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "golden-spirit",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!Miwmv4Cm6BXMHOGw",
   "name": "Stored Heat: Surge: Rising Heat",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "stored-heat-surge-rising-heat",
     "category": "offensive",

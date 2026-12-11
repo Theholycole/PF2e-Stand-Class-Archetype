@@ -3,7 +3,7 @@
   "_key": "!items!gmsXUyW4GvJOLVCI",
   "name": "Time Stop: Surge Stop",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "time-stop-surge-stop",
     "category": "offensive",

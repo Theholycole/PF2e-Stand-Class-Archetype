@@ -3,7 +3,7 @@
   "_key": "!items!2GPAgdrmCNFBs9R1",
   "name": "Dimension Step: Parallel Copy",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "dimension-step-parallel-copy",
     "category": "offensive",

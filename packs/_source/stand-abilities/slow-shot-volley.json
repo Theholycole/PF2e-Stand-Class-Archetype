@@ -3,7 +3,7 @@
   "_key": "!items!DAj6zJACrMrK6kxr",
   "name": "Slow Shot: Volley",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "slow-shot-volley",
     "category": "offensive",

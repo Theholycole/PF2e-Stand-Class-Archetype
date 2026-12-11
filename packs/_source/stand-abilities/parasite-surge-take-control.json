@@ -3,7 +3,7 @@
   "_key": "!items!4pZLszqnTJOgssM6",
   "name": "Parasite: Surge: Take Control",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "parasite-surge-take-control",
     "category": "offensive",

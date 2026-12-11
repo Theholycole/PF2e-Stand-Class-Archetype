@@ -3,7 +3,7 @@
   "_key": "!items!FwqhcnYKpgKh3yU3",
   "name": "Shed Armor: Vacuum Cut",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "shed-armor-vacuum-cut",
     "category": "offensive",

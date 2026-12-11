@@ -3,7 +3,7 @@
   "_key": "!items!AoQTzoSOzDk5z1Hb",
   "name": "Still Rain: Catch the Shot",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "still-rain-catch-the-shot",
     "category": "offensive",

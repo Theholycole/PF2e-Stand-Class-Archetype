@@ -3,7 +3,7 @@
   "_key": "!items!Z7QLUAEcLo97QJ5L",
   "name": "Mold: Release Mold",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "mold-release-mold",
     "category": "offensive",

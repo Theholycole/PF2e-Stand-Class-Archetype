@@ -3,7 +3,7 @@
   "_key": "!items!cjGb5bG3E6Vs6GLg",
   "name": "Weather: Atmospheric Layers",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "weather-atmospheric-layers",
     "category": "offensive",

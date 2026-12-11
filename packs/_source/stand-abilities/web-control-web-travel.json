@@ -3,7 +3,7 @@
   "_key": "!items!vjh6Ch814BQjW9oM",
   "name": "Web Control: Web Travel",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "web-control-web-travel",
     "category": "offensive",

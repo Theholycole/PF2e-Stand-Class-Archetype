@@ -3,7 +3,7 @@
   "_key": "!items!Ad8yrLol1c2VsF7h",
   "name": "Detach Sub-Stand",
   "type": "action",
-  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "detach-sub-stand",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!DFcoL4igP6yu1gFE",
   "name": "Iron Blood: Iron Razors",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "iron-blood-iron-razors",
     "category": "offensive",

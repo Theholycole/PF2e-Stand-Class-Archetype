@@ -3,7 +3,7 @@
   "_key": "!items!GQCfmveQ3cVf2n89",
   "name": "Flesh Spray: Spray",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "flesh-spray-spray",
     "category": "offensive",

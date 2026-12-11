@@ -3,7 +3,7 @@
   "_key": "!items!2PWT4j2QcNGTM3AK",
   "name": "Mirror World: Glass Guard",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "mirror-world-glass-guard",
     "category": "offensive",

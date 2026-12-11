@@ -3,7 +3,7 @@
   "_key": "!items!55okWERKRNa9PAzI",
   "name": "Bullet Catch",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "bullet-catch",
     "category": "class",

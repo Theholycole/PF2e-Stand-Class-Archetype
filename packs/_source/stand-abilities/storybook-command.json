@@ -3,7 +3,7 @@
   "_key": "!items!wrBf6369doqLCJ3F",
   "name": "Storybook: Command",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "storybook-command",
     "category": "offensive",

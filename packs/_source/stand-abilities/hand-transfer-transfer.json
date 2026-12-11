@@ -3,7 +3,7 @@
   "_key": "!items!0EoGpO0x00tt9IgJ",
   "name": "Hand Transfer: Transfer",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "hand-transfer-transfer",
     "category": "offensive",

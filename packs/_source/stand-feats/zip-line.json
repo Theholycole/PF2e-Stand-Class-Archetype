@@ -3,7 +3,7 @@
   "_key": "!items!TfNAmxN47J8h5U5V",
   "name": "Zip-Line",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "zip-line",
     "category": "class",

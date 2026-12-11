@@ -3,7 +3,7 @@
   "_key": "!items!mS855b5HlL350ps9",
   "name": "Time Skip: Foreseen Failure",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "time-skip-foreseen-failure",
     "category": "offensive",

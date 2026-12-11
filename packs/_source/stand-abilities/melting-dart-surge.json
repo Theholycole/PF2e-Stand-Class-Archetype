@@ -3,7 +3,7 @@
   "_key": "!items!RmH6lmtdmF0yO1DG",
   "name": "Melting Dart: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "melting-dart-surge",
     "category": "offensive",

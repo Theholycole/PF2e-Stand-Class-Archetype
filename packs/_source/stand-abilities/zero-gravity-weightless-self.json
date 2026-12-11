@@ -3,7 +3,7 @@
   "_key": "!items!PdKGwJCNVunEs8a5",
   "name": "Zero Gravity: Weightless Self",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "zero-gravity-weightless-self",
     "category": "offensive",

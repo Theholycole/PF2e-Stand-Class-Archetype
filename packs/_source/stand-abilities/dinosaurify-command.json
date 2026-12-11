@@ -3,7 +3,7 @@
   "_key": "!items!T4Gpd2PUNHoSF2RT",
   "name": "Dinosaurify: Command",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "dinosaurify-command",
     "category": "offensive",

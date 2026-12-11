@@ -3,7 +3,7 @@
   "_key": "!items!HTbVlPe2u1sPb4m4",
   "name": "Book Pages: Write in the Book",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "book-pages-write-in-the-book",
     "category": "offensive",

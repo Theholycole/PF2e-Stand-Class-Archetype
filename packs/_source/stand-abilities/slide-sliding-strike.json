@@ -3,7 +3,7 @@
   "_key": "!items!Ao3PESCbvqMXl5ay",
   "name": "Slide: Sliding Strike",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "slide-sliding-strike",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!FAu0u0Csdeh5Wbfy",
   "name": "Speed Eater: The Hunt",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "speed-eater-the-hunt",
     "category": "offensive",

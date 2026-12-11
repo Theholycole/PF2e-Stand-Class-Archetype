@@ -3,7 +3,7 @@
   "_key": "!items!73m0EVR5Cm0PLyhB",
   "name": "Body Rain: Heavy Rain",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "body-rain-heavy-rain",
     "category": "offensive",

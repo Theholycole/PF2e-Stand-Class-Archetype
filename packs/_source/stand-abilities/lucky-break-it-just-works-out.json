@@ -3,7 +3,7 @@
   "_key": "!items!hfCCiS1h4d1IddNY",
   "name": "Lucky Break: It Just Works Out",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "lucky-break-it-just-works-out",
     "category": "offensive",

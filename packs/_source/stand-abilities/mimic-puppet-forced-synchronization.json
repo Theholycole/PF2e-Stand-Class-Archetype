@@ -3,7 +3,7 @@
   "_key": "!items!1fC67gzzjeAm3QM8",
   "name": "Mimic Puppet: Forced Synchronization",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "mimic-puppet-forced-synchronization",
     "category": "offensive",

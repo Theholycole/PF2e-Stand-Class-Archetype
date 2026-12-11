@@ -3,7 +3,7 @@
   "_key": "!items!nlp5J2NwteiN3NOM",
   "name": "Soften: Safety Net",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "soften-safety-net",
     "category": "offensive",

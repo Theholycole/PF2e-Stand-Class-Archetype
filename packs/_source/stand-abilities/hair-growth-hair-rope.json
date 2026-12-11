@@ -3,7 +3,7 @@
   "_key": "!items!MyL9DYkxRrl2Ag7f",
   "name": "Hair Growth: Hair Rope",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "hair-growth-hair-rope",
     "category": "offensive",

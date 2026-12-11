@@ -3,7 +3,7 @@
   "_key": "!items!GlMoiAa5q6bxpAqP",
   "name": "Possessing Blade: Blade Snare",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "possessing-blade-blade-snare",
     "category": "offensive",

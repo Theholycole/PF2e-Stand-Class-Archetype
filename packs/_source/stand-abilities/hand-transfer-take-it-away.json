@@ -3,7 +3,7 @@
   "_key": "!items!K5ef07ApHkNQfgwj",
   "name": "Hand Transfer: Take It Away",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "hand-transfer-take-it-away",
     "category": "offensive",

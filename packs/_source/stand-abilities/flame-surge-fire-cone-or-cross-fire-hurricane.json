@@ -3,7 +3,7 @@
   "_key": "!items!vPccCxSc9LNzAklE",
   "name": "Flame: Surge: Fire Cone or Cross Fire Hurricane",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "flame-surge-fire-cone-or-cross-fire-hurricane",
     "category": "offensive",

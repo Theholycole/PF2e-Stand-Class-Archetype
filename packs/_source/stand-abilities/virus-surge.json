@@ -3,7 +3,7 @@
   "_key": "!items!484QEi0flyGBA1vJ",
   "name": "Virus: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "virus-surge",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!A320dDFdiiqL7IfU",
   "name": "Zero Gravity: Toggle Weight",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "zero-gravity-toggle-weight",
     "category": "offensive",

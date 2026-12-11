@@ -3,7 +3,7 @@
   "_key": "!items!80Wh48zWOzOW09Bm",
   "name": "Time Skip: Erased Moment",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "time-skip-erased-moment",
     "category": "offensive",

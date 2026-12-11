@@ -3,7 +3,7 @@
   "_key": "!items!xbXIU2u63Kr50ZEu",
   "name": "Ground Memory: Dig Up a Blow",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "ground-memory-dig-up-a-blow",
     "category": "offensive",

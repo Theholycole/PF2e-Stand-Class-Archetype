@@ -3,7 +3,7 @@
   "_key": "!items!j7ePuEGgQ47nCQWx",
   "name": "Slow Shot: Slowed Shot",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "slow-shot-slowed-shot",
     "category": "offensive",

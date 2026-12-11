@@ -3,7 +3,7 @@
   "_key": "!items!Wy4FeyrQghYMQNPw",
   "name": "Manifest Stand",
   "type": "action",
-  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "manifest-stand",
     "category": "interaction",

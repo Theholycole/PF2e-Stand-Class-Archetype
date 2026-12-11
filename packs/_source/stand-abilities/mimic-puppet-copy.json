@@ -3,7 +3,7 @@
   "_key": "!items!9L8cqpUWQ8zhD2JJ",
   "name": "Mimic Puppet: Copy",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "mimic-puppet-copy",
     "category": "offensive",

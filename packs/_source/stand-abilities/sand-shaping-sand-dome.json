@@ -3,7 +3,7 @@
   "_key": "!items!uiv9GP5a47HJADFT",
   "name": "Sand Shaping: Sand Dome",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "sand-shaping-sand-dome",
     "category": "offensive",

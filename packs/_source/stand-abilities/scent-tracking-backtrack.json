@@ -3,7 +3,7 @@
   "_key": "!items!RLjN0Fv8YjGdFEBU",
   "name": "Scent Tracking: Backtrack",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "scent-tracking-backtrack",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!Iu3A7nTC2UkY5GaX",
   "name": "Nutrient Drain: Scent Jump",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "nutrient-drain-scent-jump",
     "category": "offensive",

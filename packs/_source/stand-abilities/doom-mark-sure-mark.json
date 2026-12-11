@@ -3,7 +3,7 @@
   "_key": "!items!81cK5PpQCHAh2zp6",
   "name": "Doom Mark: Sure Mark",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "doom-mark-sure-mark",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!hbdPN6DnSGe6AP5D",
   "name": "Prophecy: Foreseen for All",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "prophecy-foreseen-for-all",
     "category": "offensive",

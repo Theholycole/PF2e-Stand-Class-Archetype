@@ -3,7 +3,7 @@
   "_key": "!items!g6uFsMgvfaomiL1b",
   "name": "Still Rain: Merge with the Rain",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "still-rain-merge-with-the-rain",
     "category": "offensive",

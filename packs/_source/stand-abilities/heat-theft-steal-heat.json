@@ -3,7 +3,7 @@
   "_key": "!items!1jmkZaWMfoxY7qFd",
   "name": "Heat Theft: Steal Heat",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "heat-theft-steal-heat",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!Bc6RI0ssvLl3Tv8w",
   "name": "Rage Field: Spread Water",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "rage-field-spread-water",
     "category": "offensive",

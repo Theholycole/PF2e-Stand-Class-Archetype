@@ -3,7 +3,7 @@
   "_key": "!items!vV4HeJ3a36y7XiYl",
   "name": "Pain Link: Link",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "pain-link-link",
     "category": "offensive",

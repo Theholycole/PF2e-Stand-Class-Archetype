@@ -3,7 +3,7 @@
   "_key": "!items!hy4MWQ5QiwCQKtcF",
   "name": "Debt Collector: Take a Soul",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "debt-collector-take-a-soul",
     "category": "offensive",

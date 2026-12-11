@@ -3,7 +3,7 @@
   "_key": "!items!SW6rYID0dvva4PDO",
   "name": "Still Rain: Rain Blades",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "still-rain-rain-blades",
     "category": "offensive",

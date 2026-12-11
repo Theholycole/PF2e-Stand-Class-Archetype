@@ -3,7 +3,7 @@
   "_key": "!items!qUZT2Eeu379YwqCS",
   "name": "Read the Flow",
   "type": "action",
-  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "read-the-flow",
     "category": "offensive",

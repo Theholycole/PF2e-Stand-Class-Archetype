@@ -3,7 +3,7 @@
   "_key": "!items!dwPrf9PvU8wxajRW",
   "name": "Fortune Directions: Read the Luck",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "fortune-directions-read-the-luck",
     "category": "offensive",

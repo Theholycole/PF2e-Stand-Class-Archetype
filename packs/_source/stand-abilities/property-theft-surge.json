@@ -3,7 +3,7 @@
   "_key": "!items!MDd3XlCWXYw3wSxc",
   "name": "Property Theft: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "property-theft-surge",
     "category": "offensive",

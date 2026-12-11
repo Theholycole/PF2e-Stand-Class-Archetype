@@ -3,7 +3,7 @@
   "_key": "!items!tsaUZwLrT8bWGHP1",
   "name": "Shared Fate: Twice-Daily Half Damage",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "shared-fate-twice-daily-half-damage",
     "category": "offensive",

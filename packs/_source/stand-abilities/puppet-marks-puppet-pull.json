@@ -3,7 +3,7 @@
   "_key": "!items!UFvrtN9TDglxS02w",
   "name": "Puppet Marks: Puppet Pull",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "puppet-marks-puppet-pull",
     "category": "offensive",

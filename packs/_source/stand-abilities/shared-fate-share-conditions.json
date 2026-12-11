@@ -3,7 +3,7 @@
   "_key": "!items!cRoQ7NcZU3Ku2O6w",
   "name": "Shared Fate: Share Conditions",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "shared-fate-share-conditions",
     "category": "offensive",

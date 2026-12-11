@@ -3,7 +3,7 @@
   "_key": "!items!lK80Q1xvqEB8nKWt",
   "name": "Soften: Soften Area",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "soften-soften-area",
     "category": "offensive",

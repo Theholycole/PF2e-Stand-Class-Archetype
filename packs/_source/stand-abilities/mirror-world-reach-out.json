@@ -3,7 +3,7 @@
   "_key": "!items!pmynfDncKCe0oQ8j",
   "name": "Mirror World: Reach Out",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "mirror-world-reach-out",
     "category": "offensive",

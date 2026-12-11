@@ -3,7 +3,7 @@
   "_key": "!items!X4TMdIi5qJGVM2OQ",
   "name": "Internal Attack: Lash Out",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "internal-attack-lash-out",
     "category": "offensive",

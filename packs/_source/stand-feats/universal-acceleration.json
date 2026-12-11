@@ -3,7 +3,7 @@
   "_key": "!items!bjoVE1D9sqYqE3r1",
   "name": "Universal Acceleration",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "universal-acceleration",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!WMkyH1EuRA4X0rly",
   "name": "Stand Over the Sleeper",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "stand-over-the-sleeper",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!HO6TX0dhdFxKlVym",
   "name": "Possessing Blade: The blade remembers its wielders",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "possessing-blade-the-blade-remembers-its-wielders",
     "category": "offensive",

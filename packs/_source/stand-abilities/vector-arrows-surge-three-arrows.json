@@ -3,7 +3,7 @@
   "_key": "!items!6OMZRxdOnPgLkd4F",
   "name": "Vector Arrows: Surge: Three Arrows",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "vector-arrows-surge-three-arrows",
     "category": "offensive",

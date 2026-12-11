@@ -34,9 +34,19 @@ function base(pack, { name, slug, img, type }) {
     return { _id, _key: `!items!${_id}`, name, type, img, slug };
 }
 
+// (2026-12-11 Cole "the actions of all the stand abilities have the action icon in foundry for its cost") Anything you use as an
+// action, reaction or free action shows PF2e's own action glyph for its cost as its icon; passive items keep theirs.
+const GLYPH = "systems/pf2e/icons/actions/";
+export function actionIcon(actionType, actions) {
+    if (actionType === "reaction") return `${GLYPH}Reaction.webp`;
+    if (actionType === "free") return `${GLYPH}FreeAction.webp`;
+    if (actionType === "action") return `${GLYPH}${{ 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" }[actions] ?? "OneAction"}.webp`;
+    return null;
+}
+
 /** A feat-type item (class feature, class feat, mythic feat). */
 export function feat(pack, r) {
-    const b = base(pack, { ...r, type: "feat", img: r.img ?? "icons/magic/perception/silhouette-stealth-shadow.webp" });
+    const b = base(pack, { ...r, type: "feat", img: actionIcon(r.actionType, r.actions) ?? r.img ?? "icons/magic/perception/silhouette-stealth-shadow.webp" });
     return {
         _id: b._id,
         _key: b._key,
@@ -73,7 +83,7 @@ export function feat(pack, r) {
 
 /** An action-type item (Manifest Stand, Mark, Feed the Program). */
 export function action(pack, r) {
-    const b = base(pack, { ...r, type: "action", img: r.img ?? "icons/magic/control/silhouette-hold-change-blue.webp" });
+    const b = base(pack, { ...r, type: "action", img: actionIcon(r.actionType ?? "action", "actions" in r ? r.actions : 1) ?? r.img ?? "icons/magic/control/silhouette-hold-change-blue.webp" });
     return {
         _id: b._id,
         _key: b._key,

@@ -3,7 +3,7 @@
   "_key": "!items!iZAqQOhGonwbXHeq",
   "name": "Stored Heat: Heat Object",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "stored-heat-heat-object",
     "category": "offensive",

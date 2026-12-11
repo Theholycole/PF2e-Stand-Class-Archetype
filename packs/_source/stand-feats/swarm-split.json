@@ -3,7 +3,7 @@
   "_key": "!items!cbAkA4U4GzkoTtZA",
   "name": "Swarm Split",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "swarm-split",
     "category": "class",

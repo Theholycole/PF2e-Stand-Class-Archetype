@@ -3,7 +3,7 @@
   "_key": "!items!W7xFEawK7FquqKuw",
   "name": "Virus: Kill the Virus",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "virus-kill-the-virus",
     "category": "offensive",

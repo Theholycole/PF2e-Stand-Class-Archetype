@@ -3,7 +3,7 @@
   "_key": "!items!QxwMqIafdtUJNYzK",
   "name": "Debt Collector: Take a Debt",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "debt-collector-take-a-debt",
     "category": "offensive",

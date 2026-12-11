@@ -3,7 +3,7 @@
   "_key": "!items!tBrewBiaKu8OpGuH",
   "name": "Living Vehicle: Surge: Sparks",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "living-vehicle-surge-sparks",
     "category": "offensive",

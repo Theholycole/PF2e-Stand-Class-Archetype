@@ -3,7 +3,7 @@
   "_key": "!items!WOa6d1m1PPSXy4dZ",
   "name": "Photo Prison: Tear the Picture",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "photo-prison-tear-the-picture",
     "category": "offensive",

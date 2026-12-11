@@ -3,7 +3,7 @@
   "_key": "!items!2GQDVm8ac31hV0tO",
   "name": "Fix in Place: Fix Yourself",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "fix-in-place-fix-yourself",
     "category": "offensive",

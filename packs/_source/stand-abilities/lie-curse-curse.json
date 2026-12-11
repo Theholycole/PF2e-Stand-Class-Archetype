@@ -3,7 +3,7 @@
   "_key": "!items!L7uVs2w48iPVqgje",
   "name": "Lie Curse: Curse",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "lie-curse-curse",
     "category": "offensive",

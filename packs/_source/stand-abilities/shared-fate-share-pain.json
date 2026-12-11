@@ -3,7 +3,7 @@
   "_key": "!items!TW9K4eKtbZqfM97b",
   "name": "Shared Fate: Share Pain",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "shared-fate-share-pain",
     "category": "offensive",

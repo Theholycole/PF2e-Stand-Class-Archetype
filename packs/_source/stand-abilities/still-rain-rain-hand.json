@@ -3,7 +3,7 @@
   "_key": "!items!2H2ae3x2b7A4IyEq",
   "name": "Still Rain: Rain Hand",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "still-rain-rain-hand",
     "category": "offensive",

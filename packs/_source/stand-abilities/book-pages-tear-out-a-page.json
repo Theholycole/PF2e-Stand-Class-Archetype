@@ -3,7 +3,7 @@
   "_key": "!items!mJCK1TmKD2n8LaCZ",
   "name": "Book Pages: Tear Out a Page",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "book-pages-tear-out-a-page",
     "category": "offensive",

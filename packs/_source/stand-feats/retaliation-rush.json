@@ -3,7 +3,7 @@
   "_key": "!items!zyqgFSslDGXH3eps",
   "name": "Retaliation Rush",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "retaliation-rush",
     "category": "class",

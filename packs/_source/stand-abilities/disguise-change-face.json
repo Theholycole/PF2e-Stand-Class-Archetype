@@ -3,7 +3,7 @@
   "_key": "!items!6HmHtKFKfVC392FI",
   "name": "Disguise: Change Face",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "disguise-change-face",
     "category": "offensive",

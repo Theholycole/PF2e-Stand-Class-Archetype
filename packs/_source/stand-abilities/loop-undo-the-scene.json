@@ -3,7 +3,7 @@
   "_key": "!items!Y6lfUVRXYSkQ1BnJ",
   "name": "Loop: Undo the Scene",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "loop-undo-the-scene",
     "category": "offensive",

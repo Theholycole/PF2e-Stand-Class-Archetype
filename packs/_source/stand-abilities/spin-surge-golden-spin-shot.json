@@ -3,7 +3,7 @@
   "_key": "!items!vKX7EBbuXyGs1oYW",
   "name": "Spin: Surge: Golden Spin Shot",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "spin-surge-golden-spin-shot",
     "category": "offensive",

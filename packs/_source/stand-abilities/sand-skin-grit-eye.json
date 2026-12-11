@@ -3,7 +3,7 @@
   "_key": "!items!dnQZAWCHT7XtJK0z",
   "name": "Sand Skin: Grit Eye",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "sand-skin-grit-eye",
     "category": "offensive",

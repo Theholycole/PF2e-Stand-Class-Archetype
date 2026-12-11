@@ -3,7 +3,7 @@
   "_key": "!items!pEPfPFLC29IsZ2uU",
   "name": "Replay: Take a Replayed Form",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "replay-take-a-replayed-form",
     "category": "offensive",

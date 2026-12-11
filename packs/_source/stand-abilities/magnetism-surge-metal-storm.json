@@ -3,7 +3,7 @@
   "_key": "!items!0ogfTlOhMdh8g1wo",
   "name": "Magnetism: Surge: Metal Storm",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "magnetism-surge-metal-storm",
     "category": "offensive",

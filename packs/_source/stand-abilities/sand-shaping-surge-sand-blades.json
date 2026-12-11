@@ -3,7 +3,7 @@
   "_key": "!items!rvWfW6tucsy8dVmy",
   "name": "Sand Shaping: Surge: Sand Blades",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "sand-shaping-surge-sand-blades",
     "category": "offensive",

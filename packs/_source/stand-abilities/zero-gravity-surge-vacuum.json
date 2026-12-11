@@ -3,7 +3,7 @@
   "_key": "!items!OKlBQx7yy9mZLYzl",
   "name": "Zero Gravity: Surge: Vacuum",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "zero-gravity-surge-vacuum",
     "category": "offensive",

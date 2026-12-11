@@ -3,7 +3,7 @@
   "_key": "!items!NisRD0pSFJFX1qXa",
   "name": "Gap Crush: Squeeze",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "gap-crush-squeeze",
     "category": "offensive",

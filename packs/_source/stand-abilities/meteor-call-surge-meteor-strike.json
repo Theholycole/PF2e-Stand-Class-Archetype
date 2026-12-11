@@ -3,7 +3,7 @@
   "_key": "!items!bJ709cvp0uE8nELp",
   "name": "Meteor Call: Surge: Meteor Strike",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "meteor-call-surge-meteor-strike",
     "category": "offensive",

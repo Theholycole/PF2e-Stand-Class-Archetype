@@ -3,7 +3,7 @@
   "_key": "!items!clAvVepPGbDrdE8g",
   "name": "Flesh Spray: Expel and Cure",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "flesh-spray-expel-and-cure",
     "category": "offensive",

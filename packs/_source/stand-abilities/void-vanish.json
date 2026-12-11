@@ -3,7 +3,7 @@
   "_key": "!items!mgQKiymgnX5oiay3",
   "name": "Void: Vanish",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "void-vanish",
     "category": "offensive",

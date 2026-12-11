@@ -3,7 +3,7 @@
   "_key": "!items!ube4sm8gJnjWZ0fT",
   "name": "Mold: Surge: Detached Hand",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "mold-surge-detached-hand",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!ttyOJ2MQt1eYByFV",
   "name": "Nutrient Drain: Split",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "nutrient-drain-split",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!WIHc7tLOOhVSW9aI",
   "name": "Face Blindness: Faceless",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "face-blindness-faceless",
     "category": "offensive",

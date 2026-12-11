@@ -3,7 +3,7 @@
   "_key": "!items!Kh0kfC2ZKOm32k7m",
   "name": "Speed Eater: Surge: Feeding Frenzy",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "speed-eater-surge-feeding-frenzy",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!x7Y42G7T38B1Qq24",
   "name": "Lucky Break: Give Luck",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "lucky-break-give-luck",
     "category": "offensive",

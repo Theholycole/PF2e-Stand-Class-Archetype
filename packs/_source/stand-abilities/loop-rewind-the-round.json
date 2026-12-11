@@ -3,7 +3,7 @@
   "_key": "!items!RJl1soE0iokSWPHC",
   "name": "Loop: Rewind the Round",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "loop-rewind-the-round",
     "category": "offensive",

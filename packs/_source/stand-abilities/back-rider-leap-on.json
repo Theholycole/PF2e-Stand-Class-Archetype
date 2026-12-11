@@ -3,7 +3,7 @@
   "_key": "!items!xrB5wdrVhzWI5S3S",
   "name": "Back Rider: Leap On",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "back-rider-leap-on",
     "category": "offensive",

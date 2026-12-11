@@ -3,7 +3,7 @@
   "_key": "!items!cH5mshpMBUSuNifY",
   "name": "Void: Become the Void",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "void-become-the-void",
     "category": "offensive",

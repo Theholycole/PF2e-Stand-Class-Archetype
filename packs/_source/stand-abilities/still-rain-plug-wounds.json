@@ -3,7 +3,7 @@
   "_key": "!items!w0OHEEH7ux28TcMn",
   "name": "Still Rain: Plug Wounds",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "still-rain-plug-wounds",
     "category": "offensive",

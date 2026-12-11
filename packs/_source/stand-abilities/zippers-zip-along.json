@@ -3,7 +3,7 @@
   "_key": "!items!iUwd5KFg6lRJTa6S",
   "name": "Zippers: Zip Along",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "zippers-zip-along",
     "category": "offensive",

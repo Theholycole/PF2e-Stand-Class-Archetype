@@ -3,7 +3,7 @@
   "_key": "!items!vpxPhW5aFnWAEMUJ",
   "name": "Requiem",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "requiem",
     "category": "class",

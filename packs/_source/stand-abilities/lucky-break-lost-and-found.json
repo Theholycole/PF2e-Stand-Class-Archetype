@@ -3,7 +3,7 @@
   "_key": "!items!d1qn2dgbx5aVnKQ6",
   "name": "Lucky Break: Lost and Found",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "lucky-break-lost-and-found",
     "category": "offensive",

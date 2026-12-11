@@ -3,7 +3,7 @@
   "_key": "!items!y1A9uZxP37V6pS3T",
   "name": "Spin: Surge: Regrow",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "spin-surge-regrow",
     "category": "offensive",

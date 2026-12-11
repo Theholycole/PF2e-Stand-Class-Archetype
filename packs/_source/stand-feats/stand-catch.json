@@ -3,7 +3,7 @@
   "_key": "!items!VoK8dnXsk5SSsWWw",
   "name": "Stand Catch",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "stand-catch",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!lWsg7XtNDpb7z5n3",
   "name": "Flame: Fire Ankh",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "flame-fire-ankh",
     "category": "offensive",

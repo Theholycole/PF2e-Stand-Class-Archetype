@@ -3,7 +3,7 @@
   "_key": "!items!wm4tGOrlKX4lTIrB",
   "name": "Gravity Flip: Push",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "gravity-flip-push",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!Owu5F5PUU00emrec",
   "name": "Sand Skin: Surge: Camouflage",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "sand-skin-surge-camouflage",
     "category": "offensive",

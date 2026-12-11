@@ -3,7 +3,7 @@
   "_key": "!items!TRy5xt7uGFSIMI3w",
   "name": "Aging: Withering Grip",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "aging-withering-grip",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!0fxzS6UINHtJTFTH",
   "name": "House Rules: State a Rule",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "house-rules-state-a-rule",
     "category": "offensive",

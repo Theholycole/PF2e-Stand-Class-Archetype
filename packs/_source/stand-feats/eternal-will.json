@@ -3,7 +3,7 @@
   "_key": "!items!MXBWFLoOijRSwGcc",
   "name": "Eternal Will",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "eternal-will",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!CP1tMk5kEq5Fyr56",
   "name": "Shed Armor: Launched Blade",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "shed-armor-launched-blade",
     "category": "offensive",

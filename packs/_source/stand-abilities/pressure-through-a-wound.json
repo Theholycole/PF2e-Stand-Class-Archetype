@@ -3,7 +3,7 @@
   "_key": "!items!0epb0V84b3GrCFu1",
   "name": "Pressure: Through a Wound",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "pressure-through-a-wound",
     "category": "offensive",

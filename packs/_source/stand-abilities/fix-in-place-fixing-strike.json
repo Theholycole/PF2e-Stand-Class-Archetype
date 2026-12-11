@@ -3,7 +3,7 @@
   "_key": "!items!It9uRNiI5kTXgO0J",
   "name": "Fix in Place: Fixing Strike",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "fix-in-place-fixing-strike",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!25ytuUgUd5ZJkYdb",
   "name": "Heat Theft: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "heat-theft-surge",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!hLqHJBNTkmezec0M",
   "name": "Hair Growth: Surge: Burning Rope",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "hair-growth-surge-burning-rope",
     "category": "offensive",

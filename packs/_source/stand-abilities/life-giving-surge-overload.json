@@ -3,7 +3,7 @@
   "_key": "!items!mbTQ3I2Gy12FT5Yl",
   "name": "Life-Giving: Surge: Overload",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "life-giving-surge-overload",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!skTNRmQE2s9jv8sP",
   "name": "Love Train",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/ThreeActions.webp",
   "system": {
     "slug": "love-train",
     "category": "class",

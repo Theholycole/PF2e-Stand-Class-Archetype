@@ -3,7 +3,7 @@
   "_key": "!items!FVq6IHp2owOjF3E6",
   "name": "Barrage Rush",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "barrage-rush",
     "category": "class",

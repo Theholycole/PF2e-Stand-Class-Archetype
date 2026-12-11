@@ -3,7 +3,7 @@
   "_key": "!items!RvQXu9QSb5dCtdih",
   "name": "Puppet Marks: Touch Mark",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "puppet-marks-touch-mark",
     "category": "offensive",

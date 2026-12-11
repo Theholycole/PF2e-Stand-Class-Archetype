@@ -3,7 +3,7 @@
   "_key": "!items!uvX4HYTMnwuOQZiU",
   "name": "Gravel Body: Scatter",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "gravel-body-scatter",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!ncaSa5RQtSb0lfQ3",
   "name": "Stolen Seconds",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "stolen-seconds",
     "category": "class",

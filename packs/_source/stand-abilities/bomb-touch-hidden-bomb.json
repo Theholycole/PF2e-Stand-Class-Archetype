@@ -3,7 +3,7 @@
   "_key": "!items!QmC7m7NEyYtYcj93",
   "name": "Bomb Touch: Hidden Bomb",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "bomb-touch-hidden-bomb",
     "category": "offensive",

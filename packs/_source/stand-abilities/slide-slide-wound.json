@@ -3,7 +3,7 @@
   "_key": "!items!dCLmeKnCnc5OdwYh",
   "name": "Slide: Slide Wound",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "slide-slide-wound",
     "category": "offensive",

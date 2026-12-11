@@ -3,7 +3,7 @@
   "_key": "!items!pP2cJgMiBh45LIVw",
   "name": "Nutrient Drain: Draining Strike",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "nutrient-drain-draining-strike",
     "category": "offensive",

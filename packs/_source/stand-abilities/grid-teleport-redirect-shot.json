@@ -3,7 +3,7 @@
   "_key": "!items!YVo53j4Q0mbSdebD",
   "name": "Grid Teleport: Redirect Shot",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "grid-teleport-redirect-shot",
     "category": "offensive",

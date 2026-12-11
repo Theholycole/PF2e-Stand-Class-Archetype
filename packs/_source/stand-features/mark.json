@@ -3,7 +3,7 @@
   "_key": "!items!b43Sa3RWk6Rw0aCH",
   "name": "Mark",
   "type": "action",
-  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "mark",
     "category": "offensive",

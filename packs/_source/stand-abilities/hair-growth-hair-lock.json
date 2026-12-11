@@ -3,7 +3,7 @@
   "_key": "!items!GNxjrK73JIixZXVp",
   "name": "Hair Growth: Hair Lock",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "hair-growth-hair-lock",
     "category": "offensive",

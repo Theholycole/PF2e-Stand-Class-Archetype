@@ -3,7 +3,7 @@
   "_key": "!items!ACLp4f6V6kczOgm7",
   "name": "Cursed Wealth: Crushing Wealth",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "cursed-wealth-crushing-wealth",
     "category": "offensive",

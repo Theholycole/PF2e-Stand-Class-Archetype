@@ -3,7 +3,7 @@
   "_key": "!items!AJ4J3Tb7Deid4Zrt",
   "name": "Inhale the Cloud",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "inhale-the-cloud",
     "category": "class",

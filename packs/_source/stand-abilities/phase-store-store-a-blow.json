@@ -3,7 +3,7 @@
   "_key": "!items!bF9RlmDfofrMz5g2",
   "name": "Phase Store: Store a Blow",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "phase-store-store-a-blow",
     "category": "offensive",

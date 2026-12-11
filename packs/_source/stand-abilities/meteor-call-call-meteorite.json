@@ -3,7 +3,7 @@
   "_key": "!items!2sAdIPQJ2LoP9ryX",
   "name": "Meteor Call: Call Meteorite",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "meteor-call-call-meteorite",
     "category": "offensive",

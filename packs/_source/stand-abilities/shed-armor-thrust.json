@@ -3,7 +3,7 @@
   "_key": "!items!WUjFZO2c5x71i4e0",
   "name": "Shed Armor: Thrust",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "shed-armor-thrust",
     "category": "offensive",

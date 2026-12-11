@@ -3,7 +3,7 @@
   "_key": "!items!tlDg2u034lyegoV9",
   "name": "Lucky Break: Once-a-Day Miracle",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "lucky-break-once-a-day-miracle",
     "category": "offensive",

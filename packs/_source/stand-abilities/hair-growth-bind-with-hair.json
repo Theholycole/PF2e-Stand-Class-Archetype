@@ -3,7 +3,7 @@
   "_key": "!items!cVhopXp8vQ0Qt530",
   "name": "Hair Growth: Bind with Hair",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "hair-growth-bind-with-hair",
     "category": "offensive",

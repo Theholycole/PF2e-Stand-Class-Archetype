@@ -3,7 +3,7 @@
   "_key": "!items!674bP2BNuulzpEzX",
   "name": "Gravel Body: Gravel Breath",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "gravel-body-gravel-breath",
     "category": "offensive",

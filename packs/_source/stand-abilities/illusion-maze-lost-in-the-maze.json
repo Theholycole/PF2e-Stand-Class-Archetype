@@ -3,7 +3,7 @@
   "_key": "!items!trF8x19Zbe2GOM29",
   "name": "Illusion Maze: Lost in the Maze",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "illusion-maze-lost-in-the-maze",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!wVYcr98Hy17z4TqU",
   "name": "Phantom Line: Reel",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "phantom-line-reel",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!dWnIr2spX6TWPmf0",
   "name": "Property Theft: Bubble",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "property-theft-bubble",
     "category": "offensive",

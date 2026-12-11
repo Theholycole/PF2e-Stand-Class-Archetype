@@ -3,7 +3,7 @@
   "_key": "!items!BO6LH6QpiDPnk5sY",
   "name": "Invisibility: Vanish an Object",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "invisibility-vanish-an-object",
     "category": "offensive",

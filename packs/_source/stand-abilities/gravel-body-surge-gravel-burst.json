@@ -3,7 +3,7 @@
   "_key": "!items!mpecF05yPuEuiLnf",
   "name": "Gravel Body: Surge: Gravel Burst",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "gravel-body-surge-gravel-burst",
     "category": "offensive",

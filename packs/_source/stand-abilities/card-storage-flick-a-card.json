@@ -3,7 +3,7 @@
   "_key": "!items!oz3Tyc4v6vF2zDwB",
   "name": "Card Storage: Flick a Card",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "card-storage-flick-a-card",
     "category": "offensive",

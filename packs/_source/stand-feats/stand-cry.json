@@ -3,7 +3,7 @@
   "_key": "!items!2aNo8wpp7vclCFeT",
   "name": "Stand Cry",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/FreeAction.webp",
   "system": {
     "slug": "stand-cry",
     "category": "class",

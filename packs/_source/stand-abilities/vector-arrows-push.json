@@ -3,7 +3,7 @@
   "_key": "!items!cZ9ntiXgC66lqM2N",
   "name": "Vector Arrows: Push",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "vector-arrows-push",
     "category": "offensive",

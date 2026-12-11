@@ -3,7 +3,7 @@
   "_key": "!items!RA97dwuuLchurG3A",
   "name": "Bomb Touch: Surge: Creature Bomb",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "bomb-touch-surge-creature-bomb",
     "category": "offensive",

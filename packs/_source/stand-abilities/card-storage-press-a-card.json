@@ -3,7 +3,7 @@
   "_key": "!items!B6qqD9VNNXstH6yM",
   "name": "Card Storage: Press a Card",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "card-storage-press-a-card",
     "category": "offensive",

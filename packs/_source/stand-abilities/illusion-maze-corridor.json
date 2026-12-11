@@ -3,7 +3,7 @@
   "_key": "!items!3is1m7WewlAw4aOW",
   "name": "Illusion Maze: Corridor",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "illusion-maze-corridor",
     "category": "offensive",

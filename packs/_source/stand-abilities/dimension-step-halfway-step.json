@@ -3,7 +3,7 @@
   "_key": "!items!1owl5WxQ8mRuN8kn",
   "name": "Dimension Step: Halfway Step",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "dimension-step-halfway-step",
     "category": "offensive",

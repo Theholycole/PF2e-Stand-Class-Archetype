@@ -3,7 +3,7 @@
   "_key": "!items!q0OYzVbeK1Xu0kQB",
   "name": "Seal the Wound",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "seal-the-wound",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!iOkPopYM6mRwC8bl",
   "name": "Gravity Flip: Surge: Reverse Gravity",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "gravity-flip-surge-reverse-gravity",
     "category": "offensive",

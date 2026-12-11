@@ -3,7 +3,7 @@
   "_key": "!items!iecFzD32rpo9RB0H",
   "name": "Flesh Spray: Detach a Hand",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "flesh-spray-detach-a-hand",
     "category": "offensive",

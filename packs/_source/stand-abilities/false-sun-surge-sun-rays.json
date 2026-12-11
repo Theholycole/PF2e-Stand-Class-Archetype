@@ -3,7 +3,7 @@
   "_key": "!items!F0sVShMrrJCBrGvu",
   "name": "False Sun: Surge: Sun Rays",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "false-sun-surge-sun-rays",
     "category": "offensive",

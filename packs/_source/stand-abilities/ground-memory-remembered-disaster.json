@@ -3,7 +3,7 @@
   "_key": "!items!zTA6Hu3Uoy3U3dEp",
   "name": "Ground Memory: Remembered Disaster",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "ground-memory-remembered-disaster",
     "category": "offensive",

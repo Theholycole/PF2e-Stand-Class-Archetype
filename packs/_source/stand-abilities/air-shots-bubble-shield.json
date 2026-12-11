@@ -3,7 +3,7 @@
   "_key": "!items!NLPhvq2760YNKT14",
   "name": "Air Shots: Bubble Shield",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "air-shots-bubble-shield",
     "category": "offensive",

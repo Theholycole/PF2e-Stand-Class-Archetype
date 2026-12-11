@@ -3,7 +3,7 @@
   "_key": "!items!0nEuxlOfxsx5E18n",
   "name": "Invisibility: Vanish",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "invisibility-vanish",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!WAORTvjb0j2GZT1a",
   "name": "Living Graffiti: Electric Goop",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "living-graffiti-electric-goop",
     "category": "offensive",

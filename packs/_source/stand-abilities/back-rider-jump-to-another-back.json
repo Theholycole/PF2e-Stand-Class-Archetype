@@ -3,7 +3,7 @@
   "_key": "!items!anEqPxO0tG33Zj0d",
   "name": "Back Rider: Jump to Another Back",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "back-rider-jump-to-another-back",
     "category": "offensive",

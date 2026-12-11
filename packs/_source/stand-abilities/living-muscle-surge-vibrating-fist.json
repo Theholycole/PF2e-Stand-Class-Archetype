@@ -3,7 +3,7 @@
   "_key": "!items!uHRu4KZBFu27BJoj",
   "name": "Living Muscle: Surge: Vibrating Fist",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "living-muscle-surge-vibrating-fist",
     "category": "offensive",

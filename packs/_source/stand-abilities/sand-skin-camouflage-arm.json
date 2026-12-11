@@ -3,7 +3,7 @@
   "_key": "!items!jKxVFRnYVJW1M5kH",
   "name": "Sand Skin: Camouflage Arm",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "sand-skin-camouflage-arm",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!kBpH5Rjer6u3WD3R",
   "name": "Living Vessel",
   "type": "action",
-  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "living-vessel",
     "category": "interaction",

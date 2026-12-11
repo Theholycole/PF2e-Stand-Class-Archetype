@@ -3,7 +3,7 @@
   "_key": "!items!Bffe4PDyQ36ku1nT",
   "name": "Ground Memory: Relive the Turn",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "ground-memory-relive-the-turn",
     "category": "offensive",

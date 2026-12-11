@@ -3,7 +3,7 @@
   "_key": "!items!iYmg4K1YRwRDiXfm",
   "name": "Air Shots: Surge: Bubble Wall",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "air-shots-surge-bubble-wall",
     "category": "offensive",

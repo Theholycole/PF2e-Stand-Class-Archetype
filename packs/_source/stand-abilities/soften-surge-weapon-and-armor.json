@@ -3,7 +3,7 @@
   "_key": "!items!OWqz1VcZKEfIAeYi",
   "name": "Soften: Surge: Weapon and Armor",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "soften-surge-weapon-and-armor",
     "category": "offensive",

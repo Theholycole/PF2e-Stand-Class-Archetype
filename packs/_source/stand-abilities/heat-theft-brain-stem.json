@@ -3,7 +3,7 @@
   "_key": "!items!tKGsQLzUgiSs0sXe",
   "name": "Heat Theft: Brain Stem",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "heat-theft-brain-stem",
     "category": "offensive",

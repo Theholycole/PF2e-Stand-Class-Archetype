@@ -3,7 +3,7 @@
   "_key": "!items!dQakapLE22tra1fE",
   "name": "Redirect Misfortune: Good Fortune Drifts",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "redirect-misfortune-good-fortune-drifts",
     "category": "offensive",

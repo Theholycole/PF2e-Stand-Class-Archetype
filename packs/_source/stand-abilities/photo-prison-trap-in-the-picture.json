@@ -3,7 +3,7 @@
   "_key": "!items!odxQmK0H2ujFp014",
   "name": "Photo Prison: Trap in the Picture",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "photo-prison-trap-in-the-picture",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!yBvC2YKloQvBstF7",
   "name": "Fix in Place: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "fix-in-place-surge",
     "category": "offensive",

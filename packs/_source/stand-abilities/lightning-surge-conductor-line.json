@@ -3,7 +3,7 @@
   "_key": "!items!o7I581ve5tkmgdGg",
   "name": "Lightning: Surge: Conductor Line",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "lightning-surge-conductor-line",
     "category": "offensive",

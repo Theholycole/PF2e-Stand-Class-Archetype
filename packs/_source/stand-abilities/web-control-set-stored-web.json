@@ -3,7 +3,7 @@
   "_key": "!items!nscpUhTiFNvY69Wt",
   "name": "Web Control: Set Stored Web",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "web-control-set-stored-web",
     "category": "offensive",

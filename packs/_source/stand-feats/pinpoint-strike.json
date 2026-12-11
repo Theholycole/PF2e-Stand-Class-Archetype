@@ -3,7 +3,7 @@
   "_key": "!items!vaIntFJ4kh2M5BN4",
   "name": "Pinpoint Strike",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "pinpoint-strike",
     "category": "class",

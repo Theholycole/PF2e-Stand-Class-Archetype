@@ -3,7 +3,7 @@
   "_key": "!items!MWVY6vdPPo3sljQ1",
   "name": "Weather: Calm Wind",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "weather-calm-wind",
     "category": "offensive",

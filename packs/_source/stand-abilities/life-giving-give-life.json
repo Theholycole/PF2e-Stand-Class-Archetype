@@ -3,7 +3,7 @@
   "_key": "!items!jpaIJ3Jd9SgXFnNz",
   "name": "Life-Giving: Give Life",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "life-giving-give-life",
     "category": "offensive",

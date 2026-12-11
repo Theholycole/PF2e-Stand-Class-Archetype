@@ -3,7 +3,7 @@
   "_key": "!items!NCU80JET4K2ZgpRR",
   "name": "Flesh Spray: Liquefy",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "flesh-spray-liquefy",
     "category": "offensive",

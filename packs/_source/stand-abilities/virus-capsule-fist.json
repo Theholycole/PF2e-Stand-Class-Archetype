@@ -3,7 +3,7 @@
   "_key": "!items!gkgFIj3m3pWrsRNo",
   "name": "Virus: Capsule Fist",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "virus-capsule-fist",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!FKKDw7CGh0moLceI",
   "name": "Pressure: Seal a Door",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "pressure-seal-a-door",
     "category": "offensive",

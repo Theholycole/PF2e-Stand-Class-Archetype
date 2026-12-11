@@ -3,7 +3,7 @@
   "_key": "!items!VFyQpYY9KzR3pB81",
   "name": "Reflection Travel: Make a Reflection",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "reflection-travel-make-a-reflection",
     "category": "offensive",

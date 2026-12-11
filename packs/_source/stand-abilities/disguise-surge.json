@@ -3,7 +3,7 @@
   "_key": "!items!7I13SAy4P5Mr6DM9",
   "name": "Disguise: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "disguise-surge",
     "category": "offensive",

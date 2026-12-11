@@ -3,7 +3,7 @@
   "_key": "!items!rmRR6gvms8hU5wn9",
   "name": "Doom Mark: Mark",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "doom-mark-mark",
     "category": "offensive",

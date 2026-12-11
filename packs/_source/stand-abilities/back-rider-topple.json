@@ -3,7 +3,7 @@
   "_key": "!items!FQHaqXWncR6QfynC",
   "name": "Back Rider: Topple",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "back-rider-topple",
     "category": "offensive",

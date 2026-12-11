@@ -3,7 +3,7 @@
   "_key": "!items!2lIKKaOAiv5U4itI",
   "name": "Pressure: Air Pressure",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "pressure-air-pressure",
     "category": "offensive",

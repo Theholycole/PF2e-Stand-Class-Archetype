@@ -3,7 +3,7 @@
   "_key": "!items!T39cXwxPXLM07Tyj",
   "name": "Ice: Freeze",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "ice-freeze",
     "category": "offensive",

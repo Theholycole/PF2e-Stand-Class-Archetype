@@ -3,7 +3,7 @@
   "_key": "!items!nVjEj9jDBZYxoymG",
   "name": "Hidden in Plain Sight",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "hidden-in-plain-sight",
     "category": "class",

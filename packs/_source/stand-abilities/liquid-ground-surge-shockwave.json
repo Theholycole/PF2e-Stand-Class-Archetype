@@ -3,7 +3,7 @@
   "_key": "!items!qh25CEu86xOGCSa0",
   "name": "Liquid Ground: Surge: Shockwave",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "liquid-ground-surge-shockwave",
     "category": "offensive",

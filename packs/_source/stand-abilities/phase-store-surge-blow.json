@@ -3,7 +3,7 @@
   "_key": "!items!AhPb7GWdsrkRs7Op",
   "name": "Phase Store: Surge Blow",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "phase-store-surge-blow",
     "category": "offensive",

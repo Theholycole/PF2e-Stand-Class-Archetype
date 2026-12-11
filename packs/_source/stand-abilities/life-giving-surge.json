@@ -3,7 +3,7 @@
   "_key": "!items!mG9GskKmIGbOu1dw",
   "name": "Life-Giving: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "life-giving-surge",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!3uaGePFTbb8Gpi2z",
   "name": "Shrink: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "shrink-surge",
     "category": "offensive",

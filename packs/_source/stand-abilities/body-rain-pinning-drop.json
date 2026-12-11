@@ -3,7 +3,7 @@
   "_key": "!items!47JmCHW09WtWkW9K",
   "name": "Body Rain: Pinning Drop",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
   "system": {
     "slug": "body-rain-pinning-drop",
     "category": "offensive",

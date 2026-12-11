@@ -3,7 +3,7 @@
   "_key": "!items!r4UqTSI87nc8aIHl",
   "name": "Inflate: Burst",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "inflate-burst",
     "category": "offensive",

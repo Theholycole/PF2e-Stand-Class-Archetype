@@ -3,7 +3,7 @@
   "_key": "!items!GSUfvqq42V985B3G",
   "name": "Inflate: Float an Ally",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "inflate-float-an-ally",
     "category": "offensive",

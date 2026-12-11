@@ -3,7 +3,7 @@
   "_key": "!items!1tpjpEftj6Ob6pCF",
   "name": "Scent Tracking: Pounce",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "scent-tracking-pounce",
     "category": "offensive",

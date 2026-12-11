@@ -3,7 +3,7 @@
   "_key": "!items!Ge3bIk0Ir1Rtid2O",
   "name": "Vessel Guard",
   "type": "action",
-  "img": "icons/magic/control/silhouette-hold-change-blue.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "vessel-guard",
     "category": "defensive",

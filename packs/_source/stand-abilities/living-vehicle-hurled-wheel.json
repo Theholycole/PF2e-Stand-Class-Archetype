@@ -3,7 +3,7 @@
   "_key": "!items!VaDCH36Dv2jS1SdD",
   "name": "Living Vehicle: Hurled Wheel",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "living-vehicle-hurled-wheel",
     "category": "offensive",

@@ -3,7 +3,7 @@
   "_key": "!items!d3kOglIgh5dPoTb2",
   "name": "Hitch a Ride",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "hitch-a-ride",
     "category": "class",

@@ -3,7 +3,7 @@
   "_key": "!items!5KGgmEktT46AMyMi",
   "name": "Stand Guard",
   "type": "feat",
-  "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
   "system": {
     "slug": "stand-guard",
     "category": "class",

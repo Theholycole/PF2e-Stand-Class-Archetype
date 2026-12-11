@@ -3,7 +3,7 @@
   "_key": "!items!Sxu102v3i7PyaLHp",
   "name": "Cursed Wealth: Slip a Coin",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "cursed-wealth-slip-a-coin",
     "category": "offensive",

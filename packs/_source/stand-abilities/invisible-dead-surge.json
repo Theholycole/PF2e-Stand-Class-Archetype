@@ -3,7 +3,7 @@
   "_key": "!items!GFe3eH7odI8jU4Uv",
   "name": "Invisible Dead: Surge",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "invisible-dead-surge",
     "category": "offensive",

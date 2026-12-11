@@ -3,7 +3,7 @@
   "_key": "!items!LdfMqCsxYglOoAnF",
   "name": "Web Control: Move Limbs",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "web-control-move-limbs",
     "category": "offensive",

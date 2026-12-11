@@ -3,7 +3,7 @@
   "_key": "!items!3qXps0lwquA0i8ud",
   "name": "Ice Armor: Surge: Freeze the Air",
   "type": "action",
-  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
     "slug": "ice-armor-surge-freeze-the-air",
     "category": "offensive",
