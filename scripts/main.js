@@ -6,6 +6,7 @@ import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
 import { abilityButtons, autoButtons, autoFromSocket, run as runAuto } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
+import { refreshAll, registerItemRefresh } from "./item-refresh.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -41,6 +42,8 @@ Hooks.once("init", () => {
     });
     // (0.5.21, Cole 12-08) reaction and free action trigger reminders (scripts/reminders.js)
     registerReminderSettings();
+    // (0.5.27, Cole 12-11) once per module version: actors' changed module items brought up to date, choices kept (scripts/item-refresh.js)
+    registerItemRefresh();
     // (0.5.16, Cole 12-08) the Stand Ability point calculator, for players and GMs designing their own stands (last, so a
     // failure here can't stop the settings above from registering)
     try {
@@ -63,7 +66,7 @@ Hooks.once("ready", () => {
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
     });
-    game.modules.get(MODULE_ID).api = { linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
+    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
         // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
         rewind: requestRewind,
         // (0.5.2) automation operations, e.g. automation("zone", { actorUuid, slug: "aging" }) (see scripts/automation.js)
