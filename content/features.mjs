@@ -15,6 +15,9 @@ const PF2E = {
     // (2026-12-07) the eidolon's unarmed proficiency steps (5th, 13th): a stand's are 7th and 15th (the builder); no rules, grant nothing
     eidolonUnarmedExpertise: "Compendium.pf2e.classfeatures.Item.pda6iUaU9waXId5Q",
     eidolonUnarmedMastery: "Compendium.pf2e.classfeatures.Item.NIzHfVcVMhDmvA49",
+    // (2026-12-11 Cole: the summoner's spell proficiency steps at 9th and 17th; the stand DC's own come at 11th and 17th, from Stand User)
+    expertSpellcaster: "Compendium.pf2e.classfeatures.Item.cD3nSupdCvONuHiE",
+    masterSpellcaster: "Compendium.pf2e.classfeatures.Item.l1InYvhnQSz6Ucxc",
     actTogether: "Compendium.pf2e.actionspf2e.Item.2KV87ponbWXgGIhZ",
     shareSenses: "Compendium.pf2e.actionspf2e.Item.3ZzoI9MTtJFd1Kjl",
 };
@@ -442,12 +445,12 @@ export function standFeatures() {
         traits: ["summoner"],
         tags: ["stand-user"],
         img: "icons/magic/control/silhouette-aura-energy.webp",
-        suppressedFeatures: [PF2E.eidolon, PF2E.summonerSpellcasting, PF2E.spellRepertoire, PF2E.signatureSpells, PF2E.instantManifestation, PF2E.eidolonUnarmedExpertise, PF2E.eidolonUnarmedMastery],
+        suppressedFeatures: [PF2E.eidolon, PF2E.summonerSpellcasting, PF2E.spellRepertoire, PF2E.signatureSpells, PF2E.instantManifestation, PF2E.eidolonUnarmedExpertise, PF2E.eidolonUnarmedMastery, PF2E.expertSpellcaster, PF2E.masterSpellcaster],
         description: [
             enrichBlockNoDice(
                 [
                     "*Summoner class archetype.* Your eidolon is a Stand: a visible spirit of your own will with one unique power.",
-                    "**You don't gain** an eidolon, the summoner's spellcasting (spell slots, spell repertoire and cantrips), Signature Spells, or Instant Manifestation at 19th level. This feature turns those off on your sheet. *Older characters:* new characters pick Stand Eidolon on the Summoner's Eidolon choice instead; this standalone feature is kept so existing Stand Users keep working.",
+                    "**You don't gain** an eidolon, the summoner's spellcasting (spell slots, spell repertoire and cantrips), Signature Spells, Instant Manifestation at 19th level, or Expert Spellcaster (9th) and Master Spellcaster (17th) (your stand DC becomes expert at 11th and master at 17th instead). This feature turns those off on your sheet. *Older characters:* new characters pick Stand Eidolon on the Summoner's Eidolon choice instead; this standalone feature is kept so existing Stand Users keep working.",
                     "**You keep** everything else in the summoner: shared Hit Points, Act Together, the tether rule (now set by your stand's Range grade), link spells, evolution feats, and every proficiency increase for you and your companion.",
                     "**Stand.** Choose a stand type below. Your stand keeps the eidolon's rules: shared HP (9 + your Constitution modifier per level, 1 less than a summoner's), eidolon proficiencies (its AC is 1 lower than an eidolon's at every level; a stand worn or held as one body with you lowers your AC by 1 instead; its unarmed attacks become expert at 7th level and master at 15th, instead of 5th and 13th), Str or Dex key attribute, two unarmed attacks (the Power grade shifts the primary attack's die one size up at A, one size down at D and E). Grade its six stats at creation (one A, one B, two C, one D, one E). A stand with Durability A or B also guards you: while it's adjacent to you, you gain a +2 (A) or +1 (B) circumstance bonus to AC (a stand that shares your space as one body, merged or held, counts as adjacent for this). Give the stand's actor the Ghostly Stand Body feature.",
                     "**Stand Ability.** Pick one Stand Ability; its theme becomes your stand's theme. Its always-on part is at will, like a cantrip. Surges cost Stand Points. Saves use your **stand DC** (10 + your level + your spellcasting proficiency + Charisma; expert at 11th level, master at 17th).",
@@ -467,12 +470,12 @@ export function standFeatures() {
         traits: ["summoner"],
         tags: ["summoner-eidolon", "stand-user"],
         img: "icons/magic/control/silhouette-aura-energy.webp",
-        suppressedFeatures: [PF2E.summonerSpellcasting, PF2E.spellRepertoire, PF2E.signatureSpells, PF2E.instantManifestation, PF2E.eidolonUnarmedExpertise, PF2E.eidolonUnarmedMastery],
+        suppressedFeatures: [PF2E.summonerSpellcasting, PF2E.spellRepertoire, PF2E.signatureSpells, PF2E.instantManifestation, PF2E.eidolonUnarmedExpertise, PF2E.eidolonUnarmedMastery, PF2E.expertSpellcaster, PF2E.masterSpellcaster],
         description: [
             enrichBlockNoDice(
                 [
                     "*Summoner class archetype.* Choose this as your eidolon on the Summoner's Eidolon choice. Your eidolon is a Stand: a visible spirit of your own will with one unique power.",
-                    "**You don't gain** another eidolon, the summoner's spellcasting (spell slots, spell repertoire and cantrips), Signature Spells, Instant Manifestation at 19th level, or the eidolon's unarmed expertise and mastery (your stand's come at 7th and 15th instead). This option turns those off on your sheet. The module takes the Eidolon feature's Manifest Eidolon action off your sheet: use Manifest Stand instead.",
+                    "**You don't gain** another eidolon, the summoner's spellcasting (spell slots, spell repertoire and cantrips), Signature Spells, Instant Manifestation at 19th level, the eidolon's unarmed expertise and mastery (your stand's come at 7th and 15th instead), or Expert Spellcaster (9th) and Master Spellcaster (17th) (your stand DC becomes expert at 11th and master at 17th instead). This option turns those off on your sheet. The module takes the Eidolon feature's Manifest Eidolon action off your sheet: use Manifest Stand instead.",
                     "**You keep** everything else in the summoner: shared Hit Points, Act Together, the tether rule (now set by your stand's Range grade), link spells, evolution feats, and every proficiency increase for you and your companion.",
                     "**Stand.** Choose a stand type below. Your stand keeps the eidolon's rules: shared HP (9 + your Constitution modifier per level, 1 less than a summoner's), eidolon proficiencies (its AC is 1 lower than an eidolon's at every level; a stand worn or held as one body with you lowers your AC by 1 instead; its unarmed attacks become expert at 7th level and master at 15th, instead of 5th and 13th), Str or Dex key attribute, two unarmed attacks (the Power grade shifts the primary attack's die one size up at A, one size down at D and E). Grade its six stats at creation (one A, one B, two C, one D, one E). A stand with Durability A or B also guards you: while it's adjacent to you, you gain a +2 (A) or +1 (B) circumstance bonus to AC (a stand that shares your space as one body, merged or held, counts as adjacent for this). Give the stand's actor the Ghostly Stand Body feature.",
                     "**Stand Ability.** Pick one Stand Ability; its theme becomes your stand's theme. Its always-on part is at will, like a cantrip. Surges cost Stand Points. Saves use your **stand DC** (10 + your level + your spellcasting proficiency + Charisma; expert at 11th level, master at 17th).",
