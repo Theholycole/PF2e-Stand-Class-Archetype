@@ -289,7 +289,7 @@ From Schott Key No.1 · **Price:** touch only, and only from your left hand to y
 
 ### Gap Crush
 
-From West End Girl · **Price:** your stand can only attack from a gap between two objects, and it's defenseless on open surfaces. Any two adjacent creatures or objects form a gap: a square between two creatures, or between a creature and an object or wall, counts as a gap between two objects.
+From West End Girl · **Price:** your stand can only attack from a gap between two objects, and it's defenseless on open surfaces. A square with a creature, object or wall on two opposite sides, straight across or diagonally, is a gap.
 
 - **1:** Your stand can attack from any gap within its range (a door crack, between barrels) as if it were adjacent: it Strikes a creature within its range of the gap. A Strike from a gap deals two extra weapon damage dice (three from 9th level) and a +2 circumstance bonus to damage per weapon damage die, and the target is off-guard against it. On a critical hit from a gap, its hands hold the target: it's grabbed until the end of your next turn.
   - **Squeeze** [one-action] (1 action, once per turn): a creature next to a gap within your stand's range is squeezed for 1d6 bludgeoning damage (basic Fortitude; 2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th).
@@ -308,7 +308,7 @@ From West End Girl · **Price:** your stand can only attack from a gap between t
 - **Break the lock from the other side (1st):** Your stand Strikes from a gap as if adjacent, and the Strike can target an object: crush a padlock, latch or lantern on the far side of a door through the crack, or jam a door or pop a lock housing open, using Strike damage against the object's Hardness.
 - **Opening strike from a crevice (1st):** When an infiltration turns into a fight, your lurking hands give +2 to initiative, and a first Strike from a gap near the target makes it off-guard.
 - **Intimidation through the gap (5th):** A threat whispered from a gap, followed by a Crush [one-action] (surge: 1 action, 1 Stand Point) on a nearby object, can back up Coerce or Demoralize. Only the visible gap gives you away.
-- *GM note:* the stand is defenseless on open surfaces, so scouting in open rooms is risky. Any two adjacent creatures or objects form a gap, so a crowded melee gives this stand plenty of places to strike from.
+- *GM note:* the stand is defenseless on open surfaces, so scouting in open rooms is risky. Any square with creatures, objects or walls on two opposite sides (straight or diagonal) is a gap, so a crowded melee gives this stand plenty of places to strike from.
 
 ### Shadow Pull
 
