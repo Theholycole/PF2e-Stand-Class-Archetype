@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Debris Cluster</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand fires a cluster of arrowed debris at a creature within 30 ft. It takes @Damage[(5+1*min(1,max(0,@actor.level - 6))+2*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 10))+2*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 16))+1*min(1,max(0,@actor.level - 18)))d6[bludgeoning]] damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), @Check[reflex|against:stand|basic]{basic Reflex} save, and is pushed 10 ft on a failure; on a critical failure it's also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Debris Cluster</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand fires a cluster of arrowed debris at a creature within 30 ft. It takes @Damage[(5+1*min(1,max(0,@actor.level - 6))+2*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 10))+2*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 16))+1*min(1,max(0,@actor.level - 18)))d6[bludgeoning]] damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), @Check[reflex|against:stand|basic]{basic Reflex} save, and is pushed 10 ft on a failure; on a critical failure it's also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

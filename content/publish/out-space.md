@@ -28,7 +28,7 @@ From The Hand · **Price:** the right hand only, by swipe range.
 
 - **1:** **Swipe** [one-action] (1 action): your stand swipes a line of space, 5 ft wide, within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand.
   - **Erasing Swipe** (passive): once per turn, any Strike your stand makes can be an erasing swipe: it ignores the target's item bonus to AC.
-- **5:** **Erasing Strike** [one-action] (surge: 1 action, 1 Stand Point): your stand makes a swipe Strike that ignores the target's item bonus to AC and deals 6d6 force damage instead of its normal damage (+2d6 at 7th level and every 2 levels after). A hit erases a chunk of the target: it's drained 1. On a miss, you still spend the Stand Point. From 13th level, the Strike deals 7d6 force damage (+1d6 at 15th level and every 2 levels after, to 10d6 at 19th), or 14d6 force damage against an off-guard creature (+2d6 at 15th level and every 2 levels after, to 20d6 at 19th).
+- **5:** **Erasing Strike** [one-action] (surge: 1 action, 1 Stand Point): your stand makes a swipe Strike that ignores the target's item bonus to AC and deals 10d6 force damage instead of its normal damage (+2d6 at 7th level and every 2 levels after, to 24d6 at 19th). A hit erases a chunk of the target: it's drained 1. On a miss, you still spend the Stand Point.
 - **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
 - **13:** Your Swipe can erase a non-magical object up to 5 ft across.
   - **Erase Projectile** [reaction] (reaction; trigger: a projectile is aimed at an ally within your stand's reach): your stand erases the projectile.
@@ -50,7 +50,7 @@ From Cream · **Price:** your stand carries the void. While your stand is the vo
   - **Vanish** [two-actions] (2 actions): you go inside the void yourself instead. While you're inside the void, you're undetected and can't be targeted, but you're blinded and deafened.
   - **Leave the Void** [one-action] (1 action): you step out of the void.
   - **Void-Charged Strikes** (passive): while your stand is the void, its Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target drained 1.
-- **5:** **Surge Pass** [one-action] (surge: 1 action, 1 Stand Point): a Void Pass with more behind it. At 5th–8th level it deals the same 6d6 force damage as a Void Pass; from 9th it deals more instead: 18d6 at 9th–12th, 22d6 at 13th–16th, 28d6 at 17th–19th and 31d6 at 20th (basic Reflex). A creature that fails or critically fails its save is off-guard for 1 round, frightened 1, and slowed 1 for 1 round.
+- **5:** **Surge Pass** [one-action] (surge: 1 action, 1 Stand Point): a Void Pass with more behind it. At 5th–6th level it deals the same 6d6 force damage as a Void Pass; from 7th it deals more instead: 8d6 at 7th–8th, 18d6 at 9th–10th, 21d6 at 11th–12th, 22d6 at 13th–14th, 25d6 at 15th–16th, 28d6 at 17th–18th and 31d6 from 19th (basic Reflex). A creature that fails or critically fails its save is off-guard for 1 round, frightened 1, and slowed 1 for 1 round.
 - **9:** A creature that fails its save against the void loses a piece of itself: it's drained 1, or drained 2 on a critical failure.
 - **13:** **Peek** [one-action] (1 action): look out of the void for an instant without leaving it.
 - **17:** **Move in the Void** [one-action] (1 action): while you're inside the void, move up to double your Speed.
@@ -88,7 +88,7 @@ From Diver Down · **Price:** the stand has to dive into an object first, and th
 
 - **1:** **Store a Blow** [one-action] (1 action): your stand dives into an object or surface and stores one Strike for up to 1 hour. The next creature that touches it takes the Strike's weapon damage dice, without its modifiers (no attack roll; basic Reflex for half). If the stand dives into the ground, a wall or gear that a creature within its range is touching, the blow lands on that creature at once.
 - **5:** The stored blow can be released from up to 10 ft through the object instead.
-  - **Surge Blow** [two-actions] (surge: 2 actions, 1 Stand Point): store 3d6 damage instead of a Strike (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex).
+  - **Surge Blow** [one-action] (surge: 1 action, 1 Stand Point): store 5d6 damage instead of a Strike (+1d6 at 7th level and every 2 levels after, to 12d6 at 19th; basic Reflex).
   - **Thrown Off Footing** (passive): a creature that critically fails its save against a stored blow is thrown off its footing: it's off-guard until the end of your next turn.
   - **Rework Insides** (1 minute): your stand dives into an unattended non-magical object of Bulk 1 or less and rearranges its insides without changing its size: move an opening, set a spring, or work a lock from within.
 - **9:** **Dive In** [reaction] (reaction, once per round; trigger: an ally within your stand's reach is hit by a Strike): your stand dives into the ally. Reduce the damage by half your level.
@@ -109,10 +109,10 @@ From Diver Down · **Price:** the stand has to dive into an object first, and th
 From Hanged Man · **Price:** you need a reflective surface, such as a mirror, water or polished metal.
 
 - **1:** Your stand can move from one reflection to another within its range as if it were a single space, and it can be in a reflection to attack the creature reflected there. A Strike from a reflection makes the target off-guard against it, deals one extra weapon damage die and a +1 circumstance bonus to damage per weapon damage die, and a hit leaves the target frightened 2, struck from where nothing should be. While in a reflection, your stand is concealed from creatures that aren't looking at that reflection.
-  - **Make a Reflection** [one-action] (1 action, once per round): your stand makes a reflection in a free square next to it (polishing a surface or spilling water). It lasts until the end of your next turn and serves only your stand's Strikes from a reflection (not Mirror Chain, and the stand isn't concealed in it).
+  - **Make a Reflection** [one-action] (1 action, once per round): your stand makes a reflection in a free square next to it (polishing a surface or spilling water) and moves into it. It lasts until the end of your next turn and serves only your stand's Strikes from a reflection (not Mirror Chain, and the stand isn't concealed in it).
 - **5:** **Eye Strike** [one-action] (surge: 1 action, 1 Stand Point): your stand strikes from the reflection in a creature's own eyes. It makes a Strike that deals 3d6 slashing damage instead of its normal damage (4d6 at 7th level; from 9th, 10d6 slashing damage, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th). The target is off-guard against it, and a hit leaves it blinded for 1 round; from 9th level, a hit also leaves it dazzled until the start of your next turn.
 - **9:** You can see through any reflection within 60 ft.
-- **13:** **Mirror Chain** [two-actions] (surge: 2 actions, 1 Stand Point): your stand jumps between up to three reflections, making a Strike from each against a different creature. Each Strike gets the extra weapon damage die and the damage bonus per weapon damage die of a Strike from a reflection.
+- **13:** **Mirror Chain** [two-actions] (2 actions, once per combat): your stand jumps between up to three reflections within 30 ft, making a Strike from each against a different creature. If at least one reflective surface is in range, the other reflections can be the ones in the creatures' own eyes. Each Strike gets the extra weapon damage die and the damage bonus per weapon damage die of a Strike from a reflection.
 - **17:** While in a reflection, your stand can be targeted only by creatures that can see that reflection.
 
 **Outside combat**
@@ -128,12 +128,11 @@ From Atom Heart Father · **Price:** you need a photo or drawing of the target.
 - **1:** **Make a Picture** (10 minutes): make a picture of a creature. While you hold it, you know the direction to that creature within 1 mile. In combat, your stand can instead snap a quick picture of a creature it can see within 30 ft as part of any Photo Prison action; a quick picture fades after 1 minute.
   - **Pin the Moment** [one-action] (1 action): snap a quick picture and pin the creature to that instant (Will negates). On a failure, it's off-guard until the start of your next turn and stunned 1. On a critical failure, it's off-guard and immobilized until the start of your next turn and stunned 2.
   - **Tear a Corner** [one-action] (1 action): tear a corner of a quick picture. Its creature takes 1d6 damage (basic Will; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
-- **5:** **Tear the Picture** [two-actions] (surge: 2 actions, 1 Stand Point; once per day per picture): tear part of the picture. The creature takes 3d6 damage (basic Will; +1d6 at 7th level and every 2 levels after, to 8d6 at 15th; from 17th, 18d6 damage, 20d6 at 19th).
+- **5:** **Tear the Picture** [one-action] (surge: 1 action, 1 Stand Point; once per day per picture): tear part of the picture. The creature takes 4d6 damage (basic Will; +1d6 at 7th level and every 2 levels after, to 9d6 at 15th; from 17th, 18d6 damage, 20d6 at 19th).
 - **9:** **Trap in the Picture** [two-actions] (surge: 2 actions, 1 Stand Point): trap a creature in its picture (Will, incapacitation). On a failure, it's paralyzed for 1 round. On a critical failure, it's paralyzed for 2 rounds and immobilized for 1 minute.
   - **Seal a Place** [one-action] (1 action, once per day): hold up a picture of a place you made (10 minutes, as Make a Picture) while you're in that place to seal it for 1 minute: creatures can't leave the pictured area, and creatures trying to enter come out on its far side instead.
 - **13:** Picture range becomes 5 miles.
   - **Trap Two** (passive): Trap in the Picture can trap up to two creatures in the same picture at once (each saves separately).
-  - **Faster Tear** (passive): Tear the Picture now costs 1 action [one-action] (still 1 Stand Point).
 - **17:** Trap in the Picture can trap up to four creatures in the same picture at once (each saves separately).
   - **Double Corner** (passive): Tear a Corner affects up to two creatures in the same picture.
 
@@ -192,7 +191,7 @@ From Burning Down the House · **Price:** only objects that were destroyed or lo
 
 - **1:** **Summon Ghost Object** [one-action] (1 action): summon the ghost of a destroyed or lost object for 1 minute. It must be an object you know specifically: you saw it, or you have a reliable description of that exact object. The ghost object has only the object's mundane form (no magic, runes or activations), and its item level can't be higher than your level. Only you, your stand and creatures you touch can use or interact with it.
 - **5:** Ghost objects can be up to Large (a cart, a door, a bridge).
-  - **Ghost Walls** [two-actions] (surge: 2 actions, 1 Stand Point): ghost walls close around a creature (Reflex). On a critical failure, it's restrained for 1 minute (it can Escape against your stand DC).
+  - **Ghost Walls** [one-action] (surge: 1 action, 1 Stand Point): ghost walls close around a creature (Reflex). On a failure, it's grabbed for 1 round. On a critical failure, it's restrained for 2 rounds (it can Escape against your stand DC).
 - **9:** A creature that fails its Reflex save against Ghost Walls is restrained for 1 round.
   - **Ghost Room** (1 minute): open the ghost of a destroyed or lost room you know behind a crack in a wall. Only stand users can see the entrance. Up to 4 creatures can rest inside; it lasts until you leave or 8 hours pass.
 - **13:** A ghost weapon uses the lost weapon's base stats and has the ghost touch property. Your stand can wield one: its first Strike with it each turn deals one extra weapon damage die.
@@ -250,14 +249,14 @@ From Space Trucking · **Price:** you need your deck, and it can be taken.
 
 - **1:** Your deck holds up to four stored objects, each of up to your storage cap in Bulk: 1 at 1st level.
   - **Store or Draw** [one-action] (1 action): store an object within reach between two cards, or pull one out.
-  - **Flick a Card** [one-action] (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (basic Reflex): light 1d4, Bulk 1 1d6, Bulk 2 2d6, Bulk 3 3d6, Bulk 4 4d6, Bulk 6 5d6, Bulk 12 6d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.
+  - **Flick a Card** [one-action] (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (basic Reflex): light 2d4, Bulk 1 2d6, Bulk 2 3d6, Bulk 3 5d6, Bulk 4 6d6, Bulk 6 8d6, Bulk 12 9d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.
 - **5:** Your storage cap is 3 (Small).
   - **Store a Willing Creature** (passive): Store or Draw can store a willing Small or smaller creature for up to 1 minute.
   - **Card Trap** [one-action] (surge: 1 action, 1 Stand Point; Reflex negates): store an unwilling Small or smaller creature for 1 round on a failure, or until the end of your next turn on a critical failure.
   - **Press a Card** [two-actions] (surge: 2 actions, 1 Stand Point): your stand presses a card to a Medium or smaller creature and stores it until the end of your next turn (Reflex negates).
 - **9:** Your storage cap is 4.
   - **Partial Storage** (passive): when a creature succeeds at its Reflex save against Card Trap or Press a Card, you can store just its feet or hands instead: it's immobilized, or can't use its hands, until the start of your next turn.
-  - **Card Burst** [two-actions] (surge: 2 actions, 1 Stand Point): throw a card at a creature; a stored object bursts out for 5d6 damage (basic Reflex; +1d6 at 11th level and every 2 levels after, to 10d6 at 19th).
+  - **Card Burst** [one-action] (surge: 1 action, 1 Stand Point): throw a card at a creature; a stored object bursts out for 10d6 damage (basic Reflex; +2d6 at 11th level and every 2 levels after, to 20d6 at 19th).
 - **13:** Your storage cap is 6. You can store a Medium creature (it counts as sealed).
 - **17:** Your storage cap is 12. You can store creatures up to Large.
 
@@ -277,7 +276,7 @@ From Schott Key No.1 · **Price:** touch only, and only from your left hand to y
   - **Disarming Scrap** (passive): a creature that fails its save against Take a Scrap also drops its held weapon (a creature holding no weapon is enfeebled 1 for 1 round instead).
   - **Tear a Piece** [one-action] (surge: 1 action, 1 Stand Point): tear a larger piece out of a creature your stand touches. It takes 3d6 damage (basic Fortitude; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th), and on a critical failure it's clumsy 1 for 1 round.
   - **Reforming Bonds** (passive): a wire, rope or set of manacles you Transfer can reform around a creature adjacent to your right hand (Reflex negates): it's grabbed for 1 round, or restrained for 1 round on a critical failure.
-- **9:** **Take It Away** [two-actions] (surge: 2 actions, 1 Stand Point): move a creature's held weapon into your hand (Reflex negates), or remove a 5-ft section of wall you touch, leaving a hole.
+- **9:** **Take It Away** [one-action] (surge: 1 action, 1 Stand Point): move a creature's held weapon into your hand, dealing 5d6 damage (basic Reflex; +1d6 at 11th level and every 2 levels after, to 10d6 at 19th). On a success, it keeps its weapon but is off-guard until the start of your next turn. On a failure or critical failure, it's also enfeebled 2 for 1 round and the weapon moves. You can instead remove a 5-ft section of wall you touch, leaving a hole.
 - **13:** Transfer can move a Medium or smaller creature your left hand touches to any space within 10 ft of you. It takes 4d6 force damage (basic Fortitude; 5d6 at 17th level); on a failure or critical failure, it's moved, lands prone and, as with Take a Scrap, drops its held weapon.
 - **17:** Transfer can move a Large or smaller creature.
 
@@ -286,7 +285,7 @@ From Schott Key No.1 · **Price:** touch only, and only from your left hand to y
 - **Long-reach fetch (1st):** Transfer [one-action] (1 action): your stand's left hand touches an unattended item (Bulk 1 or less) and it appears in a right hand: a key on a hook across the room, or a vial on a high shelf.
 - **Pour without a container (1st):** Transfer [one-action] (1 action) an unattended liquid you touch (Bulk 1 or less) to your right hand, such as a lamp's oil or a sample from a vat. Whether a liquid moves into a hand is the GM's call.
 - **Pickpocket by touch (5th):** Transfer [one-action] (1 action): bump into a mark and take an attended item, such as a guard's key ring or a sealed letter (Reflex negates). You can play it as a Steal check.
-- **Doorless entry (9th):** Take It Away [two-actions] (surge: 2 actions, 1 Stand Point) removes a 5-ft section of wall and leaves a hole you can climb through, instead of forcing a lock or breaking down a door.
+- **Doorless entry (9th):** Take It Away [one-action] (surge: 1 action, 1 Stand Point) removes a 5-ft section of wall and leaves a hole you can climb through, instead of forcing a lock or breaking down a door.
 
 ### Gap Crush
 
@@ -319,14 +318,14 @@ From Black Sabbath · **Price:** your stand lives in shadows. It can move and ac
   - **Soul Pull** [one-action] (1 action): your stand grabs the shadow of a creature within its reach (every creature casts one unless it stands in darkness) and pulls at its soul. It deals 1d6 spirit damage (basic Will) at 1st–4th level; later steps raise it. On a failure, the soul hangs half out of the body: the creature is stupefied 1, frightened 1 and off-guard until the start of your next turn. On a critical failure, it's also slowed 1 for 1 round.
   - **Carry in Mouth** (passive): your stand can carry one object of light Bulk in its mouth, and the object travels through shadows with it.
   - **Soul-dragging bite** (passive): once per turn, your stand's first Strike deals +1 damage per weapon damage die, in light or dark, and a creature it hits is off-guard until the start of your next turn (this works even while the Price's enfeebled limit applies).
-- **5:** **Tear Out the Soul** [two-actions] (surge: 2 actions, 1 Stand Point; 1 action from 9th level; incapacitation): tear a soul out through its shadow. It deals 6d6 spirit damage (basic Will; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th); at 9th–12th level it deals 13d6 spirit damage instead (15d6 at 11th–12th). Failure: stupefied 2 for 1 round. Critical failure: unconscious for 1 round while its soul lies beside its body.
+- **5:** **Tear Out the Soul** [one-action] (surge: 1 action, 1 Stand Point; incapacitation): tear a soul out through its shadow. It deals 6d6 spirit damage (basic Will; +2d6 at 7th level and every 2 levels after, to 20d6 at 19th). Failure: stupefied 2 for 1 round, frightened 1, and off-guard until the start of your next turn. Critical failure: unconscious for 1 round while its soul lies beside its body.
   - **Shadows feed your stand** (passive): while it's in darkness, it gains a +10-foot status bonus to Speed.
-  - **Pull Damage** (passive): Soul Pull now deals 4d6 spirit damage.
+  - **Pull Damage** (passive): Soul Pull now deals 3d6 spirit damage.
 - **9:** Your stand can ride a small moving shadow (a bird's, a cart's, a creature's) through bright light, and the Price doesn't apply while it stays inside that shadow.
   - **Longer Jumps** (passive): shadow jumps reach 60 ft.
-  - **Pull Damage** (passive): Soul Pull deals 12d6 spirit damage.
+  - **Pull Damage** (passive): Soul Pull deals 9d6 spirit damage.
 - **13:** If a creature whose shadow you Soul Pull has a manifested stand, companion or minion, you can pull that instead of its soul. On a failure, that stand, companion or minion is dragged adjacent to your stand and can't act until the end of the creature's next turn.
-  - **Pull Damage** (passive): Soul Pull deals 13d6 spirit damage (16d6 at 17th level).
+  - **Pull Damage** (passive): Soul Pull deals 11d6 spirit damage (14d6 at 17th level).
 - **17:** **Flame Vigil** (1 minute, once per day): set your stand in a flame you light (a candle, lamp or campfire) for 1 day. If the flame goes out and is relit, your stand appears in the new flame's shadows and uses Soul Pull, at no Stand Point cost, on each creature within 30 ft that saw it relit (each saves separately).
   - **Longer Unconsciousness** (passive): the unconsciousness from Tear Out the Soul lasts 1 minute.
 

@@ -56,6 +56,7 @@ const RULES = {
     "Ice Armor": [{ key: "TempHP", value: "3+floor(@actor.level/4)*min(1,max(0,@actor.level - 4))", events: { onCreate: true, onTurnStart: true } }],
     "Iron Blood": [{ key: "TempHP", value: 3, events: { onCreate: true, onTurnStart: true } }],
     "Rage Field": [{ key: "TempHP", value: "ternary(gte(@actor.level,9),2,1)", events: { onCreate: true, onTurnStart: true }, predicate: [{ gte: ["self:level", 5] }] }],
+    "Gravel Body": [{ key: "TempHP", value: "4+floor(@actor.level/4)", events: { onCreate: true, onTurnStart: true } }],
     "Scent Tracking": [{ key: "FlatModifier", selector: "survival", type: "circumstance", value: 2, predicate: ["action:track"], label: "Scent Tracking" }],
 };
 
@@ -87,10 +88,29 @@ const DTYPES = "force|fire|cold|electricity|sonic|acid|poison|mental|piercing|sl
 /** "3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th)" and "(4d6 at 5th level, 6d6 at 9th and 8d6 at 13th)":
  * the dice count as a formula of the actor's level, so the inline roll is right at every level. */
 function scaleDice(text) {
+    /** A growth that mixes "+1d6 at 7th level and every 2 levels after" with other steps ("2d4 at 3rd level, +1d4 at 5th level and
+     * every 2 levels after", "4d6 at 7th level; from 9th, 10d6, +2d6 at 11th …"): worked out level by level, or null if it doesn't. */
+    const mixedSteps = (n, paren) => {
+        const STEP = /\+(\d+)d\d+ at (\d+)(?:st|nd|rd|th)(?: level)? and every (\d+) levels? after(?:, to (\d+)d\d+(?: at \d+(?:st|nd|rd|th))?)?|from (\d+)(?:st|nd|rd|th)(?: level)?,?(?: it deals)? (\d+)d\d+|(\d+)d\d+ at (\d+)(?:st|nd|rd|th)/g;
+        const steps = [...paren.matchAll(STEP)];
+        if (steps.length < 2 || !steps.some((s) => s[1])) return null;
+        const at = Array(21).fill(n);
+        for (const s of steps) {
+            if (s[1]) {
+                const [a, l, k] = [s[1], s[2], s[3]].map(Number), cap = s[4] ? Number(s[4]) : Infinity, base = at[l - 1];
+                for (let lv = l; lv <= 20; lv++) at[lv] = Math.min(cap, base + a * (Math.floor((lv - l) / k) + 1));
+            } else at.fill(Number(s[6] ?? s[7]), Number(s[5] ?? s[8]));
+        }
+        let count = `${at[1]}`;
+        for (let lv = 2; lv <= 20; lv++) if (at[lv] !== at[lv - 1]) count += `${at[lv] > at[lv - 1] ? "+" : "-"}${Math.abs(at[lv] - at[lv - 1])}*${atLv(lv)}`;
+        return count;
+    };
     return text.replace(/\b(\d+)d(\d+)([^().;:\d]{0,60}?) \(([^()]*\d+d\d+ at \d+(?:st|nd|rd|th)[^()]*)\)/g, (m, n, die, what, paren) => {
         let count = null;
-        const every = paren.match(/\+(\d+)d\d+ at (\d+)(?:st|nd|rd|th) level and every (\d+) levels? after(?:, to (\d+)d\d+)?/);
-        if (every) {
+        const mixed = mixedSteps(Number(n), paren);
+        const every = !mixed && paren.match(/\+(\d+)d\d+ at (\d+)(?:st|nd|rd|th) level and every (\d+) levels? after(?:, to (\d+)d\d+)?/);
+        if (mixed) count = mixed;
+        else if (every) {
             const [, a, l, k, cap] = every.map(Number);
             count = `${n}+${a}*max(0,floor((@actor.level - ${l})/${k})+1)`;
             if (cap) count = `min(${cap},${count})`;
@@ -101,8 +121,9 @@ function scaleDice(text) {
             count = `${n}`;
             for (const [c, l] of pairs) { if (c !== prev) count += `+${c - prev}*${atLv(l)}`; prev = c; }
         }
-        const type = (what.match(new RegExp(`\\b(${DTYPES})\\b`)) ?? [])[1] ?? (/Hit Points/.test(what) ? "healing" : null);
-        const rest = type && type !== "healing" ? what.replace(new RegExp(`^ ${type}`), "") : what;
+        const lasting = what.match(new RegExp(`^ persistent (${DTYPES}|bleed)\\b`));
+        const type = (lasting ? `persistent,${lasting[1]}` : null) ?? (what.match(new RegExp(`\\b(${DTYPES})\\b`)) ?? [])[1] ?? (/Hit Points/.test(what) ? "healing" : null);
+        const rest = type && type !== "healing" ? what.replace(lasting ? lasting[0] : new RegExp(`^ ${type}`), "") : what;
         // (no label: PF2e shows the dice at the owner's current level)
         const roll = `@Damage[(${count})d${die}${type ? `[${type}]` : ""}]`;
         return `\u0001${roll}\u0001${rest} (${paren})`;

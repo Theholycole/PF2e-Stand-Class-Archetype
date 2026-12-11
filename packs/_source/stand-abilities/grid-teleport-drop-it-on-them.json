@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.W7Vng42YFYCO1qTA]{Grid Teleport}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Drop It on Them</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): teleport a falling or thrown object onto a creature's square. It deals @Damage[(min(20,3+2*max(0,floor((@actor.level - 11)/2)+1)))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.W7Vng42YFYCO1qTA]{Grid Teleport}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Drop It on Them</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): teleport a falling or thrown object onto a creature's square. It deals @Damage[(3+1*min(1,max(0,@actor.level - 6))+6*min(1,max(0,@actor.level - 8))+2*min(1,max(0,@actor.level - 10))+2*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6[bludgeoning]] damage (@Check[reflex|against:stand|basic]{basic Reflex}; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

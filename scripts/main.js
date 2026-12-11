@@ -188,11 +188,13 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     row.style.cssText = "display:flex;gap:4px;margin-top:4px;flex-wrap:wrap";
 
     if (owner && /surge/i.test(item.system.description?.value ?? "") && actor.system.resources?.focus) {
-        row.append(button("Spend 1 Stand Point", async () => {
+        // (a surge that costs 2 says so in its "(1 action, 2 Stand Points)" bracket)
+        const cost = item.type !== "action" ? 1 : Number(String(item.system.description.value).match(/\([^)]*\b(\d) Stand Points?\b/i)?.[1] ?? 1);
+        row.append(button(`Spend ${cost} Stand Point${cost > 1 ? "s" : ""}`, async () => {
             const focus = actor.system.resources.focus;
-            if (focus.value < 1) return ui.notifications.warn("No Stand Points left.");
-            await actor.update({ "system.resources.focus.value": focus.value - 1 });
-            ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends 1 Stand Point (${focus.value - 1} left).</p>` });
+            if (focus.value < cost) return ui.notifications.warn(focus.value ? `This costs ${cost} Stand Points.` : "No Stand Points left.");
+            await actor.update({ "system.resources.focus.value": focus.value - cost });
+            ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends ${cost} Stand Point${cost > 1 ? "s" : ""} (${focus.value - cost} left).</p>` });
         }));
     }
     if (owner && item.system.slug === "manifest-stand") {

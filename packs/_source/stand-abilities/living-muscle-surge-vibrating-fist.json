@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xDrI7cIgaGsKUBYL]{Living Muscle}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Vibrating Fist</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand's fist vibrates into a creature it hits. On a hit, the target attempts a @Check[fortitude|against:stand]{Fortitude} save or is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} for 1 round. From 5th level, this surge costs 2 actions <span class=\"action-glyph\">2</span> and deals @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th) instead of the Strike's normal damage.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xDrI7cIgaGsKUBYL]{Living Muscle}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Vibrating Fist</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand's fist vibrates into a creature it hits. On a hit, the target attempts a @Check[fortitude|against:stand]{Fortitude} save or is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} for 1 round. From 5th level, this surge deals @Damage[(min(13,6+1*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (+1d6 at 7th level and every 2 levels after, to 13d6 at 19th) instead of the Strike's normal damage.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

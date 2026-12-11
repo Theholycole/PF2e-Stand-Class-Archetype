@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Soften Area</strong> <span class=\"action-glyph\">2</span> (2 actions): soften a @Template[burst|distance:10]{10-ft burst} of wall or floor for 1 minute. It's difficult terrain for everyone, and you can push through it like water. Each creature in it when you soften it, your allies included, takes @Damage[(4+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (5d6 at 17th; @Check[reflex|against:stand|basic]{basic Reflex}), and one that critically fails falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Soften Area</strong> <span class=\"action-glyph\">1</span> (1 action): soften a @Template[burst|distance:10]{10-ft burst} of wall or floor for 1 minute. It's difficult terrain for everyone, and you can push through it like water. Each creature in it when you soften it, your allies included, takes @Damage[(4+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (5d6 at 17th; @Check[reflex|against:stand|basic]{basic Reflex}), and one that critically fails falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

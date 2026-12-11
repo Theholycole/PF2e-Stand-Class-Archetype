@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Armor</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): soften the armor of a creature your stand touches; it takes AC –2 for 3 rounds (@Check[fortitude|against:stand]{Fortitude} negates).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Armor</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): soften the armor of a creature your stand touches (@Check[fortitude|against:stand]{Fortitude}). On a success, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round. On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round and takes AC –2 for 1 minute.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

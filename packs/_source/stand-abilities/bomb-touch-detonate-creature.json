@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Detonate Creature</strong> <span class=\"action-glyph\">1</span> (1 action): the armed creature takes your bomb's damage with no save, or double damage if it critically failed the save to be armed.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Detonate Creature</strong> <span class=\"action-glyph\">1</span> (1 action): the armed creature takes three times your bomb's damage with no save, or six times if it critically failed the save to be armed.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

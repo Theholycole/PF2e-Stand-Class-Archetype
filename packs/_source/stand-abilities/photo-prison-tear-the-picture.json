@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.2YxKVbT5GdvdXRsJ]{Photo Prison}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Tear the Picture</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point; once per day per picture): tear part of the picture. The creature takes @Damage[(min(8,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6] damage (@Check[will|against:stand|basic]{basic Will}; +1d6 at 7th level and every 2 levels after, to 8d6 at 15th; from 17th, 18d6 damage, 20d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.2YxKVbT5GdvdXRsJ]{Photo Prison}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Tear the Picture</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point; once per day per picture): tear part of the picture. The creature takes @Damage[(4+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 14))+9*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6] damage (@Check[will|against:stand|basic]{basic Will}; +1d6 at 7th level and every 2 levels after, to 9d6 at 15th; from 17th, 18d6 damage, 20d6 at 19th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

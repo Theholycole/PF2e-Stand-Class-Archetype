@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sticker an Ally</strong> <span class=\"action-glyph\">1</span> (1 action): place a sticker on you or a willing creature (not your stand). Once per turn this is free instead, as part of your stand's Sticker Strike, hit or miss.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sticker an Ally</strong> <span class=\"action-glyph\">1</span> (1 action): place a sticker on you or a willing creature within 30 ft (not your stand). Once per turn this is free instead, by touch, as part of your stand's Sticker Strike, hit or miss.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

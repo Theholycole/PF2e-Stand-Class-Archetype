@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand drains deeply from a creature it touches, dealing @Damage[(2+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16))+1*min(1,max(0,@actor.level - 19)))d6] damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th and 6d6 at 20th; @Check[fortitude|against:stand|basic]{basic Fortitude} save). You regain Hit Points equal to half the damage dealt (all of it if the creature has a stand). On a critical failure, the creature is @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{fatigued}, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round, and can't use Stand Abilities for 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand drains deeply from a creature it touches, dealing @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save). You regain Hit Points equal to half the damage dealt (all of it if the creature has a stand). On a critical failure, the creature is @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{fatigued}, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round, and can't use Stand Abilities for 1 round.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

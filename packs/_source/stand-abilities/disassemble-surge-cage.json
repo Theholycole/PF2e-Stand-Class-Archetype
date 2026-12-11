@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Cage</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): your stand traps a creature in a cage of blocks (@Check[reflex|against:stand]{Reflex}). It's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round on a failure, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round on a critical failure.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Surge: Cage</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand traps a creature within 30 ft in a cage of blocks (@Check[reflex|against:stand]{Reflex}). It's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round on a success, @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round on a failure, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round on a critical failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

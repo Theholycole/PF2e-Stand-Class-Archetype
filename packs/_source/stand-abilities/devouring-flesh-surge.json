@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GJChfa011lJSQA1E]{Devouring Flesh}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): the slime engulfs a creature you or the slime has @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed}, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[acid]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GJChfa011lJSQA1E]{Devouring Flesh}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): the slime engulfs a creature you or the slime has @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed}, dealing @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[acid]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[fortitude|against:stand|basic]{basic Fortitude} save).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

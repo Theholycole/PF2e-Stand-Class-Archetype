@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB]{Hand Transfer}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Take It Away</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): move a creature's held weapon into your hand (@Check[reflex|against:stand]{Reflex} negates), or remove a 5-ft section of wall you touch, leaving a hole.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB]{Hand Transfer}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Take It Away</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): move a creature's held weapon into your hand, dealing @Damage[(min(10,5+1*max(0,floor((@actor.level - 11)/2)+1)))d6] damage (@Check[reflex|against:stand|basic]{basic Reflex}; +1d6 at 11th level and every 2 levels after, to 10d6 at 19th). On a success, it keeps its weapon but is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn. On a failure or critical failure, it's also @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 2} for 1 round and the weapon moves. You can instead remove a 5-ft section of wall you touch, leaving a hole.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

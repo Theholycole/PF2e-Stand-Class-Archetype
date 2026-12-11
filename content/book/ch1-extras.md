@@ -8,7 +8,7 @@ The Stand User is the most versatile and powerful summoner, but the stronger an 
 
 1. **Range.** Full-power melee only works close to you. Barrage and other heavy blows need the stand within 10 ft and keep it there until your next turn, so you and your stand end up side by side, right where area attacks and flanking hurt a summoner most.
 2. **Condition.** Spell- or impulse-level effects only work in a set situation: by touch, through metal, in water, in a mirror, on a sleeping target. Kineticists blast at range with no setup; stands don't.
-3. **Limited use.** A few effects have almost no condition but work a set number of times or cost Stand Points. Time Stop is the model: 1 charge (2 from 5th level) that comes back when you rest for 10 minutes, and no Stand Point cost or other catch.
+3. **Limited use.** A few effects have almost no condition but work a set number of times or cost Stand Points. Time Stop is the model: 1 charge (3 from 5th level) that comes back when you rest for 10 minutes, and no Stand Point cost or other catch.
 
 Weak or utility effects stay free. Every feat and Stand Ability in this book follows these rules.
 
@@ -30,9 +30,9 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 | 6 | Skill feat, summoner feat | Same |
 | 7 | 4th-rank spells, eidolon symbiosis, eidolon weapon specialization, general feat, skill increase | No spells. Your stand's unarmed attacks become expert. Your **type's 7th-level feature**; the rest is the same |
 | 8 | Skill feat, summoner feat | Same |
-| 9 | 5th-rank spells, ancestry feat, expert spellcaster, shared reflexes, skill increase | No spells. **Expert Stand**: your stand DC becomes expert. Your Stand Ability's 9th-level step. |
+| 9 | 5th-rank spells, ancestry feat, expert spellcaster, shared reflexes, skill increase | No spells. Your Stand Ability's 9th-level step. |
 | 10 | Attribute boosts, skill feat, summoner feat | Same |
-| 11 | 6th-rank spells, eidolon defensive expertise, general feat, simple weapon expertise, skill increase, twin juggernauts | No spells. Potential B or D: one bonus evolution feat. The rest is the same |
+| 11 | 6th-rank spells, eidolon defensive expertise, general feat, simple weapon expertise, skill increase, twin juggernauts | No spells. **Expert Stand**: your stand DC becomes expert. Potential B or D: one bonus evolution feat. The rest is the same |
 | 12 | Skill feat, summoner feat | Same |
 | 13 | 7th-rank spells, ancestry feat, defensive robes, eidolon unarmed mastery, skill increase, weapon specialization | No spells. Eidolon unarmed mastery moves to 15th. Your **type's 13th-level feature** and your Stand Ability's 13th-level step. |
 | 14 | Skill feat, summoner feat | Same |
@@ -62,7 +62,7 @@ You can take any other summoner feat you qualify for, but these change for a Sta
 
 **Type features (1st, 7th, 13th).** Your stand type grants a feature at 1st, 7th and 13th level, on top of the summoner's own features (Eidolon Symbiosis stays). The evolving stand's third feature, Act Three, comes at 15th.
 
-**Expert Stand (9th).** Your stand DC becomes expert (master at 17th). Your Stand Points maximum stays 3.
+**Expert Stand (11th).** Your stand DC becomes expert (master at 17th). Your Stand Points maximum stays 3.
 
 ## Stand Attacks and Grade Effects
 

@@ -21,30 +21,36 @@ export function bomb(lv) {
 /** Meteor Call's table: dice for a size ("5", "10", "20") under open sky or not. Below 5th only the 5-ft square. */
 const METEOR = [
     [1, { 5: [2, 3] }],
+    [3, { 5: [2, 4] }],
     [5, { 5: [16, 24], 10: [8, 12], 20: [6, 8] }],
+    [7, { 5: [16, 28], 10: [8, 14], 20: [6, 9] }],
     [9, { 5: [22, 32], 10: [12, 16], 20: [8, 11] }],
+    [11, { 5: [22, 36], 10: [12, 18], 20: [8, 12] }],
     [13, { 5: [24, 36], 10: [12, 18], 20: [8, 12] }],
+    [15, { 5: [24, 39], 10: [12, 20], 20: [8, 13] }],
     [17, { 5: [30, 45], 10: [16, 23], 20: [10, 15] }],
-    [20, { 5: [30, 48], 10: [16, 24], 20: [10, 16] }],
+    [19, { 5: [30, 48], 10: [16, 24], 20: [10, 16] }],
 ];
 export function meteorDice(lv, size = 5, openSky = false) {
     const row = [...METEOR].reverse().find(([at]) => lv >= at)?.[1] ?? METEOR[0][1];
     const cell = row[size] ?? row[5];
     return cell[openSky ? 1 : 0];
 }
+const surgeStep = (lv) => Math.max(0, Math.floor((lv - 5) / 2)); // surges grow at 7th, 9th … 19th
 /** Meteor Call's splash on creatures within 5 ft of where it lands: 1, 2 at 5th, 3 at 11th, 4 at 17th. */
 export const meteorSplash = (lv) => (lv >= 17 ? 4 : lv >= 11 ? 3 : lv >= 5 ? 2 : 1);
-/** Meteor Call's surge: half S in a 10-ft burst (S and 15 ft under open sky); 13th: 15 ft (20 ft open sky). */
+const METEOR_SURGE_SKY = [12, 16, 18, 20, 22, 26, 27, 31]; // at 5th, 7th … 19th
+/** Meteor Call's surge: 10d6 at 5th, +2d6 per 2 levels, in a 10-ft burst (more dice and 15 ft under open sky); 13th: 15 ft (20 ft open sky). */
 export function meteorSurge(lv, openSky = false) {
-    return { dice: openSky ? dice.S(lv) : dice.halfS(lv), burst: (lv >= 13 ? 15 : 10) + (openSky ? 5 : 0) };
+    return { dice: openSky ? METEOR_SURGE_SKY[Math.min(7, surgeStep(lv))] : 10 + 2 * surgeStep(lv), burst: (lv >= 13 ? 15 : 10) + (openSky ? 5 : 0) };
 }
 
 /** Card Storage: the burst-out damage dice by the stored object's Bulk ("L" = light), and the storage cap by level. */
 export function cardDamage(bulk) {
-    const table = { L: "1d4", 1: "1d6", 2: "2d6", 3: "3d6", 4: "4d6", 6: "5d6", 12: "6d6" };
+    const table = { L: "2d4", 1: "2d6", 2: "3d6", 3: "5d6", 4: "6d6", 6: "8d6", 12: "9d6" };
     if (table[bulk]) return table[bulk];
     const b = Number(bulk);
-    if (!(b > 0)) return "1d4";
+    if (!(b > 0)) return table.L;
     const steps = [1, 2, 3, 4, 6, 12];
     const at = steps.filter((s) => s <= b).at(-1) ?? 1;
     return table[at];
@@ -261,7 +267,9 @@ export function minionStats(kind, lv, stand = null) {
             return { ...base, name: "Invisible Zombie", traits: ["minion", "undead", "zombie", "mindless"], size: "med", speed: 20, max: lv >= 13 ? 5 : lv >= 9 ? 4 : lv >= 5 ? 3 : 2, attack: moderate("attack", level), damage: damageFor(moderate("damage", level), level), invisible: true };
         case "storybook": {
             const s = { ...base, name: "Story Character", traits: ["minion"], max: lv >= 13 ? 3 : lv >= 5 ? 2 : 1, resistPhysical: lv >= 13 ? Math.floor(lv / 2) : 0 };
-            if (lv >= 5 && stand) { s.attack = stand.attack; s.damage = `${lv >= 13 ? 2 : 1}d6${stand.flat ? `+${stand.flat}` : ""}`; s.damageType = stand.damageType ?? s.damageType; }
+            // below 5th: low attack, 2d6 damage; from 5th your stand's Strike with two damage dice (three from 13th)
+            s.damage = `2d6${lv === 4 ? "+3" : lv === 3 ? "+1" : ""}`;
+            if (lv >= 5 && stand) { s.attack = stand.attack; s.damage = `${lv >= 13 ? 3 : 2}d${String(stand.damage ?? "").match(/d(\d+)/)?.[1] ?? 6}${stand.flat ? `+${stand.flat}` : ""}`; s.damageType = stand.damageType ?? s.damageType; }
             return s;
         }
         case "life-giving": {
@@ -297,8 +305,10 @@ export function entered(a, b, p, w = 1, h = 1) {
 /** Slow Shot's hanging guard: how many shots, how long, where. */
 export const hangingGuard = (lv) => (lv >= 13 ? { max: 2, seconds: 600, range: 30, offGuard: true } : lv >= 9 ? { max: 2, seconds: 60, range: 5, offGuard: false } : null);
 
-/** Bomb Touch's seeking bomb (13th surge): your bomb's dice +1d6. */
-export const seekingBombDice = (lv) => bomb(lv).dice + 1;
+/** Bomb Touch's seeking bomb (13th surge): 14d6, 16d6 at 15th, 18d6 at 17th, 20d6 at 19th. */
+export const seekingBombDice = (lv) => (lv >= 19 ? 20 : lv >= 17 ? 18 : lv >= 15 ? 16 : 14);
+/** Puppet Marks' Wrench: 2d6, 3d6 at 5th, 5d6 at 9th, 7d6 at 13th, 9d6 at 17th. */
+export const wrenchDice = (lv) => Math.max(2, 2 * dice.D(lv) - 1);
 
 /** Shared Fate: "take only half" uses per day (twice from 9th, four times from 17th). */
 export const sharedFateHalves = (lv) => (lv >= 17 ? 4 : lv >= 9 ? 2 : 0);

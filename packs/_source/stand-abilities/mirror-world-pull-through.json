@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RWPsJvERW1170ftb]{Mirror World}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Pull Through</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: @Damage[(2+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[slashing]] damage (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th; @Check[will|against:stand|basic]{basic Will}). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RWPsJvERW1170ftb]{Mirror World}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Pull Through</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; @Check[will|against:stand|basic]{basic Will}). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Your armor is rubbery for 3 rounds: –2 status penalty to AC (–1 if the stand softened your weapon and armor together). (If the stand softened your weapon, its damage is halved; apply that by hand.)</p><p><em>From Soften.</em></p>"
+      "value": "<p>Your armor is rubbery for 1 minute: –2 status penalty to AC (you're also off-guard for 1 round). If the stand softened your weapon and armor together, it lasts 3 rounds instead (remove this effect then), and your weapon's damage is halved; apply that by hand.</p><p><em>From Soften.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -30,8 +30,8 @@
       "previous": null
     },
     "duration": {
-      "value": 3,
-      "unit": "rounds",
+      "value": 1,
+      "unit": "minutes",
       "expiry": "turn-end",
       "sustained": false
     },
@@ -45,25 +45,10 @@
     "badge": null,
     "rules": [
       {
-        "key": "ChoiceSet",
-        "flag": "penalty",
-        "prompt": "Armor only (–2) or weapon and armor (–1)",
-        "choices": [
-          {
-            "label": "2",
-            "value": 2
-          },
-          {
-            "label": "1",
-            "value": 1
-          }
-        ]
-      },
-      {
         "key": "FlatModifier",
         "selector": "ac",
         "type": "status",
-        "value": "-@item.flags.system.rulesSelections.penalty"
+        "value": -2
       }
     ]
   },

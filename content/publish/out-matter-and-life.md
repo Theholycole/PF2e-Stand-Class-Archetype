@@ -5,8 +5,8 @@
 From Crazy Diamond · Fix what is broken, but never yourself.
 
 - **1:** **Repair** [one-action] (1 action): your stand repairs an object it touches, as a success on Repair with no tools.
-  - **Mend Wound** [one-action] (1 action): your stand mends a wound on a creature it touches, healing 1d6 Hit Points (2d6 at 9th level; see 13th).
-  - **Surge** [two-actions] (2 actions, 1 Stand Point): heal a creature 1d8 + your key attribute modifier (+1d8 at 4th level and every 4 levels after, to 6d8 at 20th). Restore's healing can't target you or your stand.
+  - **Mend Wound** [one-action] (1 action, once per turn): your stand mends a wound on a creature it touches, healing 1d6 Hit Points (2d6 at 9th level; see 13th).
+  - **Surge** [two-actions] (2 actions, 1 Stand Point): heal a creature 1d8 + your key attribute modifier (+1d8 at 2nd level and every 4 levels after, to 6d8 at 18th). Restore's healing can't target you or your stand.
   - **Reassemble** [two-actions] (2 actions): when your stand restores a broken object, it can fuse a creature it touches into it (Reflex). On a failure, the creature is immobilized for 1 round. On a critical failure, it's restrained and off-guard (its joints fused wrong) for 1 round.
   - **Reassembling Strike** [one-action] (1 action, once per turn): your stand Strikes and can Reassemble the creature it hits, breaking and fixing it in one blow. The Strike deals one extra weapon damage die (two from 17th).
   - **Restored Pieces Return** (passive): When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).
@@ -84,10 +84,10 @@ From Soft & Wet · **Price:** a slow bubble that must touch the target. *Friendl
 
 ### Duplicate
 
-From Kiss · **Price:** the reunion. Every creature carrying one of your stickers, ally or enemy, takes the reunion damage when its copy flies back and fuses with its original with great force. Stickers go on by touch.
+From Kiss · **Price:** the reunion. Every creature carrying one of your stickers, ally or enemy, takes the reunion damage when its copy flies back and fuses with its original with great force. Stickers go on by touch, except Sticker an Ally.
 
 - **1:** **Copy Object** [one-action] (1 action): stick a sticker on an object to make an exact copy of it. The copy lasts until you Peel the sticker, which slams the copy back into the original.
-  - **Stickers on creatures** (passive): your stand can sticker any creature, ally or enemy, and you can keep up to 2 creature stickers at once. **Sticker Strike** [one-action] (1 action, once per turn): your stand Strikes an enemy and, on a hit, places a sticker on it as part of that Strike; the creature is off-guard until the sticker comes off. **Sticker an Ally** [one-action] (1 action): place a sticker on you or a willing creature (not your stand). Once per turn this is free instead, as part of your stand's Sticker Strike, hit or miss.
+  - **Stickers on creatures** (passive): your stand can sticker any creature, ally or enemy, and you can keep up to 2 creature stickers at once. **Sticker Strike** [one-action] (1 action, once per turn): your stand Strikes an enemy and, on a hit, places a sticker on it as part of that Strike; the creature is off-guard until the sticker comes off. **Sticker an Ally** [one-action] (1 action): place a sticker on you or a willing creature within 30 ft (not your stand). Once per turn this is free instead, by touch, as part of your stand's Sticker Strike, hit or miss.
   - **Limb sticker** (passive): a duplicate limb sprouts. On you or a willing creature, the creature is quickened, and it can use the extra action only to Strike or Stride. On an enemy, by the limb you pick: hands, clumsy 1; arms, enfeebled 1; legs, a –10-foot status penalty to Speeds.
   - **Other parts** (passive; head, eyes, ears, nose, mouth): a +1 circumstance bonus (willing) or –1 circumstance penalty (enemy) to Perception or a skill tied to that part; or a willing creature grows a copy of a hand (to Interact only), a nose or a mouth.
   - **Reunion** (passive): a sticker comes off at the end of your next turn, or sooner with **Peel** [free-action] (free action, once per turn). The copy flies back: the creature takes 1d6 force damage, no save, ally or enemy alike, and the sticker's effect ends. A willing creature holding a copy can ride the snap-back to the original, up to 60 ft.
@@ -125,7 +125,7 @@ From Stone Free · **Price:** your body becomes the string, so damage to the str
 - **9:** Your Lash can catch two creatures (see 1st).
 - **13:** Your string's reach is 30 ft.
 - **17:** The String Net surge costs 1 action [one-action] instead of 2.
-  - **Sew Wounds** [one-action] (1 action, once per turn): you sew an ally's wounds closed while you touch it. It regains 5d6 Hit Points.
+  - **Sew Wounds** [one-action] (1 action, once per turn): you sew closed the wounds of an ally within your string's reach. It regains 5d6 Hit Points.
 
 **Outside combat**
 - **Squeeze anywhere (1st):** Unravel to slip through any gap, such as a keyhole-sized crack, a grate, bars or a ventilation slit, to infiltrate or to hide in a cramped space. This replaces most Squeeze checks.
@@ -165,7 +165,7 @@ From Kraft Work · **Price:** touch only. While something is fixed, your stand's
 From Judgement · **Price:** the golem takes the shape of what the target wishes for, and you don't choose it.
 
 - **1:** **Shape Golem** [two-actions] (2 actions): shape a Small clay minion from earth or mud. You command it with 1 action, and it lasts 1 minute. A golem's Strike that hits leaves its target off-guard until the start of your next turn: it looks like something the creature trusts.
-- **5:** **Surge** [one-action] (1 action, 1 Stand Point; 2 Stand Points from 13th): build a golem of what a creature wishes for. It attacks that creature, which is off-guard to it (Will negates the off-guard).
+- **5:** **Surge** [one-action] (1 action, 1 Stand Point): build a golem of what a creature wishes for. It attacks that creature, which is off-guard to it (Will negates the off-guard).
   - **Out of Combat:** The golem can be a clay copy of the person or object its target wishes for, matching its look, weight, feel and voice. Anyone examining it must succeed at a Perception check against your stand DC to notice the fake, and it crumbles after 1 hour.
 - **9:** You can have two golems. Golems are Medium and use your stand's Strike without its weapon specialization damage. When one command makes both golems Strike, the second golem's Strike deals half damage. Each golem's Strike deals 4 less damage than your stand's (its flat damage bonus drops by 4, to no less than 0).
   - **Golems of Known People** (passive): A golem shaped like a person its target knows has that person's voice and memories: while the target is adjacent to that golem, it takes a –1 circumstance penalty to Will saves and is off-guard to your stand.
@@ -230,24 +230,24 @@ From Spice Girl · **Price:** touch only; softened things become rubber, and tha
 
 - **1:** **Soften Object** [one-action] (1 action): your stand softens an object it touches. It's rubbery, Hardness 0, and bounces.
   - **Soften Armor** [one-action] (1 action): your stand softens the armor or hide of a creature it touches (Fortitude). It's off-guard for 1 round on a failure, or for 1 minute on a critical failure.
-  - **Softening Strike** [one-action] (1 action, once per turn): your stand Strikes and softens the armor or hide of the creature it hits (Fortitude). A failure has no effect; on a critical failure, it's off-guard for 1 round.
+  - **Softening Strike** [one-action] (1 action, once per turn): your stand Strikes, dealing one extra weapon damage die, and softens the armor or hide of the creature it hits (Fortitude). A failure has no effect; on a critical failure, it's off-guard for 1 round.
 - **5:** Softened ground: creatures falling onto it take no damage, and a creature knocked onto it bounces 10 ft.
   - **Safety Net** [reaction] (reaction; trigger: a creature within your stand's reach falls): your stand softens the ground where the creature will land, and it takes no damage from the fall.
-  - **Sinking Ground** [two-actions] (2 actions): soften the ground under a creature your stand touches. It sinks and snaps back up, taking 2d6 bludgeoning damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th; basic Reflex).
-  - **Surge: Weapon** [two-actions] (2 actions, 1 Stand Point): soften the weapon of a creature your stand touches; its weapon damage is halved for 3 rounds (Fortitude negates).
-  - **Surge: Armor** [one-action] (1 action, 1 Stand Point): soften the armor of a creature your stand touches; it takes AC –2 for 3 rounds (Fortitude negates).
+  - **Sinking Ground** [one-action] (1 action): soften the ground under a creature your stand touches. It sinks and snaps back up, taking 2d6 bludgeoning damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th; basic Reflex).
+  - **Surge: Weapon** [one-action] (1 action, 1 Stand Point): soften the weapon of a creature your stand touches; its weapon damage is halved for 3 rounds (Fortitude negates).
+  - **Surge: Armor** [one-action] (1 action, 1 Stand Point): soften the armor of a creature your stand touches (Fortitude). On a success, it's off-guard for 1 round. On a failure, it's off-guard for 1 round and takes AC –2 for 1 minute.
   - **Softened Objects Unbreakable** (passive): A softened object can't be broken.
   - **Soften Yourself** [one-action] (1 action): you soften yourself and your stand for 1 minute. You take no damage from a fall or blunt impact, and you gain resistance to physical damage equal to one-quarter your level (rounded up).
 - **9:** **Soft Defense** [reaction] (reaction, 2 Stand Points; trigger: a Strike would critically hit you or an adjacent ally): soften the projectile, weapon or limb. It flattens, and the Strike misses.
-- **13:** **Surge: Weapon and Armor** [two-actions] (2 actions, 2 Stand Points): soften both a creature's weapon and its armor at once; the armor gives AC –1 instead of –2.
-  - **Soften Area** [two-actions] (2 actions): soften a 10-ft burst of wall or floor for 1 minute. It's difficult terrain for everyone, and you can push through it like water. Each creature in it when you soften it, your allies included, takes 4d6 bludgeoning damage (5d6 at 17th; basic Reflex), and one that critically fails falls prone.
+- **13:** **Surge: Weapon and Armor** [one-action] (1 action, 2 Stand Points): soften both the weapon and the armor of a creature your stand touches at once; for 3 rounds, its weapon damage is halved and it takes AC –2 (Fortitude negates).
+  - **Soften Area** [one-action] (1 action): soften a 10-ft burst of wall or floor for 1 minute. It's difficult terrain for everyone, and you can push through it like water. Each creature in it when you soften it, your allies included, takes 4d6 bludgeoning damage (5d6 at 17th; basic Reflex), and one that critically fails falls prone.
 - **17:** **Soften Body** [one-action] (1 action): soften a creature's body (Fortitude). It's clumsy 1 and can squeeze, but it also can't hold anything for 1 round.
 
 **Outside combat**
 - **Rubber lockpick (1st):** Soften Object [one-action] (1 action) turns a lock, bar, chain, hinge or grate your stand touches to Hardness 0, so you can bend it aside, break it with no Hardness to overcome, or squeeze something through. This could replace a Thievery check, or give a +2 circumstance bonus to Force Open.
 - **Bouncy seat (1st):** Soften Object [one-action] (1 action) a cushion, seat or crate so it's rubbery and bounces, as a makeshift trampoline or a soft spot to land on. The GM rules the exact height or benefit.
 - **Safety net (5th):** When a creature within your stand's reach falls, use Safety Net [reaction] (reaction) so it takes no damage from the fall, for example to jump from a tower or catch a falling ally. Soften Yourself [one-action] (1 action) also protects you from a fall for 1 minute.
-- **Wall passage (13th):** Soften Area [two-actions] (2 actions) on a 10-ft burst of wall or floor, then push through it like water to enter a building, escape a cell or pass a sealed door.
+- **Wall passage (13th):** Soften Area [one-action] (1 action) on a 10-ft burst of wall or floor, then push through it like water to enter a building, escape a cell or pass a sealed door.
 - *GM note:* the softened wall is still difficult terrain, and anyone can follow you through.
 
 ### Disassemble
@@ -255,16 +255,15 @@ From Spice Girl · **Price:** touch only; softened things become rubber, and tha
 From Baby Face · **Price:** it needs a target to have touched you or your stand.
 
 - **1:** **Break into Blocks** [one-action] (1 action): your stand breaks an object it touches into blocks and can rebuild them into something else.
-  - **Cube a Part** [one-action] (1 action, once per turn; Fortitude): when your stand's Strike hits a creature, it can turn one part into cubes: legs (–10-foot status penalty to Speeds, and it falls prone), hands (clumsy 1) or head (stupefied 1). From 1st to 8th level this is part of that Strike (1 action in all); from 9th it takes 1 action after the Strike hits. On a failure, the part stays cubed until the creature, adjacent to the cube, uses an Interact action to push it back in (1 minute at most). On a critical failure, the value is 2 (–20 feet), and it takes two Interact actions, each lowering the value by 1.
+  - **Cube a Part** [one-action] (1 action, once per turn; Fortitude): when your stand's Strike hits a creature, it can turn one part into cubes: legs (–10-foot status penalty to Speeds, and it falls prone), hands (clumsy 1) or head (stupefied 1). This is part of that Strike (1 action in all). On a failure, the part stays cubed until the creature, adjacent to the cube, uses an Interact action to push it back in (1 minute at most). On a critical failure, the value is 2 (–20 feet), and it takes two Interact actions, each lowering the value by 1.
   - **Repair Ally** [one-action] (1 action, once per turn, 30 ft): your stand's blocks rebuild an ally's wounds, healing 1d4+1 Hit Points (2d4+1 at 5th, 3d4+2 at 9th, 4d4+2 at 13th, 5d4+3 at 17th).
 - **5:** **Surge** [one-action] (1 action, 1 Stand Point; incapacitation): your stand Strikes, and on a hit the creature attempts a Fortitude save or loses a whole part: its eyes (blinded), its ears (deafened) or its throat (it can't use auditory or linguistic actions, and its spells with those traits are lost). Removing the throat makes the surge cost 2 actions [two-actions] until 9th level. The part stays gone until pushed back in, as a cube: one Interact on a failure, two on a critical failure, 1 minute at most.
-- **9:** **Surge: Cage** [two-actions] (2 actions, 1 Stand Point): your stand traps a creature in a cage of blocks (Reflex). It's grabbed for 1 round on a failure, or restrained for 1 round on a critical failure.
+- **9:** **Surge: Cage** [one-action] (1 action, 1 Stand Point): your stand traps a creature within 30 ft in a cage of blocks (Reflex). It's off-guard for 1 round on a success, grabbed for 1 round on a failure, or restrained for 1 round on a critical failure.
   - **Turn the Willing to Objects** [one-action] (1 action): your stand can also turn a willing creature into an object.
   - **Cube the Arms:** Your Cube a Part can also take the arms (enfeebled 1, or enfeebled 2 and slowed 1 for 1 round on a critical failure).
 - **13:** Ending your cube effects costs you no action.
 - **17:** Your stand fully rebuilds a destroyed object.
   - **Two Parts per Surge:** Your surge removes two whole parts at once.
-  - **Two-Action Repair:** Repair Ally takes 2 actions [two-actions].
 
 **Outside combat**
 - **Instant scaffolding (1st):** With Break into Blocks [one-action] (1 action), your stand breaks a crate, cart, table, door or rubble into blocks and rebuilds them as a 5-ft ladder or barrier, so you can climb a ledge, reach a window, seal a corridor or hide behind it without a check. The Price still applies: the object must have touched you or your stand, which a stand Strike on it satisfies.
@@ -282,7 +281,7 @@ From Limp Bizkit · **Price:** you need corpses nearby, and the zombies are weak
   - **Sense Your Dead** (passive): You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.
   - **Dead Hands** [one-action] (1 action): unseen hands of the dead grip a creature within 30 ft of your stand (Reflex). On a failure, it's off-guard until the start of your next turn, grabbed for 1 round and frightened 1. On a critical failure, it's restrained for 1 round and frightened 1.
 - **5:** You can have three zombies.
-  - **Surge** [one-action] (1 action, 1 Stand Point, once per turn; you need a zombie): one of your zombies lashes out at a creature within 60 ft of you, an extra attack with a +2 circumstance bonus. On a hit it deals 2d6 bludgeoning damage (3d6 at 9th level, 4d6 at 13th, 5d6 at 17th), and on a critical hit the creature is also grabbed for 1 round.
+  - **Surge** [one-action] (1 action, 1 Stand Point, once per turn; you need a zombie): one of your zombies lashes out at a creature within 60 ft of you, an extra attack with a +2 circumstance bonus. On a hit it deals 6d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 13d6 at 19th), and on a critical hit the creature is also grabbed for 1 round.
 - **9:** You can have four zombies.
 - **13:** You can have five zombies.
 - **17:** A zombie raised from a creature that died this fight takes that creature's size, Speeds and Strikes (with their reach and traits), using the zombie's attack bonus and damage. It gains none of the creature's spells or other abilities.
@@ -327,7 +326,7 @@ From Smooth Operators · **Price:** only markings and shallow wounds, moved by t
 
 - **1:** **Slide Marking** [one-action] (1 action): slide a marking, label or sign from one surface to another within reach.
   - **Slide Wound** [two-actions] (2 actions): slide a shallow wound from you or an ally who is missing Hit Points onto a creature your stand touches. It takes 1d6 force damage (2d6 at 9th level, 3d6 at 17th; basic Will save), and the wound's source regains Hit Points equal to half the damage taken (up to the Hit Points it's missing). On a critical failure, the wound's pain leaves the target sickened 2, and the slid wound bleeds for 1d6 persistent bleed damage (from 13th, it's also sickened 1 on a failure).
-  - **Sliding Strike** [one-action] (1 action, once per turn): your stand Strikes and slides the wound into the creature it hits. The wound opens in the cut for 1d6 extra force damage before the save, and the slid wound deals 1d6 force damage (2d6 from 13th) instead of its usual damage. The source regains Hit Points equal to half that extra damage. On a critical failure, the slid wound also bleeds: 1d6 persistent bleed damage.
+  - **Sliding Strike** [one-action] (1 action, once per turn): your stand Strikes and slides the wound into the creature it hits. The wound opens in the cut for 1d6 extra force damage before the save, and the slid wound deals 1d6 force damage (2d6 from 13th) instead of its usual damage. The source regains Hit Points equal to half that extra damage. On a critical failure, the target is also sickened 2 and the slid wound bleeds for 1d6 persistent bleed damage (from 13th, it's also sickened 1 on a failure).
 - **5:** **Slide Bleed** [two-actions] (2 actions): slide a shallow wound to move persistent bleed damage from an ally to an object.
   - **Slide Across Two:** Your stand can slide the wound across two creatures it touches with one activity (each saves).
   - **Surge** [one-action] (1 action, 1 Stand Point): slide the fear off you or an ally onto an adjacent enemy (Will negates). On a failure, it's frightened 2; on a critical failure, it's frightened 3.
@@ -348,9 +347,9 @@ From Smooth Operators · **Price:** only markings and shallow wounds, moved by t
 
 From 200 Balloons · **Price:** touch only, and balloons are fragile.
 
-- **1:** **Inflate** [one-action] (1 action): inflate an object you touch into a floating balloon; a balloon of Bulk 1 can carry a Small creature up slowly. Or your stand puffs up part of a creature it touches (Fortitude). On a failure, the creature is off-guard, clumsy 1 and enfeebled 1 (its swollen limbs) for 1 round; at 5th–8th level and from 17th, the off-guard and clumsy come only on a critical failure. On a critical failure, it's enfeebled 2 and also bobs off the ground, immobilized for 1 round.
+- **1:** **Inflate** [one-action] (1 action): inflate an object you touch into a floating balloon; a balloon of Bulk 1 can carry a Small creature up slowly. Or your stand puffs up part of a creature it touches (Fortitude). On a failure, the creature is clumsy 1 and enfeebled 1 (its swollen limbs) for 1 round. On a critical failure, it's off-guard, clumsy 1 and enfeebled 2 for 1 round and also bobs off the ground, immobilized for 1 round.
   - **Puffing Strike** [one-action] (1 action, once per turn): your stand Strikes and puffs up the creature it hits, as above; the sudden swelling bruises it for 1d6 extra bludgeoning damage (2d6 from 13th).
-  - **Burst** [one-action] (1 action): your stand overinflates a balloon and bursts it against a creature within 30 ft for 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Reflex). On a critical failure, the bang knocks it prone and leaves it off-guard for 1 round.
+  - **Burst** [one-action] (1 action): your stand overinflates a balloon and bursts it against a creature within 30 ft for 2d6 bludgeoning damage (3d6 at 5th level, 4d6 at 9th, 5d6 at 13th, 6d6 at 17th; basic Reflex). On a critical failure, the bang knocks it prone and leaves it off-guard for 1 round.
   - **Inflate and Pop** [one-action] (1 action): your stand can inflate and pop a lock, latch or hinge it touches, breaking it open (as a success to Force Open).
 - **5:** **Surge: Balloon Shield** [reaction] (reaction, 1 Stand Point; trigger: a ranged Strike targets you or an adjacent ally): inflate the incoming projectile into a harmless balloon, and the Strike misses. The first use each fight costs no Stand Point.
   - **Lasting Clumsy** (passive): A creature your stand's puffing makes clumsy stays clumsy for 1 minute; its off-guard and enfeeblement still last 1 round.
@@ -439,7 +438,7 @@ From Doctor Wu · **Price:** while scattered you and your stand can't Strike, sp
     - You can drift with a fly Speed of 15 ft that must end each turn within 5 ft of a surface.
     - A creature that seals you in a container (Interact, then a successful Athletics check against your stand DC) traps you until you succeed at an Athletics check [one-action] (1 action) against its Fortitude DC.
   - **Gravel Breath** [one-action] (1 action; once per turn, no limit while you're scattered): while scattered or by scattering one hand, your gravel gets into the breathing of a creature within 30 ft. It takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Fortitude) as it coughs, and it's sickened 1 on a critical failure.
-  - **Temporary Hit Points** (passive): Until 9th level, at the start of each of your turns you gain temporary Hit Points equal to 4 plus 1 per 4 levels you have (4 at 1st, 5 at 5th, 6 at 8th). You have them when combat begins, and they refill rather than stack.
+  - **Temporary Hit Points** (passive): At the start of each of your turns you gain temporary Hit Points equal to 4 plus 1 per 4 levels you have (4 at 1st, 5 at 4th, 6 at 8th, 7 at 12th, 8 at 16th, 9 at 20th). You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge: Gravel Burst** [two-actions] (2 actions, 1 Stand Point): fill a 10-ft emanation with gravel. Creatures you choose take 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Fortitude) and are sickened 1 on a failure.
 - **9:** **Load the Gravel** [one-action] (1 action; Interact): load one dose of an inhaled or ingested poison you hold (or a sleeping draught) into your gravel. The next creature that fails its save against your gravel is exposed to it as if it had inhaled it, and your Gravel Burst surge can deliver it to every creature that fails.
 - **13:** **Surge: Fuse** [two-actions] (2 actions, 1 Stand Point; incapacitation): your gravel enters a creature that's sickened by it and fuses with its bones (Fortitude). On a failure, it's immobilized and off-guard for 1 round; on a critical failure, it's paralyzed for 1 round. While your gravel is fused in it, you share its space and can't be targeted separately. You leave when the effect ends or when it succeeds at a Fortitude save at the end of its turn.
@@ -475,7 +474,7 @@ From The Hustle, Walking Heart · **Price:** your muscles grip and shake only wh
 
 - **1:** Your skin grips: you can Interact with an object that's touching your body even when your hands are full (take a dagger off a table you're leaning on, catch a coin in your sleeve), and you gain a climb Speed equal to half your Speed on rough surfaces.
   - **Clamp** [reaction] (reaction, once per round; trigger: a melee Strike hits you): your muscles clamp onto the weapon or limb and crush it for 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 5d6 at 17th; basic Reflex). On a failure, you grab the attacker until the end of its next turn; on a critical failure, it's restrained until the end of its next turn.
-  - **Surge: Vibrating Fist** [one-action] (1 action, 1 Stand Point): your stand's fist vibrates into a creature it hits. On a hit, the target attempts a Fortitude save or is enfeebled 2 for 1 round. From 5th level, this surge costs 2 actions [two-actions] and deals 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th) instead of the Strike's normal damage.
+  - **Surge: Vibrating Fist** [one-action] (1 action, 1 Stand Point): your stand's fist vibrates into a creature it hits. On a hit, the target attempts a Fortitude save or is enfeebled 2 for 1 round. From 5th level, this surge deals 6d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 13d6 at 19th) instead of the Strike's normal damage.
   - **Temporary Hit Points** (passive): At the start of each of your turns, you gain 4 temporary Hit Points. You have them when combat begins, and they refill rather than stack.
 - **5:** **Cut Loose** [one-action] (1 action): vibrate a blade or edge you hold against something tied or wrapped around you or an adjacent ally. You or the ally can then Escape with a +2 circumstance bonus, and an ordinary rope, wire or string is cut.
 - **9:** **Convulse** [one-action] (1 action): send the vibration through a creature you or your stand are touching, or through an object it holds. Its muscles convulse, dealing 3d6 bludgeoning damage (4d6 at 13th level, 5d6 at 17th; basic Fortitude). On a failure or critical failure, one of its arms seizes and it can't use that hand for 1 round (a creature holding no weapon is enfeebled 1 for 1 round instead), and on a critical failure it's also immobilized for 1 round.

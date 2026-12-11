@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Softening Strike</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand Strikes and softens the armor or hide of the creature it hits (@Check[fortitude|against:stand]{Fortitude}). A failure has no effect; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU]{Soften}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Softening Strike</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand Strikes, dealing one extra weapon damage die, and softens the armor or hide of the creature it hits (@Check[fortitude|against:stand]{Fortitude}). A failure has no effect; on a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

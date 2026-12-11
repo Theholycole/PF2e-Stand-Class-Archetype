@@ -166,7 +166,7 @@ export function standStats(b) {
     const unarmed = PROF[rank(lv, [[1, 1], [7, 2], [15, 3]])];
     const defense = PROF[rank(lv, [[1, 1], [11, 2], [19, 3]])];
     const prec = PRECISION[g.precision] ?? 0;
-    const spec = lv >= 15 ? 6 : lv >= 13 ? 3 : lv >= 7 ? 2 : 0;
+    const spec = lv >= 15 ? 6 : lv >= 7 ? 2 : 0;
     const cap = b.key === "str" ? 3 : 4;
     const itemAC = b.key === "str" ? 2 : 1;
     const p = PRIMARY[b.primary.form] ?? PRIMARY.maneuver;

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sliding Strike</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand Strikes and slides the wound into the creature it hits. The wound opens in the cut for 1d6 extra force damage before the save, and the slid wound deals @Damage[1d6[force]]{1d6 force} damage (2d6 from 13th) instead of its usual damage. The source regains Hit Points equal to half that extra damage. On a critical failure, the slid wound also bleeds: 1d6 persistent bleed damage.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX]{Slide}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sliding Strike</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn): your stand Strikes and slides the wound into the creature it hits. The wound opens in the cut for 1d6 extra force damage before the save, and the slid wound deals @Damage[1d6[force]]{1d6 force} damage (2d6 from 13th) instead of its usual damage. The source regains Hit Points equal to half that extra damage. On a critical failure, the target is also @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2} and the slid wound bleeds for 1d6 persistent bleed damage (from 13th, it's also @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1} on a failure).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

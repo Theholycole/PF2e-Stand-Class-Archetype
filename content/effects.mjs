@@ -17,7 +17,7 @@ const DEFS = [
     {
         name: "Effect: Worn Stand",
         from: "Integrated stand (Worn Stand, Second Skin)",
-        text: "Your stand is merged with you. Your unarmed Strikes use the stand's attack modifier and damage, and Act Together actions happen from your space. You can still Act Together while merged: the stand's action happens from your space, through your body (a Strike with its numbers, a Stand Ability, or another stand action), and if it Strides it carries you with it. You and the stand share one multiple attack penalty. You gain the stand's ghostly resistance (half your level, minimum 1; three quarters of your level from 17th). From 7th level (Second Skin) you gain +1 status bonus to Athletics.",
+        text: "Your stand is merged with you. Your unarmed Strikes use the stand's attack modifier and damage, and Act Together actions happen from your space. You can still Act Together while merged: the stand's action happens from your space, through your body (a Strike with its numbers, a Stand Ability, or another stand action), and if it Strides it carries you with it. You and the stand share one multiple attack penalty. You gain the stand's ghostly resistance (half your level, minimum 1; three quarters of your level from 17th), except against area damage. From 7th level (Second Skin) you gain +1 status bonus to Athletics.",
         duration: UNLIMITED,
         rules: [
             { key: "FlatModifier", selector: "athletics", type: "status", value: 1, predicate: [{ gte: ["self:level", 7] }], label: "Second Skin" },
@@ -81,13 +81,10 @@ const DEFS = [
     {
         name: "Effect: Softened Armor",
         from: "Soften",
-        // (2026-12-09 text check: the surge lasts 3 rounds; the 13th-level weapon-and-armor surge gives –1)
-        text: "Your armor is rubbery for 3 rounds: –2 status penalty to AC (–1 if the stand softened your weapon and armor together). (If the stand softened your weapon, its damage is halved; apply that by hand.)",
-        duration: { value: 3, unit: "rounds", expiry: "turn-end", sustained: false },
-        rules: [
-            pick("penalty", "Armor only (–2) or weapon and armor (–1)", [2, 1]),
-            { key: "FlatModifier", selector: "ac", type: "status", value: "-@item.flags.system.rulesSelections.penalty" },
-        ],
+        // (2026-12-11 one version: Surge: Armor lasts 1 minute; the 13th-level weapon-and-armor surge is –2 for 3 rounds)
+        text: "Your armor is rubbery for 1 minute: –2 status penalty to AC (you're also off-guard for 1 round). If the stand softened your weapon and armor together, it lasts 3 rounds instead (remove this effect then), and your weapon's damage is halved; apply that by hand.",
+        duration: MINUTE,
+        rules: [{ key: "FlatModifier", selector: "ac", type: "status", value: -2 }],
     },
     {
         // (0.5.2) as the book has it: +1 AC, resistance 1 physical (2 from 9th), cold Strikes, skating from 5th
@@ -234,7 +231,7 @@ const DEFS = [
     {
         name: "Effect: Armed (Bomb Touch)",
         from: "Bomb Touch",
-        text: "This creature carries a creature bomb. When it's detonated it takes the bomb's damage with no save (double if it critically failed the Fortitude save, half if it succeeded). The Bomb Touch card's Detonate armed creature button does it.",
+        text: "This creature carries a creature bomb. When it's detonated it takes three times the bomb's damage with no save (six times if it critically failed the Fortitude save, one and a half times if it succeeded). The Bomb Touch card's Detonate armed creature button does it.",
         duration: UNLIMITED,
         rules: [],
     },

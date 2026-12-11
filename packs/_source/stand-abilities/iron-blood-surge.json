@@ -11,7 +11,7 @@
       "value": "action"
     },
     "actions": {
-      "value": 2
+      "value": 1
     },
     "traits": {
       "value": [
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): you tear the iron out in a rush, dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th) to a creature within 30 feet; on a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): you tear the iron out in a rush, dealing @Damage[(min(11,4+1*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (+1d6 at 7th level and every 2 levels after, to 11d6 at 19th) to a creature within 30 feet (@Check[fortitude|against:stand|basic]{basic Fortitude} save); on a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

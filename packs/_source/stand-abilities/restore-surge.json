@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): heal a creature @Damage[(min(6,1+1*max(0,floor((@actor.level - 4)/4)+1)))d8] + your key attribute modifier (+1d8 at 4th level and every 4 levels after, to 6d8 at 20th). Restore's healing can't target you or your stand.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): heal a creature @Damage[(min(6,1+1*max(0,floor((@actor.level - 2)/4)+1)))d8] + your key attribute modifier (+1d8 at 2nd level and every 4 levels after, to 6d8 at 18th). Restore's healing can't target you or your stand.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

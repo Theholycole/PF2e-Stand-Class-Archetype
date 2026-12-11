@@ -10,11 +10,15 @@ test("Bomb Touch dice and bursts follow the text (3d6 at 5th, 4d6 at 8th–9th, 
 
 test("Meteor Call reads its table", () => {
     assert.equal(M.meteorDice(1, 5, false), 2);
-    assert.equal(M.meteorDice(4, 20, true), 3); // below 5th only the 5-ft square
+    assert.equal(M.meteorDice(4, 20, true), 4); // below 5th only the 5-ft square
     assert.equal(M.meteorDice(9, 10, true), 16);
     assert.equal(M.meteorDice(20, 5, true), 48);
     assert.deepEqual([1, 5, 11, 17].map(M.meteorSplash), [1, 2, 3, 4]);
-    assert.deepEqual(M.meteorSurge(13, true), { dice: 14, burst: 20 });
+    assert.deepEqual(M.meteorSurge(13, true), { dice: 22, burst: 20 });
+    assert.deepEqual([5, 11, 20].map((l) => M.meteorSurge(l).dice), [10, 16, 24]);
+    assert.deepEqual([5, 15, 17, 20].map((l) => M.meteorSurge(l, true).dice), [12, 26, 27, 31]);
+    assert.deepEqual([3, 7, 11, 15, 19].map((l) => M.meteorDice(l, 5, true)), [4, 28, 36, 39, 48]);
+    assert.deepEqual([M.meteorDice(15, 10, true), M.meteorDice(15, 10, false)], [20, 12]);
 });
 
 test("damage letters", () => {
@@ -27,9 +31,9 @@ test("damage letters", () => {
 });
 
 test("Card Storage dice by Bulk and cap by level", () => {
-    assert.equal(M.cardDamage("L"), "1d4");
-    assert.equal(M.cardDamage("6"), "5d6");
-    assert.equal(M.cardDamage(5), "4d6");
+    assert.equal(M.cardDamage("L"), "2d4");
+    assert.equal(M.cardDamage("6"), "8d6");
+    assert.equal(M.cardDamage(5), "6d6");
     assert.deepEqual([1, 5, 9, 13, 17].map(M.cardCap), [1, 3, 4, 6, 12]);
 });
 
@@ -84,7 +88,10 @@ test("minions: level − 2 Low numbers, limits from the text", () => {
     const g = M.minionStats("wish-golem", 9, { attack: 18, damageMinus4: "2d8+1", damageType: "bludgeoning" });
     assert.equal(g.attack, 18);
     assert.equal(g.max, 2);
-    assert.equal(M.minionStats("storybook", 13, { attack: 25, flat: 6 }).damage, "2d6+6");
+    assert.equal(M.minionStats("storybook", 13, { attack: 25, flat: 6 }).damage, "3d6+6");
+    assert.equal(M.minionStats("storybook", 5, { attack: 14, damage: "2d8+4", flat: 4 }).damage, "2d8+4");
+    assert.deepEqual([1, 3, 4].map((l) => M.minionStats("storybook", l).damage), ["2d6", "2d6+1", "2d6+3"]);
+    assert.deepEqual([1, 5, 9, 13, 17].map(M.wrenchDice), [2, 3, 5, 7, 9]);
     assert.equal(M.minionStats("life-giving", 1).size, "tiny");
     assert.deepEqual([1, 9, 17].map(M.stickerCap), [2, 3, 4]);
     assert.deepEqual(M.limbSticker("legs", 13), { speed: -20 });
@@ -94,7 +101,7 @@ test("0.5.3: hanging shots, seeking bomb, Shared Fate halves, meteor aura, freez
     assert.equal(M.hangingGuard(5), null);
     assert.deepEqual(M.hangingGuard(9), { max: 2, seconds: 60, range: 5, offGuard: false });
     assert.equal(M.hangingGuard(13).seconds, 600);
-    assert.deepEqual([13, 17, 20].map(M.seekingBombDice), [6, 7, 8]);
+    assert.deepEqual([13, 15, 17, 20].map(M.seekingBombDice), [14, 16, 18, 20]);
     assert.deepEqual([5, 9, 17].map(M.sharedFateHalves), [0, 2, 4]);
     assert.equal(M.meteorAura(13), 19);
     assert.equal(M.freezeAir(1), null);

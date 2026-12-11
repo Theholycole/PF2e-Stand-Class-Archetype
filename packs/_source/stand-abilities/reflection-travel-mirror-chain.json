@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5OtQ4WMm6gaa8tZc]{Reflection Travel}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Mirror Chain</strong> <span class=\"action-glyph\">2</span> (surge: 2 actions, 1 Stand Point): your stand jumps between up to three reflections, making a Strike from each against a different creature. Each Strike gets the extra weapon damage die and the damage bonus per weapon damage die of a Strike from a reflection.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5OtQ4WMm6gaa8tZc]{Reflection Travel}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Mirror Chain</strong> <span class=\"action-glyph\">2</span> (2 actions, once per combat): your stand jumps between up to three reflections within 30 ft, making a Strike from each against a different creature. If at least one reflective surface is in range, the other reflections can be the ones in the creatures' own eyes. Each Strike gets the extra weapon damage die and the damage bonus per weapon damage die of a Strike from a reflection.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

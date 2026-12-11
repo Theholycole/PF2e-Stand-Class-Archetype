@@ -4,7 +4,7 @@
 
 From Echoes · Stick written sounds onto things, and they become real. **Price:** a mark on a surface catches whoever touches it, ally or foe.
 
-- **1:** **Place a Mark** [one-action] (1 action; 2 actions from 9th level): place a mark on a surface or creature within 30 ft. Pick one:
+- **1:** **Place a Mark** [one-action] (1 action; each kind of mark once per turn): place a mark on a surface or creature within 30 ft. Pick one:
     - **BOOM:** goes off when touched or at the start of your next turn, in a 5-ft burst around the mark: 1d6 sonic damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a critical failure, a creature is also stunned 1 and deafened for 1 minute.
     - **SLIP:** the floor becomes difficult terrain, and a creature that crosses it must succeed at an Acrobatics check against your DC or fall prone.
     - **BOING:** a creature that enters it is pushed 20 ft. A creature that falls onto a BOING mark takes no falling damage and bounces up to 10 ft.
@@ -14,21 +14,20 @@ From Echoes · Stick written sounds onto things, and they become real. **Price:*
 - **5:** You can keep two marks at once.
   - **Two Floor Marks** (passive): One Place a Mark activity can put SLIP or BOING floor marks under up to two creatures within 30 ft (one each).
   - Add **SIZZLE:** a mark on one creature that goes off like BOOM but only on that creature, with fire damage instead of sonic, and on a failed save it also takes 1d6 persistent fire damage.
-  - **BIG BOOM** [two-actions] (2 actions, 1 Stand Point): up to two creatures within 30 ft each get a mark that goes off at once: 3d6 sonic damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex). On a critical failure, the creature is also off-guard until the start of your next turn.
-- **9:** Place a Mark now costs 2 actions [two-actions], including SIZZLE and floor marks. BIG BOOM is unchanged.
-  - **Marks Deafen** (passive): A creature with a mark on it is deafened while the mark lasts, and a floor mark that goes off deafens the creature that set it off.
+  - **BIG BOOM** [one-action] (1 action, 1 Stand Point): up to two creatures within 30 ft each get a mark that goes off at once: 3d6 sonic damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex). On a critical failure, the creature is also off-guard until the start of your next turn.
+- **9:** **Marks Deafen** (passive): A creature with a mark on it is deafened while the mark lasts, and a floor mark that goes off deafens the creature that set it off.
 - **13:** A mark can record the sounds around it for up to 1 hour, then replay them when touched or at a time you choose within 1 day.
   - **Out of Combat** (passive): Outside a fight, your marks last up to 1 day.
 - **17:** One Place a Mark activity can place marks on two creatures.
   - **Wider Blast** (passive): BIG BOOM marks up to three creatures.
 
 **Outside combat**
-- **Distraction:** Use Place a Mark [one-action] (1 action; 2 actions from 9th level) to put a BOOM mark on a far wall that goes off at the start of your next turn, even if nobody touches it. The bang gives you an opening to Create a Diversion or slip past guards while they go to look.
-- **Tripwire alarm:** Use Place a Mark [one-action] (1 action; 2 actions from 9th level) to put BOOM on a door, a chest lid or a stretch of floor, or SLIP on a camp path. Whoever touches or crosses it sets it off or falls, and you hear it.
-- **Covering a retreat:** Use Place a Mark [one-action] (1 action; 2 actions from 9th level) to put SLIP on a corridor floor behind the party as it runs. Pursuers face difficult terrain and an Acrobatics check against your DC or fall prone.
-- **Door bouncer:** Use Place a Mark [one-action] (1 action; 2 actions from 9th level) to put BOING on a doorway. A guard dog or intruder that enters is pushed 20 ft.
+- **Distraction:** Use Place a Mark [one-action] (1 action) to put a BOOM mark on a far wall that goes off at the start of your next turn, even if nobody touches it. The bang gives you an opening to Create a Diversion or slip past guards while they go to look.
+- **Tripwire alarm:** Use Place a Mark [one-action] (1 action) to put BOOM on a door, a chest lid or a stretch of floor, or SLIP on a camp path. Whoever touches or crosses it sets it off or falls, and you hear it.
+- **Covering a retreat:** Use Place a Mark [one-action] (1 action) to put SLIP on a corridor floor behind the party as it runs. Pursuers face difficult terrain and an Acrobatics check against your DC or fall prone.
+- **Door bouncer:** Use Place a Mark [one-action] (1 action) to put BOING on a doorway. A guard dog or intruder that enters is pushed 20 ft.
 - **Gap jump:** With the GM's approval, a willing ally steps onto BOING and is pushed across a gap or up toward a ledge.
-- **Recorded evidence (13th):** Use Place a Mark [one-action] (1 action; 2 actions from 9th level) to leave a mark in a room to record up to 1 hour of what is said there, then replay it when you touch it or at a time you choose within 1 day.
+- **Recorded evidence (13th):** Use Place a Mark [one-action] (1 action) to leave a mark in a room to record up to 1 hour of what is said there, then replay it when you touch it or at a time you choose within 1 day.
 - *GM note:* BOING doesn't say which way it pushes, so the GM decides the direction. Other creative uses of the marks are at the GM's discretion.
 
 ### Memory Discs
@@ -88,7 +87,6 @@ From Moody Blues · **Price:** it only replays the past, and while it does, your
   - **Replay an Action** [one-action] (1 action, 1 Stand Point): replay a creature's last action. You learn what it did and to whom, and for 1 round you and allies within 30 ft gain a +2 status bonus to AC and a +1 status bonus to saves against that creature.
   - **Repeat a Task** (passive): Your stand can also repeat a task a replayed creature performed in that area (steering a ship, working a lock, a secret knock): for that check you count as trained and gain a +2 circumstance bonus.
 - **9:** The replayed action shows its next one too: Replay an Action's bonus also applies against every creature that acted alongside it, and lasts 2 rounds.
-  - **Replay Bonus Range** (passive): From 9th level, the bonuses of your replays reach only allies within 15 ft.
 - **13:** Replay the Area reaches back a week.
 - **17:** Replay a creature's fight: you know its strongest ability before it uses it.
 
@@ -104,10 +102,10 @@ From Moody Blues · **Price:** it only replays the past, and while it does, your
 From Man in the Mirror · **Price:** you need a mirror or reflective surface.
 
 - **1:** **Enter the Mirror** [one-action] (1 action): send your stand into a mirror. It can see the mirror world and move through it.
-  - **Reach Out** [one-action] (1 action): your stand reaches out of a reflection at a creature within 30 ft: 1d4 bludgeoning damage (2d4 at 5th level, 3d4 at 9th, 4d4 at 13th and 5d4 at 17th; basic Reflex). Only a critical failure has an extra effect: the creature is half-dragged into the glass, off-guard and immobilized for 1 round. From 5th to 8th level, your stand can Reach Out only once per turn.
+  - **Reach Out** [one-action] (1 action): your stand reaches out of a reflection at a creature within 30 ft: 1d4 bludgeoning damage (2d4 at 3rd level, +1d4 at 5th level and every 2 levels after, to 10d4 at 19th; basic Reflex). Only a critical failure has an extra effect: the creature is half-dragged into the glass, off-guard and immobilized for 1 round. Until 9th level, your stand can Reach Out only once per turn.
   - **Unseen in the glass** (passive): only you and the creature your stand reaches for can see your stand.
   - **Glass Guard** [reaction] (reaction, once per round; trigger: a creature targets your stand with an attack): your stand gains a +1 circumstance bonus to AC against that attack.
-- **5:** **Pull Through** [two-actions] (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: 2d6 slashing damage (3d6 at 9th level, 4d6 at 13th and 5d6 at 17th; basic Will). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.
+- **5:** **Pull Through** [two-actions] (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.
 - **9:** You choose what comes into the mirror world with the creature (its weapons stay outside).
 - **13:** **Bring Allies In** [one-action] (1 action): you bring allies into the mirror world. You and allies there can walk through it and step out through any other reflective surface you reach.
 - **17:** Pull Through can pull in two creatures.
@@ -124,7 +122,7 @@ From Man in the Mirror · **Price:** you need a mirror or reflective surface.
 From Justice · **Price:** it affects only creatures with an open wound. *Friendly fire:* the fog's penalty also hits wounded allies in it, you and your stand included.
 
 - **1:** **Fog** [one-action] (1 action): fill a 20-ft burst within 30 ft with fog for 1 minute. Wounded creatures in it take a –1 status penalty to attack rolls.
-- **5:** **Puppet Strings** [one-action] (1 action, 1 Stand Point; incapacitation): a wounded creature attempts a Will save. The strings cut in: 8d6 mental damage (13d6 at 9th level, 18d6 at 13th, 23d6 at 17th and 25d6 at 20th; basic Will). On a failure, you control its next action, and it's off-guard until the end of your next turn. On a critical failure, you control its whole next turn, and it's off-guard until the end of your next turn.
+- **5:** **Puppet Strings** [one-action] (1 action, 1 Stand Point; incapacitation): a wounded creature attempts a Will save. The strings cut in: 8d6 mental damage (10d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 18d6 at 13th, 20d6 at 15th, 23d6 at 17th and 25d6 at 19th; basic Will). On a failure, you control its next action, and it's off-guard until the end of your next turn. On a critical failure, you control its whole next turn, and it's off-guard until the end of your next turn.
 - **9:** The fog fills a 30-ft burst.
 - **13:** The fog can make illusions of buildings or crowds.
   - **Two Puppets** (passive): Puppet Strings can control two creatures.
@@ -143,17 +141,17 @@ From Justice · **Price:** it affects only creatures with an open wound. *Friend
 From Tenore Sax · **Price:** the illusion breaks if a creature touches the walls to test them.
 
 - **1:** **Corridor** [two-actions] (2 actions): make an illusion of a 10-ft corridor.
-  - **Fold** [one-action] (1 action; once per turn from 5th to 8th level): fold the corridor around a creature within 30 ft. Walls that aren't there close in: 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will). On a critical failure, it's turned around and off-guard until the start of your next turn.
-- **5:** **Lost in the Maze** [one-action] (1 action, 1 Stand Point; 2 actions from 13th level): each creature you choose in a 5-ft burst within 30 ft attempts a Will save. On a failure, it's turned around and off-guard until the start of your next turn. On a critical failure, it's also lost in the maze for 1 round: it can only Stride, in a direction you choose.
+  - **Fold** [one-action] (1 action; once per turn until 9th level): fold the corridor around a creature within 30 ft. Walls that aren't there close in: 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will). On a critical failure, it's turned around and off-guard until the start of your next turn.
+- **5:** **Lost in the Maze** [one-action] (1 action, 1 Stand Point): each creature you choose in a 5-ft burst within 30 ft attempts a Will save. On a failure, it's turned around and off-guard until the start of your next turn. On a critical failure, it's also lost in the maze for 1 round: it can only Stride, in a direction you choose.
 - **9:** Disbelieving the illusion takes a Recall Knowledge or Seek check against your DC. A creature that tracks by scent can attempt the disbelief check each round, with a +2 circumstance bonus.
-- **13:** Lost in the Maze now costs 2 actions [two-actions]. A creature that fails its save against Lost in the Maze is also lost in the maze for 1 round.
+- **13:** A creature that fails its save against Lost in the Maze is also lost in the maze for 1 round.
   - **Illusions Carry Sound** (passive): Your illusions also carry sound, wind, warmth and wet, though never smell.
 - **17:** Lost in the Maze has a range of 60 ft.
   - **Lasting Maze** (10 minutes): hold the maze as a lasting illusion over a whole building or a 60-ft burst for 1 hour, with endless hallways and false rooms. Touching a wall still breaks it, for that creature only.
 
 **Outside combat**
 - **False wall:** Use Corridor [two-actions] (2 actions) to make a 10-ft corridor illusion that hides a doorway, a side passage or an alcove where the party is hiding, or leads pursuers into a dead end. From 13th it has sound, wind and warmth too. Anyone who touches it breaks it.
-- **Losing pursuers (5th):** Chasers who critically fail against Lost in the Maze [one-action] (1 action, 1 Stand Point; 2 actions from 13th level) (fail, from 13th) can only Stride the way you choose for 1 round. Steer them away from where the party fled. From 17th the range is 60 ft.
+- **Losing pursuers (5th):** Chasers who critically fail against Lost in the Maze [one-action] (1 action, 1 Stand Point) (fail, from 13th) can only Stride the way you choose for 1 round. Steer them away from where the party fled. From 17th the range is 60 ft.
 - **Warded rest (17th):** Use Lasting Maze (10 minutes) to cover a building or a 60-ft burst with endless hallways and false rooms for 1 hour. This protects a rest site or the room where the real treasure is.
 - *GM note:* the illusion has no smell, so scent-trackers get extra chances to see through it.
 
@@ -200,7 +198,7 @@ From Surface · **Price:** your stand is the copy of one creature at a time. Tha
 From Enigma · **Price:** you can seal a creature only while it's frightened 1 or more.
 
 - **1:** **Seal** [one-action] (1 action): fold a paper around an unattended object or a hazard within your stand's reach (a fire, boiling water, a falling stone). It stays sealed until the paper is unfolded.
-  - **Unfold** [one-action] (1 action): open a sealed paper at a creature within 30 ft, and what it held bursts out: 1d6 damage of that kind (2d6 at 9th level and 3d6 at 17th; basic Reflex; fire if unsure). On a failure, the creature is also frightened 1. On a critical failure, it also takes 1d6 persistent damage of that kind and is frightened 2. From 5th to 8th level, you can Unfold only once per turn.
+  - **Unfold** [one-action] (1 action): open a sealed paper at a creature within 30 ft, and what it held bursts out: 1d6 damage of that kind (2d6 at 9th level and 3d6 at 17th; basic Reflex; fire if unsure). On a failure, the creature is also frightened 1. On a critical failure, it also takes 1d6 persistent damage of that kind and is frightened 2. Until 9th level, you can Unfold only once per turn.
   - **Unfold Gently** [one-action] (1 action): anyone can open a sealed paper this way, setting what it held down beside the paper, unharmed and unharming.
 - **5:** Unfold hits each creature you choose in a 10-ft burst within 30 ft.
   - **Fold Away** [one-action] (1 action, 1 Stand Point; incapacitation): up to two frightened creatures within 30 ft attempt Will saves. Failure: stunned 2 as the paper half-closes on it. Critical failure: sealed for 1 round. A sealed creature is folded into the paper: it can't act or perceive, it can't be targeted or harmed, and when the sealing ends it reappears where the paper is.
@@ -209,7 +207,6 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 1 o
   - **Paper Capacity** (passive): Each sealed paper can hold up to 10 Bulk.
 - **17:** Fold Away can seal up to three creatures.
   - **Out of Combat** (passive): Outside a fight, a sealed creature stays sealed until someone unfolds the paper.
-  - **Unfold Frightens Less** (passive): Unfold now frightens only on a critical failure (frightened 2).
 
 **Outside combat**
 - **Pocket storage:** Seal [one-action] (1 action) an unattended object in your stand's reach and carry it as a folded sheet: a crate of food, a lantern's flame, a pot of boiling water kept hot. Use Unfold Gently [one-action] (1 action) to set it down unharmed.
@@ -269,13 +266,13 @@ From Bohemian Rhapsody · **Price:** the target must know the story.
 - **1:** **Pull a Character** [one-action] (1 action): pull a story character out of a book as a Small minion that lasts 1 minute.
   - **Living Performance** (passive): Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to Create a Diversion.
   - **Command** [one-action] (1 action): command one of your characters (each character once per turn; from 13th, one Command can command your second and third characters together, each attacking a different creature).
-  - **How Characters Fight** (passive): Until 5th level, your characters fight with low attack and damage for your level. From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but roll only one damage die (two from 13th level), and a character's critical hit leaves its target off-guard until the start of your next turn.
+  - **How Characters Fight** (passive): Until 5th level, your characters fight with low attack for your level, and their hits deal 2d6 damage (2d6+1 at 3rd level and 2d6+3 at 4th). From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but always roll two damage dice (three from 13th level), and a character's critical hit leaves its target off-guard until the start of your next turn.
 - **5:** You can have two characters.
   - **Story Trance** [one-action] (1 action, 1 Stand Point): the story pulls in each creature you choose in a 10-ft burst within 30 ft that knows the story (Will negates). Each is fascinated by its role for 1 round, and you choose one action it uses as its character (control, see Defaults).
 - **9:** Outside a fight, a creature that fails its save against Story Trance is caught in its role for 10 minutes (incapacitation) and acts out its character's part as the story goes (a wolf chases, a sleeping princess sleeps, a lost child wanders off).
 - **13:** You can have three characters.
   - **Tough Characters** (passive): Your characters gain resistance to physical damage equal to half your level.
-- **17:** Story Trance's fascination lasts 2 rounds, and it pulls in up to two creatures you choose within 30 ft instead of a burst.
+- **17:** Story Trance's fascination lasts 2 rounds.
 
 **Outside combat**
 - **Living performance:** Use Pull a Character [one-action] (1 action) on a well-known fairy tale to put on a show for 1 minute: +2 circumstance bonus to Performance, or use it to Create a Diversion.
@@ -329,13 +326,12 @@ From Paper Moon King · **Price:** it only affects a creature that touches your 
 From Fun Fun Fun · **Price:** a mark must be placed on the limb first.
 
 - **1:** **Mark** (passive; once per turn): whenever your stand hits a creature with a Strike, it marks one of its limbs. Marks last until the end of the encounter.
-  - **Wrench** [one-action] (1 action): wrench a marked creature within 30 ft: 2d6 bludgeoning damage (4d6 at 5th level, 6d6 at 9th, 8d6 at 13th and 10d6 at 17th; basic Fortitude). On a failure, it falls prone and is off-guard until the start of your next turn. On a critical failure, it's also stunned 1.
-- **5:** **Grab and Wrench** [two-actions] (2 actions, 1 Stand Point): your stand grabs a creature within 15 ft and marks two of its limbs (no mark needed first, whatever the save), then wrenches them: 3d6 bludgeoning damage (4d6 at 7th level; 10d6 at 9th, +2d6 at 11th and every 2 levels after, to 16d6 at 15th, and 16d6 through 20th; basic Fortitude). On a failure, the creature drops an item or falls prone, and its marked limbs keep jerking: it's off-guard for 1 minute.
+  - **Wrench** [one-action] (1 action): wrench a marked creature within 30 ft: 2d6 bludgeoning damage (3d6 at 5th level, 5d6 at 9th, 7d6 at 13th and 9d6 at 17th; basic Fortitude). On a failure, it falls prone and is off-guard until the start of your next turn. On a critical failure, it's also stunned 1.
+- **5:** **Grab and Wrench** [two-actions] (2 actions, 1 Stand Point): your stand grabs a creature within 15 ft and marks two of its limbs (no mark needed first, whatever the save), then wrenches them: 8d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 22d6 at 19th; basic Fortitude). On a failure, the creature drops an item or falls prone, and its marked limbs keep jerking: it's off-guard for 1 minute.
   - **Out of Combat** (passive): Outside a fight, your stand can use **Touch Mark** [one-action] (1 action) to mark a limb by touch; the creature notices only with a Perception check against your DC, and those marks last 1 hour.
 - **9:** Your stand's Strike marks two limbs.
 - **13:** Outside a fight, you choose where a creature with a marked limb goes on its next Stride. An unaware creature doesn't resist; an aware one attempts a Will save to negate.
-- **17:** Grab and Wrench's fall or dropped item and its off-guard now happen only on a critical failure.
-  - **Puppet Pull** [one-action] (1 action, 1 Stand Point): a marked creature within 30 ft attempts a Will save. On a failure, it loses its first action on its next turn (stunned 1). On a critical failure, it's controlled for 1 round (see Defaults).
+- **17:** **Puppet Pull** [one-action] (1 action, 1 Stand Point): a marked creature within 30 ft attempts a Will save. On a failure, it loses its first action on its next turn (stunned 1). On a critical failure, it's controlled for 1 round (see Defaults).
   - **Four Marked Limbs** (passive): When a creature with four limbs marked fails or critically fails its save against Wrench, it's also controlled for 1 round (see Defaults; incapacitation), once per minute.
 
 **Outside combat**
@@ -424,7 +420,7 @@ From Under World · **Price:** only what really happened on this ground, and not
 
 - **1:** **Dig Up an Event** (10 minutes): dig up one event from the last day in a 30-ft burst of ground, replayed by earth figures that everyone can see. While you Sustain it, you learn what happened, and you can ask the figures of the people in it up to three questions, which they answer as they would have then.
   - **Dig Up a Blow** [one-action] (1 action): in a fight, the earth replays a blow struck on this ground at a creature within 30 ft: 1d8 bludgeoning damage (2d8 at 3rd level, 3d8 at 7th, 4d8 at 11th and 5d8 from 15th to 20th; basic Reflex).
-- **5:** **Relive the Turn** [one-action] (1 action, 1 Stand Point): trap a creature within 30 ft in its own last turn (Will negates). At 5th–8th level, the earth also replays a blow on it: the same damage as Dig Up a Blow (basic Will). On a failure, it's slowed 1 for 1 round, and on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure, it's also off-guard during that turn.
+- **5:** **Relive the Turn** [one-action] (1 action, 1 Stand Point): trap a creature within 30 ft in its own last turn (Will negates). The earth also replays a blow on it: the same damage as Dig Up a Blow (basic Will). On a failure, it's slowed 1 for 1 round, and on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure, it's also off-guard during that turn.
 - **9:** You can dig up events up to 1 year old.
   - **Stray Pieces Strike** (passive): Stray pieces of a violent memory strike the living: each creature that ends its turn inside a replay of a violent event you Sustain takes 3d6 damage (4d6 at 13th level and 5d6 at 17th; basic Reflex) from a falling beam, a stray arrow or the like, of the kind that object deals.
 - **13:** **Memory Cavern** (1 minute): open a cavern of earth memory beneath the area, entered through an object you choose (a spoon, a doorframe, a cup). It holds up to 8 creatures and collapses into a shallow hole when you end it.

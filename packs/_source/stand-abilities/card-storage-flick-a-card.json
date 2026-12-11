@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Flick a Card</strong> <span class=\"action-glyph\">1</span> (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (@Check[reflex|against:stand|basic]{basic Reflex}): light 1d4, Bulk 1 1d6, Bulk 2 2d6, Bulk 3 3d6, Bulk 4 4d6, Bulk 6 5d6, Bulk 12 6d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Flick a Card</strong> <span class=\"action-glyph\">1</span> (1 action): your stand flicks a card at a creature within its range, and a stored object bursts out at it. It deals bludgeoning damage by the object's Bulk (@Check[reflex|against:stand|basic]{basic Reflex}): light 2d4, Bulk 1 2d6, Bulk 2 3d6, Bulk 3 5d6, Bulk 4 6d6, Bulk 6 8d6, Bulk 12 9d6. The object lands next to the target; storing it again takes Store or Draw. Between fights you restock your deck.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -374,18 +374,20 @@ function checkShotsOnMove(token, from, to) {
 
 OPS.meteor = async ({ actorUuid, point, size, openSky, indoors, follow, surge }) => {
     const actor = actorFrom(actorUuid);
-    const ok = await addPending({ kind: "meteor", owner: actorUuid, turns: indoors ? 2 : 1, point, size, openSky, follow: follow ?? null, surge: !!surge });
+    // the surge's meteor lands at once
+    if (surge) return landPending({ kind: "meteor", owner: actorUuid, point, size, openSky, surge: true }, game.combat);
+    const ok = await addPending({ kind: "meteor", owner: actorUuid, turns: indoors ? 2 : 1, point, size, openSky, follow: follow ?? null });
     if (!ok) return;
-    const region = await drawArea({ label: surge ? "Meteor (surge)" : "Meteor", point, radius: surge ? M.meteorSurge(lvOf(actor), openSky).burst : size === 5 ? 0 : size, square: size === 5 && !surge, user: actor });
+    const region = await drawArea({ label: "Meteor", point, radius: size === 5 ? 0 : size, square: size === 5, user: actor });
     const combat = game.combat;
     const list = combat.getFlag(MODULE_ID, "pending");
     list.at(-1).region = region?.id ?? null;
     await combat.update({ [flagKey("pending")]: list }, QUIET);
-    await card(actor, `${actor.name} calls a meteor${surge ? " (surge)" : ""}`, [`It lands at the start of ${indoors ? "your turn after next (indoors)" : "your next turn"}${follow ? ", following the marked creature" : ""}.`]);
+    await card(actor, `${actor.name} calls a meteor`, [`It lands at the start of ${indoors ? "your turn after next (indoors)" : "your next turn"}${follow ? ", following the marked creature" : ""}.`]);
 };
 
 async function landPending(entry, combat) {
-    const actor = actorFrom(entry.owner), lv = lvOf(actor), scene = combat.scene ?? canvas.scene;
+    const actor = actorFrom(entry.owner), lv = lvOf(actor), scene = combat?.scene ?? canvas.scene;
     if (entry.kind === "slow-shot") {
         const t = scene.tokens.get(entry.targetId);
         const inLine = t && M.onLine(entry.from, entry.at, sq(t));
@@ -398,7 +400,7 @@ async function landPending(entry, combat) {
         ], { whisperGM: true });
     }
     if (entry.kind === "slow-volley") {
-        const dice = lv >= 17 ? Math.max(16, M.dice.halfS(lv) + M.dice.D(lv)) : M.dice.S(lv);
+        const dice = M.dice.S(lv);
         const tokens = [], half = {};
         for (const m of entry.marks) {
             const t = scene.tokens.get(m.id);
@@ -422,6 +424,7 @@ async function landPending(entry, combat) {
             const s = M.meteorSurge(lv, entry.openSky);
             const half = Math.ceil(s.dice / 2), rest = s.dice - half;
             ({ lines } = await resolve({ actor, tokens: hit, title: "Meteor (surge)", damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 || (entry.openSky && d <= 1) ? [["prone", 1]] : []), ...(entry.openSky && d <= 1 ? [["dazzled", 1]] : [])], timers: entry.openSky && d <= 1 ? [["dazzled", "start-user"]] : [] }) }));
+            if (lv >= 17) lines.push("A second meteor lands too: each creature in it takes half the first's damage again, on the same save (apply it by hand).");
         } else {
             const n = M.meteorDice(lv, entry.size, entry.openSky);
             const half = Math.ceil(n / 2), rest = n - half;
@@ -493,7 +496,7 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature }) => {
         if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"]);
         const mult = d === 2 ? 0.5 : d === 0 ? 2 : 1;
         await putEffect(t.actor, "Effect: Armed (Bomb Touch)", { flags: { origin: actor.uuid, mult } });
-        return card(actor, `${t.name} is armed as a bomb`, [`${DEGREE[d]}: detonating deals ${mult === 2 ? "double" : mult === 0.5 ? "half (a weaker charge)" : "full"} bomb damage, no save.`]);
+        return card(actor, `${t.name} is armed as a bomb`, [`${DEGREE[d]}: detonating deals ${mult === 2 ? "six times the" : mult === 0.5 ? "one and a half times the (a weaker charge)" : "three times the"} bomb damage, no save.`]);
     }
     const bombs = actor.getFlag(MODULE_ID, "bombs") ?? [];
     const keep = [...bombs, point].slice(-b.max);
@@ -518,7 +521,7 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds }) => {
         const lines = [];
         for (const t of armed) {
             const e = effectOn(t.actor, "Effect: Armed (Bomb Touch)", actor.uuid);
-            const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: formula, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
+            const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: formula, noSaveMult: 3 * (e.getFlag(MODULE_ID, "mult") ?? 1) });
             lines.push(...r.lines);
             await e.delete();
         }
@@ -722,7 +725,7 @@ OPS.ironBlood = async ({ actorUuid, targetIds, surge }) => {
     const list = toks(targetIds).slice(0, surge && lv >= 13 ? 2 : 1);
     if (!list.length) return ui.notifications.warn("Target the creature first.");
     if (surge && !(await spendPoint(actor))) return;
-    const formula = surge ? `(${M.dice.halfS(lv)}d6)[slashing]` : `{(${M.dice.D(lv)}d6)[slashing]}`;
+    const formula = surge ? `(${M.dice.halfS(lv) + 1}d6)[slashing]` : `{(${M.dice.D(lv)}d6)[slashing]}`;
     const { lines } = await resolve({
         actor, tokens: list, title: "Iron Blood", damage: formula, save: "fortitude",
         outcome: (d) => {
@@ -772,7 +775,7 @@ OPS.wrench = async ({ actorUuid, targetIds }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     const marked = toks(targetIds).filter((t) => effectOn(t.actor, "Effect: Puppet Marks", actor.uuid));
     if (!marked.length) return ui.notifications.warn("Target a creature with one of your marks.");
-    const { lines } = await resolve({ actor, tokens: marked.slice(0, 1), title: "Wrench", damage: `(${2 * M.dice.D(lv)}d6)[bludgeoning]`, save: "fortitude", outcome: (d) => (d <= 1 ? { conditions: [["prone", 1], ["off-guard", 1], ...(d === 0 ? [["stunned", 1]] : [])], timers: [["off-guard", "start-user"]], notes: ["off-guard until the start of your next turn (comes off by itself)"] } : {}) });
+    const { lines } = await resolve({ actor, tokens: marked.slice(0, 1), title: "Wrench", damage: `(${M.wrenchDice(lv)}d6)[bludgeoning]`, save: "fortitude", outcome: (d) => (d <= 1 ? { conditions: [["prone", 1], ["off-guard", 1], ...(d === 0 ? [["stunned", 1]] : [])], timers: [["off-guard", "start-user"]], notes: ["off-guard until the start of your next turn (comes off by itself)"] } : {}) });
     return card(actor, "Wrench", lines);
 };
 
@@ -826,7 +829,7 @@ OPS.cardFlick = async ({ actorUuid, targetIds, index, surge }) => {
     const card0 = deck[index], t = toks(targetIds)[0];
     if (!card0 || !t) return ui.notifications.warn("Pick a stored object and target a creature.");
     if (surge && !(await spendPoint(actor))) return;
-    const formula = surge ? `(${M.dice.halfS(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
+    const formula = surge ? `(${M.dice.S(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
     const { lines } = await resolve({ actor, tokens: [t], title: "Card Storage", damage: formula, save: "reflex" });
     deck.splice(index, 1);
     await actor.setFlag(MODULE_ID, "deck", deck);
@@ -836,7 +839,7 @@ OPS.phaseRelease = async ({ actorUuid, targetIds, index }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), list = actor.getFlag(MODULE_ID, "phase") ?? [];
     const blow = list[index], t = toks(targetIds)[0];
     if (!blow || !t) return ui.notifications.warn("Pick a stored blow and target the creature that touched it.");
-    const formula = blow.surge ? `(${M.dice.halfS(lv)}d6)[force]` : `(${blow.dice})[${blow.type || "bludgeoning"}]`;
+    const formula = blow.surge ? `(${M.dice.halfS(lv) + 2}d6)[force]` : `(${blow.dice})[${blow.type || "bludgeoning"}]`;
     const { lines } = await resolve({ actor, tokens: [t], title: "Phase Store", damage: formula, save: "reflex", outcome: (d) => (d === 0 && lv >= 5 ? { conditions: [["off-guard", 1], ...(lv >= 17 ? [["immobilized", 1]] : [])], timers: [["off-guard", "end-user"]], notes: ["thrown off its footing: off-guard until the end of your next turn (comes off by itself)"] } : {}) });
     list.splice(index, 1);
     await actor.setFlag(MODULE_ID, "phase", list);
@@ -850,9 +853,9 @@ OPS.unfold = async ({ actorUuid, targetIds, index }) => {
     const n = Math.ceil(M.dice.D(lv) / 2);
     const { lines } = await resolve({
         actor, tokens: lv >= 5 ? tokens : tokens.slice(0, 1), title: "Paper Seal", damage: `(${n}d6)[${type}]`, save: "reflex",
-        outcome: (d) => (lv >= 17 ? (d === 0 ? { conditions: [["frightened", 2]] } : {}) : d === 1 ? { conditions: [["frightened", 1]] } : d === 0 ? { conditions: [["frightened", 2]], notes: [`1d6 persistent ${type}`] } : {}),
+        outcome: (d) => (d === 1 ? { conditions: [["frightened", 1]] } : d === 0 ? { conditions: [["frightened", 2]], notes: [`1d6 persistent ${type}`] } : {}),
     });
-    if (lv < 17) for (const t of tokens) { const l = lines.find((x) => x.startsWith(esc(t.name))); if (/critical failure/.test(l ?? "")) await applyParts(t, [{ persistent: true, formula: "1d6", type }]); }
+    for (const t of lv >= 5 ? tokens : tokens.slice(0, 1)) { const l = lines.find((x) => x.startsWith(esc(t.name))); if (/critical failure/.test(l ?? "")) await applyParts(t, [{ persistent: true, formula: "1d6", type }]); }
     list.splice(index, 1);
     await actor.setFlag(MODULE_ID, "seals", list);
     return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines);
@@ -1577,11 +1580,11 @@ export function abilityButtons(item, actor, button) {
                 if (!point) return;
                 run("meteor", { ...A, point, size, openSky: !!r.openSky, indoors: !!r.indoors, follow: r.follow ? targetsNow()[0]?.id : null });
             });
-            add("Meteor surge (10-ft burst)", async () => {
-                const r = await promptForm("Meteor surge", `<div class="form-group"><label>Open sky</label><input type="checkbox" name="openSky"></div><div class="form-group"><label>Indoors</label><input type="checkbox" name="indoors"></div>`);
+            add(`Meteor surge (lands now, ${lv >= 13 ? 15 : 10}-ft burst)`, async () => {
+                const r = await promptForm("Meteor surge", `<div class="form-group"><label>Open sky</label><input type="checkbox" name="openSky"></div>`);
                 if (!r || !(await spendPoint(actor))) return;
                 const point = await burstCentre("Click the burst's centre");
-                if (point) run("meteor", { ...A, point, size: 10, openSky: !!r.openSky, indoors: !!r.indoors, surge: true });
+                if (point) run("meteor", { ...A, point, size: 10, openSky: !!r.openSky, surge: true });
             }, 5);
             break;
         case "time-stop": {
@@ -1638,7 +1641,7 @@ export function abilityButtons(item, actor, button) {
         case "card-storage":
             add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${M.cardCap(lv)} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: ["L", "1", "2", "3", "4", "6", "12"] }] }));
             add("Flick a card at target", async () => { const i = await pickStored(actor, "deck", "Which card?", (e) => `${e.name} (Bulk ${e.bulk}: ${M.cardDamage(e.bulk)})`); if (i !== null) run("cardFlick", { ...A, targetIds: T(), index: i }); });
-            add("Card surge at target (half S)", async () => { const i = await pickStored(actor, "deck", "Which card?", (e) => e.name); if (i !== null) run("cardFlick", { ...A, targetIds: T(), index: i, surge: true }); }, 9);
+            add("Card Burst at target (surge)", async () => { const i = await pickStored(actor, "deck", "Which card?", (e) => e.name); if (i !== null) run("cardFlick", { ...A, targetIds: T(), index: i, surge: true }); }, 9);
             break;
         case "phase-store":
             add("Stored blows", () => editStore(actor, "phase", { label: "Phase Store", max: lv >= 17 ? 2 : 1, fields: [{ name: "where", placeholder: "object or surface" }, { name: "dice", placeholder: "weapon dice, e.g. 2d8" }, { name: "type", options: ["bludgeoning", "piercing", "slashing", "force"] }] }));

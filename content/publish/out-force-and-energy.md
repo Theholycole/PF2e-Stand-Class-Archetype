@@ -8,12 +8,12 @@ From Killer Queen · Turn what your stand touches into a bomb. · **Price:** the
   - **Detonate** [one-action] (1 action): the bomb explodes in a 5-ft burst for 2d6 force damage (3d6 at 4th level, 4d6 at 7th, 5d6 at 13th, 6d6 at 16th and 7d6 at 19th), basic Reflex save. The blast spares creatures you choose. A creature that critically fails its save is knocked prone.
   - **Killer Queen's Touch** [two-actions] (2 actions): your stand Strikes a creature; on a hit, the creature it touched explodes for your bomb's damage, with no save.
 - **5:** **Surge: Creature Bomb** [one-action] (1 action, 1 Stand Point): arm a creature within your stand's reach that your stand touches (Fortitude negates; on a success it carries a weaker charge that deals half the damage).
-  - **Detonate Creature** [one-action] (1 action): the armed creature takes your bomb's damage with no save, or double damage if it critically failed the save to be armed.
+  - **Detonate Creature** [one-action] (1 action): the armed creature takes three times your bomb's damage with no save, or six times if it critically failed the save to be armed.
   - **Out of Combat:** When you Detonate [one-action] (1 action) an armed unattended object or a corpse, you can do it silently, vaporizing it completely without harming anything around it and leaving no trace.
 - **9:** You can keep two bombs armed. When your stand Strikes, it can arm both the object at its target's feet and the one at its own feet.
   - **Bigger Bursts** (passive): your bursts are now 10 ft.
 - **13:** Arming a creature bomb no longer costs a Stand Point (it is still 1 action).
-  - **Surge: Seeking Bomb** [one-action] (1 action, 1 Stand Point): release a seeking bomb, a minion with a 20-ft Speed. It moves to the hottest creature within 60 ft and explodes in your bomb's burst for 6d6 force damage (7d6 at 16th level, 8d6 at 19th), basic Reflex save.
+  - **Surge: Seeking Bomb** [one-action] (1 action, 1 Stand Point): release a seeking bomb, a minion with a 20-ft Speed. It moves to the hottest creature within 60 ft and explodes in your bomb's burst for 14d6 force damage (16d6 at 15th level, 18d6 at 17th and 20d6 at 19th), basic Reflex save.
 - **17:** Your bursts are now 15 ft. Detonating one bomb detonates all of them. A creature caught in several bursts takes the damage once, plus 1d6 for each extra burst.
   - **Hidden Bomb** [one-action] (1 action, once per day): hide a bomb in a willing creature for 1 day. The first creature that learns your identity from that creature is armed with your creature bomb (no save), which you can detonate as normal.
 
@@ -29,17 +29,16 @@ From Killer Queen · Turn what your stand touches into a bomb. · **Price:** the
 
 From Magician's Red · **Price:** full power needs the target in your stand's line of sight within 30 ft of your stand. All of your Flame's ranges and areas are measured from your stand, not from you.
 
-- **1:** **Fire Ankh** [one-action] (1 action): your stand throws a fire ankh at a creature within 30 ft. It takes 1d6 fire damage (3d6 at 5th level, 5d6 at 9th), basic Reflex save. On a failure it also takes 1d6 persistent fire damage. On a critical failure it is also restrained by ropes of flame for 1 round. Instead of a creature, your stand can play its fire on an unattended object within 30 ft (a rope, chain, lock, bars, a rail) to cut or melt it. This deals the ankh's damage to that object alone, without spreading to anything around it.
+- **1:** **Fire Ankh** [one-action] (1 action): your stand throws a fire ankh at a creature within 30 ft. It takes 1d6 fire damage (2d6 at 5th level, 5d6 at 9th), basic Reflex save. On a failure it also takes 1d6 persistent fire damage. On a critical failure it is also restrained by ropes of flame for 1 round. Instead of a creature, your stand can play its fire on an unattended object within 30 ft (a rope, chain, lock, bars, a rail) to cut or melt it. This deals the ankh's damage to that object alone, without spreading to anything around it.
 - **5:** **Surge: Fire Cone or Cross Fire Hurricane** [one-action] (1 action, 2 Stand Points): either a 30-ft cone from your stand's space, or a 15-ft burst within 30 ft. Each creature in the area takes 5d6 fire damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), basic Reflex save. Either area spares creatures you choose. A creature that fails also takes the ankh's 1d6 persistent fire damage.
 - **9:** You gain imprecise heat sense with a range of 50 ft. It senses breathing, warm creatures and stands, even invisible ones.
-- **13:** Your Flame surge now costs 2 actions [two-actions] (still 2 Stand Points).
-  - **Living flame** (passive): you and your stand burn as living flame. A creature that hits you or your stand with a melee Strike takes 2d6 fire damage (at most once per round for each of you).
+- **13:** **Living flame** (passive): you and your stand burn as living flame. A creature that hits you or your stand with a melee Strike takes 2d6 fire damage (at most once per round for each of you).
 - **17:** **Twin ankhs** (passive): each Fire Ankh action can target up to 2 creatures within 30 ft. Each takes the ankh's 5d6 fire damage (basic Reflex save).
 
 **Outside combat**
 - **Controlled fire (1st):** Your stand lights campfires, torches or fuses, or burns through ropes and nets within 30 ft with Fire Ankh [one-action] (1 action). It chooses what it burns, dealing the ankh's damage to the object's HP.
 - **Catching a runner (1st):** In a chase, a fleeing suspect who critically fails against your Fire Ankh is restrained by ropes of flame for 1 round, which gives allies a turn to close in. It still deals fire damage, so use it on someone who can take a hit.
-- **Fire rescue (5th):** Your Surge: Fire Cone or Cross Fire Hurricane [one-action] (1 action, 2 Stand Points; 2 actions from 13th) spares chosen creatures, so you can burn a path through brambles or webs around allies without hurting them.
+- **Fire rescue (5th):** Your Surge: Fire Cone or Cross Fire Hurricane [one-action] (1 action, 2 Stand Points) spares chosen creatures, so you can burn a path through brambles or webs around allies without hurting them.
 - **Life detector (9th):** During the Search exploration activity, your heat sense finds breathing, warm creatures and stands within 50 ft, including invisible ones: ambushers in a ruin, a stand user behind a wall, survivors under rubble. Use it before entering a room.
 - **Checking for life (9th):** The same sense tells you whether a "corpse" or a statue-still guard is breathing, which can expose someone faking death or a disguised creature.
 - *GM note:* the heat sense is imprecise, so you know a creature is there but not its exact square.
@@ -51,11 +50,10 @@ From Red Hot Chili Pepper · **Price:** it only travels through wires, metal or 
 - **1:** Your stand travels through conductors. The first Strike it makes from inside one deals 1d6 extra electricity damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
   - **Static Jolt** [one-action] (1 action): a creature within 30 ft takes 1d6 electricity damage (3d6 at 5th level, 5d6 at 9th, 6d6 at 13th and 8d6 at 17th), basic Reflex save; no conductor is needed.
   - **Absorb** (passive): whenever you or your stand would take electricity damage, you ignore it and regain that many Hit Points instead.
-- **5:** **Surge: Discharge** [two-actions] (2 actions, 1 Stand Point): a creature touching connected metal or water takes 6d6 electricity damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), basic Fortitude save.
+- **5:** **Surge: Discharge** [one-action] (1 action, 1 Stand Point): a creature touching connected metal or water takes 6d6 electricity damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), basic Fortitude save.
   - **Carry a Light Item** (passive): your stand can carry a light item through conductors.
   - **Into the Current** [reaction] (reaction, once per round; trigger: a creature's Strike hits your stand): your stand slips into a battery you carry or a power source within 5 ft and lets the blow pass through the current. Reduce that Strike's damage, after resistances, by 2 (4 from 9th, 6 from 20th). It doesn't work against spells, areas or persistent damage.
-- **9:** The Discharge now costs 1 action [one-action] (still 1 Stand Point).
-  - **Drain Power** [one-action] (1 action): your stand's Strikes gain a +1 status bonus to damage for 1 minute.
+- **9:** **Drain Power** [one-action] (1 action): your stand's Strikes gain a +1 status bonus to damage for 1 minute.
   - **Drain to Heal** [one-action] (1 action): while your stand is within 30 ft of wires, you regain 6d6 Hit Points (8d6 at 13th level, 10d6 at 17th).
   - **Surge: Conductor Line** [one-action] (1 action, 1 Stand Point; your stand must be inside a wire, cable or pipe within 30 ft): the current runs to you and you release it as a 60-ft line, 5 ft wide. Every creature in the line, allies included, takes 10d6 electricity damage (+2d6 at 11th level and every 2 levels after, to 20d6 at 19th), basic Reflex save. Price: the current also runs through every creature touching those wires, ally or foe.
 - **13:** The Discharge also splashes to creatures within 5 ft of its target.
@@ -80,13 +78,12 @@ From Weather Report · **Price:** it needs open sky for anything beyond fog and 
   - **Air Cushion** [reaction] (reaction; trigger: you or a creature within 30 ft falls, or is thrown from a cart or mount): a cushion of air catches it, and it takes no damage from the first 30 ft of the fall or the crash.
   - **Atmospheric Layers** [reaction] (reaction, once per round, works anywhere; trigger: a ranged Strike would hit you or an ally within 30 ft): a layer of thickened air turns it, giving a +2 circumstance bonus to AC against that Strike.
 - **5:** Your hail can come as a squall: it hits up to 2 creatures, and each one that fails takes a –2 circumstance penalty to attack rolls for 1 minute instead of being off-guard.
-  - **Surge: Lightning Strike** [two-actions] (2 actions, 2 Stand Points, outdoors): lightning strikes one creature for 5d6 electricity damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), basic Reflex save. On a critical failure it's stunned 1.
+  - **Surge: Lightning Strike** [one-action] (1 action, 2 Stand Points, outdoors): lightning strikes one creature for 6d6 electricity damage (7d6 at 7th level, 8d6 at 9th, 11d6 at 13th and 14d6 at 17th), basic Reflex save. On a critical failure it's stunned 1.
   - **Cloud Suit** [two-actions] (2 actions): wrap yourself or an adjacent ally in a cloud suit for 1 minute. The wearer can breathe normally where the air is thin, foul or gone.
-- **9:** The Lightning Strike now costs 1 action [one-action] (still 2 Stand Points).
-  - **Oxygen Overdose** [two-actions] (2 actions, only in an enclosed space with walls and a ceiling): flood a 10-ft burst within 30 ft with oxygen. Each creature in it attempts a Fortitude save. Failure: sickened 1, and slowed 1 for 1 round. Critical failure: sickened 2, and slowed 1 for 1 round.
+- **9:** **Oxygen Overdose** [two-actions] (2 actions, only in an enclosed space with walls and a ceiling): flood a 10-ft burst within 30 ft with oxygen. Each creature in it attempts a Fortitude save. Failure: sickened 1, and slowed 1 for 1 round. Critical failure: sickened 2, and slowed 1 for 1 round.
 - **13:** Your hail can come as freezing fog. It deals the hail's damage, and on a failure the target is clumsy 1 and takes a –10-ft status penalty to its Speeds until the start of your next turn, instead of being off-guard. On a critical failure, both last 1 minute.
 - **17:** **Heavy Weather** [one-action] (1 action, outdoors, once per day): call Hail that brings heavy weather: on a failure the target is off-guard, stupefied 2 and slowed 1 until the start of your next turn.
-  - **Lightning Strike Forks** (passive): the Lightning Strike costs 2 actions again [two-actions] (still 2 Stand Points), and it forks to up to 3 creatures.
+  - **Lightning Strike Forks** (passive): the Lightning Strike forks to up to 3 creatures.
 
 **Outside combat**
 - **Cover of fog (1st):** Raise Fog [two-actions] (2 actions) as a 15-ft burst for 1 minute that makes everything in it concealed. Use it to Hide or Sneak, screen an ally from a watcher, give someone privacy, or cover a getaway.
@@ -141,16 +138,16 @@ From C-Moon · **Price:** gravity points away from you, so it pushes allies near
 From Bastet · **Price:** the target must touch your trap first.
 
 - **1:** **Plant Magnet Trap** (10 minutes): plant a magnet trap; a creature that touches it is affected as if magnetized.
-  - **Magnetize** [one-action] (1 action): magnetize a creature your stand hits. Metal objects nearby slam into it for 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Fortitude save. On a failure it's magnetized: metal objects stick to it, and it's clumsy 1 for 1 round if it wears metal or carries metal weapons (clumsy 2 for 1 minute on a critical failure).
+  - **Magnetize** [one-action] (1 action, once per turn): magnetize a creature your stand hit this turn. Metal objects nearby slam into it for 1d6 bludgeoning damage (+1d6 at 3rd level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a failure it's magnetized: metal objects stick to it, and it's clumsy 1 for 1 round if it wears metal or carries metal weapons (clumsy 2 for 1 minute on a critical failure).
 - **5:** Magnetism grows: a magnetized creature's clumsy rises to 2 after 3 rounds.
-  - **Surge: Metal Storm** [two-actions] (2 actions, 1 Stand Point): pull every unattended metal object within 30 ft onto a creature. It takes 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Reflex save, and it's magnetized on a failure.
+  - **Surge: Metal Storm** [one-action] (1 action, 1 Stand Point): pull every unattended metal object within 30 ft onto a creature. It takes 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), basic Reflex save. On a failure it's magnetized, and off-guard for 1 round.
 - **9:** Two magnetized creatures within 30 ft of each other are pulled together. At the start of each of their turns, each attempts a Reflex save or is pulled 10 ft toward the other. If they collide, both take 3d6 bludgeoning damage (4d6 at 13th level, 5d6 at 17th).
-- **13:** Magnetize can target up to 2 creatures your stand hits with one action.
+- **13:** Magnetize can target up to 2 creatures your stand hit this turn with one action.
 - **17:** A magnetized creature is immobilized against metal surfaces for 1 round.
 
 **Outside combat**
 - **Sentry trap (1st):** Use Plant Magnet Trap (10 minutes) to plant a magnet trap at a door, path, railing or door handle while you rest or before a heist. Anyone who touches it gets metal stuck to them, which marks them and makes them clumsy if they wear metal or carry metal weapons. The clumsy penalty applies to their Dexterity-based checks, including Stealth, Acrobatics and Thievery.
-- **Metal finder (5th):** Use Surge: Metal Storm [two-actions] (2 actions, 1 Stand Point) to drag loose metal objects within 30 ft into view: dropped keys, hidden coins, a weapon in murky water.
+- **Metal finder (5th):** Use Surge: Metal Storm [one-action] (1 action, 1 Stand Point) to drag loose metal objects within 30 ft into view: dropped keys, hidden coins, a weapon in murky water.
 - **Lodestone lure (1st):** A magnetized creature has metal stuck to it, so you can tag a target for tracking: a +2 circumstance bonus to Track it for 1 minute (GM call).
 - **Sticking two runners together (9th):** Two magnetized creatures within 30 ft must save each turn or be pulled 10 ft together. This slows a pair of fleeing suspects, or a courier and their guard.
 - **Pinning a fugitive (17th):** A magnetized target who stumbles against an iron gate, a railing or a metal door during a chase is stuck there for 1 round.
@@ -227,9 +224,9 @@ From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it 
 
 - **1:** **Call Meteorite** [two-actions] (2 actions): call a meteorite on a 5-ft square within 60 ft. It lands at the start of your next turn and deals the meteorite damage in the table below, half bludgeoning and half fire (basic Reflex save). A creature that fails is frightened 1 (frightened 2 on a critical failure). Under open sky it deals the table's open-sky damage instead, and a creature that critically fails is knocked prone. Indoors, it must punch through the roof or a wall first: it lands at the start of your turn after next, and its square or area becomes difficult terrain from the rubble. It can't reach underground. Your meteors burn up harmlessly just before they would hit you, unless something solid between you and the meteor takes the impact first. When your meteorite lands, each creature within 5 ft of its square takes fire splash damage: 1 (2 at 5th level, 3 at 11th, 4 at 17th), allies included.
   - **Meteor aura** (passive): your stand shields your side from your own meteors. Your allies within 30 ft of your stand have resistance equal to 1½ × your level (rounded down) against your meteors (meteorite, splash and surge), applied once against each meteor's total. A meteor this resistance reduces to 0 damage imposes none of its conditions.
-  - **Meteor heat** (passive): your stand's fists hold a fallen star's heat. Its Strikes deal 1d6 extra fire damage (2d6 at 5th level, 3d6 at 11th, 4d6 at 17th), and a critical hit sets the target smouldering: 1d6 persistent fire damage (2d6 from 13th).
+  - **Meteor heat** (passive): your stand's fists hold a fallen star's heat. Its Strikes deal 1d6 extra fire damage (2d6 at 17th level), and a critical hit sets the target smouldering: 1d6 persistent fire damage (2d6 from 13th).
 - **5:** Each time you call a meteorite, choose its size: the 5-ft square (the most damage), a 10-ft burst or a 20-ft burst. The bigger the area, the fewer the dice (table below).
-- **5:** **Surge: Meteor Strike** [two-actions] (2 actions, 1 Stand Point): the meteor lands in a 10-ft burst within 60 ft, hitting every creature in it, allies included. It deals 3d6 damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), half bludgeoning and half fire, basic Reflex save. A creature that fails is frightened 1; on a critical failure it's frightened 2 and knocked prone. Under open sky the surge meteor deals 6d6 (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), its burst is 15 ft, and a creature that fails is also knocked prone and dazzled for 1 round.
+- **5:** **Surge: Meteor Strike** [two-actions] (2 actions, 1 Stand Point): the meteor lands at once in a 10-ft burst within 60 ft, hitting every creature in it, allies included. It deals 10d6 damage (+2d6 at 7th level and every 2 levels after, to 24d6 at 19th), half bludgeoning and half fire, basic Reflex save. A creature that fails is frightened 1; on a critical failure it's frightened 2 and knocked prone. Under open sky the surge meteor deals 12d6 (16d6 at 7th level, 18d6 at 9th, 20d6 at 11th, 22d6 at 13th, 26d6 at 15th, 27d6 at 17th and 31d6 at 19th), its burst is 15 ft, and a creature that fails is also knocked prone and dazzled for 1 round.
 - **9:** When you call a meteor (Call Meteorite or Meteor Strike), you can choose a creature in its area for it to follow; the meteor lands on that creature's new space.
 - **13:** The surge's burst is 15 ft. Under open sky the surge burst is 20 ft.
 - **17:** Each surge calls two meteors. The second deals half the first's damage; creatures attempt one save for both.
@@ -250,10 +247,15 @@ From Planet Waves · **Price:** it takes time to arrive, and longer indoors; it 
 | Level | 5-ft square | 10-ft burst | 20-ft burst |
 |---|---:|---:|---:|
 | 1st | 3d6 | — | — |
+| 3rd | 4d6 | — | — |
 | 5th | 24d6 | 12d6 | 8d6 |
+| 7th | 28d6 | 14d6 | 9d6 |
 | 9th | 32d6 | 16d6 | 11d6 |
+| 11th | 36d6 | 18d6 | 12d6 |
 | 13th | 36d6 | 18d6 | 12d6 |
+| 15th | 39d6 | 20d6 | 13d6 |
 | 17th | 45d6 | 23d6 | 15d6 |
+| 19th | 48d6 | 24d6 | 16d6 |
 | 20th | 48d6 | 24d6 | 16d6 |
 
 Meteor Call is slow to land and hits anyone under it. Call it on foes your allies aren't fighting next to.
@@ -286,8 +288,11 @@ From Ozon Baby · **Price:** it only works through openings or wounds. An openin
 | Level | Through a Wound | Air Pressure |
 |---|---|---|
 | 5th | 7d6 | 5d6 |
+| 7th | 10d6 | 8d6 |
 | 9th | 10d6 | 8d6 |
+| 11th | 13d6 | 10d6 |
 | 13th | 16d6 | 13d6 |
+| 15th | 20d6 | 16d6 |
 | 17th | 20d6 | 16d6 |
 | 20th | 20d6 | 16d6 |
 
@@ -369,7 +374,6 @@ From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you
 - **13:** Weightlessness on a creature lasts up to 1 minute, but from its second turn on it attempts a Reflex save at the end of each of its turns to end it.
   - **Wider Vacuum** (passive): your vacuum is a 20-ft burst.
 - **17:** A creature that critically fails its save against your vacuum is suffocating for 1 round: it is stunned 2.
-  - **Spit Change** (passive): your spit now makes a creature off-guard only on a critical failure (it's still weightless and immobilized on a failure).
 
 **Zero Gravity damage:**
 
@@ -377,9 +381,12 @@ From Jumpin' Jack Flash · **Price:** it starts with spit, so your stand (or you
 |---|---|---|
 | 1st | 1d6 | — |
 | 5th | 2d6 | 10d6 |
+| 7th | 2d6 | 12d6 |
 | 9th | 8d6 | 16d6 |
+| 11th | 8d6 | 18d6 |
 | 13th | 10d6 | 18d6 |
 | 17th | 15d6 | 18d6 |
+| 19th | 15d6 | 20d6 |
 | 20th | 15d6 | 20d6 |
 
 **Outside combat**
@@ -436,14 +443,14 @@ From Speed King · **Price:** touch only, and stored heat burns whoever touches 
 
 From Awaking III Leaves · **Price:** an arrow works only where your stand places it by touch, and it can be knocked loose or turned back against you.
 
-- **1:** **Throw** [one-action] (1 action): your stand places an arrow on an unattended object of up to 2 Bulk and sends it flying up to 30 ft in a straight line. An object that strikes a creature deals 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save.
+- **1:** **Throw** [one-action] (1 action): your stand places an arrow on an unattended object of up to 2 Bulk and sends it flying up to 30 ft in a straight line. An object that strikes a creature deals 1d6 bludgeoning damage (3d6 at 5th level, 4d6 at 9th, 5d6 at 13th and 7d6 at 17th), basic Reflex save.
   - **Push** [one-action] (1 action): your stand places an arrow on a creature it touches. The creature is pushed 10 ft in the arrow's direction (Fortitude negates), and it falls prone on a critical failure. A splash of liquid or a loose object sent this way can douse a torch or knock over a lamp.
 - **5:** **Lift** [one-action] (1 action): place an upward arrow on yourself or a willing creature your stand touches. Until the end of its next turn it has a fly Speed equal to half its Speed and doesn't fall.
-  - **Surge: Debris Cluster** [two-actions] (2 actions, 1 Stand Point): your stand fires a cluster of arrowed debris at a creature within 30 ft. It takes 5d6 bludgeoning damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), basic Reflex save, and is pushed 10 ft on a failure; on a critical failure it's also knocked prone.
+  - **Surge: Debris Cluster** [one-action] (1 action, 1 Stand Point): your stand fires a cluster of arrowed debris at a creature within 30 ft. It takes 5d6 bludgeoning damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th), basic Reflex save, and is pushed 10 ft on a failure; on a critical failure it's also knocked prone.
 - **9:** **Expel** [one-action] (1 action): your stand places an outward arrow on you or a willing creature it touches. One foreign thing inside it is pushed out: a poison or disease that a stand gave it gets a new save with a +2 circumstance bonus, and a stand, parasite or swallowed object inside it is expelled.
 - **13:** **Surge: Opposing Arrow** [reaction] (reaction, 1 Stand Point; trigger: a ranged Strike or physical projectile would hit you or an adjacent ally): set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point.
-  - **Stack arrows** (passive): your Throw and your Push can use two arrows in the same direction, which doubles the distance (a 60-ft throw, a 20-ft push) and makes the thrown object deal 8d6 bludgeoning damage (10d6 at 17th level).
-- **17:** **Surge: Three Arrows** [two-actions] (2 actions, 1 Stand Point): your stand sets three arrows around a 15-ft burst within 30 ft. Each creature you choose inside takes 9d6 bludgeoning damage (10d6 at 19th level) as its momentum leaves by the shortest route, basic Fortitude save, and on a failure it's pushed out of the area that way. Until the start of your next turn, any ranged Strike made into or out of the area takes a –2 circumstance penalty.
+  - **Stack arrows** (passive): your Throw and your Push can use two arrows in the same direction, which doubles the distance (a 60-ft throw, a 20-ft push) and makes the thrown object deal 10d6 bludgeoning damage (13d6 at 17th level).
+- **17:** **Surge: Three Arrows** [two-actions] (2 actions, 1 Stand Point): your stand sets three arrows around a 15-ft burst within 30 ft. Each creature you choose inside takes 18d6 bludgeoning damage (20d6 at 19th level) as its momentum leaves by the shortest route, basic Fortitude save, and on a failure it's pushed out of the area that way. Until the start of your next turn, any ranged Strike made into or out of the area takes a –2 circumstance penalty.
   - **Out of Combat:** Out of combat, Surge: Three Arrows [two-actions] (2 actions, 1 Stand Point) can carry a load of up to 20 Bulk out of an enclosed space by the shortest open route.
 
 **Outside combat**
@@ -472,10 +479,15 @@ From November Rain · **Price:** your rain forms only within 10 ft of your body,
 | Level | Heavy rain | Guided drop | Pinning drop | Downpour |
 |---|---|---|---|---|
 | 1st | 1d6 | 1d6 | — | — |
+| 3rd | 2d6 | 2d6 | — | — |
 | 5th | 5d6 | 2d6 | — | 6d6 |
+| 7th | 7d6 | 3d6 | — | 9d6 |
 | 9th | 7d6 | 3d6 | — | 11d6 |
+| 11th | 9d6 | 4d6 | — | 13d6 |
 | 13th | 9d6 | 4d6 | 9d6 | 16d6 |
+| 15th | 11d6 | 5d6 | 9d6 | 17d6 |
 | 17th | 11d6 | 5d6 | 11d6 | 20d6 |
+| 19th | 11d6 | 5d6 | 11d6 | 22d6 |
 | 20th | 11d6 | 5d6 | 11d6 | 22d6 |
 
 **Outside combat**

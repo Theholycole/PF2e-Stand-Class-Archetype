@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ChdmfOQMzAj1fX5W]{Rage Field}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): each enemy in the field attempts a @Check[will|against:stand]{Will} save. On a failure, it must Strike the nearest creature on its turn for 1 round; on a critical failure, for 1 minute. Allies in the field attempt the save too, with the same results.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ChdmfOQMzAj1fX5W]{Rage Field}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): each enemy in the field takes @Damage[(1+1*min(1,max(0,@actor.level - 8))+2*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 16)))d6[mental]] damage (2d6 at 9th level, 4d6 at 13th and 6d6 at 17th; @Check[will|against:stand|basic]{basic Will} save). On a failure, it's also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} and must Strike the nearest creature on its turn for 1 round. On a critical failure, it's also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 2} and must Strike the nearest creature on its turn for 1 minute. Allies in the field attempt the save too, with a +2 circumstance bonus, but they're affected only on a critical failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
