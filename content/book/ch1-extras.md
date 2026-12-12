@@ -6,8 +6,8 @@ Restored from the Nov 28 book (pages 4 to 7). Each ## section is placed by build
 
 The Stand User is the most versatile and powerful summoner, but the stronger an effect is, the stricter its condition. Every strong feat or ability pays one of three prices:
 
-1. **Range.** Full-power melee only works close to you. Barrage and other heavy blows need the stand within 10 ft and keep it there until your next turn, so you and your stand end up side by side, right where area attacks and flanking hurt a summoner most.
-2. **Condition.** Spell- or impulse-level effects only work in a set situation: by touch, through metal, in water, in a mirror, on a sleeping target. Kineticists blast at range with no setup; stands don't.
+1. **Range.** Full-power melee only works close to you. Barrage and other heavy blows need the stand within 10 ft and keep it there until your next turn, so you and your stand end up side by side.
+2. **Condition.** Spell- or impulse-level effects only work in a set situation: by touch, through metal, in water, in a mirror, on a sleeping target.
 3. **Limited use.** A few effects have almost no condition but work a set number of times or cost Stand Points. Time Stop is the model: 1 charge (3 from 5th level) that comes back when you rest for 10 minutes, and no Stand Point cost or other catch.
 
 Weak or utility effects stay free. Every feat and Stand Ability in this book follows these rules.
