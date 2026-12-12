@@ -1,0 +1,50 @@
+{
+  "_id": "Net94MsA6NVMTGUA",
+  "_key": "!items!Net94MsA6NVMTGUA",
+  "name": "Liquid Ground: Rebound punch",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "liquid-ground-rebound-punch",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RUB0mm3IBKAp1XcI]{Liquid Ground}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rebound punch</strong> (passive): once per turn, a melee Strike by your stand (or by you, while merged) made while standing on your liquid ground gains a +1 circumstance bonus to damage per weapon damage die, as the fist bounces back off the ground, and a creature it hits is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn as its footing sloshes (knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} on a critical hit).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Liquid Ground"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

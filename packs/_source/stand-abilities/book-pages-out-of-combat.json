@@ -1,0 +1,50 @@
+{
+  "_id": "HU3hf08CKUkae6L7",
+  "_key": "!items!HU3hf08CKUkae6L7",
+  "name": "Book Pages: Out of Combat",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "book-pages-out-of-combat",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UGU2evrNMJ5qlCFE]{Book Pages}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Out of Combat</strong> (passive): Outside a fight, you can <strong>Read the Whole Book</strong> (1 minute) of a willing, @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} or @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} creature: every fact you ask, its memories, and its abilities and weaknesses, including a stand's.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Book Pages"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

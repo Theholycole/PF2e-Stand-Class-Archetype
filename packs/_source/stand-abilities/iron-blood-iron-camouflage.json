@@ -1,0 +1,50 @@
+{
+  "_id": "hZXbkZpCM76XZDFC",
+  "_key": "!items!hZXbkZpCM76XZDFC",
+  "name": "Iron Blood: Iron camouflage",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "iron-blood-iron-camouflage",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Iron camouflage</strong> (passive): you can always Hide <span class=\"action-glyph\">1</span> (1 action) against metal or stone walls without cover, with a +2 circumstance bonus to Stealth.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Iron Blood"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

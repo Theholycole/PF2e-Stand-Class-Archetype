@@ -1,0 +1,50 @@
+{
+  "_id": "jpy9xqUsHKmijKS1",
+  "_key": "!items!jpy9xqUsHKmijKS1",
+  "name": "Replay: Repeat a Task",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "replay-repeat-a-task",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0]{Replay}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Repeat a Task</strong> (passive): Your stand can also repeat a task a replayed creature performed in that area (steering a ship, working a lock, a secret knock): for that check you count as trained and gain a +2 circumstance bonus.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Replay"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

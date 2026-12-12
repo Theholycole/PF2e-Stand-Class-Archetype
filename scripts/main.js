@@ -6,11 +6,15 @@ import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
 import { abilityButtons, autoButtons, autoFromSocket, run as runAuto } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
-import { refreshAll, registerItemRefresh } from "./item-refresh.js";
+import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
 import { registerStandDC, syncStandDC } from "./stand-dc.js";
 import { registerStandLink, standPointPool } from "./stand-link.js";
 import { registerStandRunes, syncStandRunes } from "./stand-runes.js";
+import { registerEffectLock } from "./effect-lock.js";
+import { registerStandVision, standSight } from "./stand-vision.js";
+import { registerStandAura } from "./stand-aura.js";
+import { registerStandPassives } from "./stand-passives.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -23,6 +27,10 @@ registerStandDC();
 registerStandLink({ linkStand, standOf, userOf });
 // (0.5.28) the stand picks up its user's runes (scripts/stand-runes.js)
 registerStandRunes();
+registerEffectLock();
+registerStandVision();
+registerStandAura();
+registerStandPassives();
 
 Hooks.once("init", () => {
     const label = "Stand";
@@ -76,7 +84,7 @@ Hooks.once("ready", () => {
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
     });
-    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, repairGrants, syncStandDC, syncStandRunes, linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
+    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, regrant, repairGrants, syncStandDC, syncStandRunes, linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
         // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
         rewind: requestRewind,
         // (0.5.2) automation operations, e.g. automation("zone", { actorUuid, slug: "aging" }) (see scripts/automation.js)
@@ -129,7 +137,7 @@ async function createStand(user) {
             attributes: { hp: { value: hp.value, max: hp.max } },
             traits: { value: ["eidolon", "stand"], size: { value: user.size ?? "med" } },
         },
-        prototypeToken: { name: `${user.name}'s Stand`, actorLink: true, disposition: user.prototypeToken.disposition, alpha: 0.75 },
+        prototypeToken: { name: `${user.name}'s Stand`, actorLink: true, disposition: user.prototypeToken.disposition, alpha: 0.75, sight: standSight(null) },
     });
     if (body) await stand.createEmbeddedDocuments("Item", [body.toObject()]);
     await linkStand(user, stand);

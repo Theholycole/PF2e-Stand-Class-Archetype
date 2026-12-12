@@ -1,0 +1,50 @@
+{
+  "_id": "qD2rC3pE54WaUyw4",
+  "_key": "!items!qD2rC3pE54WaUyw4",
+  "name": "Back Rider: Frightening Leap",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "back-rider-frightening-leap",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH]{Back Rider}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Frightening Leap</strong> (passive): A creature that fails its save against Leap On is also @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Back Rider"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

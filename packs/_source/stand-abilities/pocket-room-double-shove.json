@@ -1,0 +1,50 @@
+{
+  "_id": "BTu0A936QYeIxsz1",
+  "_key": "!items!BTu0A936QYeIxsz1",
+  "name": "Pocket Room: Double Shove",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "pocket-room-double-shove",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Igw4gmdNXX79uinP]{Pocket Room}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Double Shove</strong> (passive): Shove Inside can shove up to two creatures within your stand's reach into the room with one use.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Pocket Room"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

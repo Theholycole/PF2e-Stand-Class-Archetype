@@ -51,6 +51,10 @@
       },
       {
         "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Eyj1i6yj5xkjr1F7"
+      },
+      {
+        "key": "GrantItem",
         "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CaE0rpSSYbu3XJVi",
         "predicate": [
           {
@@ -75,6 +79,89 @@
                     "gte": [
                       "self:level",
                       9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Ovm6WHnYKUmiA5Kx",
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  "corpse-bearer",
+                  {
+                    "gte": [
+                      "self:level",
+                      13
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Yc0OkALJdyJ39Ybx",
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      17
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.HDiXvjImJukqQISu",
+        "predicate": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": "corpse-bearer"
+                  },
+                  {
+                    "gte": [
+                      "self:level",
+                      17
                     ]
                   }
                 ]

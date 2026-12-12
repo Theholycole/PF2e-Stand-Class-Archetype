@@ -1,0 +1,50 @@
+{
+  "_id": "JObF1FC0MG4II7XJ",
+  "_key": "!items!JObF1FC0MG4II7XJ",
+  "name": "Still Rain: Rain-worn body",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain-rain-worn-body",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rain-worn body</strong> (passive): your body remembers being rain and gives way where blows land. You gain a +1 circumstance bonus to AC against melee Strikes (+2 from 13th). At the start of each of your turns, you gain temporary Hit Points equal to your level. You have them when combat begins, and they refill rather than stack. This works without rain.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

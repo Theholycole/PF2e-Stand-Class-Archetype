@@ -1,0 +1,50 @@
+{
+  "_id": "zGLrbt3tfQDnkjFN",
+  "_key": "!items!zGLrbt3tfQDnkjFN",
+  "name": "Shadow Youth: Briefly Younger",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shadow-youth-briefly-younger",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Briefly Younger</strong> (passive): once per turn, when your shadow's Strike hits, the creature attempts a @Check[fortitude|against:stand]{Fortitude} save against your stand DC (no Stand Point). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} until the end of your next turn, its body briefly younger (a regression). From 17th, the 17th-level free save takes the place of this one.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shadow Youth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

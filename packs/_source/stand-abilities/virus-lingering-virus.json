@@ -1,0 +1,50 @@
+{
+  "_id": "Ayj5bTfdYjyvGvRO",
+  "_key": "!items!Ayj5bTfdYjyvGvRO",
+  "name": "Virus: Lingering virus",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "virus-lingering-virus",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Lingering virus</strong> (passive): each burst automatically leaves its virus in an area of the burst's size for 1 minute, until you kill it (13th) or it's exposed to sunlight. A creature that moves through the area takes the bite: @Damage[1d6[poison]]{1d6 poison} damage (@Check[fortitude|against:stand|basic]{basic Fortitude} save), and on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 2} (@UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 3} from 13th). It affects every creature, you and your allies included.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Virus"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

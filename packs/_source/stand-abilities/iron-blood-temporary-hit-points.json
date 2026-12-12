@@ -1,0 +1,50 @@
+{
+  "_id": "FccSlNu7LPg8OJCl",
+  "_key": "!items!FccSlNu7LPg8OJCl",
+  "name": "Iron Blood: Temporary Hit Points",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "iron-blood-temporary-hit-points",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): at the start of each of your turns, you automatically gain 3 temporary Hit Points. You have them when combat begins, and they refill rather than stack.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Iron Blood"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

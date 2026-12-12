@@ -1,0 +1,50 @@
+{
+  "_id": "6R4fCgFORNaS5SvG",
+  "_key": "!items!6R4fCgFORNaS5SvG",
+  "name": "Dinosaurify: Tearing Strikes",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "dinosaurify-tearing-strikes",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Tearing Strikes</strong> (passive): in raptor form its Strikes automatically tear, dealing 1d6 extra damage on a hit (3d6 from 5th level, 4d6 from 9th, 5d6 from 17th), and a creature it critically hits turns partly dinosaur for 1 round: @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{confused} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Dinosaurify"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

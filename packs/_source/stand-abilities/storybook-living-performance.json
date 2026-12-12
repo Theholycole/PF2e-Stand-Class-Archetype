@@ -1,0 +1,50 @@
+{
+  "_id": "wKg3JFgLg3vhecjU",
+  "_key": "!items!wKg3JFgLg3vhecjU",
+  "name": "Storybook: Living Performance",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "storybook-living-performance",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Living Performance</strong> (passive): Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to Create a Diversion.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Storybook"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

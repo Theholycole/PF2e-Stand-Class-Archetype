@@ -1,0 +1,50 @@
+{
+  "_id": "15cLYSgo5x4wfHoz",
+  "_key": "!items!15cLYSgo5x4wfHoz",
+  "name": "Invisibility: Larger Objects",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "invisibility-larger-objects",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Larger Objects</strong> (passive): objects you make @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} can be up to Bulk 10 and stay @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} for 1 hour while unattended.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Invisibility"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

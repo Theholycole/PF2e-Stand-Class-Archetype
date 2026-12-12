@@ -1,6 +1,7 @@
 // Stand builder: a guided form that asks every question a stand needs (type, name, size, key attribute, the six
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
+import { standSight } from "./stand-vision.js";
 import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, standStats } from "./stand-math.js";
 
 export const MODULE_ID = "pf2e-stand-class-archetype";
@@ -258,7 +259,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
             folder: user.folder?.id ?? null,
             system,
             flags,
-            prototypeToken: { name: b.name, actorLink: true, disposition: user.prototypeToken.disposition, alpha: 0.75 },
+            prototypeToken: { name: b.name, actorLink: true, disposition: user.prototypeToken.disposition, alpha: 0.75, sight: standSight(b.type) },
         });
         const body = await bodyItem();
         if (body) await stand.createEmbeddedDocuments("Item", [body.toObject()]);
@@ -274,7 +275,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
             }
         }
     } else {
-        await stand.update({ name: b.name, img: b.img, system, flags, "prototypeToken.name": b.name });
+        await stand.update({ name: b.name, img: b.img, system, flags, "prototypeToken.name": b.name, ...(stand.prototypeToken.sight?.enabled ? {} : { "prototypeToken.sight": standSight(b.type) }) });
     }
     // Replace the strikes this builder made before.
     const old = stand.items.filter((i) => i.type === "melee" && i.getFlag(MODULE_ID, "builder"));
@@ -314,7 +315,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
  */
 async function powerEffect(stand, stats, primaryId) {
     const old = stand.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "power"));
-    if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
+    if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id), { [MODULE_ID]: { builder: true } });
     if (!primaryId) return;
     const P = stats.power, sel = `${primaryId}-damage`;
     const rules = [{ key: "RollOption", domain: "all", option: "stand-power-down", toggleable: true, value: false, label: "Power one grade lower" }];
@@ -352,7 +353,7 @@ async function powerEffect(stand, stats, primaryId) {
 /** The user's "Stand Grades" effect: initiative from Speed, guard from Durability, stand DC from Precision. */
 async function userEffect(user, b, stats) {
     const old = user.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "grades"));
-    if (old.length) await user.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
+    if (old.length) await user.deleteEmbeddedDocuments("Item", old.map((i) => i.id), { [MODULE_ID]: { builder: true } });
     const rules = [];
     if (stats.user.initiative) rules.push({ key: "FlatModifier", selector: "initiative", value: stats.user.initiative, label: `Stand Speed ${b.grades.speed}` });
     if (stats.user.guard) {

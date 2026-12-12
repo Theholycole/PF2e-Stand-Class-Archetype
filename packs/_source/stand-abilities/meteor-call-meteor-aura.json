@@ -1,0 +1,50 @@
+{
+  "_id": "av2PnXNT2Tl4oPqp",
+  "_key": "!items!av2PnXNT2Tl4oPqp",
+  "name": "Meteor Call: Meteor aura",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "meteor-call-meteor-aura",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iGdJ71i0hHFsagr4]{Meteor Call}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Meteor aura</strong> (passive): your stand shields your side from your own meteors. Your allies within 30 ft of your stand have resistance equal to 1½ × your level (rounded down) against your meteors (meteorite, splash and surge), applied once against each meteor's total. A meteor this resistance reduces to 0 damage imposes none of its conditions.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Meteor Call"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

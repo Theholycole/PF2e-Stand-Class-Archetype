@@ -1,0 +1,50 @@
+{
+  "_id": "T6GS3mR73vkDQ1mA",
+  "_key": "!items!T6GS3mR73vkDQ1mA",
+  "name": "Possessing Blade: Broken Blade",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "possessing-blade-broken-blade",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Broken Blade</strong> (passive): If your stand's blade is broken or destroyed, the largest remaining piece keeps working: your stand stays manifested in it, and its Strikes deal one fewer damage die until you rest for 10 minutes.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Possessing Blade"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

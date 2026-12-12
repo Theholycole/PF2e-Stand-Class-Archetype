@@ -1,0 +1,50 @@
+{
+  "_id": "eLqXQ3d0AHZHZ1oC",
+  "_key": "!items!eLqXQ3d0AHZHZ1oC",
+  "name": "Meteor Call: Meteor heat",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "meteor-call-meteor-heat",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iGdJ71i0hHFsagr4]{Meteor Call}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Meteor heat</strong> (passive): your stand's fists hold a fallen star's heat. Its Strikes deal @Damage[(1+1*min(1,max(0,@actor.level - 16)))d6[fire]] extra fire damage (2d6 at 17th level), and a critical hit sets the target smouldering: 1d6 persistent fire damage (2d6 from 13th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Meteor Call"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

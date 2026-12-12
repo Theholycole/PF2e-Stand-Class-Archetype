@@ -1,0 +1,50 @@
+{
+  "_id": "qjD9LDngnvmjoV4a",
+  "_key": "!items!qjD9LDngnvmjoV4a",
+  "name": "Mimic Puppet: Impersonate the Copy",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "mimic-puppet-impersonate-the-copy",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UerXZStkGNXwW8Cr]{Mimic Puppet}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Impersonate the Copy</strong> (passive): You gain a +4 circumstance bonus to Impersonate the copied creature, and once per 10 minutes your stand truthfully answers one question about what that creature knows.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Mimic Puppet"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

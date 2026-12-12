@@ -1,0 +1,50 @@
+{
+  "_id": "9IsdZ7sBkPlXfA5d",
+  "_key": "!items!9IsdZ7sBkPlXfA5d",
+  "name": "Loop: Plant a Bomb",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "loop-plant-a-bomb",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4lYZvlauy1LGriVI]{Loop}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Plant a Bomb</strong> (passive): plant a bomb in a willing ally (the bomb's host). It comes back when you rest for 10 minutes (Refocusing counts). The first enemy that Strikes or targets that ally takes @Damage[(1+1*min(1,max(0,@actor.level - 2))+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 6))+6*min(1,max(0,@actor.level - 8))+2*min(1,max(0,@actor.level - 10))+2*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6[force]] damage with no save (+1d6 at 3rd level and every 2 levels after, to 4d6 at 7th; from 9th level it deals 10d6 instead, +2d6 at 11th and every 2 levels after, to 20d6 at 19th). Then the bomb is gone. You can instead set the bomb to go off on the first creature that questions the ally about you or learns your identity from them.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Loop"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

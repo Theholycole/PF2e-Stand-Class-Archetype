@@ -1,0 +1,50 @@
+{
+  "_id": "9zlLTnH4j2eivwBw",
+  "_key": "!items!9zlLTnH4j2eivwBw",
+  "name": "Living Vehicle: Sense Your Vehicles",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "living-vehicle-sense-your-vehicles",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K]{Living Vehicle}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Sense Your Vehicles</strong> (passive): While you're within 1 mile of a vehicle you possessed today, you know whether it's moving and whether anyone is aboard.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Vehicle"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

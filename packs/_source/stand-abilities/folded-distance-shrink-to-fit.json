@@ -1,0 +1,50 @@
+{
+  "_id": "PoNs0Hm04O8E2xQ3",
+  "_key": "!items!PoNs0Hm04O8E2xQ3",
+  "name": "Folded Distance: Shrink to Fit",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "folded-distance-shrink-to-fit",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ]{Folded Distance}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Shrink to Fit</strong> (passive): a willing creature in your zone can shrink as it nears your stand, becoming Tiny with its gear within 10 ft of the stand and regrowing as it moves away, so it can fit through a tiny opening near your stand.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Folded Distance"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

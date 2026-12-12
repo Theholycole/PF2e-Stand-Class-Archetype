@@ -1,0 +1,50 @@
+{
+  "_id": "QwYoQnpZRuvxHIyB",
+  "_key": "!items!QwYoQnpZRuvxHIyB",
+  "name": "Rage Field: The rage you stir steels you",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "rage-field-the-rage-you-stir-steels-you",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ChdmfOQMzAj1fX5W]{Rage Field}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>The rage you stir steels you</strong> (passive): at the start of each of your turns, you automatically gain 1 temporary Hit Point.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Rage Field"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

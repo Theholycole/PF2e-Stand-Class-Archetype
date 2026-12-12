@@ -1,0 +1,50 @@
+{
+  "_id": "ocIlA6QMg7Ww4GdD",
+  "_key": "!items!ocIlA6QMg7Ww4GdD",
+  "name": "Lucky Break: Tear Cutter",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lucky-break-tear-cutter",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Tear Cutter</strong> (passive): whenever your stand's Strike hits, the target gets 1 bad luck (2 on a critical hit).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lucky Break"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

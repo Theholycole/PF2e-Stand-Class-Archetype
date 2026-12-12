@@ -1,0 +1,50 @@
+{
+  "_id": "4yukfBaP67CCQrtr",
+  "_key": "!items!4yukfBaP67CCQrtr",
+  "name": "Shadow Youth: Free Save",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shadow-youth-free-save",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Free Save</strong> (passive): a creature that ends its turn in your shadow attempts your Surge's save without you spending a Stand Point, once per creature per round. This free save deals @Damage[(5+1*min(1,max(0,@actor.level - 18)))d6[force]] damage (6d6 at 19th level) instead of the surge's damage, and it regresses the creature only on a critical failure (a success or failure does nothing). This works on allies standing in your shadow too.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shadow Youth"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

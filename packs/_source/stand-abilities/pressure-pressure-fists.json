@@ -1,0 +1,50 @@
+{
+  "_id": "zxFTXMoB4zfXt6Nw",
+  "_key": "!items!zxFTXMoB4zfXt6Nw",
+  "name": "Pressure: Pressure fists",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "pressure-pressure-fists",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NxkKLSP2YzVYWlvN]{Pressure}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Pressure fists</strong> (passive): air packs in behind each blow. The first Strike your stand makes each turn deals @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] extra bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Pressure"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

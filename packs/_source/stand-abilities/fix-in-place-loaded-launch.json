@@ -1,0 +1,50 @@
+{
+  "_id": "SzsFCmm4iFQ3q0a5",
+  "_key": "!items!SzsFCmm4iFQ3q0a5",
+  "name": "Fix in Place: Loaded Launch",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fix-in-place-loaded-launch",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5]{Fix in Place}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Loaded Launch</strong> (passive): you can Launch a bomb or a piece of activated magical ammunition, which is used up. For the item's effects, a failed save counts as a hit and a critical failure as a critical hit. Launch's damage replaces the item's own damage, except splash and persistent damage.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fix in Place"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "N53DopsxhkWsdDZx",
+  "_key": "!items!N53DopsxhkWsdDZx",
+  "name": "Iron Blood: Iron Loss",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "iron-blood-iron-loss",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Iron Loss</strong> (passive): each time a creature fails a save against Iron Blood, its iron loss increases by 1. Iron loss 1: @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened 1}. Iron loss 2: also @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1}, as its blood can't carry air. Iron loss 3: it's suffocating. It can't recover from @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened} or @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed}, and at the end of each of its turns it attempts a @Check[fortitude|against:stand]{Fortitude} save against your stand DC or falls @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} until it regains Hit Points. Iron loss decreases by 1 at the end of each minute, and ends when the creature is healed with magic.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Iron Blood"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

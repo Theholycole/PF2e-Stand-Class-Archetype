@@ -1,0 +1,50 @@
+{
+  "_id": "AYENFm1pkbPWy21q",
+  "_key": "!items!AYENFm1pkbPWy21q",
+  "name": "Vector Arrows: Stack arrows",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "vector-arrows-stack-arrows",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Stack arrows</strong> (passive): your Throw and your Push can use two arrows in the same direction, which doubles the distance (a 60-ft throw, a 20-ft push) and makes the thrown object deal @Damage[(10+3*min(1,max(0,@actor.level - 16)))d6[bludgeoning]] damage (13d6 at 17th level).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Vector Arrows"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "0yhDPCjGjUYt2yYr",
+  "_key": "!items!0yhDPCjGjUYt2yYr",
+  "name": "Hand Transfer: Disarming Scrap",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "hand-transfer-disarming-scrap",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB]{Hand Transfer}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Disarming Scrap</strong> (passive): a creature that fails its save against Take a Scrap also drops its held weapon (a creature holding no weapon is @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} for 1 round instead).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Hand Transfer"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

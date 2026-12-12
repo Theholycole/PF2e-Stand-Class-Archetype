@@ -1,0 +1,50 @@
+{
+  "_id": "cufssfbTyT4Wgalw",
+  "_key": "!items!cufssfbTyT4Wgalw",
+  "name": "Memory Discs: Out of Combat",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "memory-discs-out-of-combat",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Out of Combat</strong> (passive): Outside a fight, a disc you pull on a failure can instead hold one memory of your choice (an event of up to 1 hour). The creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Memory Discs"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

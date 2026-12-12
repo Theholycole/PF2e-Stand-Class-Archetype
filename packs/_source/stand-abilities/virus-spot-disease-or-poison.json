@@ -1,0 +1,50 @@
+{
+  "_id": "0D8LC2SLeQ67VkHO",
+  "_key": "!items!0D8LC2SLeQ67VkHO",
+  "name": "Virus: Spot Disease or Poison",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "virus-spot-disease-or-poison",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Spot Disease or Poison</strong> (passive): by looking at a creature or object within 10 feet, you can tell whether it carries a disease or poison, and you get a +2 circumstance bonus to Medicine checks to identify it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Virus"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

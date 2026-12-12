@@ -1,0 +1,50 @@
+{
+  "_id": "EmkMPjnwT7bNUWFr",
+  "_key": "!items!EmkMPjnwT7bNUWFr",
+  "name": "Erasure: Erasing Swipe",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "erasure-erasing-swipe",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh]{Erasure}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Erasing Swipe</strong> (passive): once per turn, any Strike your stand makes can be an erasing swipe: it ignores the target's item bonus to AC.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Erasure"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

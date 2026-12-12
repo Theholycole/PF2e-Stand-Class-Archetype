@@ -1,0 +1,50 @@
+{
+  "_id": "uXqAnHy41jpCnoTw",
+  "_key": "!items!uXqAnHy41jpCnoTw",
+  "name": "Ice Armor: You always skate",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ice-armor-you-always-skate",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.63d5JledJYYBzh6d]{Ice Armor}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>You always skate</strong> (passive): +10 ft Speed. Water you skate over freezes under you, so you can skate across rivers, canals and other water; the ice melts after 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ice Armor"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

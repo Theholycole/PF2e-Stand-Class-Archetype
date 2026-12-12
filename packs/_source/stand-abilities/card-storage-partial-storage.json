@@ -1,0 +1,50 @@
+{
+  "_id": "xt5JWKSQSEaZ1JKX",
+  "_key": "!items!xt5JWKSQSEaZ1JKX",
+  "name": "Card Storage: Partial Storage",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "card-storage-partial-storage",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Partial Storage</strong> (passive): when a creature succeeds at its @Check[reflex|against:stand]{Reflex} save against Card Trap or Press a Card, you can store just its feet or hands instead: it's @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized}, or can't use its hands, until the start of your next turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Card Storage"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

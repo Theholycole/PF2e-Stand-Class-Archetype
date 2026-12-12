@@ -1,0 +1,50 @@
+{
+  "_id": "TrecEtYE0NSgEuPq",
+  "_key": "!items!TrecEtYE0NSgEuPq",
+  "name": "Scent Tracking: Through Any Gap",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "scent-tracking-through-any-gap",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yuFrAHG6wko9mKCB]{Scent Tracking}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Through Any Gap</strong> (passive): Your stand can break into pieces to follow a scent through any gap an inch wide.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Scent Tracking"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

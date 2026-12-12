@@ -1,0 +1,50 @@
+{
+  "_id": "JOks4DBeBf0bFEt2",
+  "_key": "!items!JOks4DBeBf0bFEt2",
+  "name": "Void: Void-Charged Strikes",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "void-void-charged-strikes",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Void-Charged Strikes</strong> (passive): while your stand is the void, its Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{drained 1}.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Void"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

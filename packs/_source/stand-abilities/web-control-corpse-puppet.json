@@ -1,0 +1,50 @@
+{
+  "_id": "G7hC5NKKqvygQSpG",
+  "_key": "!items!G7hC5NKKqvygQSpG",
+  "name": "Web Control: Corpse Puppet",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "web-control-corpse-puppet",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6De33Q3OJetyAn76]{Web Control}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Corpse Puppet</strong> (passive): One stored corpse walks with you as a puppet: it follows within 10 ft (Speed 25), counts as an existing web, and can't attack (AC equal to your stand's AC, HP equal to your level).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Web Control"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "zcVDy74DtwHVFuXE",
+  "_key": "!items!zcVDy74DtwHVFuXE",
+  "name": "Shared Fate: Shared Damage Links",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shared-fate-shared-damage-links",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Shared Damage Links</strong> (passive): a creature that took damage you shared stays linked to you for 1 minute at any distance.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shared Fate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "1NQkous4TiMS8ECF",
+  "_key": "!items!1NQkous4TiMS8ECF",
+  "name": "Gap Crush: Lurking hands",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "gap-crush-lurking-hands",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Lurking hands</strong> (passive): your stand waits hidden in cracks, tracking its prey: you gain a +2 circumstance bonus to initiative.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Gap Crush"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

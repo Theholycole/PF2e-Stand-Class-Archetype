@@ -1,0 +1,50 @@
+{
+  "_id": "X5j2k1ruRCVQ0As5",
+  "_key": "!items!X5j2k1ruRCVQ0As5",
+  "name": "Restore: Restored Pieces Return",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "restore-restored-pieces-return",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Restored Pieces Return</strong> (passive): When your stand restores a piece broken off a whole (a shard, a torn scrap, a drop of blood), the piece flies back toward the rest, and you learn the direction and rough distance to it (up to 1 mile).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Restore"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

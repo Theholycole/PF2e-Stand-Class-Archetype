@@ -1,0 +1,50 @@
+{
+  "_id": "JmgAgHBD4nZ2MVvv",
+  "_key": "!items!JmgAgHBD4nZ2MVvv",
+  "name": "Loop: Damage Comes Around Again",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "loop-damage-comes-around-again",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4lYZvlauy1LGriVI]{Loop}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Damage Comes Around Again</strong> (passive): a creature the bomb damaged before a rewind takes that damage again when the same moment comes around.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Loop"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

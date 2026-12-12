@@ -1,0 +1,50 @@
+{
+  "_id": "xRKY5oqMYO89FV6V",
+  "_key": "!items!xRKY5oqMYO89FV6V",
+  "name": "Back Rider: Borrowed Voice",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "back-rider-borrowed-voice",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH]{Back Rider}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Borrowed Voice</strong> (passive): While your stand rides a creature, it can speak in any language in a voice others take for the ridden creature's, and animals understand it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Back Rider"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

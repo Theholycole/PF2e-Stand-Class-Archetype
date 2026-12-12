@@ -1,0 +1,50 @@
+{
+  "_id": "bTz2Bm1SWs2Gy7fS",
+  "_key": "!items!bTz2Bm1SWs2Gy7fS",
+  "name": "Wish Golems: Golems of Known People",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "wish-golems-golems-of-known-people",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.sfqclLSYersj3PsG]{Wish Golems}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Golems of Known People</strong> (passive): A golem shaped like a person its target knows has that person's voice and memories: while the target is adjacent to that golem, it takes a –1 circumstance penalty to @Check[will|against:stand]{Will} saves and is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to your stand.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Wish Golems"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

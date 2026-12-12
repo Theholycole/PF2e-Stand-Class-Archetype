@@ -1,0 +1,50 @@
+{
+  "_id": "bXv5bMQa0P1fONBx",
+  "_key": "!items!bXv5bMQa0P1fONBx",
+  "name": "Sand Skin: Temporary Hit Points",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sand-skin-temporary-hit-points",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): While your skin is hard, at the start of each of your turns you gain temporary Hit Points equal to your level + 1. You have them when combat begins, and they refill rather than stack.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sand Skin"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -20,9 +20,28 @@ function writesHere(stand, userId) {
     return stand.isOwner && (!userId || userId === game.user.id);
 }
 
+/** (0.5.28) The Final Stand's premade stands carry their user's +1 striking handwraps and +1 armor baked in by hand (+1 to Strikes, a
+ *  second die, +1 AC, "the runes of the user's …" on each Strike). With the runes now automatic that would count twice, so the baked
+ *  part comes off once, and the Stand Runes effect gives it back (following the user's gear from then on). */
+export const BAKED = /<p>\+1 striking: the runes of the user's \+1 striking handwraps of mighty blows\.<\/p>/;
+export async function unbakePremade(stand) {
+    const baked = stand.itemTypes.melee.filter((i) => BAKED.test(i.system.description?.value ?? ""));
+    if (!baked.length) return false;
+    const upd = baked.map((i) => {
+        const rolls = foundry.utils.deepClone(i.system.damageRolls);
+        for (const r of Object.values(rolls)) r.damage = String(r.damage).replace(/^2d/, "1d");
+        return { _id: i.id, "system.bonus.value": i.system.bonus.value - 1, "system.damageRolls": rolls, "system.description.value": (i.system.description.value ?? "").replace(BAKED, "") };
+    });
+    await stand.updateEmbeddedDocuments("Item", upd);
+    if (/^\+1 item bonus: the user's/.test(stand.system.attributes.ac.details ?? ""))
+        await stand.update({ "system.attributes.ac.value": stand.system.attributes.ac.value - 1, "system.attributes.ac.details": "" });
+    return true;
+}
+
 export async function syncStandRunes(user, { userId = null } = {}) {
     const stand = standOf(user);
     if (!stand || stand === user || user.type !== "character" || !writesHere(stand, userId)) return;
+    await unbakePremade(stand);
     const b = standRunes(gearOf(user));
     const power = stand.itemTypes.effect.find((e) => e.getFlag(MODULE_ID, "power"));
     const forceful = (power?._source.system.rules ?? []).filter((r) => r.key === "FlatModifier" && /^forceful-(second|third)$/.test(r.slug ?? ""));
@@ -57,5 +76,6 @@ export function registerStandRunes() {
         if (item.parent?.type === "npc" && item.getFlag?.(MODULE_ID, "power")) { const u = item.parent.getFlag(MODULE_ID, "user"); try { soon(u ? fromUuidSync(u) : null, rest.at(-1)); } catch { /* */ } }
     });
     Hooks.on("updateActor", (actor, changes, _o, userId) => { if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}.stand`)) soon(actor, userId); });
+    Hooks.on("createActor", (actor, _o, userId) => soon(actor, userId));  // (an imported user, The Final Stand's premades)
     Hooks.once("ready", () => { for (const user of game.actors.filter((a) => a.type === "character" && standOf(a))) soon(user, game.user.id); });
 }

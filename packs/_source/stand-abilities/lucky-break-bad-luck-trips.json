@@ -1,0 +1,50 @@
+{
+  "_id": "d0veYurB4ynThs5a",
+  "_key": "!items!d0veYurB4ynThs5a",
+  "name": "Lucky Break: Bad Luck Trips",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "lucky-break-bad-luck-trips",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Bad Luck Trips</strong> (passive): a creature with 3 or more bad luck that critically fails a saving throw falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} (if it's already @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}, it's @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{dazzled} for 1 round instead).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Lucky Break"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

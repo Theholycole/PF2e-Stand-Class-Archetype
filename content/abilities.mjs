@@ -80,8 +80,10 @@ const LOCKED = {
 // gives becomes its own action item, granted by the ability at the step's level. Names, costs and text come from the book's
 // player-facing rewrites (content/publish/out-*.md, copied from book-review/publish), where each action is written
 // "**Name** [one-action] (details): effect". Dice that grow with level become level-scaled inline rolls.)
-const TOKEN = { "one-action": ["action", 1], "two-actions": ["action", 2], "three-actions": ["action", 3], reaction: ["reaction", null], "free-action": ["free", null] };
-const ACTION_RE = /\*\*([^*]+?)\*\* \[(one-action|two-actions|three-actions|reaction|free-action)\]/g;
+const TOKEN = { "one-action": ["action", 1], "two-actions": ["action", 2], "three-actions": ["action", 3], reaction: ["reaction", null], "free-action": ["free", null], passive: ["passive", null] };
+// (0.5.28, Cole 12-12 "The passives on a stand ability should show in the action tab of the character sheet") "**Name** (passive)" pieces get
+// a card too: a passive action item, granted at its step's level like the actions (stand-passives.js lists them on the Actions tab).
+const ACTION_RE = /\*\*([^*]+?)\*\* (?:\[(one-action|two-actions|three-actions|reaction|free-action)\]|\((passive)\))/g;
 const ord = (n) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 const atLv = (l) => `min(1,max(0,@actor.level - ${l - 1}))`;
 const DTYPES = "force|fire|cold|electricity|sonic|acid|poison|mental|piercing|slashing|bludgeoning|spirit|vitality|void|healing";
@@ -185,7 +187,7 @@ function parsePublished() {
                 let end = -1;
                 for (const b of rest.matchAll(/\*\*[^*]+?\*\*/g)) if (/[.:;)]\s*$/.test(rest.slice(0, b.index))) { end = b.index; break; }
                 const seg = end < 0 ? text.slice(h.index) : text.slice(h.index, h.index + h[0].length + end);
-                const entry = { name: h[1].trim(), token: h[2], level, text: seg.trim() };
+                const entry = { name: h[1].trim(), token: h[2] ?? h[3], level, text: seg.trim() };
                 if (end < 0 && !tail) tail = entry;  // the first action that runs to the end of the line takes the indented lines after it
                 out.get(ability).push(entry);
             });
@@ -223,10 +225,10 @@ function abilityActions(abilityName) {
                 slug: slugify(`${abilityName} ${a.name}`),
                 actionType,
                 actions,
-                traits: ["concentrate", "occult", "stand"],
-                tags: ["stand-ability-action"],
+                traits: a.token === "passive" ? ["occult", "stand"] : ["concentrate", "occult", "stand"],
+                tags: a.token === "passive" ? ["stand-ability-action", "stand-ability-passive"] : ["stand-ability-action"],
                 img: "icons/magic/symbols/runes-star-pentagon-blue.webp",
-                description: `<p><em>An action from the Stand Ability ${link}, gained at ${ord(a.level)} level.</em></p><hr />\n${body}`,
+                description: `<p><em>${a.token === "passive" ? "A passive" : "An action"} from the Stand Ability ${link}, gained at ${ord(a.level)} level.</em></p><hr />\n${body}`,
                 flags: { grantedBy: abilityName },
             }),
         };

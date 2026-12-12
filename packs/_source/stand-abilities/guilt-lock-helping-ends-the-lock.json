@@ -1,0 +1,50 @@
+{
+  "_id": "HDiXvjImJukqQISu",
+  "_key": "!items!HDiXvjImJukqQISu",
+  "name": "Guilt Lock: Helping Ends the Lock",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "guilt-lock-helping-ends-the-lock",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9]{Guilt Lock}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Helping Ends the Lock</strong> (passive): Helping the creature it hurt ends the lock.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Guilt Lock"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

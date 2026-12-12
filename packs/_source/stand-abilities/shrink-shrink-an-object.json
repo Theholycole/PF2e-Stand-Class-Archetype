@@ -1,0 +1,50 @@
+{
+  "_id": "jRdNmG3yJBFRWZY0",
+  "_key": "!items!jRdNmG3yJBFRWZY0",
+  "name": "Shrink: Shrink an Object",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shrink-shrink-an-object",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Za3JHYpElx9v9823]{Shrink}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Shrink an Object</strong> (passive): when your stand cuts an unattended object (up to the size of a cart or rowboat), it can also shrink it to negligible Bulk for up to 1 day.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shrink"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

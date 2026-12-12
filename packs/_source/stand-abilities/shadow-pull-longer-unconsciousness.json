@@ -1,0 +1,50 @@
+{
+  "_id": "l44lOBQHhQ0K5Q7L",
+  "_key": "!items!l44lOBQHhQ0K5Q7L",
+  "name": "Shadow Pull: Longer Unconsciousness",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shadow-pull-longer-unconsciousness",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.M3TleqbPNq3AA7Qs]{Shadow Pull}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Longer Unconsciousness</strong> (passive): the unconsciousness from Tear Out the Soul lasts 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shadow Pull"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

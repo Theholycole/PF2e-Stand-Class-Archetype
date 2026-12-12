@@ -1,0 +1,50 @@
+{
+  "_id": "Lq3FVM8OGQjSE7cX",
+  "_key": "!items!Lq3FVM8OGQjSE7cX",
+  "name": "Duplicate: Stronger Reunion",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "duplicate-stronger-reunion",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Stronger Reunion</strong> (passive): Reunion damage is 2d6, and riding the snap-back reaches 120 ft.</p>\n<p><strong>17th level.</strong></p>\n<p><strong>Stronger Reunion</strong> (passive): Reunion damage is 3d6.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Duplicate"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

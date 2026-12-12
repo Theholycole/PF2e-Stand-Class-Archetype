@@ -1,0 +1,50 @@
+{
+  "_id": "HYeM3AAN51rLB9Nc",
+  "_key": "!items!HYeM3AAN51rLB9Nc",
+  "name": "Shadow Pull: Carry in Mouth",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "shadow-pull-carry-in-mouth",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.M3TleqbPNq3AA7Qs]{Shadow Pull}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Carry in Mouth</strong> (passive): your stand can carry one object of light Bulk in its mouth, and the object travels through shadows with it.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Shadow Pull"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

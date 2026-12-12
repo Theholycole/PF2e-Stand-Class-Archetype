@@ -29,8 +29,18 @@ export function registerItemRefresh() {
         const repair = () => repairAll().catch((e) => console.error(MODULE_ID, "grant repair", e));
         if (!game.settings.get(MODULE_ID, "refreshItems") || done === version) return repair();
         refreshAll().then(() => game.settings.set(MODULE_ID, SETTING, version))
-            .catch((e) => console.error(MODULE_ID, "item refresh", e)).then(repair);
+            .catch((e) => console.error(MODULE_ID, "item refresh", e)).then(repair).then(regrant);
     });
+}
+
+/** (0.5.28) Grants a refresh added at a level the character already has (the abilities' passives) come with the actor's next update,
+ *  as PF2e re-runs level-gated GrantItem rules then: one small update per character with such a rule, so they come now. */
+export async function regrant() {
+    for (const actor of game.actors.filter((a) => a.type === "character")) {
+        const gated = actor.items.some((i) => fromModule(i) && (i._source.system?.rules ?? []).some((r) => r.key === "GrantItem" && r.reevaluateOnUpdate));
+        if (!gated) continue;
+        try { await actor.update({ [`flags.${MODULE_ID}.grantCheck`]: Date.now() }); } catch (e) { console.error(MODULE_ID, "regrant", actor.name, e); }
+    }
 }
 
 const fromModule = (item) => {

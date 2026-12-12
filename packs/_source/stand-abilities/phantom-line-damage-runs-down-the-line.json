@@ -1,0 +1,50 @@
+{
+  "_id": "AmM6TgzEKXa2cD3x",
+  "_key": "!items!AmM6TgzEKXa2cD3x",
+  "name": "Phantom Line: Damage runs down the line",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "phantom-line-damage-runs-down-the-line",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Damage runs down the line</strong> (passive): anyone, ally or foe, can Strike the line (AC = your stand's AC; the line isn't cut), and the hooked creature takes the damage instead. You and your stand can't, because both your hands are on the rod, and nothing that hits the line ever hurts you.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Phantom Line"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

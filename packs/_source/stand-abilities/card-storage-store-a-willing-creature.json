@@ -1,0 +1,50 @@
+{
+  "_id": "rY3c9Fp0YGTS01Sh",
+  "_key": "!items!rY3c9Fp0YGTS01Sh",
+  "name": "Card Storage: Store a Willing Creature",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "card-storage-store-a-willing-creature",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY]{Card Storage}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Store a Willing Creature</strong> (passive): Store or Draw can store a willing Small or smaller creature for up to 1 minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Card Storage"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

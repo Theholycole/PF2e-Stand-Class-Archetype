@@ -1,0 +1,50 @@
+{
+  "_id": "bo4bxuaIBBpzhsbD",
+  "_key": "!items!bo4bxuaIBBpzhsbD",
+  "name": "Puppet Marks: Four Marked Limbs",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "puppet-marks-four-marked-limbs",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.aiR7SREaujbbIAxN]{Puppet Marks}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Four Marked Limbs</strong> (passive): When a creature with four limbs marked fails or critically fails its save against Wrench, it's also controlled for 1 round (see Defaults; incapacitation), once per minute.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Puppet Marks"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

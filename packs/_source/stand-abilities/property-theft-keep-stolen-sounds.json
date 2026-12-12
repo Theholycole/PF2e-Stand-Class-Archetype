@@ -1,0 +1,50 @@
+{
+  "_id": "6drzPgqtOLIQIAQL",
+  "_key": "!items!6drzPgqtOLIQIAQL",
+  "name": "Property Theft: Keep Stolen Sounds",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "property-theft-keep-stolen-sounds",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IvLL0Gjk0GA1UFne]{Property Theft}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Keep Stolen Sounds</strong> (passive): You can keep up to three stolen sounds or smells in their bubbles for 1 hour and release them later.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Property Theft"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

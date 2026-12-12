@@ -1,0 +1,50 @@
+{
+  "_id": "Otld7kp4GvHT6RC8",
+  "_key": "!items!Otld7kp4GvHT6RC8",
+  "name": "Fortune Directions: Lucky Extra Die",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "fortune-directions-lucky-extra-die",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE]{Fortune Directions}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Lucky Extra Die</strong> (passive): your and your stand's Strikes automatically deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fortune Directions"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "igbm2lGTpqK2oIgs",
+  "_key": "!items!igbm2lGTpqK2oIgs",
+  "name": "Devouring Flesh: Slime Heals You",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "devouring-flesh-slime-heals-you",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GJChfa011lJSQA1E]{Devouring Flesh}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Slime Heals You</strong> (passive): the slime automatically heals you for half the acid damage you deal with the engulf.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Devouring Flesh"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

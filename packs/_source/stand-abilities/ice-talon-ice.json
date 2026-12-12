@@ -1,0 +1,50 @@
+{
+  "_id": "JDgBlExfIBpokYhN",
+  "_key": "!items!JDgBlExfIBpokYhN",
+  "name": "Ice: Talon ice",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "ice-talon-ice",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IKiHGdxMRTTyY08u]{Ice}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Talon ice</strong> (passive): even in dry air, your stand's claws or fists are coated in ice, giving it a +1 status bonus to its Strike damage (+2 from 9th).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Ice"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "PKs12wI4vNw4RtqJ",
+  "_key": "!items!PKs12wI4vNw4RtqJ",
+  "name": "Flame: Living flame",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "flame-living-flame",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.nGzaH9P1bZJWcnVs]{Flame}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Living flame</strong> (passive): you and your stand burn as living flame. A creature that hits you or your stand with a melee Strike takes @Damage[2d6[fire]]{2d6 fire} damage (at most once per round for each of you).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Flame"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

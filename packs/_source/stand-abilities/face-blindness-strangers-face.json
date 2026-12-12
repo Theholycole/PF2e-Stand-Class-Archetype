@@ -1,0 +1,50 @@
+{
+  "_id": "MKcWVTwar8Yfvgq7",
+  "_key": "!items!MKcWVTwar8Yfvgq7",
+  "name": "Face Blindness: Stranger's face",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "face-blindness-strangers-face",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF]{Face Blindness}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Stranger's face</strong> (passive): a creature that critically fails its save against your Slap is also @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{confused} for 1 round.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Face Blindness"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

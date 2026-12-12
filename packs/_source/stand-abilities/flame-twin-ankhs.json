@@ -1,0 +1,50 @@
+{
+  "_id": "PNyGWnnl2msssnBB",
+  "_key": "!items!PNyGWnnl2msssnBB",
+  "name": "Flame: Twin ankhs",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "flame-twin-ankhs",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.nGzaH9P1bZJWcnVs]{Flame}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Twin ankhs</strong> (passive): each Fire Ankh action can target up to 2 creatures within 30 ft. Each takes the ankh's @Damage[5d6[fire]]{5d6 fire} damage (@Check[reflex|against:stand|basic]{basic Reflex} save).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Flame"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "6ep0IfHTnP2Fhubh",
+  "_key": "!items!6ep0IfHTnP2Fhubh",
+  "name": "Invisible Dead: Sense Your Dead",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "invisible-dead-sense-your-dead",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5IDDCq47CygQvDOV]{Invisible Dead}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Sense Your Dead</strong> (passive): You know the direction and rough distance to each of your zombies, and to any remains your stand has touched in the last day.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Invisible Dead"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "UDPUtF8Zi67OJIPF",
+  "_key": "!items!UDPUtF8Zi67OJIPF",
+  "name": "Internal Attack: Bottled Stand",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "internal-attack-bottled-stand",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK]{Internal Attack}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Bottled Stand</strong> (passive): whenever your stand is expelled or called back, a creature holding a sealable container (a bottle, a glove) can Interact to trap it. Your stand can't manifest until you <strong>Break Free</strong> <span class=\"action-glyph\">1</span> (1 action) by succeeding at an Athletics check against the trapper's @Check[fortitude|against:stand]{Fortitude} DC.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Internal Attack"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

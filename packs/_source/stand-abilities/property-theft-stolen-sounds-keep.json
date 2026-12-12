@@ -1,0 +1,50 @@
+{
+  "_id": "PA5FDViqrzytUW2b",
+  "_key": "!items!PA5FDViqrzytUW2b",
+  "name": "Property Theft: Stolen Sounds Keep",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "property-theft-stolen-sounds-keep",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IvLL0Gjk0GA1UFne]{Property Theft}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Stolen Sounds Keep</strong> (passive): a stolen sound or smell stays in its bubble for up to 1 minute. With <strong>Pop Bubble</strong> <span class=\"action-glyph\">1</span> (1 action), you pop the bubble anywhere within its float range to release it there, letting you Create a Diversion from that spot.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Property Theft"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

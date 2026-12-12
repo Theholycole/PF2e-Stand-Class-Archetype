@@ -1,0 +1,50 @@
+{
+  "_id": "kt7afuuHKiSg7FK1",
+  "_key": "!items!kt7afuuHKiSg7FK1",
+  "name": "Parasite: Hear and Speak Through It",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "parasite-hear-and-speak-through-it",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY]{Parasite}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Hear and Speak Through It</strong> (passive): you always hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach, each costing you 1 action <span class=\"action-glyph\">1</span> (snatch a dagger, knock over a lamp, plant an item on the host).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Parasite"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

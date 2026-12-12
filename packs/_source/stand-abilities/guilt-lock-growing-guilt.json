@@ -1,0 +1,50 @@
+{
+  "_id": "Yc0OkALJdyJ39Ybx",
+  "_key": "!items!Yc0OkALJdyJ39Ybx",
+  "name": "Guilt Lock: Growing Guilt",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "guilt-lock-growing-guilt",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9]{Guilt Lock}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Growing Guilt</strong> (passive): At the end of each of its turns while locked, the creature attempts a new @Check[will|against:stand]{Will} save; on a critical failure, its @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled} value rises by 1 (maximum 4).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Guilt Lock"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

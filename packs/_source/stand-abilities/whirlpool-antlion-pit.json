@@ -1,0 +1,50 @@
+{
+  "_id": "MPK3MgZdiaGkjNrr",
+  "_key": "!items!MPK3MgZdiaGkjNrr",
+  "name": "Whirlpool: Antlion pit",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "whirlpool-antlion-pit",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.LQX9W4ubnueDixrn]{Whirlpool}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Antlion pit</strong> (passive): your whirlpool fills with your scales. A creature that starts its turn in the whirlpool, or enters it, takes @Damage[5d6[slashing]]{5d6 slashing} damage, @Check[reflex|against:stand|basic]{basic Reflex} save, and a creature that fails can't move out of the whirlpool that turn.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Whirlpool"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

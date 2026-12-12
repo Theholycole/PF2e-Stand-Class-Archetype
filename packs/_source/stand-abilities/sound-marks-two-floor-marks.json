@@ -1,0 +1,50 @@
+{
+  "_id": "075vEUlZgmc7SBqa",
+  "_key": "!items!075vEUlZgmc7SBqa",
+  "name": "Sound Marks: Two Floor Marks",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "sound-marks-two-floor-marks",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.DQUTh6D4RXobQR0U]{Sound Marks}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Two Floor Marks</strong> (passive): One Place a Mark activity can put SLIP or BOING floor marks under up to two creatures within 30 ft (one each).</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Sound Marks"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}
