@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p>While your stand is adjacent to you, it can carry you. You can Leap 10 feet farther, Climb at your full Speed, and take no damage from a fall of 30 feet or less.</p>",
+      "value": "<p>While your stand is adjacent to you, it can carry you. You have a climb Speed equal to your land Speed, you can Leap 10 feet farther, and you take no damage from a fall of 30 feet or less.</p>",
       "gm": ""
     },
     "publication": {
@@ -46,7 +46,29 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "RollOption",
+        "domain": "all",
+        "option": "stand-carry-adjacent",
+        "toggleable": true,
+        "value": true,
+        "label": "Stand adjacent (Stand Carry)"
+      },
+      {
+        "key": "BaseSpeed",
+        "selector": "climb",
+        "value": "@actor.system.movement.speeds.land.value",
+        "predicate": [
+          {
+            "or": [
+              "stand-carry-adjacent",
+              "worn-stand"
+            ]
+          }
+        ]
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {
