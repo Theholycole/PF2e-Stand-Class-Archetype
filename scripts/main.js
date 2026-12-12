@@ -10,6 +10,7 @@ import { refreshAll, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
 import { registerStandDC, syncStandDC } from "./stand-dc.js";
 import { registerStandLink, standPointPool } from "./stand-link.js";
+import { registerStandRunes, syncStandRunes } from "./stand-runes.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -20,6 +21,8 @@ registerLinkSpells();
 registerStandDC();
 // (0.5.28) open the linked sheet, link by drag and drop, the user's Stand Points on the stand's sheet (scripts/stand-link.js)
 registerStandLink({ linkStand, standOf, userOf });
+// (0.5.28) the stand picks up its user's runes (scripts/stand-runes.js)
+registerStandRunes();
 
 Hooks.once("init", () => {
     const label = "Stand";
@@ -73,7 +76,7 @@ Hooks.once("ready", () => {
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
     });
-    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, repairGrants, syncStandDC, linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
+    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, repairGrants, syncStandDC, syncStandRunes, linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
         // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
         rewind: requestRewind,
         // (0.5.2) automation operations, e.g. automation("zone", { actorUuid, slug: "aging" }) (see scripts/automation.js)

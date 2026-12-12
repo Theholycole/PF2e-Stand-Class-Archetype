@@ -390,7 +390,7 @@ function summary(b, stats) {
     return `<h3>${esc(b.name)}</h3>${notes(b, stats)}
 <p><strong>AC</strong> ${stats.ac} · <strong>Fort</strong> +${stats.saves.fortitude} · <strong>Ref</strong> +${stats.saves.reflex} · <strong>Will</strong> +${stats.saves.will} · <strong>Perception</strong> +${stats.perception} · <strong>Speed</strong> ${stats.speed} feet</p>
 <p><strong>Strikes</strong> ${strikes}</p>
-<p>${pot} Add item bonuses (potency and striking runes, invested items) by hand.</p>`;
+<p>${pot} Your handwraps or held magic weapon runes and your armor's potency and resilient runes reach the stand automatically (Stand Runes effect); other invested items by hand.</p>`;
 }
 
 async function bodyItem() {
