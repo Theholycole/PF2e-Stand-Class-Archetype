@@ -63,29 +63,7 @@
         "predicate": [
           "item:id:{item|flags.pf2e.rulesSelections.vessel}"
         ],
-        "value": {
-          "field": "actor|level",
-          "brackets": [
-            {
-              "end": 3,
-              "value": 2
-            },
-            {
-              "start": 4,
-              "end": 11,
-              "value": 4
-            },
-            {
-              "start": 12,
-              "end": 18,
-              "value": 6
-            },
-            {
-              "start": 19,
-              "value": 8
-            }
-          ]
-        }
+        "value": "ternary(gte(@actor.level,19),8,ternary(gte(@actor.level,12),6,ternary(gte(@actor.level,4),4,2)))"
       }
     ]
   },

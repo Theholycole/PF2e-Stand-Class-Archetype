@@ -44,7 +44,7 @@ const DEFS = [
         duration: { value: 1, unit: "rounds", expiry: "turn-start", sustained: false },
         rules: [
             { key: "ChoiceSet", flag: "vessel", prompt: "Which weapon is your vessel?", choices: { ownedItems: true, types: ["weapon"] } },
-            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon (Vessel)", predicate: ["item:id:{item|flags.pf2e.rulesSelections.vessel}"], value: { field: "actor|level", brackets: [{ end: 3, value: 2 }, { start: 4, end: 11, value: 4 }, { start: 12, end: 18, value: 6 }, { start: 19, value: 8 }] } },  // (by the usual striking runes for your level)
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon (Vessel)", predicate: ["item:id:{item|flags.pf2e.rulesSelections.vessel}"], value: "ternary(gte(@actor.level,19),8,ternary(gte(@actor.level,12),6,ternary(gte(@actor.level,4),4,2)))" },  // (by the usual striking runes for your level)
         ],
     },
     {
