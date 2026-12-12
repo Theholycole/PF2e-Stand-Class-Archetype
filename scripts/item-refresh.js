@@ -5,6 +5,7 @@
 // level taken, choice-set picks, key attribute, uses left, PF2e's grant links). Effects and conditions are left alone. The item keeps
 // its id, so grants, stand-sheet mirrors and macros still point at it. The GM gets one whispered list of what changed.
 import { refreshUpdate } from "./item-refresh-math.js";
+import { repairAll } from "./grant-repair.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SETTING = "itemsRefreshedFor";
@@ -24,9 +25,11 @@ export function registerItemRefresh() {
         if (!game.user.isGM || (game.users.activeGM && game.users.activeGM !== game.user)) return;
         const version = game.modules.get(MODULE_ID)?.version ?? "";
         const done = game.settings.get(MODULE_ID, SETTING);
-        if (!game.settings.get(MODULE_ID, "refreshItems") || done === version) return;
+        // (0.5.28) after the refresh (or without one), every load: lost grant links relinked (grant-repair.js)
+        const repair = () => repairAll().catch((e) => console.error(MODULE_ID, "grant repair", e));
+        if (!game.settings.get(MODULE_ID, "refreshItems") || done === version) return repair();
         refreshAll().then(() => game.settings.set(MODULE_ID, SETTING, version))
-            .catch((e) => console.error(MODULE_ID, "item refresh", e));
+            .catch((e) => console.error(MODULE_ID, "item refresh", e)).then(repair);
     });
 }
 

@@ -51,8 +51,12 @@ export function stable(value, key = "") {
 export function keepSelections(oldRules = [], newRules = []) {
     return newRules.map((rule, index) => {
         const out = clone(rule);
-        const match = (rule.flag && oldRules.find((old) => old?.key === rule.key && old?.flag === rule.flag))
-            ?? (oldRules[index]?.key === rule.key ? oldRules[index] : null);
+        // (0.5.28: a GrantItem rule is matched by the item it grants, never by place: Fix in Place gained Release Fix in the middle of
+        // its grants, and matching by place handed each later grant its neighbour's link — "already has" on every actor update)
+        const match = rule.key === "GrantItem"
+            ? (oldRules.find((old) => old?.key === "GrantItem" && old?.uuid === rule.uuid && (!rule.flag || old?.flag === rule.flag)) ?? null)
+            : (rule.flag && oldRules.find((old) => old?.key === rule.key && old?.flag === rule.flag))
+                ?? (oldRules[index]?.key === rule.key ? oldRules[index] : null);
         if (match && match.selection !== undefined) out.selection = clone(match.selection);
         // (PF2e names each GrantItem rule's flag when the item lands on an actor — the grant's link; kept)
         if (match && match.flag !== undefined && out.flag === undefined) out.flag = match.flag;
