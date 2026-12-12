@@ -47,7 +47,7 @@ From Cream · **Price:** your stand carries the void. While your stand is the vo
 
 - **1:** **Become the Void** [one-action] (1 action): your stand becomes the void, a sphere of nothing, for 1 minute while you stay outside. While your stand is the void, it's undetected (creatures are off-guard to it), but blinded and deafened.
   - **Void Pass** [one-action] (1 action): while your stand is the void, it passes through creatures in a 30-ft line, 10 ft wide. Creatures and objects in the line take 1d6 force damage (6d6 from 5th level on; basic Reflex). The void passes through creatures only once per round (with this pass or the surge pass).
-  - **Vanish** [two-actions] (2 actions): you go inside the void yourself instead. While you're inside the void, you're undetected and can't be targeted, but you're blinded and deafened.
+  - **Vanish** [one-action] (1 action): you go inside the void yourself instead, until the start of your next turn, when you step back out. While you're inside the void, you're undetected and can't be targeted, but you're blinded and deafened. Out of combat you can stay inside for up to 1 minute.
   - **Leave the Void** [one-action] (1 action): you step out of the void.
   - **Void-Charged Strikes** (passive): while your stand is the void, its Strikes deal 1d6 extra force damage on a hit, and a critical hit makes the target drained 1.
 - **5:** **Surge Pass** [one-action] (surge: 1 action, 1 Stand Point): a Void Pass with more behind it. At 5th–6th level it deals the same 6d6 force damage as a Void Pass; from 7th it deals more instead: 8d6 at 7th–8th, 18d6 at 9th–10th, 21d6 at 11th–12th, 22d6 at 13th–14th, 25d6 at 15th–16th, 28d6 at 17th–18th and 31d6 from 19th (basic Reflex). A creature that fails or critically fails its save is off-guard for 1 round, frightened 1, and slowed 1 for 1 round.
@@ -58,7 +58,7 @@ From Cream · **Price:** your stand carries the void. While your stand is the vo
 
 **Outside combat**
 - **Tunnel (1st):** Void Pass [one-action] (1 action): send the void through a wall, door or ceiling in a 30-ft line, 10 ft wide. Objects on its path take the pass's force damage (1d6, or 6d6 from 5th; more with Surge Pass), and the GM applies it to the barrier's Hardness and HP, so a weak barrier opens. Plan the line first: the void is blind.
-- **Hide in nothing (1st):** Vanish [two-actions] (2 actions) and you're undetected and can't be targeted, so you can wait out a search or cross a guarded hall in a straight line, for up to 1 minute. Plan the line from what you saw before you entered; leaving is Leave the Void [one-action] (1 action). At 13th, Peek [one-action] (1 action) to check your heading or a guard's position.
+- **Hide in nothing (1st):** Vanish [one-action] (1 action) and you're undetected and can't be targeted, so you can wait out a search or cross a guarded hall in a straight line, for up to 1 minute. Plan the line from what you saw before you entered; leaving is Leave the Void [one-action] (1 action). At 13th, Peek [one-action] (1 action) to check your heading or a guard's position.
 - *GM note:* destruction from the void is loud and obvious. It isn't a stealth tool once it breaks things.
 
 ### Dimension Step

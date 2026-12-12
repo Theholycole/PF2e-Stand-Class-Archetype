@@ -27,6 +27,7 @@ export const RULES = {
     // class feats
     "stand-guard": [hit(["self"], { standAdjacent: true })],
     "stand-catch": "manual",
+    "slow-shot-slowed-shot": "manual",  // (2026-12-12: a free action once per turn you choose to take; no table trigger)
     "bullet-catch": [hit(["self", ALLY_ADJ_STAND], { attack: "ranged" })],
     "retaliation-rush": [hit(["self"], { attackerWithin: 10, attackerEnemy: true })],
     "still-heart": [{ on: "zero", who: ["self"] }],
