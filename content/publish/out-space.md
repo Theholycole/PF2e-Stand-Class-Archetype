@@ -169,7 +169,7 @@ From Achtung Baby · **Price:** only you, your stand and objects you touch. You 
 From Mr. President · **Price:** you need a small object to hold the room, and it can be stolen. Binding a room takes 10 minutes, so in combat you can only use a room bound beforehand. If the object is broken or something is pried from it, everyone inside is thrown out beside it.
 
 - **1:** **Bind the Room** (10 minutes): bind an extradimensional room (10-ft cube) to a small object. Creatures and items can enter by touching it (Interact [one-action], 1 action).
-  - **Shove Inside** [one-action] (surge: 1 action, 1 Stand Point): your stand presses the object to a Medium or smaller creature and shoves it into the room (Reflex negates). It's shut inside until the start of your next turn, or until the end of your next turn on a critical failure, and can't affect anything outside.
+  - **Shove Inside** [one-action] (surge: 1 action, 1 Stand Point): your stand presses the object to a Medium or smaller creature and shoves it into the room (Reflex negates). It's shut inside until the start of your next turn, or until the end of your next turn on a critical failure, and can't affect anything outside. Or your stand presses it to a willing ally (no save) and tucks them inside: they're safe there, as nothing outside can target or affect them, until they step out beside the object on their turn (Interact [one-action], 1 action).
   - **View From Inside** (passive): creatures inside can see and hear what's around the object, as if looking up from its surface.
 - **5:** The room is a 20-ft cube and has light and air.
 - **9:** Resting in it counts as safe, and it holds up to eight creatures.
