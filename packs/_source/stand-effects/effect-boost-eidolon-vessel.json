@@ -1,0 +1,98 @@
+{
+  "_id": "7et8aNMcO4DAlNdN",
+  "_key": "!items!7et8aNMcO4DAlNdN",
+  "name": "Effect: Boost Eidolon (Vessel)",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-boost-eidolon-vessel",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>You cast Boost Eidolon on your bound stand. Until the start of your next turn, your Strikes with the vessel gain a +2 status bonus to damage, 2 per weapon damage die as the striking runes of your level give it: +2, +4 from 4th level, +6 from 12th and +8 from 19th. Choose the vessel when you apply this.</p><p><em>From Bound stand (Vessel) with Boost Eidolon.</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start",
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "vessel",
+        "prompt": "Which weapon is your vessel?",
+        "choices": {
+          "ownedItems": true,
+          "types": [
+            "weapon"
+          ]
+        }
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "type": "status",
+        "label": "Boost Eidolon (Vessel)",
+        "predicate": [
+          "item:id:{item|flags.pf2e.rulesSelections.vessel}"
+        ],
+        "value": {
+          "field": "actor|level",
+          "brackets": [
+            {
+              "end": 3,
+              "value": 2
+            },
+            {
+              "start": 4,
+              "end": 11,
+              "value": 4
+            },
+            {
+              "start": 12,
+              "end": 18,
+              "value": 6
+            },
+            {
+              "start": 19,
+              "value": 8
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

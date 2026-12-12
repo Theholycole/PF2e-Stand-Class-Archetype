@@ -36,6 +36,18 @@ const DEFS = [
         rules: [{ key: "RollOption", domain: "all", option: "sub-stand-out" }],
     },
     {
+        // (2026-12-12 Cole 13:28Z) A Bound user's vessel Strikes count as the stand's unarmed attacks for Boost Eidolon. PF2e's own Boost
+        // Eidolon effect only reaches the eidolon's unarmed attacks, so a Bound user puts this on themself instead when they cast it.
+        name: "Effect: Boost Eidolon (Vessel)",
+        from: "Bound stand (Vessel) with Boost Eidolon",
+        text: "You cast Boost Eidolon on your bound stand. Until the start of your next turn, your Strikes with the vessel gain a +2 status bonus to damage, 2 per weapon damage die as the striking runes of your level give it: +2, +4 from 4th level, +6 from 12th and +8 from 19th. Choose the vessel when you apply this.",
+        duration: { value: 1, unit: "rounds", expiry: "turn-start", sustained: false },
+        rules: [
+            { key: "ChoiceSet", flag: "vessel", prompt: "Which weapon is your vessel?", choices: { ownedItems: true, types: ["weapon"] } },
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon (Vessel)", predicate: ["item:id:{item|flags.pf2e.rulesSelections.vessel}"], value: { field: "actor|level", brackets: [{ end: 3, value: 2 }, { start: 4, end: 11, value: 4 }, { start: 12, end: 18, value: 6 }, { start: 19, value: 8 }] } },  // (by the usual striking runes for your level)
+        ],
+    },
+    {
         // (0.5.1) Rewind's 5th-level reaction: the rewind chat card's "+2 AC" buttons put this on the ally (or you, or your stand).
         name: "Effect: Rewound Heartbeat",
         from: "Rewind",

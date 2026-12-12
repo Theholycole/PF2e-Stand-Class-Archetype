@@ -4,7 +4,7 @@
 
 From Killer Queen · Turn what your stand touches into a bomb. · **Price:** the seeking bomb may chase an ally.
 
-- **1:** **Arm Bomb** (no extra action; part of your stand's Stride or Strike): your stand arms an unattended object it touches. You can keep only one bomb armed at a time.
+- **1:** **Arm Bomb** (no extra action; part of your stand's Stride or Strike): your stand arms an unattended object it touches. You can keep only one bomb armed at a time, and an armed creature counts as one of your armed bombs.
   - **Detonate** [one-action] (1 action): the bomb explodes in a 5-ft burst for 2d6 force damage (3d6 at 4th level, 4d6 at 7th, 5d6 at 13th, 6d6 at 16th and 7d6 at 19th), basic Reflex save. The blast spares creatures you choose. A creature that critically fails its save is knocked prone.
   - **Killer Queen's Touch** [two-actions] (2 actions): your stand Strikes a creature; on a hit, the creature it touched explodes for your bomb's damage, with no save.
 - **5:** **Surge: Creature Bomb** [one-action] (1 action, 1 Stand Point): arm a creature within your stand's reach that your stand touches (Fortitude negates; on a success it carries a weaker charge that deals half the damage).

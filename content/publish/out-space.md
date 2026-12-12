@@ -74,7 +74,7 @@ From D4C · **Price:** you must be sandwiched: pressed between two objects, such
 - **9:** A creature that critically fails its Will save against Pull Across is lost in the parallel world for 1 minute.
   - **Parallel Body** (10 minutes, while sandwiched): you can bring back the body of a dead parallel you, which anyone examining it takes for yours.
 - **13:** Range becomes 120 ft.
-- **17:** **Halfway Step** [reaction] (reaction, once per round, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into a parallel world. The attack misses.
+- **17:** **Halfway Step** [reaction] (reaction, once per round for you and your stand together, while you're sandwiched between two real objects, not under your flag; trigger: a melee attack would hit you): step halfway into a parallel world. The attack misses.
 
 **Outside combat**
 - **Door-to-door escape (1st):** Sandwiched between a door and its frame, Dimension Step [one-action] (1 action) to reappear beside another pair of objects within 30 ft (120 ft at 13th): the far side of a locked door, behind a curtain and wall, or under your flag in the next room. Use it to get out of a locked room or slip out of a crowd.
@@ -233,7 +233,7 @@ From Chocolate Disco · **Price:** only inside your grid.
   - **Teleport Object** [one-action] (1 action): teleport an unattended object in the grid to another square in it. If you teleport a loose object (a stone, a dropped weapon) into the air above a creature in the grid, it falls on the creature: 1d6 bludgeoning damage (basic Reflex; 2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th). A creature that critically fails its save against a falling object is knocked prone.
 - **5:** Teleport Object can also move an attended object (Reflex). On a success, the creature holding it keeps it but is off-guard until the start of your next turn. On a failure or critical failure, the object is wrenched away, and the creature is off-guard until the start of your next turn and knocked prone.
   - **Drop It on Them** [one-action] (surge: 1 action, 1 Stand Point): teleport a falling or thrown object onto a creature's square. It deals 3d6 bludgeoning damage (basic Reflex; 4d6 at 7th level; from 9th, 10d6, +2d6 at 11th level and every 2 levels after, to 20d6 at 19th).
-- **9:** **Redirect Shot** [reaction] (reaction, once per round; trigger: a ranged weapon attack targets a creature in your grid): teleport the projectile. The attack misses, and the attacker, if it's in your grid, takes 3d6 bludgeoning damage (basic Reflex; 4d6 at 13th level and 5d6 at 17th).
+- **9:** **Redirect Shot** [reaction] (reaction, once per round for you and your stand together; trigger: a ranged weapon attack targets a creature in your grid): teleport the projectile. The attack misses, and the attacker, if it's in your grid, takes 3d6 bludgeoning damage (basic Reflex; 4d6 at 13th level and 5d6 at 17th).
 - **13:** Teleport Object can teleport you within the grid.
 - **17:** Teleport Object can teleport a creature within the grid (Will negates). On a failure, it appears in the air above another square of the grid, falls and takes 5d6 bludgeoning damage, and lands prone; on a critical failure, it takes 10d6 bludgeoning damage and lands prone.
 
