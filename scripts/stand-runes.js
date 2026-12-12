@@ -48,8 +48,10 @@ export async function syncStandRunes(user, { userId = null } = {}) {
     const rules = runeRules(b, forceful);
     const effects = stand.items.filter((i) => i.getFlag(MODULE_ID, FLAG) !== undefined);
     const [keep, ...extra] = effects;
-    if (extra.length) await stand.deleteEmbeddedDocuments("Item", extra.map((e) => e.id));
-    if (!rules.length) { if (keep) await keep.delete(); return; }
+    // (12-12: a gear hook's sync and a direct api.syncStandRunes call can overlap; delete only what is still there)
+    const still = extra.filter((e) => stand.items.has(e.id));
+    if (still.length) await stand.deleteEmbeddedDocuments("Item", still.map((e) => e.id)).catch(() => {});
+    if (!rules.length) { if (keep && stand.items.has(keep.id)) await keep.delete().catch(() => {}); return; }
     const key = JSON.stringify(rules);
     const others = b.otherRunes.length ? ` Other runes (${b.otherRunes.join(", ")}) apply by hand where they can apply to the stand's unarmed attacks.` : "";
     const description = { value: `<p>From ${foundry.utils.escapeHTML(user.name)}'s gear (Gear and Your Eidolon): Strikes ${b.strikeSource ?? "none"}, AC and saves ${b.defenseSource ?? "none"}.${others} Kept up to date by the Stand module.</p>` };

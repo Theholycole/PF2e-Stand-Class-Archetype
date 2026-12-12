@@ -1,0 +1,96 @@
+{
+  "_id": "DbNvJUVv8p8cIY3A",
+  "_key": "!items!DbNvJUVv8p8cIY3A",
+  "name": "Effect: Boost Eidolon (Stand)",
+  "type": "effect",
+  "img": "icons/magic/perception/eye-ringed-glow-angry-small-teal.webp",
+  "system": {
+    "slug": "effect-boost-eidolon-stand",
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": []
+    },
+    "description": {
+      "value": "<p>Your user cast Boost Eidolon. Until the start of your user's next turn, your Strikes gain a +2 status bonus to damage, 2 per weapon damage die (+4 with striking, +6 greater striking, +8 major striking). It replaces Reinforce Eidolon.</p><p><em>From Boost Eidolon (Link Spells).</em></p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "duration": {
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start",
+      "sustained": false
+    },
+    "start": {
+      "value": 0,
+      "initiative": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "type": "status",
+        "label": "Boost Eidolon",
+        "slug": "boost-eidolon-1d",
+        "value": 2
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "type": "status",
+        "label": "Boost Eidolon",
+        "slug": "boost-eidolon-2d",
+        "value": 4,
+        "predicate": [
+          "stand-dice:2"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "type": "status",
+        "label": "Boost Eidolon",
+        "slug": "boost-eidolon-3d",
+        "value": 6,
+        "predicate": [
+          "stand-dice:3"
+        ]
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "type": "status",
+        "label": "Boost Eidolon",
+        "slug": "boost-eidolon-4d",
+        "value": 8,
+        "predicate": [
+          "stand-dice:4"
+        ]
+      }
+    ]
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {}
+  },
+  "ownership": {
+    "default": 0
+  }
+}

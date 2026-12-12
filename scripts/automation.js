@@ -1760,3 +1760,32 @@ OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, 
     const t = TIMER_CHOICES.find(([v]) => v === timer)?.[1];
     return card(actor, `${title}: resolved on the targets`, [...lines, ...(t && (fail?.length || crit?.length) ? [`Conditions last ${t} (they come off by themselves).`] : [])]);
 };
+
+// (2026-12-12 Cole 14:17Z "in the module can you make boost eidolon apply the damage bonus") Boost Eidolon cast from Link Spells: PF2e's
+// own effect needs an eidolon's unarmed weapon, which a stand's Strikes (NPC attacks) never are, so the bonus never landed. On the cast the
+// module puts "Effect: Boost Eidolon (Stand)" on the stand (2 per weapon damage die), removing Reinforce Eidolon (they don't combine), and,
+// for a Bound user (Cole 13:28Z: vessel Strikes count as the stand's unarmed attacks), "Effect: Boost Eidolon (Vessel)" on the user.
+const diceOf = (formula) => Number(/^(\d+)d/.exec(String(formula ?? "").trim())?.[1] ?? 1);
+Hooks.on("createChatMessage", (message) => {
+    if (!isGM() || message.item?.system?.slug !== "boost-eidolon" || message.rolls?.length) return;
+    const user = message.actor;
+    if (user?.type !== "character") return;
+    boostStand(user).catch((e) => console.error(MODULE_ID, e));
+});
+async function boostStand(user) {
+    const stand = standActor(user);
+    const origin = user.uuid;
+    if (stand) {
+        const old = stand.itemTypes.effect.filter((e) => /^Spell Effect: (Reinforce|Boost) Eidolon$/.test(e.name)).map((e) => e.id);
+        if (old.length) await stand.deleteEmbeddedDocuments("Item", old);
+        // its dice: the Strikes' own (premade stands bake their user's striking in), or the Stand Runes' striking (its RollOption)
+        const baked = Math.max(1, ...stand.itemTypes.melee.flatMap((m) => Object.values(m.system.damageRolls ?? {}).map((r) => diceOf(r.damage))));
+        const extraRules = baked > 1 ? [{ key: "RollOption", domain: "all", option: `stand-dice:${Math.min(4, baked)}` }] : [];
+        await putEffect(stand, "Effect: Boost Eidolon (Stand)", { extraRules, flags: { origin } });
+    }
+    if (user.rollOptions?.all?.["stand-type:bound"]) {
+        const held = user.itemTypes.weapon.filter((w) => w.isHeld);
+        const data = held.length === 1 ? { flags: { pf2e: { rulesSelections: { vessel: held[0].id } } } } : {};
+        await putEffect(user, "Effect: Boost Eidolon (Vessel)", { data, flags: { origin } });
+    }
+}

@@ -26,6 +26,7 @@ test("rules: potency, striking dice, forceful per die, energy, AC, saves", () =>
     const r = runeRules(standRunes({ items: [wraps, armor] }), f);
     assert.ok(r.some((x) => x.selector === "strike-attack-roll" && x.value === 2));
     assert.ok(r.some((x) => x.key === "DamageDice" && x.override?.diceNumber === 2));
+    assert.ok(r.some((x) => x.key === "RollOption" && x.option === "stand-dice:2"));
     assert.ok(r.some((x) => x.slug === "forceful-second-dice" && x.value === 2 && x.selector[0] === "p-damage"));
     assert.ok(r.some((x) => x.damageType === "fire"));
     assert.ok(r.some((x) => x.selector === "ac" && x.value === 1) && r.some((x) => x.selector === "saving-throw" && x.value === 2));

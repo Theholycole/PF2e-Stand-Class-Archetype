@@ -55,6 +55,8 @@ export function runeRules(b, forceful = []) {
     if (b.attack) rules.push({ key: "FlatModifier", selector: "strike-attack-roll", type: "item", value: b.attack, label: `Potency (${b.strikeSource})` });
     if (b.striking) {
         rules.push({ key: "DamageDice", selector: "strike-damage", override: { diceNumber: 1 + b.striking }, label: `Striking (${b.strikeSource})` });
+        // (Cole 12-12: Boost Eidolon's +2 a weapon damage die reads the stand's dice from this.)
+        rules.push({ key: "RollOption", domain: "all", option: `stand-dice:${1 + b.striking}` });
         for (const f of forceful) rules.push({ ...JSON.parse(JSON.stringify(f)), slug: `${f.slug}-dice`, value: Number(f.value) * (1 + b.striking) });
     }
     for (const [type, die, rune] of b.energy) rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: die, damageType: type, label: rune });

@@ -36,6 +36,21 @@ const DEFS = [
         rules: [{ key: "RollOption", domain: "all", option: "sub-stand-out" }],
     },
     {
+        // (2026-12-12 Cole 14:17Z "make boost eidolon apply the damage bonus") PF2e's own Boost Eidolon effect reads only an eidolon's unarmed
+        // weapons, and a stand's Strikes are NPC attacks, so it never lands. Casting Boost Eidolon puts this on the stand instead: +2 status
+        // damage, 2 per weapon damage die (the user's striking runes, Stand Runes), to +8 with four.
+        name: "Effect: Boost Eidolon (Stand)",
+        from: "Boost Eidolon (Link Spells)",
+        text: "Your user cast Boost Eidolon. Until the start of your user's next turn, your Strikes gain a +2 status bonus to damage, 2 per weapon damage die (+4 with striking, +6 greater striking, +8 major striking). It replaces Reinforce Eidolon.",
+        duration: { value: 1, unit: "rounds", expiry: "turn-start", sustained: false },
+        rules: [
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon", slug: "boost-eidolon-1d", value: 2 },
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon", slug: "boost-eidolon-2d", value: 4, predicate: ["stand-dice:2"] },
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon", slug: "boost-eidolon-3d", value: 6, predicate: ["stand-dice:3"] },
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon", slug: "boost-eidolon-4d", value: 8, predicate: ["stand-dice:4"] },
+        ],
+    },
+    {
         // (2026-12-12 Cole 13:28Z) A Bound user's vessel Strikes count as the stand's unarmed attacks for Boost Eidolon. PF2e's own Boost
         // Eidolon effect only reaches the eidolon's unarmed attacks, so a Bound user puts this on themself instead when they cast it.
         name: "Effect: Boost Eidolon (Vessel)",
