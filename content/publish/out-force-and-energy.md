@@ -175,7 +175,7 @@ From Horus · **Price:** it needs moisture in the air (not in deserts or dry pla
 
 ### Ice Armor
 
-From White Album · **Price:** the wearer can't swim while wearing it, and it melts in heat. *Friendly fire:* the cold doesn't spare allies beside you. Allies in your Freeze the Air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).
+From White Album · **Price:** the wearer can't swim while wearing it. In extreme heat, the ice can't form, and ice armor you already have melts away. *Friendly fire:* the cold doesn't spare allies beside you. Allies in your Freeze the Air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).
 
 - **1:** Ice armor forms as your stand manifests and stays while it does (passive). It gives a +1 circumstance bonus to AC and resistance 1 to physical damage, and a creature that hits you with a melee Strike takes cold damage equal to a quarter of your level (minimum 1). While you wear it, your Strikes deal 1d6 extra cold damage (2d6 from 13th). An integrated stand armors you; any other stand wears the ice itself (the AC, cold Strikes, aura and skating apply to the stand). At the start of each of your turns, you gain temporary Hit Points: 3 at 1st–4th level, then 3 plus 1 per 4 levels you have (4 at 5th, 5 at 9th, 6 at 13th, 7 at 17th, 8 at 20th). You have them when combat begins, and they refill rather than stack.
 - **5:** **Surge: Freeze the Air** [one-action] (1 action, 1 Stand Point): each creature in a 10-ft emanation takes 3d6 cold damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a critical failure it's slowed 1 for 1 round.
@@ -192,7 +192,7 @@ From White Album · **Price:** the wearer can't swim while wearing it, and it me
 - **Shrugging off hazards (1st):** The armor's resistance to physical damage (1, or 2 from 9th) applies to falling damage and to physical damage from traps, so a drop or a falling-block trap hurts less.
 - **Stopping a dart trap (13th):** Once per round, use Shatter Projectile [reaction] (reaction) to freeze an incoming projectile, which can include a hazard's dart or arrow (the GM confirms it's a projectile).
 - **Chill and preserve (1st):** Use your cold Strikes or touch to frost a lock until it's brittle, chill food, or cool a feverish patient.
-- *GM note:* the armor melts in heat and you can't swim in it, so this won't help in a desert or underwater.
+- *GM note:* the armor can't form in extreme heat and you can't swim in it, so this won't help in a scorching desert or underwater.
 
 ### Air Shots
 
