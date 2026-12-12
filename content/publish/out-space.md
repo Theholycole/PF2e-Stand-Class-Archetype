@@ -337,10 +337,10 @@ From Black Sabbath · **Price:** your stand lives in shadows. It can move and ac
 
 ### Phantom Line
 
-From Beach Boy, Wired · **Price:** you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed. Reeling uses your own Athletics, not your stand's strength.
+From Beach Boy, Wired · **Price:** you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed.
 
-- **1:** **Cast the Hook** [one-action] (1 action): cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier −4 (you cast from the rod, not with the stand's own hands). It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit, it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (against your stand DC).
-  - **Reel** [one-action] (1 action): attempt an Athletics check against a hooked creature's Fortitude DC. Success: pull it 10 ft toward you (20 ft on a critical success).
+- **1:** **Cast the Hook** [one-action] (1 action): cast the hook at a creature within 30 ft that you can see or that your line senses. This is a ranged Strike with your stand's attack modifier. It passes through walls, doors and cover up to 1 ft thick, and the target gets no cover bonus from them. On a hit, it deals your stand's Strike damage, and the creature is hooked: it can't move farther from you than the line's length (30 ft) until it Escapes (against your stand DC).
+  - **Reel** [one-action] (1 action): drag the hook back through a hooked creature. It takes 2d6 bludgeoning damage (basic Fortitude save against your stand DC; +2d6 at 3rd level and every 2 levels after, to 20d6 at 19th), and on a failure it's pulled 10 ft toward you (20 ft on a critical failure).
   - **The line feels life** (passive): while it's out, you sense living creatures within 10 ft of the hook by their heartbeats, as an imprecise sense that passes through walls.
 - **5:** **Cut From Inside** [one-action] (surge: 1 action, 1 Stand Point): the hook phases into a hooked creature and cuts from inside. It deals 3d6 slashing damage (basic Fortitude; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th), plus 1d6 persistent bleed damage on a failure.
   - **Damage runs down the line** (passive): anyone, ally or foe, can Strike the line (AC = your stand's AC; the line isn't cut), and the hooked creature takes the damage instead. You and your stand can't, because both your hands are on the rod, and nothing that hits the line ever hurts you.
@@ -353,6 +353,6 @@ From Beach Boy, Wired · **Price:** you must hold the rod (or your bound stand's
 
 **Outside combat**
 - **Fish through walls (1st):** Cast the Hook [one-action] (1 action) through a wall or door up to 1 ft thick and feel for heartbeats within 10 ft of it. At 9th, you learn how many living creatures are in the room.
-- **Reel them in (1st):** Hook a creature and Reel [one-action] (1 action) it toward you with Athletics: out of a pit, off a ledge or out from behind a door.
+- **Reel them in (1st):** Hook a creature and Reel [one-action] (1 action) it toward you (it can attempt a Fortitude save against your stand DC; a willing creature doesn't): out of a pit, off a ledge or out from behind a door.
 - **Baited object (13th):** Bait an Object (1 minute) hides the hook in an object within 60 ft. The first creature that picks it up or touches it is hooked (Reflex negates).
 - *GM note:* you must keep the rod in your hands; let go and anything hooked goes free.

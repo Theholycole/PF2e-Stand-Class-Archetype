@@ -244,7 +244,7 @@ From Cheap Trick · **Price:** your stand must touch the target's back.
 From Talking Head · **Price:** your stand must touch the target's tongue (an open mouth, a bite).
 
 - **1:** **Curse** [one-action] (1 action): curse a creature whose tongue your stand touches. The lie bites: 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will). On a failure, for 1 minute: everything it says is a lie; its body lies too, so the first action it takes on each of its turns comes out wrong and is lost (a Will save at the end of each of its turns ends this effect); and its blows go where its lies say you are, a –1 circumstance penalty to attack rolls. On a critical failure, it's also clumsy 2 and off-guard for 1 minute, and the attack penalty is –2.
-- **5:** **Tongue Lock** [two-actions] (2 actions, 1 Stand Point): the Curse (as 1st), and the tongue locks, biting down. One Will save covers both, and the Curse's damage and the lock's are rolled together: 5d6 mental damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th; basic Will). On a failure, the creature can't speak or use actions with the linguistic trait (no spells with verbal parts) for 1 round. On a critical failure, this lasts 1 minute, and it's stupefied 2 for 1 minute as its own lies tangle its thoughts.
+- **5:** **Tongue Lock** [one-action] (1 action, 1 Stand Point): the Curse (as 1st), and the tongue locks, biting down. One Will save covers both, and the Curse's damage and the lock's are rolled together: 5d6 mental damage (6d6 at 7th level, 8d6 at 9th, 9d6 at 11th, 11d6 at 13th, 12d6 at 15th, 14d6 at 17th and 15d6 at 19th; basic Will). On a failure, the creature can't speak or use actions with the linguistic trait (no spells with verbal parts) for 1 round. On a critical failure, this lasts 1 minute, and it's stupefied 2 for 1 minute as its own lies tangle its thoughts.
   - **Let One Truth Out** [free-action] (free action): while a creature is cursed, you can let its next statement come out true.
   - **Puppet Nod** [one-action] (1 action): make a cursed creature nod, shake its head or point where you choose.
 - **9:** The curse lasts 1 hour.
@@ -256,7 +256,7 @@ From Talking Head · **Price:** your stand must touch the target's tongue (an op
 - **Reversed interrogation:** A cursed creature can only lie, so ask yes-or-no questions and flip the answers. For open questions, a Society or Perception check (DC set by the GM) turns its answers back into facts. The curse lasts 1 minute (1 hour from 9th, 1 day from 17th). From 13th you simply know the truth behind each lie.
 - **Silencing a witness:** A cursed informant can't give a straight report to the guards while the curse lasts.
 - **Discrediting a rival:** Curse [one-action] (1 action) a rival's spokesperson before a hearing or a deal. Everything it says comes out false, so its own testimony undoes it.
-- **Silencing a sentry (5th):** Tongue Lock [two-actions] (2 actions, 1 Stand Point) stops the target from speaking for 1 round (1 minute on a critical failure), so it can't shout an alarm or give a password.
+- **Silencing a sentry (5th):** Tongue Lock [one-action] (1 action, 1 Stand Point) stops the target from speaking for 1 round (1 minute on a critical failure), so it can't shout an alarm or give a password.
 - *GM note:* you still have to touch the tongue, so you need a bite, a kiss, or someone who is eating or asleep. The curse deals damage, so it is never subtle.
 
 ### Storybook
