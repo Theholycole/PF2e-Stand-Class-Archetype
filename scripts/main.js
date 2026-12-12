@@ -9,6 +9,7 @@ import { registerReminderSettings } from "./reminders.js";
 import { refreshAll, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
 import { registerStandDC, syncStandDC } from "./stand-dc.js";
+import { registerStandLink, standPointPool } from "./stand-link.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -17,6 +18,8 @@ const FEATURES = `Compendium.${MODULE_ID}.stand-features.Item`;
 registerLinkSpells();
 // (0.5.28) the stand actor carries its user's stand DC (scripts/stand-dc.js)
 registerStandDC();
+// (0.5.28) open the linked sheet, link by drag and drop, the user's Stand Points on the stand's sheet (scripts/stand-link.js)
+registerStandLink({ linkStand, standOf, userOf });
 
 Hooks.once("init", () => {
     const label = "Stand";
@@ -194,14 +197,16 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     row.className = "stand-buttons";
     row.style.cssText = "display:flex;gap:4px;margin-top:4px;flex-wrap:wrap";
 
-    if (owner && /surge/i.test(item.system.description?.value ?? "") && actor.system.resources?.focus) {
+    // (0.5.28 link option 3) a stand's card spends its user's Stand Points
+    const pool = standPointPool(actor);
+    if (pool.isOwner && /surge/i.test(item.system.description?.value ?? "") && pool.system.resources?.focus) {
         // (a surge that costs 2 says so in its "(1 action, 2 Stand Points)" bracket)
         const cost = item.type !== "action" ? 1 : Number(String(item.system.description.value).match(/\([^)]*\b(\d) Stand Points?\b/i)?.[1] ?? 1);
         row.append(button(`Spend ${cost} Stand Point${cost > 1 ? "s" : ""}`, async () => {
-            const focus = actor.system.resources.focus;
+            const focus = pool.system.resources.focus;
             if (focus.value < cost) return ui.notifications.warn(focus.value ? `This costs ${cost} Stand Points.` : "No Stand Points left.");
-            await actor.update({ "system.resources.focus.value": focus.value - cost });
-            ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends ${cost} Stand Point${cost > 1 ? "s" : ""} (${focus.value - cost} left).</p>` });
+            await pool.update({ "system.resources.focus.value": focus.value - cost });
+            ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends ${cost} Stand Point${cost > 1 ? "s" : ""}${pool !== actor ? ` of ${pool.name}'s` : ""} (${focus.value - cost} left).</p>` });
         }));
     }
     if (owner && item.system.slug === "manifest-stand") {

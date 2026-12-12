@@ -156,6 +156,9 @@ async function card(actor, title, lines, { actions = [], whisperGM = false, html
 
 /** Stand Points: spend one (false and a warning if there are none). */
 async function spendPoint(actor, n = 1) {
+    // (0.5.28) a linked stand spends its user's Stand Points
+    const user = actor?.type !== "character" ? userActor(actor) : null;
+    if (user?.system?.resources?.focus) actor = user;
     const focus = actor.system.resources?.focus;
     if (!focus || focus.value < n) { ui.notifications.warn(`${actor.name} doesn't have ${n} Stand Point${n > 1 ? "s" : ""}.`); return false; }
     await actor.update({ "system.resources.focus.value": focus.value - n });
