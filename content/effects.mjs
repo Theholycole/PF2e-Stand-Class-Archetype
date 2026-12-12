@@ -55,11 +55,11 @@ const DEFS = [
         // Eidolon effect only reaches the eidolon's unarmed attacks, so a Bound user puts this on themself instead when they cast it.
         name: "Effect: Boost Eidolon (Vessel)",
         from: "Bound stand (Vessel) with Boost Eidolon",
-        text: "You cast Boost Eidolon on your bound stand. Until the start of your next turn, your Strikes with the vessel gain a +2 status bonus to damage, 2 per weapon damage die as the striking runes of your level give it: +2, +4 from 4th level, +6 from 12th and +8 from 19th. Choose the vessel when you apply this.",
+        text: "You cast Boost Eidolon on your bound stand. Until the start of your next turn, your Strikes with the vessel gain a +2 status bonus to damage, 2 per weapon damage die (+4 with striking, +6 greater striking, +8 major striking). Choose the vessel when you apply this.",
         duration: { value: 1, unit: "rounds", expiry: "turn-start", sustained: false },
         rules: [
             { key: "ChoiceSet", flag: "vessel", prompt: "Which weapon is your vessel?", choices: { ownedItems: true, types: ["weapon"] } },
-            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon (Vessel)", predicate: ["item:id:{item|flags.pf2e.rulesSelections.vessel}"], value: "ternary(gte(@actor.level,19),8,ternary(gte(@actor.level,12),6,ternary(gte(@actor.level,4),4,2)))" },  // (by the usual striking runes for your level)
+            { key: "FlatModifier", selector: "strike-damage", type: "status", label: "Boost Eidolon (Vessel)", predicate: ["item:id:{item|flags.pf2e.rulesSelections.vessel}"], value: "@weapon.system.damage.dice * 2" },  // (2 per weapon damage die, as PF2e's own Boost Eidolon effect)
         ],
     },
     {

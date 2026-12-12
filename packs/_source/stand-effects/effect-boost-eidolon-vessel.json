@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>You cast Boost Eidolon on your bound stand. Until the start of your next turn, your Strikes with the vessel gain a +2 status bonus to damage, 2 per weapon damage die as the striking runes of your level give it: +2, +4 from 4th level, +6 from 12th and +8 from 19th. Choose the vessel when you apply this.</p><p><em>From Bound stand (Vessel) with Boost Eidolon.</em></p>"
+      "value": "<p>You cast Boost Eidolon on your bound stand. Until the start of your next turn, your Strikes with the vessel gain a +2 status bonus to damage, 2 per weapon damage die (+4 with striking, +6 greater striking, +8 major striking). Choose the vessel when you apply this.</p><p><em>From Bound stand (Vessel) with Boost Eidolon.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -63,7 +63,7 @@
         "predicate": [
           "item:id:{item|flags.pf2e.rulesSelections.vessel}"
         ],
-        "value": "ternary(gte(@actor.level,19),8,ternary(gte(@actor.level,12),6,ternary(gte(@actor.level,4),4,2)))"
+        "value": "@weapon.system.damage.dice * 2"
       }
     ]
   },

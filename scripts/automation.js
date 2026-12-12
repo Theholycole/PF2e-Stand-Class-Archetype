@@ -1784,8 +1784,18 @@ async function boostStand(user) {
         await putEffect(stand, "Effect: Boost Eidolon (Stand)", { extraRules, flags: { origin } });
     }
     if (user.rollOptions?.all?.["stand-type:bound"]) {
-        const held = user.itemTypes.weapon.filter((w) => w.isHeld);
-        const data = held.length === 1 ? { flags: { pf2e: { rulesSelections: { vessel: held[0].id } } } } : {};
-        await putEffect(user, "Effect: Boost Eidolon (Vessel)", { data, flags: { origin } });
+        // the vessel: the held weapon (the one with the most damage dice when two are held); the effect's ChoiceSet is for applying it by
+        // hand, so here it is resolved in place — a ChoiceSet with two or more weapons would wait on a dialog for the GM.
+        const vessel = user.itemTypes.weapon.filter((w) => w.isHeld).sort((a, b) => (b.system.damage?.dice ?? 1) - (a.system.damage?.dice ?? 1))[0];
+        if (!vessel) return;
+        const src = await effectSource("Effect: Boost Eidolon (Vessel)");
+        if (!src) return;
+        const old = user.itemTypes.effect.filter((e) => e.name.startsWith("Effect: Boost Eidolon (Vessel)")).map((e) => e.id);
+        if (old.length) await user.deleteEmbeddedDocuments("Item", old).catch(() => {});
+        src.name = `Effect: Boost Eidolon (Vessel) (${vessel.name})`;
+        src.system.rules = src.system.rules.filter((r) => r.key !== "ChoiceSet").map((r) => (r.predicate ? { ...r, predicate: [`item:id:${vessel.id}`] } : r));
+        src.system.start = { value: game.time.worldTime, initiative: game.combat?.combatant?.initiative ?? null };
+        src.flags[MODULE_ID] = { ...(src.flags[MODULE_ID] ?? {}), origin };
+        await user.createEmbeddedDocuments("Item", [src]);
     }
 }
