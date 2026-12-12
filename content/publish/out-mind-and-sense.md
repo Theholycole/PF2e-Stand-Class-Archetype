@@ -222,11 +222,11 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 1 o
 From Cheap Trick · **Price:** your stand must touch the target's back.
 
 - **1:** **Leap On** [one-action] (1 action): your stand leaps onto a creature's back unseen, and it attempts a Reflex save. On a failure, your stand rides it: you hear what it hears, it takes a –2 penalty to attack rolls against your stand while it rides, and it can't turn to face what's on its back, so it's off-guard until the start of your next turn. On a critical failure, it stays off-guard for as long as your stand rides, and it's frightened 1 by the voice at its ear.
-- **5:** **Scream** [one-action] (1 action, 1 Stand Point): your stand screams into its ear: 6d6 mental damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it's frightened 1; on a critical failure, frightened 2.
+- **5:** **Scream** [one-action] (1 action, 1 Stand Point): your stand darts onto the back of a creature within 15 feet, which counts as touching its back, and screams into its ear: 6d6 mental damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it's frightened 1; on a critical failure, frightened 2.
   - **Frightening Leap** (passive): A creature that fails its save against Leap On is also frightened 1.
   - **Borrowed Voice** (passive): While your stand rides a creature, it can speak in any language in a voice others take for the ridden creature's, and animals understand it.
 - **9:** The ridden creature can't see your stand at all.
-  - **Topple** [one-action] (1 action): your stand makes it drop prone (Fortitude negates).
+  - **Topple** [one-action] (1 action): your stand darts onto the back of a creature within 15 feet, which counts as touching its back, and makes it drop prone (Fortitude negates).
 - **13:** While your stand rides, the creature can't reduce its frightened value below 1.
   - **Jump to Another Back** [one-action] (1 action): if another creature sees the back of the creature your stand rides, you can move your stand onto that creature's back instead (no save).
 - **17:** Attacks against your stand while it rides a creature also hit that creature: it takes the same damage.

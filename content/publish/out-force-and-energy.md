@@ -135,7 +135,7 @@ From C-Moon · **Price:** gravity points away from you, so it pushes allies near
 
 ### Magnetism
 
-From Bastet · **Price:** the target must touch your trap first.
+From Bastet · **Price:** your trap magnetizes a creature only once it touches the trap.
 
 - **1:** **Plant Magnet Trap** (10 minutes): plant a magnet trap; a creature that touches it is affected as if magnetized.
   - **Magnetize** [one-action] (1 action, once per turn): magnetize a creature your stand hit this turn. Metal objects nearby slam into it for 1d6 bludgeoning damage (+1d6 at 3rd level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a failure it's magnetized: metal objects stick to it, and it's clumsy 1 for 1 round if it wears metal or carries metal weapons (clumsy 2 for 1 minute on a critical failure).

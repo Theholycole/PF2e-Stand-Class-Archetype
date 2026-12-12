@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH]{Back Rider}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Topple</strong> <span class=\"action-glyph\">1</span> (1 action): your stand makes it drop @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} (@Check[fortitude|against:stand]{Fortitude} negates).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH]{Back Rider}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Topple</strong> <span class=\"action-glyph\">1</span> (1 action): your stand darts onto the back of a creature within 15 feet, which counts as touching its back, and makes it drop @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} (@Check[fortitude|against:stand]{Fortitude} negates).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
