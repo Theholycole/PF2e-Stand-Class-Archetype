@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh]{Erasure}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Erasing Swipe</strong> (passive): once per turn, any Strike your stand makes can be an erasing swipe: it ignores the target's item bonus to AC. If a creature's statistics don't list an item bonus to AC, treat it as +1 for a creature of 5th level or higher, +2 for 11th level or higher and +3 for 18th level or higher.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh]{Erasure}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Erasing Swipe</strong> (passive): once per turn, any Strike your stand makes can be an erasing swipe: it ignores the target's item bonus to AC. If a creature's statistics don't list an item bonus to AC, treat it as +1 (+2 at 11th level and +3 at 18th level).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

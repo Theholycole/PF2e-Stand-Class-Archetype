@@ -120,7 +120,7 @@ From Sticky Fingers · Put a zipper on anything and open it.
 
 From The Hand · **Price:** the right hand only, by swipe range.
 
-- **1:** 1 action: your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward it (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand. Once per turn, your stand's Strike can be an erasing swipe: it ignores the target's item bonus to AC. If a creature's statistics don't list an item bonus to AC, treat it as +1 for a creature of 5th level or higher, +2 for 11th level or higher and +3 for 18th level or higher.
+- **1:** 1 action: your stand swipes a line of space within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward it (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand. Once per turn, your stand's Strike can be an erasing swipe: it ignores the target's item bonus to AC. If a creature's statistics don't list an item bonus to AC, treat it as +1 (+2 at 11th level and +3 at 18th level).
 - **5:** Surge: a swipe Strike deals S force damage (from 13th: half S, or S against an off-guard creature) instead of normal damage and ignores the target's item bonus to AC; a hit erases a chunk of the target: drained 1. On a miss you lose the Stand Point anyway.
 - **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
 - **13:** The swipe can erase a non-magical object up to 5 ft across, or a projectile aimed at an ally within reach (reaction).
