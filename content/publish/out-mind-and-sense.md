@@ -261,14 +261,14 @@ From Talking Head · **Price:** your stand must touch the target's tongue (an op
 
 ### Storybook
 
-From Bohemian Rhapsody · **Price:** the target must know the story.
+From Bohemian Rhapsody · **Price:** the target must know the story and share a language with you.
 
 - **1:** **Pull a Character** [one-action] (1 action): pull a story character out of a book as a Small minion that lasts 1 minute.
   - **Living Performance** (passive): Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to Create a Diversion.
   - **Command** [one-action] (1 action): command one of your characters (each character once per turn; from 13th, one Command can command your second and third characters together, each attacking a different creature).
   - **How Characters Fight** (passive): Until 5th level, your characters fight with low attack for your level, and their hits deal 2d6 damage (2d6+1 at 3rd level and 2d6+3 at 4th). From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but always roll two damage dice (three from 13th level), and a character's critical hit leaves its target off-guard until the start of your next turn.
 - **5:** You can have two characters.
-  - **Story Trance** [one-action] (1 action, 1 Stand Point): the story pulls in each creature you choose in a 10-ft burst within 30 ft that knows the story (Will negates). Each is fascinated by its role for 1 round, and you choose one action it uses as its character (control, see Defaults).
+  - **Story Trance** [one-action] (1 action, 1 Stand Point): the story pulls in each creature you choose in a 10-ft burst within 30 ft that knows the story and shares a language with you (Will negates). Each is fascinated by its role for 1 round, and you choose one action it uses as its character (control, see Defaults).
 - **9:** Outside a fight, a creature that fails its save against Story Trance is caught in its role for 10 minutes (incapacitation) and acts out its character's part as the story goes (a wolf chases, a sleeping princess sleeps, a lost child wanders off).
 - **13:** You can have three characters.
   - **Tough Characters** (passive): Your characters gain resistance to physical damage equal to half your level.
@@ -279,11 +279,11 @@ From Bohemian Rhapsody · **Price:** the target must know the story.
 - **Small helper:** A Small character can scout a few rooms ahead, carry a note, keep watch, or squeeze into a narrow gap, as any minion can.
 - **Story trance (5th):** Use Story Trance [one-action] (1 action, 1 Stand Point) on guards or a crowd that knows the story. They stand fascinated in their roles for 1 round (–2 to Perception and skill checks), so an ally can Sneak or Palm an Object past them.
 - **Living story (9th):** A guard who fails is caught in its role for 10 minutes: the sleeping princess sleeps at her post, the lost child wanders off.
-- *GM note:* the target has to know the story, so pick tales the locals know.
+- *GM note:* the target has to know the story and share a language with you, so pick tales the locals know.
 
 ### Scent Tracking
 
-From King Nothing · **Price:** you need an item the target touched.
+From King Nothing · **Price:** you need an item the target touched. In a fight, it's enough that you or your stand has touched or hit the creature.
 
 - **1:** You can track a creature by scent and gain a +2 bonus to Survival checks to Track.
   - **Pounce** [one-action] (1 action): your stand follows the scent of a creature within 30 ft and pounces where it's about to be (Reflex). On a failure, it's off-guard until the start of your next turn; on a critical failure, it's off-guard for 1 minute, as you smell each move before it makes it.
@@ -349,8 +349,8 @@ From Spiderweb Stand · **Price:** existing webs. Your stand spreads webs but ca
   - **Set Stored Web** [one-action] (1 action, Interact; once per fight): set your stored web on a square adjacent to you or within 5 ft of your stand.
   - **Spread** [one-action] (1 action): your stand spreads your webs. Every web within 30 ft of your stand grows by 5 ft (difficult terrain for 1 minute).
   - **Web Travel** [one-action] (1 action, as a Stride): unless it's integrated, your stand can travel through your webs. Instead of moving normally, it appears in a web square, or a square adjacent to one, that you sense within 60 ft of you. This doesn't trigger reactions for leaving its square.
-  - **Spin Web** [one-action] (1 action): your stand spreads a new web from an existing one, in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of its next turn. On a critical failure, it's immobilized until the start of its next turn, then takes the –10-foot penalty for 1 round.
-- **5:** **Snap Shut** [two-actions] (2 actions, 1 Stand Point): webs snap shut over creatures you choose in a 20-ft burst within 30 ft and within 30 ft of a web: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex). On a failure, the –10-foot Speed penalty until the start of its next turn. On a critical failure, immobilized until the start of its next turn, then the penalty for 1 round.
+  - **Spin Web** [one-action] (1 action): your stand spreads a new web from an existing one, in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of your next turn. On a critical failure, it's immobilized until the start of your next turn, then takes the –10-foot penalty for 1 round.
+- **5:** **Snap Shut** [two-actions] (2 actions, 1 Stand Point): webs snap shut over creatures you choose in a 20-ft burst within 30 ft and within 30 ft of a web: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex). On a failure, the –10-foot Speed penalty until the start of your next turn. On a critical failure, immobilized until the start of your next turn, then the penalty for 1 round.
 - **9:** **Move Limbs** [one-action] (1 action): you move a creature's limbs through webs: it drops an item or uses one hand to Interact (open a latch, pull a lever, hand over what it holds).
   - **Snapping Disarm** (passive): A creature that fails or critically fails its save against Snap Shut also drops an item it holds.
   - **Jerk Limbs** [one-action] (1 action): your stand jerks the limbs of a creature standing in a web within 30 ft. It makes one Strike, with its own attack and damage, against an ally of its own within its reach or against itself (no save; no multiple attack penalty, and it doesn't count toward it).

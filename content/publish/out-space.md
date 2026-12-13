@@ -27,7 +27,7 @@ From Sticky Fingers · Put a zipper on anything and open it.
 From The Hand · **Price:** the right hand only, by swipe range.
 
 - **1:** **Swipe** [one-action] (1 action): your stand swipes a line of space, 5 ft wide, within its reach. Choose one: pull a creature within 20 ft up to 20 ft toward the stand (Fortitude negates; a creature pulled through erased space is off-guard until the start of your next turn), or pull yourself 20 ft toward the stand.
-  - **Erasing Swipe** (passive): once per turn, any Strike your stand makes can be an erasing swipe: it ignores the target's item bonus to AC.
+  - **Erasing Swipe** (passive): once per turn, any Strike your stand makes can be an erasing swipe: it ignores the target's item bonus to AC. If a creature's statistics don't list an item bonus to AC, treat it as +1 for a creature of 5th level or higher, +2 for 11th level or higher and +3 for 18th level or higher.
 - **5:** **Erasing Strike** [one-action] (surge: 1 action, 1 Stand Point): your stand makes a swipe Strike that ignores the target's item bonus to AC and deals 10d6 force damage instead of its normal damage (+2d6 at 7th level and every 2 levels after, to 24d6 at 19th). A hit erases a chunk of the target: it's drained 1. On a miss, you still spend the Stand Point.
 - **9:** Your pulls reach 30 ft, and you can pull a willing ally instead, with no save: erasing the space between you pulls them out of danger.
 - **13:** Your Swipe can erase a non-magical object up to 5 ft across.
@@ -147,7 +147,7 @@ From Atom Heart Father · **Price:** you need a photo or drawing of the target.
 From Achtung Baby · **Price:** only you, your stand and objects you touch. You can't attack and stay invisible (until Invisible Stand at 9th level).
 
 - **1:** **Vanish** [two-actions] (2 actions; concentrate): you become invisible until you attack, for up to 1 minute.
-  - **Invisible Stand** [two-actions] (surge: 2 actions, 1 Stand Point): your stand becomes invisible for 1 minute or until it attacks.
+  - **Invisible Stand** [two-actions] (surge: 2 actions, 1 Stand Point): your stand becomes invisible for 1 minute or until it attacks. Each of you stays invisible until it attacks itself: your stand's attacks don't end your Vanish, and yours don't end its Invisible Stand.
   - **Unseen Advantage** (passive): a creature is off-guard to you and to your stand while it can't see you. While you're invisible, you're undetected by every creature, except one that could see you when you became invisible: you're hidden from it until you succeed at Sneak, and a successful Seek makes you hidden from it again until you Sneak again. A creature you're hidden from needs a DC 11 flat check to target you; one you're undetected by must guess your square and then succeed at a DC 11 flat check (the GM rolls in secret).
   - **Vanish an Object** [two-actions] (2 actions): make an unattended object you touch, of up to Bulk 5, invisible for 1 minute.
 - **5:** Sneak attack: your Strikes and your stand's against a creature you're hidden from or undetected by deal 2d6 extra precision damage.

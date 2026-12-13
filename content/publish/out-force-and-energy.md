@@ -118,7 +118,7 @@ From C-Moon · **Price:** gravity points away from you, so it pushes allies near
 
 - **1:** **Push** [one-action] (1 action): creatures and loose objects within 10 ft of you are pushed 5 ft away from you, allies included (Fortitude negates).
   - **Flip** [one-action] (1 action): flip the gravity of one creature within 30 ft so it falls up and back down. It takes 1d6 bludgeoning damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and falls prone on a failure.
-- **5:** **Surge: Inside Out** [one-action] (1 action, 1 Stand Point): a creature your stand hits turns inside out. It takes 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. It's sickened 1 on a failure and stunned 1 on a critical failure.
+- **5:** **Surge: Inside Out** [one-action] (1 action, 1 Stand Point): your stand makes a Strike, and a creature it hits turns inside out. It takes 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. It's sickened 1 on a failure and stunned 1 on a critical failure. On a miss, you still spend the Stand Point.
   - **Object Inside Out** [one-action] (1 action): your stand turns an unattended object of up to 1 Bulk inside out with a touch, bursting open a box, lock or door panel; a second touch (1 action) turns it back the right way, intact.
 - **9:** Your Push moves creatures 10 ft, and a creature that critically fails against it falls prone.
   - **Wall Walking** (passive): you can walk on walls.
@@ -138,7 +138,7 @@ From C-Moon · **Price:** gravity points away from you, so it pushes allies near
 From Bastet · **Price:** your trap magnetizes a creature only once it touches the trap.
 
 - **1:** **Plant Magnet Trap** (10 minutes): plant a magnet trap; a creature that touches it is affected as if magnetized.
-  - **Magnetize** [one-action] (1 action, once per turn): magnetize a creature your stand hit this turn. Metal objects nearby slam into it for 1d6 bludgeoning damage (+1d6 at 3rd level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a failure it's magnetized: metal objects stick to it, and it's clumsy 1 for 1 round if it wears metal or carries metal weapons (clumsy 2 for 1 minute on a critical failure).
+  - **Magnetize** [one-action] (1 action, once per turn): magnetize a creature your stand hit this turn. Metal objects nearby slam into it for 1d6 bludgeoning damage (+1d6 at 3rd level and every 2 levels after, to 10d6 at 19th), basic Fortitude save. On a failure it's magnetized for 1 minute: metal objects stick to it, and it's clumsy 1 for 1 round if it wears metal or carries metal weapons (clumsy 2 for 1 minute on a critical failure).
 - **5:** Magnetism grows: a magnetized creature's clumsy rises to 2 after 3 rounds.
   - **Surge: Metal Storm** [one-action] (1 action, 1 Stand Point): pull every unattended metal object within 30 ft onto a creature. It takes 6d6 bludgeoning damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th), basic Reflex save. On a failure it's magnetized, and off-guard for 1 round.
 - **9:** Two magnetized creatures within 30 ft of each other are pulled together. At the start of each of their turns, each attempts a Reflex save or is pulled 10 ft toward the other. If they collide, both take 3d6 bludgeoning damage (4d6 at 13th level, 5d6 at 17th).
