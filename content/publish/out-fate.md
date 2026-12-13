@@ -90,7 +90,7 @@ From Osiris · **Price:** the target must agree to the bet.
 - **1:** **Bet** (1 minute): propose a bet, settled by an opposed check you both agree on. If the target agrees and loses, it takes a –1 penalty to checks against you for 1 day.
   - **Challenge** [one-action] (1 action): in combat, challenge a creature within 30 feet. If it refuses, it's off-guard to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (your Perception against its Thievery or Deception DC) loses the bet.
   - **Temporary Hit Points** (passive): at the start of each of your turns, you automatically gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.
-- **5:** **Surge Bet** [two-actions] (2 actions, 1 Stand Point): make your bet as a surge. If the target loses, it's stunned 1.
+- **5:** **Surge Bet** [two-actions] (2 actions, 1 Stand Point): make your bet as a surge. If the target refuses, it suffers the Challenge's refusal effects, and you still spend the Stand Point. If the target loses, it's stunned 1.
 - **9:** Your stand holds the stakes: an item put up in a bet sits inside it, unharmed and out of reach, until the bet is settled.
   - **Spot Lies About Terms** (passive): you always gain a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
 - **13:** The loser's soul goes into a coin: it's unconscious for 1 minute (Will negates; incapacitation).

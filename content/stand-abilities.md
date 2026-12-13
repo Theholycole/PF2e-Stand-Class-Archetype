@@ -1748,7 +1748,7 @@ From Tohth, Paisley Park · **Price:** the prophecy is vague, and it always come
 From Osiris · **Price:** the target must agree to the bet.
 
 - **1:** 1 minute: propose a bet, settled by an opposed check you both agree on. If the target agrees and loses, it takes –1 to checks against you for 1 day. In combat, 1 action: challenge a creature within 30 ft; if it refuses, it is off-guard to your stand until the start of your next turn. Either side may cheat; a cheater caught in the act (Perception against its Thievery or Deception DC) loses the bet. At the start of each of your turns, you gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.
-- **5:** Surge: if the target loses, it's stunned 1.
+- **5:** Surge: if the target refuses, it suffers the challenge's refusal effects, and you still spend the Stand Point; if it loses, it's stunned 1.
 - **9:** Your stand holds the stakes: an item put up in a bet sits in it, unharmed and out of reach, until the bet is settled. You get a +2 circumstance bonus to Perception checks to notice lies about a bet's terms.
 - **13:** The loser's soul goes into a coin: unconscious for 1 minute (Will negates, incapacitation). A creature that refuses your challenge also can't use reactions against you or your stand until the start of your next turn. You can bet on a fight's outcome; it's settled when the fight ends. Outside a fight, a creature that bet its soul and lost stays in the coin until it wins a bet against you or you free it (incapacitation).
 - **17:** A soul held in your coin can be questioned: up to three questions a day, each answered truly unless it succeeds at a Will save against your stand DC.

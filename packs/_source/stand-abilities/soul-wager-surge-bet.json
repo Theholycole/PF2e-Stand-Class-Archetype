@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Bet</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): make your bet as a surge. If the target loses, it's @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Bet</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): make your bet as a surge. If the target refuses, it suffers the Challenge's refusal effects, and you still spend the Stand Point. If the target loses, it's @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
