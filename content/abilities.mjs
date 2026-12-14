@@ -286,6 +286,7 @@ export function standAbilities() {
             `<p><strong>Theme</strong> ${a.theme}${lock ? ` · <strong>Stand type</strong> ${lock} only` : ""}</p><hr />`,
             a.printed ? enrichAction(a.steps) : enrichBlock(a.steps, { type: DAMAGE_TYPE[a.name] }),
             effects.length ? `<hr /><p><strong>Effects</strong> ${effects.map(effectLink).join(", ")}</p>` : "",
+            ...(/see Defaults/.test(a.steps) ? [`<p><em>Control: when an ability lets you control a creature's action, you choose the action, but it can't be obviously self-destructive (the same limit the command spell uses). If the creature has no ally it can Strike, you can have it Strike itself, rolling against its own AC. These effects have the incapacitation trait.</em></p>`] : []),  // (2026-12-14 Cole: lone controlled creature Strikes itself)
             `<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>`,
         ].join("\n");
         return feat(P, {
