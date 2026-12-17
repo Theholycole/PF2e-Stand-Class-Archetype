@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>You're locked by guilt: apply the frightened value from the save. From the locker's 13th level, you can't take reactions while locked. Helping the creature you hurt ends the lock.</p><p><em>From Guilt Lock.</em></p>"
+      "value": "<p>On a failed save in combat, frightened cannot drop below 1 until the end of the target’s next turn. From 13th level, a locked creature loses reactions for 1 round. Outside combat, the lock lasts until the target makes amends.</p><p><em>From Guilt Lock.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

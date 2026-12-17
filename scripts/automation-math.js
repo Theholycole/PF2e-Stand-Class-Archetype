@@ -13,18 +13,26 @@ export const dice = {
     halfC: (lv) => Math.ceil((1 + Math.ceil(lv / 2)) / 2),
 };
 
-/** Bomb Touch: 2d6, +1d6 per 3 levels after 1st, 1d6 fewer from 10th; bursts 5 ft, 10 ft from 9th, 15 ft from 17th; 1 bomb, 2 from 9th. */
+/** A level table [[level, value], …] read at a level: the last row at or below it (12-17 book). */
+export const stepAt = (table, lv) => [...table].reverse().find(([at]) => lv >= at)?.[1] ?? table[0][1];
+
+/** Bomb Touch (12-17 book): 2d6, 3d6 at 4th, 6d6 at 5th, 8d6 at 9th, 9d6 at 19th; burst sizes you choose from (5; 10 from 9th; 15 from 17th);
+ * 1 bomb, 2 from 9th. `burst` is the largest. */
 export function bomb(lv) {
-    return { dice: 2 + Math.floor((lv - 1) / 3) - (lv >= 10 ? 1 : 0), burst: lv >= 17 ? 15 : lv >= 9 ? 10 : 5, max: lv >= 9 ? 2 : 1 };
+    const bursts = lv >= 17 ? [5, 10, 15] : lv >= 9 ? [5, 10] : [5];
+    return { dice: stepAt([[1, 2], [4, 3], [5, 6], [9, 8], [19, 9]], lv), bursts, burst: bursts.at(-1), max: lv >= 9 ? 2 : 1 };
 }
+/** Bomb Touch's Detonate Creature (12-17 book): 18d6, 24d6 at 9th, 27d6 at 19th; ½ / full / double by the arming save. */
+export const creatureBombDice = (lv) => stepAt([[1, 18], [9, 24], [19, 27]], lv);
 
 /** Meteor Call's table: dice for a size ("5", "10", "20") under open sky or not. Below 5th only the 5-ft square. */
 const METEOR = [
     [1, { 5: [2, 3] }],
     [3, { 5: [2, 4] }],
-    [5, { 5: [16, 24], 10: [8, 12], 20: [6, 8] }],
-    [7, { 5: [16, 28], 10: [8, 14], 20: [6, 9] }],
-    [9, { 5: [22, 32], 10: [12, 16], 20: [8, 11] }],
+    // (12-17 book table)
+    [5, { 5: [18, 26], 10: [8, 12], 20: [6, 8] }],
+    [7, { 5: [18, 26], 10: [8, 14], 20: [6, 9] }],
+    [9, { 5: [18, 28], 10: [12, 16], 20: [8, 11] }],
     [11, { 5: [22, 36], 10: [12, 18], 20: [8, 12] }],
     [13, { 5: [24, 36], 10: [12, 18], 20: [8, 12] }],
     [15, { 5: [24, 39], 10: [12, 20], 20: [8, 13] }],
@@ -39,10 +47,13 @@ export function meteorDice(lv, size = 5, openSky = false) {
 const surgeStep = (lv) => Math.max(0, Math.floor((lv - 5) / 2)); // surges grow at 7th, 9th … 19th
 /** Meteor Call's splash on creatures within 5 ft of where it lands: 1, 2 at 5th, 3 at 11th, 4 at 17th. */
 export const meteorSplash = (lv) => (lv >= 17 ? 4 : lv >= 11 ? 3 : lv >= 5 ? 2 : 1);
-const METEOR_SURGE_SKY = [12, 16, 18, 20, 22, 26, 27, 31]; // at 5th, 7th … 19th
-/** Meteor Call's surge: 10d6 at 5th, +2d6 per 2 levels, in a 10-ft burst (more dice and 15 ft under open sky); 13th: 15 ft (20 ft open sky). */
-export function meteorSurge(lv, openSky = false) {
-    return { dice: openSky ? METEOR_SURGE_SKY[Math.min(7, surgeStep(lv))] : 10 + 2 * surgeStep(lv), burst: (lv >= 13 ? 15 : 10) + (openSky ? 5 : 0) };
+const METEOR_SURGE_SKY = [11, 16, 18, 20, 22, 26, 27, 31]; // at 5th, 7th … 19th (12-17 book)
+/** Meteor Call's surge (12-17 book): 9d6 at 5th, 12d6 at 7th, +2d6 per 2 levels to 24d6; a 10-ft burst (15 ft under open sky). From 13th you
+ * may widen it to 15 ft indoors or 20 ft under open sky (`wide`). */
+export function meteorSurge(lv, openSky = false, wide = true) {
+    const dice = openSky ? METEOR_SURGE_SKY[Math.min(7, surgeStep(lv))] : lv >= 7 ? 12 + 2 * Math.floor((lv - 7) / 2) : 9;
+    const base = openSky ? 15 : 10;
+    return { dice, burst: lv >= 13 && wide ? (openSky ? 20 : 15) : base };
 }
 
 /** Card Storage: the burst-out damage dice by the stored object's Bulk ("L" = light), and the storage cap by level. */
@@ -71,12 +82,16 @@ export function ironLoss(n) {
     return { conditions: out, suffocating: n >= 3 };
 }
 
-/** Lucky Break: the most luck or bad luck a creature can hold (2, 3 from 9th, 4 from 17th). */
-export const luckCap = (lv) => (lv >= 17 ? 4 : lv >= 9 ? 3 : 2);
+/** Lucky Break (12-17 book): bad luck up to 2, 3 from 9th, 4 from 17th; luck up to 2, 4 from 17th. */
+export const luckCap = (lv, kind = "bad") => (lv >= 17 ? 4 : lv >= 9 && kind === "bad" ? 3 : 2);
+/** Bad luck's penalties (12-17 book): half the points, rounded up to attacks and down to AC; never saves. */
+export const badLuckPenalty = (n) => ({ attack: Math.ceil(n / 2), ac: Math.floor(n / 2) });
 
 /** Duplicate: creature stickers you can keep (2, 3 from 9th, 4 from 17th) and the reunion's dice (1d6, 2d6 at 9th, 3d6 at 17th). */
 export const stickerCap = (lv) => (lv >= 17 ? 4 : lv >= 9 ? 3 : 2);
 export const reunionDice = (lv) => (lv >= 17 ? 3 : lv >= 9 ? 2 : 1);
+/** The duplicate-body sticker's reunion (12-17 book): 4d6, +1d6 at 7th and every 2 levels, to 11d6 at 19th. */
+export const bodyReunionDice = (lv) => 4 + Math.max(0, Math.floor((lv - 5) / 2));
 /** An enemy limb sticker's effect by limb; 13th doubles it. */
 export function limbSticker(part, lv) {
     const big = lv >= 13;
@@ -88,12 +103,15 @@ export function limbSticker(part, lv) {
 
 /** Uses that don't cost a Stand Point each combat. */
 export const FREE_USES = {
-    "time-skip": () => 1,
-    "erased-moment": () => 1,
+    // (12-17 book) Skip always costs 1 Stand Point; the first Erased Moment each combat is free from 9th
+    "time-skip": () => 0,
+    "erased-moment": (lv) => (lv >= 9 ? 1 : 0),
     "redirect-misfortune": () => 4,
     "accelerate-quicken": () => 1,
     "rage-field-surge": (lv) => (lv >= 17 ? 1 : 0),
 };
+/** Uses allowed each combat at all, free or paid (12-17 book: you and your stand share one Skip per encounter). */
+export const COMBAT_LIMIT = { "time-skip": () => 1 };
 
 /* ---------- zones ---------- */
 
@@ -101,36 +119,47 @@ export const FREE_USES = {
  * The zones the module tracks. shape: "emanation" (follows the stand's token) or "burst" (a fixed point).
  * when: "start" or "end" of a creature's turn. who: "enemies", "non-allies" (allies only on a critical failure) or "all".
  */
-export function zoneSpec(slug, lv) {
-    switch (slug) {
-        case "aging": return { label: "Aging (gas aura)", shape: "emanation", radius: lv >= 9 ? 30 : 20, when: "start", who: "non-allies", save: "fortitude", rounds: 10, sustain: true };
-        case "mold": return { label: "Mold", shape: "emanation", radius: 30, when: "start", who: "enemies", save: "reflex", rounds: 10, saveMod: lv >= 9 ? -1 : 0 };
-        case "rage-field": return { label: "Rage Field", shape: "burst", radius: lv >= 5 ? 30 : 20, when: "start", who: "enemies", save: "will", rounds: 10 };
-        case "liquid-ground": return { label: "Liquid Ground", shape: "burst", radius: 10, when: "start", who: "enemies", save: "reflex", rounds: 10 };
-        case "virus": return { label: "Lingering virus", shape: "burst", radius: lv >= 17 ? 30 : lv >= 9 ? 25 : 20, when: "move", who: "all", save: "fortitude", rounds: 10 };
-        case "false-sun": return { label: "False Sun", shape: "emanation", radius: 20, when: "end", who: "enemies", save: "fortitude", rounds: 10, sustain: true };
-        case "fog-puppets": return { label: "Fog Puppets", shape: "burst", radius: lv >= 9 ? 30 : 20, when: "aura", who: "wounded", rounds: 10 };
-        default: return null;
-    }
+export function zoneSpec(slug, lv, size = null) {
+    // (12-17 book) `sizes`: the radii you may choose from at this level; `size` picks one (else the smallest)
+    const spec = (() => {
+        switch (slug) {
+            case "aging": return { label: "Aging (gas aura)", shape: "emanation", sizes: lv >= 9 ? [20, 30] : [20], when: "start", who: "non-allies", save: "fortitude", rounds: 10 };
+            case "mold": return { label: "Mold", shape: "emanation", sizes: [30], when: "start", who: "enemies", save: "reflex", rounds: 10, saveMod: lv >= 9 ? -1 : 0 };
+            case "rage-field": return { label: "Rage Field", shape: "burst", sizes: lv >= 5 ? [20, 30] : [20], when: "start", who: "enemies", save: "will", rounds: 10 };
+            case "liquid-ground": return { label: "Liquid Ground", shape: "burst", sizes: [10], when: "start", who: "enemies", save: "reflex", rounds: 10 };
+            case "virus": return { label: "Lingering virus", shape: "burst", sizes: lv >= 17 ? [20, 25, 30] : lv >= 9 ? [20, 25] : [20], when: "move", who: "all", save: "fortitude", rounds: 10 };
+            case "false-sun": return { label: "False Sun", shape: "emanation", sizes: [20], when: "end", who: "enemies", save: "fortitude", rounds: 10, sustain: true };
+            case "fog-puppets": return { label: "Fog Puppets", shape: "burst", sizes: lv >= 9 ? [20, 30] : [20], when: "aura", who: "wounded", rounds: 10 };
+            default: return null;
+        }
+    })();
+    if (!spec) return null;
+    spec.radius = spec.sizes.includes(Number(size)) ? Number(size) : spec.sizes[0];
+    return spec;
 }
+/** Mold's persistent poison dice (12-17 book): 1d6, 4d6 at 5th, 6d6 at 9th; an ally that falls prone takes 1d6. */
+export const moldDice = (lv, ally = false) => (ally ? 1 : lv >= 9 ? 6 : lv >= 5 ? 4 : 1);
 
 /** What a zone does to one creature on each degree of success (0 critical failure … 3 critical success). */
-export function zoneOutcome(slug, lv, degree, { ally = false, ironClad = false } = {}) {
-    const out = { conditions: [], increase: [], damage: null, notes: [], untilEnd: [] };
+export function zoneOutcome(slug, lv, degree, { ally = false, ironClad = false, intense = false } = {}) {
+    const out = { conditions: [], increase: [], damage: null, notes: [], untilEnd: [], timers: [] };
     if (ally && degree > 0 && ["aging"].includes(slug)) return out; // allies only on a critical failure
     switch (slug) {
         case "aging":
             if (degree <= 1) {
-                out.conditions.push(["fatigued", 1], ["enfeebled", 1]);
-                out.notes.push("fatigued and enfeebled 1 until the end of its turn");
-                out.untilEnd.push("fatigued", "enfeebled");
-                out.increase.push(["drained", degree === 0 ? 2 : 1, 3]);
-                if (degree === 0 && lv >= 17) out.conditions.push(["slowed", 1]);
+                // (12-17 book) non-allies: enfeebled 2 and drained +2 from 5th, enfeebled 3 from 13th; an ally never gets more than enfeebled 1
+                const enf = ally ? 1 : lv >= 13 ? 3 : lv >= 5 ? 2 : 1;
+                out.conditions.push(["fatigued", 1], ["enfeebled", enf]);
+                out.notes.push(`fatigued and enfeebled ${enf} until the end of its turn`);
+                out.untilEnd.push(["fatigued", 1], ["enfeebled", enf]);
+                out.increase.push(["drained", degree === 0 || (!ally && lv >= 5) ? 2 : 1, 3]);
+                // (12-17 book) 17th: only intensified gas slows, allies included
+                if (degree === 0 && lv >= 17 && intense) { out.conditions.push(["slowed", 1]); out.timers.push(["slowed", "start-own"]); }
             }
             break;
         case "mold":
             if (degree <= 1) {
-                out.damage = { dice: dice.D(lv), die: 6, type: "poison", persistent: true };
+                out.damage = { dice: moldDice(lv), die: 6, type: "poison", persistent: true };
                 if (degree === 0 || lv >= 5) out.conditions.push(["prone", 1]);
                 out.notes.push("it slips downward into the mold");
             }
@@ -247,6 +276,16 @@ export function damageFor(avg, level) {
     return `${n}d${die}${bonus ? `+${bonus}` : ""}`;
 }
 
+/* (12-17 book) minion Strike tables, by user level 1–20: [attack, damage] */
+const GOLEM_STRIKE = [[4, "1d6"], [4, "1d6"], [5, "1d6+1"], [7, "1d6+3"], [12, "2d8+8"], [13, "2d8+8"], [15, "2d8+8"], [16, "2d8+8"], [16, "2d8+8"], [19, "2d8+8"],
+    [22, "2d8+8"], [23, "2d8+8"], [24, "3d8+12"], [25, "3d8+12"], [28, "3d8+12"], [30, "3d8+12"], [32, "3d10+15"], [33, "3d10+15"], [34, "3d10+15"], [36, "3d10+15"]];
+const ZOMBIE_FIST = [[6, "1d6"], [6, "1d6+1"], [7, "1d6+2"], [9, "1d6+5"], [10, "2d6+7"], [12, "2d8+7"], [13, "2d8+7"], [15, "2d8+8"], [16, "2d8+12"], [18, "2d8+13"],
+    [19, "2d8+15"], [21, "3d8+15"], [22, "3d8+17"], [24, "3d8+18"], [25, "3d8+20"], [27, "3d8+21"], [28, "4d8+23"], [30, "4d8+23"], [31, "4d8+23"], [33, "4d8+23"]];
+const ANIMAL_BITE = [[4, "1d6"], [4, "1d6"], [5, "1d6+1"], [7, "1d6+3"], [12, "1d6+10"], [13, "1d8+10"], [15, "1d8+12"], [15, "1d8+13"], [15, "2d8+13"], [17, "2d8+14"],
+    [19, "2d8+15"], [20, "2d8+16"], [23, "2d8+18"], [24, "2d8+18"], [25, "3d8+18"], [27, "3d8+18"], [27, "3d8+18"], [27, "3d8+18"], [27, "3d8+18"], [27, "3d8+18"]];
+const ANIMAL_STAND_STRIKE = { 17: [30, "3d10+18"], 18: [31, "3d10+18"], 19: [32, "4d10+18"], 20: [34, "4d10+19"] };
+const row = (table, lv) => table[Math.min(20, Math.max(1, lv)) - 1];
+
 /**
  * A minion's statistics. kind: "wish-golem", "invisible-dead", "storybook", "life-giving". stand: { attack, damage } from the
  * stand's own Strike, when the ability says the minion uses it. Defaults: level − 2, GM Core's Low numbers.
@@ -259,12 +298,15 @@ export function minionStats(kind, lv, stand = null) {
     };
     switch (kind) {
         case "wish-golem": {
-            const s = { ...base, name: "Wish Golem", traits: ["minion", "construct", "earth"], max: lv >= 9 ? 2 : 1, size: lv >= 9 ? "med" : "sm" };
-            if (lv >= 9 && stand) { s.attack = stand.attack; s.damage = stand.damageMinus4; s.damageType = stand.damageType ?? s.damageType; }
-            return s;
+            // (12-17 book) its Strike from the golem table; Small, Medium allowed from 9th (Large from 13th)
+            const [attack, damage] = row(GOLEM_STRIKE, lv);
+            return { ...base, name: "Wish Golem", traits: ["minion", "construct", "earth"], max: lv >= 9 ? 2 : 1, size: lv >= 9 ? "med" : "sm", attack, damage };
         }
-        case "invisible-dead":
-            return { ...base, name: "Invisible Zombie", traits: ["minion", "undead", "zombie", "mindless"], size: "med", speed: 20, max: lv >= 13 ? 5 : lv >= 9 ? 4 : lv >= 5 ? 3 : 2, attack: moderate("attack", level), damage: damageFor(moderate("damage", level), level), invisible: true };
+        case "invisible-dead": {
+            // (12-17 book) Speed 25 and the zombie Fist table
+            const [attack, damage] = row(ZOMBIE_FIST, lv);
+            return { ...base, name: "Invisible Zombie", traits: ["minion", "undead", "zombie", "mindless"], size: "med", speed: 25, max: lv >= 13 ? 5 : lv >= 9 ? 4 : lv >= 5 ? 3 : 2, attack, damage, strike: "Fist", invisible: true };
+        }
         case "storybook": {
             const s = { ...base, name: "Story Character", traits: ["minion"], max: lv >= 13 ? 3 : lv >= 5 ? 2 : 1, resistPhysical: lv >= 13 ? Math.floor(lv / 2) : 0 };
             // below 5th: low attack, 2d6 damage; from 5th your stand's Strike with two damage dice (three from 13th)
@@ -273,8 +315,11 @@ export function minionStats(kind, lv, stand = null) {
             return s;
         }
         case "life-giving": {
-            const s = { ...base, name: "Living Object", traits: ["minion", "animal"], size: lv >= 13 ? "med" : "tiny", max: lv >= 9 ? 2 : 1, strike: "Bite", damageType: "piercing" };
-            if (lv >= 17 && stand) { s.attack = stand.attack; s.damage = stand.damage; s.damageType = stand.damageType ?? s.damageType; }
+            // (12-17 book) the Bite table; from 17th a bludgeoning Stand Strike too (the Bite stays)
+            const [attack, damage] = row(ANIMAL_BITE, lv);
+            const s = { ...base, name: "Living Object", traits: ["minion", "animal"], size: lv >= 13 ? "med" : "tiny", max: lv >= 9 ? 2 : 1, strike: "Bite", damageType: "piercing", attack, damage };
+            const extra = ANIMAL_STAND_STRIKE[Math.min(20, lv)];
+            if (extra) s.extraStrikes = [{ strike: "Stand Strike", attack: extra[0], damage: extra[1], damageType: "bludgeoning" }];
             return s;
         }
         default:
@@ -305,10 +350,33 @@ export function entered(a, b, p, w = 1, h = 1) {
 /** Slow Shot's hanging guard: how many shots, how long, where. */
 export const hangingGuard = (lv) => (lv >= 13 ? { max: 2, seconds: 600, range: 30, offGuard: true } : lv >= 9 ? { max: 2, seconds: 60, range: 5, offGuard: false } : null);
 
-/** Bomb Touch's seeking bomb (13th surge): 14d6, 16d6 at 15th, 18d6 at 17th, 20d6 at 19th. */
-export const seekingBombDice = (lv) => (lv >= 19 ? 20 : lv >= 17 ? 18 : lv >= 15 ? 16 : 14);
+/** Bomb Touch's seeking bomb (13th surge; 12-17 book): 17d6. */
+export const seekingBombDice = () => 17;
 /** Puppet Marks' Wrench: 2d6, 3d6 at 5th, 5d6 at 9th, 7d6 at 13th, 9d6 at 17th. */
 export const wrenchDice = (lv) => Math.max(2, 2 * dice.D(lv) - 1);
+
+/* (12-17 book) dice the ability texts now give as level tables */
+/** Loop's bomb: 1d6, 2d6 at 3rd, 8d6 at 5th, 10d6 at 7th, 11d6 at 9th, 17d6 at 11th, 19d6 at 13th, 27d6 at 15th, 31d6 at 17th, 34d6 at 19th. */
+export const loopBombDice = (lv) => stepAt([[1, 1], [3, 2], [5, 8], [7, 10], [9, 11], [11, 17], [13, 19], [15, 27], [17, 31], [19, 34]], lv);
+/** Slow Shot's Volley: 12d6 at 5th, 14d6 at 7th, 16d6 at 9th, 20d6 at 11th, then +4d6 every 2 levels to 36d6; a split Volley (17th) 16d6, 18d6 at 19th. */
+export const volleyDice = (lv, split = false) => (split ? (lv >= 19 ? 18 : 16) : lv >= 11 ? 20 + 4 * Math.floor((lv - 11) / 2) : stepAt([[1, 12], [7, 14], [9, 16]], lv));
+/** Pain Link's Link: 1d6, 2d6 at 3rd, 7d6 at 5th, 10d6 at 13th. */
+export const painLinkDice = (lv) => stepAt([[1, 1], [3, 2], [5, 7], [13, 10]], lv);
+/** Shared Fate's Share Wounds cap: 1d6, 4d6 from 5th; Deep Share (17th) 9d6, 11d6 at 19th. Temporary HP 5, 8 from 5th. */
+export const woundCapDice = (lv, deep = false) => (deep ? (lv >= 19 ? 11 : 9) : lv >= 5 ? 4 : 1);
+export const woundTempHP = (lv) => (lv >= 5 ? 8 : 5);
+/** Iron Blood's surge: 3d6+2, 4d6+2 at 9th, 6d6+2 at 15th, 7d6+2 at 17th, 8d6+2 at 19th. */
+export const ironSurge = (lv) => `${stepAt([[1, 3], [9, 4], [15, 6], [17, 7], [19, 8]], lv)}d6+2`;
+/** Phase Store: a stored Strike's flat bonus (6 at 5th, 10 at 13th, 12 at 17th) and the surge blow (5d6+8 … 12d6+18). */
+export const phaseFlat = (lv) => stepAt([[1, 0], [5, 6], [13, 10], [17, 12]], lv);
+export const phaseSurge = (lv) => `${dice.halfS(lv) + 2}d6+${stepAt([[1, 8], [13, 16], [17, 18]], lv)}`;
+/** Paper Seal's Unfold: 1d6, 2d6 at 9th; a Focused Unfold (9th) 4d6, 5d6 at 13th, 6d6 at 17th. */
+export const unfoldDice = (lv, focused = false) => (focused ? stepAt([[1, 4], [13, 5], [17, 6]], lv) : lv >= 9 ? 2 : 1);
+/** Time Stop's Blows Land at Once: frightened by hit (from 13th) and critical hit (2; 3 from 17th). */
+export const blowsFrightened = (lv, crit) => (lv < 5 ? 0 : crit ? (lv >= 17 ? 3 : 2) : lv >= 13 ? 1 : 0);
+/** Retaliation: Ice Armor's cold (1, 2 at 13th, 3 at 17th, 4 at 20th; first creature each round) and Devouring Flesh's acid. */
+export const iceRetaliation = (lv) => stepAt([[1, 1], [13, 2], [17, 3], [20, 4]], lv);
+export const slimeRetaliation = (lv) => (lv >= 13 ? 8 : lv >= 5 ? 2 : Math.floor(lv / 2));
 
 /** Shared Fate: "take only half" uses per day (twice from 9th, four times from 17th). */
 export const sharedFateHalves = (lv) => (lv >= 17 ? 4 : lv >= 9 ? 2 : 0);

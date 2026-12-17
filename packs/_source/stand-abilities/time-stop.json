@@ -49,7 +49,7 @@
         "key": "SpecialResource",
         "slug": "time-stop",
         "label": "Time Stop charges",
-        "max": "ternary(gte(@actor.level,5),3,1)",
+        "max": "ternary(gte(@actor.level,13),2,1)",
         "predicate": [
           {
             "not": "corpse-bearer"
@@ -60,7 +60,7 @@
         "key": "SpecialResource",
         "slug": "time-stop",
         "label": "Time Stop charges",
-        "max": "ternary(gte(max(1,@actor.level - 4),5),3,1)",
+        "max": "ternary(gte(max(1,@actor.level - 4),13),2,1)",
         "predicate": [
           "corpse-bearer"
         ]

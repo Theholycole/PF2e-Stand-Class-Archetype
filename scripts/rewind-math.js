@@ -51,9 +51,18 @@ export function restorePlan(then, now) {
     return plan;
 }
 
-/** Uses per combat: Loop's rewind is once per combat, twice from 13th. Rewind's two 5th-level reactions are once per combat each. */
+/** Uses per combat: Rewind's two Heartbeat uses (ally; you or your stand) are once per combat each.
+ * (12-17 book) Loop's Rewind the Round is once per day instead (see DAILY). */
 export function usesPerCombat(key, level) {
-    if (key === "loop-rewind") return level >= 13 ? 2 : 1;
     if (key === "rewind-ally" || key === "rewind-self") return 1;
     return Infinity;
 }
+/** (12-17 book) once-per-day watch and loop reactions, and their Stand Point costs. */
+export const DAILY = new Set(["loop-rewind", "rewind-undo", "rewind-six"]);
+export function rewindCost(key, level) {
+    if (key === "loop-rewind") return level >= 13 ? 1 : 2;
+    if (key === "rewind-six") return 2;
+    return 1; // Heartbeat, Undo Action
+}
+/** (12-17 book) Rewind's watch: after any watch reaction in round r, the next one waits until round r + 3. */
+export const watchReady = (lastRound, round) => !Number.isFinite(lastRound) || round >= lastRound + 3;

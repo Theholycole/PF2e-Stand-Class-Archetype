@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Jhmkbxg80Q1WIYaC]{Speed Eater}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Strikes on Movers</strong> (passive): Your Strikes against a creature that moved on its last turn deal @Damage[(min(15,6+3*max(0,floor((@actor.level - 9)/4)+1)))d6] extra damage (+3d6 at 9th level and every 4 levels after, to 15d6 at 17th); this adds to the Hunt's extra damage.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Jhmkbxg80Q1WIYaC]{Speed Eater}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Strikes on Movers</strong> (passive): Your Strikes against a creature that moved on its last turn deal @Damage[(6+3*min(1,max(0,@actor.level - 8))+3*min(1,max(0,@actor.level - 12))+3*min(1,max(0,@actor.level - 16)))d6] extra damage (+3d6 at 9th level and every 4 levels after, to 15d6 at 17th); this adds to the Hunt's extra damage.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

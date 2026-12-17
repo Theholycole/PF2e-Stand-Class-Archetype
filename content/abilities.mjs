@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import { action, feat, grantAtLevel, slugify, uuidFor } from "../tools/lib/items.mjs";
 import { enrichBlock, enrichLine } from "../tools/lib/enrich.mjs";
+import { atLv, scaleDice } from "../tools/lib/scale-dice.mjs";
 
 const P = "stand-abilities";
 const E = "stand-effects";
@@ -30,6 +31,9 @@ const EFFECTS = {
     "Rage Field": ["Effect: Rage Field"],
 };
 
+/** (12-17 book) A level step table [[level, value], …] as a formula of the actor's level. */
+const steps = (rows) => rows.slice(1).reduce((f, [l, v], i) => `${f}${v >= rows[i][1] ? "+" : "-"}${Math.abs(v - rows[i][1])}*${atLv(l)}`, `${rows[0][1]}`);
+
 /** Always-on rule elements on the ability itself. */
 const RULES = {
     Accelerate: [{ key: "FlatModifier", selector: "all-speeds", type: "status", value: 10, label: "Accelerate" }],
@@ -38,25 +42,25 @@ const RULES = {
             key: "SpecialResource",
             slug: "time-stop",
             label: "Time Stop charges",
-            // (2026-12-07 book: 1 charge, 3 from 5th; charges don't cost Stand Points)
-            max: "ternary(gte(@actor.level,5),3,1)",
+            // (12-17 book: 1 charge, 2 from 13th; charges don't cost Stand Points)
+            max: "ternary(gte(@actor.level,13),2,1)",
         },
         { key: "FlatModifier", selector: "initiative", type: "status", value: 1, predicate: [{ gte: ["self:level", 5] }], label: "Time Stop" },
     ],
     "Time Skip": [{ key: "RollTwice", selector: "initiative", keep: "higher", predicate: [{ gte: ["self:level", 5] }] }],
-    // (0.5.2) start-of-turn upkeep, as the book has it: temporary Hit Points that refill rather than stack (Air Shots' 4 HP of
-    // healing is applied by scripts/automation.js at the start of the user's turn, since PF2e's FastHealing only posts the roll)
+    // (0.5.2) start-of-turn upkeep, as the book has it: temporary Hit Points that refill rather than stack
     "Air Shots": [
         { key: "Resistance", type: "physical", value: "ternary(gte(@actor.level,13),3,ternary(gte(@actor.level,5),2,1))" },
     ],
-    "Still Rain": [{ key: "TempHP", value: "@actor.level", events: { onCreate: true, onTurnStart: true } }],
-    "Devouring Flesh": [{ key: "TempHP", value: "max(2,ceil(@actor.level/2))", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09: half your level rounded up, minimum 2; was 8)
-    "Soul Wager": [{ key: "TempHP", value: "@actor.level+3", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09)
-    "Sand Skin": [{ key: "TempHP", value: "@actor.level+1", events: { onCreate: true, onTurnStart: true } }],  // (2026-12-09: while the skin is hard)
-    "Ice Armor": [{ key: "TempHP", value: "3+floor(@actor.level/4)*min(1,max(0,@actor.level - 4))", events: { onCreate: true, onTurnStart: true } }],
-    "Iron Blood": [{ key: "TempHP", value: 3, events: { onCreate: true, onTurnStart: true } }],
+    // (12-17 book) temporary HP step tables
+    "Still Rain": [{ key: "TempHP", value: steps([[1, 1], [5, 3], [9, 4], [14, 5], [15, 6], [16, 7], [18, 8], [20, 9]]), events: { onCreate: true, onTurnStart: true } }],
+    "Devouring Flesh": [{ key: "TempHP", value: steps([[1, 2], [13, 5]]), events: { onCreate: true, onTurnStart: true } }],
+    "Soul Wager": [{ key: "TempHP", value: `${steps([[1, 4], [2, 5], [4, 6], [8, 7], [14, 9], [15, 12], [16, 15]])}+max(0,@actor.level-15)*${atLv(17)}`, events: { onCreate: true, onTurnStart: true } }],  // level from 17th
+    "Sand Skin": [{ key: "TempHP", value: `${steps([[1, 2], [6, 3], [10, 4], [11, 5], [13, 6], [14, 7], [16, 8]])}+max(0,@actor.level-16)`, events: { onCreate: true, onTurnStart: true } }],  // then level − 8
+    "Ice Armor": [{ key: "TempHP", value: steps([[1, 1], [13, 2], [17, 5], [20, 6]]), events: { onCreate: true, onTurnStart: true } }],
+    "Iron Blood": [{ key: "TempHP", value: steps([[1, 1], [10, 2], [12, 3], [13, 4], [15, 5], [17, 6]]), events: { onCreate: true, onTurnStart: true } }],
     "Rage Field": [{ key: "TempHP", value: "ternary(gte(@actor.level,9),2,1)", events: { onCreate: true, onTurnStart: true }, predicate: [{ gte: ["self:level", 5] }] }],
-    "Gravel Body": [{ key: "TempHP", value: "4+floor(@actor.level/4)", events: { onCreate: true, onTurnStart: true } }],
+    "Gravel Body": [{ key: "TempHP", value: `2+${atLv(5)}+${atLv(10)}+${atLv(15)}+${atLv(20)}`, events: { onCreate: true, onTurnStart: true } }],  // (12-17 book)
     "Scent Tracking": [{ key: "FlatModifier", selector: "survival", type: "circumstance", value: 2, predicate: ["action:track"], label: "Scent Tracking" }],
 };
 
@@ -85,55 +89,10 @@ const TOKEN = { "one-action": ["action", 1], "two-actions": ["action", 2], "thre
 // a card too: a passive action item, granted at its step's level like the actions (stand-passives.js lists them on the Actions tab).
 const ACTION_RE = /\*\*([^*]+?)\*\* (?:\[(one-action|two-actions|three-actions|reaction|free-action)\]|\((passive)\))/g;
 const ord = (n) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
-const atLv = (l) => `min(1,max(0,@actor.level - ${l - 1}))`;
-const DTYPES = "force|fire|cold|electricity|sonic|acid|poison|mental|piercing|slashing|bludgeoning|spirit|vitality|void|healing";
-/** "3d6 fire damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th)" and "(4d6 at 5th level, 6d6 at 9th and 8d6 at 13th)":
- * the dice count as a formula of the actor's level, so the inline roll is right at every level. */
-function scaleDice(text) {
-    /** A growth that mixes "+1d6 at 7th level and every 2 levels after" with other steps ("2d4 at 3rd level, +1d4 at 5th level and
-     * every 2 levels after", "4d6 at 7th level; from 9th, 10d6, +2d6 at 11th …"): worked out level by level, or null if it doesn't. */
-    const mixedSteps = (n, paren) => {
-        const STEP = /\+(\d+)d\d+ at (\d+)(?:st|nd|rd|th)(?: level)? and every (\d+) levels? after(?:, to (\d+)d\d+(?: at \d+(?:st|nd|rd|th))?)?|from (\d+)(?:st|nd|rd|th)(?: level)?,?(?: it deals)? (\d+)d\d+|(\d+)d\d+ at (\d+)(?:st|nd|rd|th)/g;
-        const steps = [...paren.matchAll(STEP)];
-        if (steps.length < 2 || !steps.some((s) => s[1])) return null;
-        const at = Array(21).fill(n);
-        for (const s of steps) {
-            if (s[1]) {
-                const [a, l, k] = [s[1], s[2], s[3]].map(Number), cap = s[4] ? Number(s[4]) : Infinity, base = at[l - 1];
-                for (let lv = l; lv <= 20; lv++) at[lv] = Math.min(cap, base + a * (Math.floor((lv - l) / k) + 1));
-            } else at.fill(Number(s[6] ?? s[7]), Number(s[5] ?? s[8]));
-        }
-        let count = `${at[1]}`;
-        for (let lv = 2; lv <= 20; lv++) if (at[lv] !== at[lv - 1]) count += `${at[lv] > at[lv - 1] ? "+" : "-"}${Math.abs(at[lv] - at[lv - 1])}*${atLv(lv)}`;
-        return count;
-    };
-    return text.replace(/\b(\d+)d(\d+)([^().;:\d]{0,60}?) \(([^()]*\d+d\d+ at \d+(?:st|nd|rd|th)[^()]*)\)/g, (m, n, die, what, paren) => {
-        let count = null;
-        const mixed = mixedSteps(Number(n), paren);
-        const every = !mixed && paren.match(/\+(\d+)d\d+ at (\d+)(?:st|nd|rd|th) level and every (\d+) levels? after(?:, to (\d+)d\d+)?/);
-        if (mixed) count = mixed;
-        else if (every) {
-            const [, a, l, k, cap] = every.map(Number);
-            count = `${n}+${a}*max(0,floor((@actor.level - ${l})/${k})+1)`;
-            if (cap) count = `min(${cap},${count})`;
-        } else {
-            const pairs = [...paren.matchAll(/(\d+)d\d+ at (\d+)(?:st|nd|rd|th)/g)].map((p) => [Number(p[1]), Number(p[2])]);
-            if (!pairs.length) return m;
-            let prev = Number(n);
-            count = `${n}`;
-            for (const [c, l] of pairs) { if (c !== prev) count += `+${c - prev}*${atLv(l)}`; prev = c; }
-        }
-        const lasting = what.match(new RegExp(`^ persistent (${DTYPES}|bleed)\\b`));
-        const type = (lasting ? `persistent,${lasting[1]}` : null) ?? (what.match(new RegExp(`\\b(${DTYPES})\\b`)) ?? [])[1] ?? (/Hit Points/.test(what) ? "healing" : null);
-        const rest = type && type !== "healing" ? what.replace(lasting ? lasting[0] : new RegExp(`^ ${type}`), "") : what;
-        // (no label: PF2e shows the dice at the owner's current level)
-        const roll = `@Damage[(${count})d${die}${type ? `[${type}]` : ""}]`;
-        return `\u0001${roll}\u0001${rest} (${paren})`;
-    });
-}
-function enrichAction(md) {
+function enrichAction(md, ability = null) {
     const keep = [];
-    const held = scaleDice(md).replace(/\u0001([^\u0001]+)\u0001/g, (_m, r) => `ROLLKEEP${keep.push(r) - 1}X`);
+    // (12-17 book) the dice scaling lives in tools/lib/scale-dice.mjs, with per-ability tables
+    const held = scaleDice(md, ability).replace(/\u0001([^\u0001]+)\u0001/g, (_m, r) => `ROLLKEEP${keep.push(r) - 1}X`);
     const GLYPH = { "one-action": "1", "two-actions": "2", "three-actions": "3", reaction: "R", "free-action": "F" };
     return enrichBlock(held)
         .replace(/ROLLKEEP(\d+)X/g, (_m, i) => keep[Number(i)])
@@ -211,7 +170,7 @@ function abilityActions(abilityName) {
         const label = a.name === abilityName ? a.name : `${abilityName}: ${a.name}`;
         const [actionType, actions] = TOKEN[a.token];
         const link = `@UUID[${uuidFor(P, slugify(abilityName))}]{${abilityName}}`;
-        const body = a.parts.map((p) => `<p><strong>${ord(p.level)} level.</strong></p>\n${MANUAL_ACTIONS[abilityName] ? enrichBlock(p.text, { type: DAMAGE_TYPE[abilityName] }).replace(/\[(one-action|two-actions)\]/g, (_m, t) => `<span class="action-glyph">${t === "one-action" ? 1 : 2}</span>`) : enrichAction(p.text)}`).join("\n");
+        const body = a.parts.map((p) => `<p><strong>${ord(p.level)} level.</strong></p>\n${MANUAL_ACTIONS[abilityName] ? enrichBlock(p.text, { type: DAMAGE_TYPE[abilityName] }).replace(/\[(one-action|two-actions)\]/g, (_m, t) => `<span class="action-glyph">${t === "one-action" ? 1 : 2}</span>`) : enrichAction(p.text, abilityName)}`).join("\n");
         return {
             level: a.level,
             item: action(P, {
@@ -278,7 +237,7 @@ export function standAbilities() {
         const description = [
             `<p><em>${enrichLine(a.intro)}</em></p>`,
             `<p><strong>Theme</strong> ${a.theme}${lock ? ` · <strong>Stand type</strong> ${lock} only` : ""}</p><hr />`,
-            a.printed ? enrichAction(a.steps) : enrichBlock(a.steps, { type: DAMAGE_TYPE[a.name] }),
+            a.printed ? enrichAction(a.steps, a.name) : enrichBlock(a.steps, { type: DAMAGE_TYPE[a.name] }),
             effects.length ? `<hr /><p><strong>Effects</strong> ${effects.map(effectLink).join(", ")}</p>` : "",
             ...(/see Defaults/.test(a.steps) ? [`<p><em>Control: when an ability lets you control a creature's action, you choose the action, but it can't be obviously self-destructive (the same limit the command spell uses). If the creature has no ally it can Strike, you can have it Strike itself, rolling against its own AC. These effects have the incapacitation trait.</em></p>`] : []),  // (2026-12-14 Cole: lone controlled creature Strikes itself)
             `<p><em>Defaults: Stand, Occult and Concentrate traits; a surge costs 1 Stand Point and 2 actions unless listed; ranges are measured from your stand; untyped damage is force; saves use your stand DC. A minion an ability makes, unless it says otherwise, is a creature of your level – 2 built with GM Core's Low numbers (Building Creatures), with the minion trait.</em></p>`,

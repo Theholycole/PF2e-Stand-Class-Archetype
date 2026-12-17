@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jLskEwjAQKXpTEap]{Phase Store}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Blow</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): store @Damage[5d6+8[bludgeoning]]{5d6+8 bludgeoning} damage instead of a Strike (6d6+8 at 7th, 7d6+8 at 9th, 8d6+8 at 11th, 9d6+16 at 13th, 10d6+16 at 15th, 11d6+18 at 17th and 12d6+18 at 19th, @Check[reflex|against:stand|basic]{basic Reflex}).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jLskEwjAQKXpTEap]{Phase Store}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Blow</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): store @Damage[((5+1*min(1,max(0,@actor.level - 6))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 14))+1*min(1,max(0,@actor.level - 16))+1*min(1,max(0,@actor.level - 18)))d6+(8+8*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 16))))[bludgeoning]] damage instead of a Strike (6d6+8 at 7th, 7d6+8 at 9th, 8d6+8 at 11th, 9d6+16 at 13th, 10d6+16 at 15th, 11d6+18 at 17th and 12d6+18 at 19th, @Check[reflex|against:stand|basic]{basic Reflex}).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

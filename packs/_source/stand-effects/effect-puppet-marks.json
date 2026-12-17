@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Marked limbs (the badge), until the end of the encounter. Wrench needs a mark; four marked limbs lets the 17th-level surge control the creature for 1 round.</p><p><em>From Puppet Marks.</em></p>"
+      "value": "<p>Marked limbs (the badge). A marked limb allows Wrench. Strike marks last until the encounter ends. From 9th, a qualifying hit marks two limbs. At 17th Puppet Pull targets a marked creature. A failed Will save stuns it 1 and a critical failure gives control for 1 round.</p><p><em>From Puppet Marks.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

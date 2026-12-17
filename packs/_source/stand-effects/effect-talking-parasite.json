@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>A parasite face grows on you: –2 status penalty to Deception and Stealth checks.</p><p><em>From Parasite.</em></p>"
+      "value": "<p>A parasite face grows on you while it lives: –2 status penalty to Deception and Stealth checks, and you're enfeebled 1 (from the planter's 17th level the parasite makes you enfeebled 2: raise it by hand).</p><p><em>From Parasite.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -30,9 +30,9 @@
       "previous": null
     },
     "duration": {
-      "value": 1,
-      "unit": "minutes",
-      "expiry": "turn-end",
+      "value": -1,
+      "unit": "unlimited",
+      "expiry": null,
       "sustained": false
     },
     "start": {
@@ -44,6 +44,11 @@
     },
     "badge": null,
     "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7",
+        "inMemoryOnly": true
+      },
       {
         "key": "FlatModifier",
         "selector": "deception",

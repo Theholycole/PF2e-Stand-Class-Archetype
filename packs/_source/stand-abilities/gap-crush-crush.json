@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Crush</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): crush a creature next to a gap for @Damage[6d6+16[bludgeoning]]{6d6+16 bludgeoning} damage (@Check[fortitude|against:stand|basic]{basic Fortitude}, 8d6+16 at 7th, 10d6+16 at 9th, 12d6+16 at 11th, 14d6+16 at 13th, 16d6+16 at 15th, 18d6+23 at 17th, 20d6+23 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Crush</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): crush a creature next to a gap for @Damage[((6+2*min(1,max(0,@actor.level - 6))+2*min(1,max(0,@actor.level - 8))+2*min(1,max(0,@actor.level - 10))+2*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6+(16+7*min(1,max(0,@actor.level - 16))))[bludgeoning]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}, 8d6+16 at 7th, 10d6+16 at 9th, 12d6+16 at 11th, 14d6+16 at 13th, 16d6+16 at 15th, 18d6+23 at 17th, 20d6+23 at 19th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

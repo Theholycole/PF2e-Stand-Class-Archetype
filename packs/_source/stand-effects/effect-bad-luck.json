@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Each point of bad luck (the badge) is a –1 status penalty to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points. From the giver's 9th level, a creature with 3 or more bad luck that critically fails a saving throw falls prone (dazzled for 1 round if it's already prone).</p><p><em>From Lucky Break.</em></p>"
+      "value": "<p>Halve the points (the badge). Round up for the status penalty to attacks and down for AC. Linked Misfortune uses the full total for both (apply by hand). Saving throws take no penalty. Limit 2 points, 3 at 9th and 4 at 17th. A new point refreshes the minute. At 9th check Bad Luck Trips on a critically failed save.</p><p><em>From Lucky Break.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -51,13 +51,16 @@
     "rules": [
       {
         "key": "FlatModifier",
-        "selector": [
-          "attack",
-          "ac",
-          "saving-throw"
-        ],
+        "selector": "attack",
         "type": "status",
-        "value": "-1 * @item.badge.value",
+        "value": "-ceil(@item.badge.value/2)",
+        "label": "Bad luck"
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "ac",
+        "type": "status",
+        "value": "-floor(@item.badge.value/2)",
         "label": "Bad luck"
       }
     ]

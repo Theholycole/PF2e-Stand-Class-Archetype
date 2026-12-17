@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>A stand rides your back unseen: you take –2 to attack rolls against that stand while it rides. From the rider's 13th level, you can't reduce your frightened value below 1 while it rides.</p><p><em>From Back Rider.</em></p>"
+      "value": "<p>The host takes a –2 penalty to attack rolls against the rider. From 9th, the host checks DC 5 on its first Strike against the rider each turn. At 13th, its frightened value cannot drop below 1 while ridden. At 17th each enemy checks separately.</p><p><em>From Back Rider.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

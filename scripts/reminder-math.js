@@ -20,6 +20,9 @@ const targeted = (who, o = {}) => ({ on: "attack", outcome: "any", who, ...o });
 const fails = (who, o = {}) => ({ on: "check", fail: true, who, ...o });
 const ALLY_ADJ = { ally: 5, from: "self" };
 const ALLY_ADJ_STAND = { ally: 5, from: "stand" };
+// (12-17 book) Rewind's range: 30 ft, 60 ft from 13th
+const REWIND_ALLY = { ally: 30, from: "stand", wide: { level: 13, feet: 60 } };
+const REWIND_ENEMY = { enemy: 30, from: "stand", wide: { level: 13, feet: 60 } };
 
 /** slug → rules (any one matching fires the reminder); null = no trigger (a free action you use when you like);
  *  "manual" = a trigger the table can't see (falls, looks, a broken rule, an action starting): no reminder. */
@@ -50,7 +53,7 @@ export const RULES = {
     // Stand Ability actions
     "air-shots-bubble-shield": [hit(["self", "stand"])],
     "body-rain-rain-curtain": [hit(["self", { ally: 10, from: "self" }], { attack: "ranged" })],
-    "calamity-major-accident": [{ on: "move", kind: "toward" }, targeted(["self"], { attackerEnemy: true })],
+    "calamity-major-accident": [{ on: "move", kind: "toward" }, targeted(["self", "stand"], { attackerEnemy: true })],  // (12-17 book: or your stand)
     "dimension-step-halfway-step": [hit(["self"], { attack: "melee" })],
     "dinosaurify-surge": [{ on: "standStrikeDamage" }],
     "disguise-shifting-face": "manual",
@@ -62,9 +65,9 @@ export const RULES = {
     "possessing-blade-blade-snare": "manual",
     "lie-curse-let-one-truth-out": null,
     "lucky-break-lost-and-found": null,
-    "lucky-break-once-a-day-miracle": [fails(["self"])],
+    "lucky-break-once-a-day-miracle": [fails(["self"], { critFail: true })],  // (12-17 book: a check critically fails)
     "prophecy-foreseen-for-all": [fails([{ ally: 30, from: "stand" }])],
-    "rewind-undo-action": [fails(["self", { ally: 30, from: "stand" }]), { on: "check", succeed: true, who: [{ enemy: 30, from: "stand" }] }],
+    "rewind-undo-action": [fails(["self", REWIND_ALLY]), { on: "check", succeed: true, who: [REWIND_ENEMY] }],
     "sand-skin-recall-eye": null,
     "shared-fate-twice-daily-half-damage": [{ on: "damage", who: ["self"] }],
     "time-stop-stolen-glance": null,
@@ -88,11 +91,11 @@ export const RULES = {
     "mirror-world-glass-guard": [targeted(["stand"])],
     "phase-store-dive-in": [hit([ALLY_ADJ_STAND])],
     "prophecy-foreseen-reroll": [fails([{ ally: 30, from: "stand" }])],
-    "redirect-misfortune-redirect": [{ on: "damage", who: ["self"] }],
-    "rewind-heartbeat": [hit([{ ally: 30, from: "stand" }])],
+    "redirect-misfortune-redirect": [{ on: "damage", who: ["self", "stand"] }],  // (12-17 book: you or your stand)
+    "rewind-heartbeat": [hit(["self", "stand", REWIND_ALLY])],  // (12-17 book: also a separate use for you or your stand)
     // any creature within 30 ft succeeds or fails: remind on an ally's failure or an enemy's success (the two you'd rewind)
-    "rewind-rewind": [fails(["self", { ally: 30, from: "stand" }]), { on: "check", succeed: true, who: [{ enemy: 30, from: "stand" }] }],
-    "rewind-six-second-rewind": [{ on: "roundStart" }],
+    "rewind-rewind": [fails(["self", REWIND_ALLY]), { on: "check", succeed: true, who: [REWIND_ENEMY] }],
+    "rewind-six-second-rewind": [{ on: "turnStart", any: true }],  // (12-17 book: a creature's turn begins)
     "sand-shaping-surge-scatter": [hit(["stand"])],
     "sand-skin-crumble": [hit(["stand"])],
     "shared-fate-share-pain": [{ on: "damage", who: ["self"] }],
@@ -159,15 +162,16 @@ export const TRIGGER_FALLBACK = {
     "stand-duo": "your stand hits a creature: one ally adjacent to that creature can use its reaction to Strike it (once per round)",
 };
 
-function whoMatches(who, role, dist) {
+function whoMatches(who, role, dist, ctx = {}) {
     for (const w of who ?? []) {
         if (w === role) return true;
         if (typeof w !== "object") continue;
         const d = dist?.[w.from ?? "self"];
         if (!Number.isFinite(d)) continue;
-        if ("ally" in w && role === "ally" && d <= w.ally) return true;
-        if ("enemy" in w && role === "enemy" && d <= w.enemy) return true;
-        if ("any" in w && role !== "self" && role !== "stand" && d <= w.any) return true;
+        const range = (base) => (w.wide && (ctx.level ?? 0) >= w.wide.level ? w.wide.feet : base);
+        if ("ally" in w && role === "ally" && d <= range(w.ally)) return true;
+        if ("enemy" in w && role === "enemy" && d <= range(w.enemy)) return true;
+        if ("any" in w && role !== "self" && role !== "stand" && d <= range(w.any)) return true;
     }
     return false;
 }
@@ -187,14 +191,15 @@ export function ruleMatches(rule, ev, ctx = {}) {
             if (rule.standAdjacent && !(ctx.standToSelf !== null && ctx.standToSelf !== undefined && ctx.standToSelf <= 5)) return false;
             if (rule.by) return ev.attackerRole === rule.by && ev.targetRole === "enemy";
             if (ev.attackerRole === "self" || ev.attackerRole === "stand") return false;
-            return whoMatches(rule.who, ev.targetRole, ev.targetDist);
+            return whoMatches(rule.who, ev.targetRole, ev.targetDist, ctx);
         }
         case "check": {
             if (rule.checkTypes && !rule.checkTypes.includes(ev.checkType)) return false;
             if (rule.fail && !FAIL.has(ev.outcome)) return false;
+            if (rule.critFail && ev.outcome !== "criticalFailure") return false;
             if (rule.succeed && !HIT.has(ev.outcome)) return false;
             if (rule.margin !== undefined && !(Number.isFinite(ev.margin) && ev.margin > 0 && ev.margin <= rule.margin)) return false;
-            return whoMatches(rule.who, ev.rollerRole, ev.rollerDist);
+            return whoMatches(rule.who, ev.rollerRole, ev.rollerDist, ctx);
         }
         case "damage":
         case "zero":
@@ -215,6 +220,7 @@ export function ruleMatches(rule, ev, ctx = {}) {
             return false;
         }
         case "turnStart":
+            if (rule.any) return true;
             return (rule.who ?? []).includes(ev.role) && (!rule.helpless || !!ev.helpless);
         case "roundStart":
         case "manifest":
@@ -247,7 +253,7 @@ export function whyLine(ev, names = {}) {
         case "zero": return ev.role === "ally" ? `${names.target ?? "An ally"} dropped to 0 Hit Points.` : "You dropped to 0 Hit Points (if you use it, put your Hit Points back as it says).";
         case "death": return `${names.target ?? "A creature"} died within 30 feet of your stand.`;
         case "move": return `${names.mover ?? "A creature"} moved.`;
-        case "turnStart": return "Your turn is starting and you can't act.";
+        case "turnStart": return ev.role === "self" ? "Your turn is starting and you can't act." : "A creature's turn is starting.";
         case "roundStart": return "A new round is starting.";
         case "manifest": return "You manifested your stand.";
         case "standStrikeDamage": return "Your stand's Strike dealt damage.";

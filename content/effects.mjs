@@ -114,35 +114,38 @@ const DEFS = [
         rules: [{ key: "FlatModifier", selector: "ac", type: "status", value: -2 }],
     },
     {
-        // (0.5.2) as the book has it: +1 AC, resistance 1 physical (2 from 9th), cold Strikes, skating from 5th
+        // (12-17 book) cold Strikes 1, 1d6 at 13th, 2d6 at 17th; backlash on the first melee hit each round
         name: "Effect: Ice Armor",
         from: "Ice Armor",
-        text: "+1 circumstance bonus to AC and resistance 1 to physical damage (2 from 9th level). Creatures that hit you with a melee Strike take cold damage equal to a quarter of your level (minimum 1); the module offers it as a button when the hit's damage is rolled. Your Strikes deal 1d6 extra cold damage (2d6 from 13th). From 5th level you skate: +10-foot status bonus to Speed. You can't swim while wearing it. Put it on whoever wears the ice: you with an integrated stand, otherwise the stand.",
+        text: "+1 circumstance bonus to AC and physical resistance 1, increasing to 2 at 9th level. Only the first creature each round to hit the wearer with a melee Strike takes the cold backlash: 1 cold damage, 2 at 13th, 3 at 17th and 4 at 20th (the module offers it as a button). The wearer's Strikes deal 1 extra cold damage (1d6 at 13th and 2d6 at 17th). From 5th level the wearer skates: +10-foot status bonus to Speed. You can't swim while wearing it. Put it on whoever wears the ice: you with an integrated stand, otherwise the stand.",
         duration: UNLIMITED,
         rules: [
             { key: "FlatModifier", selector: "ac", type: "circumstance", value: 1, label: "Ice Armor" },
             { key: "Resistance", type: "physical", value: "ternary(gte(@actor.level,9),2,1)" },
-            { key: "DamageDice", selector: "strike-damage", diceNumber: "ternary(gte(@actor.level,13),2,1)", dieSize: "d6", damageType: "cold", label: "Ice Armor" },
+            { key: "FlatModifier", selector: "strike-damage", value: 1, damageType: "cold", label: "Ice Armor", predicate: [{ lt: ["self:level", 13] }] },
+            { key: "DamageDice", selector: "strike-damage", diceNumber: "ternary(gte(@actor.level,17),2,1)", dieSize: "d6", damageType: "cold", label: "Ice Armor", predicate: [{ gte: ["self:level", 13] }] },
             { key: "FlatModifier", selector: "land-speed", type: "status", value: 10, predicate: [{ gte: ["self:level", 5] }] },
         ],
     },
     {
-        // (0.5.2) as the book has it: half your level
+        // (12-17 book) resistance half level, 3 at 5th, 11 at 13th; acid backlash half level, 2 at 5th, 8 at 13th
         name: "Effect: Slime Armor",
         from: "Devouring Flesh",
-        text: "Resistance to physical damage equal to half your level (to all damage from 17th). Creatures that hit you in melee take acid damage equal to half your level; the module offers it as a button when the hit's damage is rolled. Put it on whoever the slime coats: you with an integrated stand, otherwise the stand.",
+        text: "For the coated creature, physical resistance and acid damage on a melee hit each start at half your level rounded down. At 5th they become 3 and 2 respectively, then 11 and 8 at 13th. Resistance covers all damage at 17th. The module offers the acid as a button when the hit's damage is rolled. Put it on whoever the slime coats: you with an integrated stand, otherwise the stand.",
         duration: UNLIMITED,
         rules: [
-            { key: "Resistance", type: "physical", value: "floor(@actor.level/2)", predicate: [{ lt: ["self:level", 17] }] },
-            { key: "Resistance", type: "all-damage", value: "floor(@actor.level/2)", predicate: [{ gte: ["self:level", 17] }] },
+            { key: "Resistance", type: "physical", value: "ternary(gte(@actor.level,13),11,ternary(gte(@actor.level,5),3,floor(@actor.level/2)))", predicate: [{ lt: ["self:level", 17] }] },
+            { key: "Resistance", type: "all-damage", value: "ternary(gte(@actor.level,13),11,ternary(gte(@actor.level,5),3,floor(@actor.level/2)))", predicate: [{ gte: ["self:level", 17] }] },
         ],
     },
     {
         name: "Effect: Talking Parasite",
         from: "Parasite",
-        text: "A parasite face grows on you: –2 status penalty to Deception and Stealth checks.",
-        duration: MINUTE,
+        // (12-17 book) lasts while the parasite lives; enfeebled 1 (2 from the planter's 17th level)
+        text: "A parasite face grows on you while it lives: –2 status penalty to Deception and Stealth checks, and you're enfeebled 1 (from the planter's 17th level the parasite makes you enfeebled 2: raise it by hand).",
+        duration: UNLIMITED,
         rules: [
+            { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7", inMemoryOnly: true },
             { key: "FlatModifier", selector: "deception", type: "status", value: -2 },
             { key: "FlatModifier", selector: "stealth", type: "status", value: -2 },
         ],
@@ -150,16 +153,17 @@ const DEFS = [
     {
         name: "Effect: Guilt Lock",
         from: "Guilt Lock",
-        text: "You're locked by guilt: apply the frightened value from the save. From the locker's 13th level, you can't take reactions while locked. Helping the creature you hurt ends the lock.",
+        // (12-17 book)
+        text: "On a failed save in combat, frightened cannot drop below 1 until the end of the target’s next turn. From 13th level, a locked creature loses reactions for 1 round. Outside combat, the lock lasts until the target makes amends.",
         rules: [],
     },
     {
         name: "Effect: Doom Mark",
         from: "Doom Mark",
-        // (0.5.2) as the book has it: half the marker's level + 1 (minimum 4), + 2 from 17th; frightened 2 on a failure
-        text: "Weakness to all damage equal to half the marker's level + 1 (minimum 4), or half its level + 2 from its 17th level. Until the start of the marker's next turn on a success, 1 minute on a failure or when surged; a critical success negates. On a failure or critical failure you're also frightened 2. From the marker's 13th level, a creature that critically failed is also off-guard to its stand.",
+        // (12-17 book) level + 3 through 6th, then half level + 6, half level + 8 from 17th
+        text: "Weakness to all damage equals the marker’s level + 3 through 6th, then half the level rounded down + 6. At 17th, use half the level rounded down + 8. A success normally shortens the mark to the start of the marker’s next turn. Sure Mark lasts 1 minute even on a success. Critical success prevents the mark.",
         rules: [
-            pick("weakness", "Doom Mark weakness (half the marker's level + 1, minimum 4; + 2 from its 17th level)", [4, 5, 6, 7, 8, 9, 10, 11, 12]),
+            pick("weakness", "Doom Mark weakness (marker's level + 3 through 6th; half level + 6 from 7th; half level + 8 from 17th)", [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]),
             { key: "Weakness", type: "all-damage", value: "@item.flags.system.rulesSelections.weakness" },
         ],
     },
@@ -191,7 +195,8 @@ const DEFS = [
         name: "Effect: Cursed Wealth",
         from: "Cursed Wealth",
         // (0.5.2) as the book has it: no effect on a success; 1 minute on a failure
-        text: "–1 status penalty to checks and DCs for 1 minute (–2 on a critical failure); a success has no effect. From the curser's 5th-level surge you're also enfeebled 1 while the curse lasts (and slowed 1 on a critical failure; enfeebled 2 from its 17th level). Throwing the coin away (Interact) ends it.",
+        // (12-17 book) Crushing Wealth's enfeebled/slowed are its own conditions for 1 minute
+        text: "–1 status penalty to checks and DCs for 1 minute (–2 on a critical failure); a success has no effect. A creature that willingly accepts the coin (curser's 9th level) takes the failure effect without a save. Throwing the coin away (Interact) ends it.",
         duration: MINUTE,
         rules: [
             pick("penalty", "Penalty (2 on a critical failure)", [1, 2]),
@@ -202,7 +207,7 @@ const DEFS = [
     {
         name: "Effect: Back Rider",
         from: "Back Rider",
-        text: "A stand rides your back unseen: you take –2 to attack rolls against that stand while it rides. From the rider's 13th level, you can't reduce your frightened value below 1 while it rides.",
+        text: "The host takes a –2 penalty to attack rolls against the rider. From 9th, the host checks DC 5 on its first Strike against the rider each turn. At 13th, its frightened value cannot drop below 1 while ridden. At 17th each enemy checks separately.",  // (12-17 book)
         duration: UNLIMITED,
         rules: [{ key: "FlatModifier", selector: "attack", type: "status", value: -2, predicate: ["target:trait:stand"] }],
     },
@@ -258,14 +263,16 @@ const DEFS = [
     {
         name: "Effect: Armed (Bomb Touch)",
         from: "Bomb Touch",
-        text: "This creature carries a creature bomb. When it's detonated it takes three times the bomb's damage with no save (six times if it critically failed the Fortitude save, one and a half times if it succeeded). The Bomb Touch card's Detonate armed creature button does it.",
+        // (12-17 book)
+        text: "Keep the arming save. A critical success prevents arming. Detonate Creature deals 18d6 force damage, 24d6 at 9th and 27d6 at 19th. Halve it for a success and double it for a critical failure. No second save. The Bomb Touch card's Detonate armed creature button does it.",
         duration: UNLIMITED,
         rules: [],
     },
     {
         name: "Effect: Loop Bomb",
         from: "Loop",
-        text: "A bomb hides in this ally. The first enemy that Strikes or targets them takes half S damage with no save (S from 9th); the module sets it off on the first attack roll an enemy makes against them.",
+        // (12-17 book)
+        text: "The first enemy that Strikes or targets the host takes the force damage listed under Plant a Bomb without a save. From 9th the user may skip a trigger. Recover the bomb after 10 minutes of rest. The module sets it off on the first attack roll an enemy makes against the host.",
         duration: UNLIMITED,
         rules: [],
     },
@@ -287,7 +294,7 @@ const DEFS = [
     {
         name: "Effect: Luck",
         from: "Lucky Break",
-        text: "Each point of luck (the badge) is a +1 status bonus to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points.",
+        text: "Each point of luck (the badge) gives a +1 status bonus to attack rolls, AC and saves. Limit 2 points, rising to 4 at 17th. A new point refreshes the minute.",  // (12-17 book)
         duration: MINUTE,
         badge: { type: "counter", value: 1, max: 4, labels: null },
         rules: [
@@ -297,17 +304,19 @@ const DEFS = [
     {
         name: "Effect: Bad Luck",
         from: "Lucky Break",
-        text: "Each point of bad luck (the badge) is a –1 status penalty to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points. From the giver's 9th level, a creature with 3 or more bad luck that critically fails a saving throw falls prone (dazzled for 1 round if it's already prone).",
+        // (12-17 book) half the points: rounded up to attacks, down to AC; no save penalty
+        text: "Halve the points (the badge). Round up for the status penalty to attacks and down for AC. Linked Misfortune uses the full total for both (apply by hand). Saving throws take no penalty. Limit 2 points, 3 at 9th and 4 at 17th. A new point refreshes the minute. At 9th check Bad Luck Trips on a critically failed save.",
         duration: MINUTE,
         badge: { type: "counter", value: 1, max: 4, labels: null },
         rules: [
-            { key: "FlatModifier", selector: ["attack", "ac", "saving-throw"], type: "status", value: "-1 * @item.badge.value", label: "Bad luck" },
+            { key: "FlatModifier", selector: "attack", type: "status", value: "-ceil(@item.badge.value/2)", label: "Bad luck" },
+            { key: "FlatModifier", selector: "ac", type: "status", value: "-floor(@item.badge.value/2)", label: "Bad luck" },
         ],
     },
     {
         name: "Effect: Puppet Marks",
         from: "Puppet Marks",
-        text: "Marked limbs (the badge), until the end of the encounter. Wrench needs a mark; four marked limbs lets the 17th-level surge control the creature for 1 round.",
+        text: "Marked limbs (the badge). A marked limb allows Wrench. Strike marks last until the encounter ends. From 9th, a qualifying hit marks two limbs. At 17th Puppet Pull targets a marked creature. A failed Will save stuns it 1 and a critical failure gives control for 1 round.",  // (12-17 book)
         duration: { value: -1, unit: "encounter", expiry: null, sustained: false },
         badge: { type: "counter", value: 1, max: 4, labels: null },
         rules: [],
@@ -315,7 +324,7 @@ const DEFS = [
     {
         name: "Effect: Sticker",
         from: "Duplicate",
-        text: "A Duplicate sticker. On an enemy: off-guard until it comes off, plus the limb's effect. On you or a willing creature with a limb sticker: quickened (the extra action only to Strike or Stride). It comes off at the end of the sticker's owner's next turn: the copy flies back for the reunion damage (1d6 force, 2d6 from 9th, 3d6 from 17th; S for the duplicate-body sticker), no save, and from 9th an enemy falls prone.",
+        text: "Until Peel or the end of your next turn, an enemy is off-guard and suffers the chosen part’s effect. A willing limb sticker grants quickened for Strike or Stride only. Reunion deals force damage without a save. You and willing creatures take only 1d6. Ordinary enemy stickers deal 1d6, 2d6 at 9th and 3d6 at 17th. A duplicate body on an enemy deals 4d6 at 5th plus 1d6 every two levels thereafter. From 9th an enemy also falls prone.",  // (12-17 book)
         duration: UNLIMITED,
         rules: [],
     },

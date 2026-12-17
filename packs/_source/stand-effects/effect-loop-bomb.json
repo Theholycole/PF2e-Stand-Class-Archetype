@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>A bomb hides in this ally. The first enemy that Strikes or targets them takes half S damage with no save (S from 9th); the module sets it off on the first attack roll an enemy makes against them.</p><p><em>From Loop.</em></p>"
+      "value": "<p>The first enemy that Strikes or targets the host takes the force damage listed under Plant a Bomb without a save. From 9th the user may skip a trigger. Recover the bomb after 10 minutes of rest. The module sets it off on the first attack roll an enemy makes against the host.</p><p><em>From Loop.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

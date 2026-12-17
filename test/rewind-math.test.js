@@ -1,7 +1,7 @@
 // Rewind snapshots (0.5.1): which tokens a rewind moves, and what it changes on each.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { feetBetween, restorePlan, selectTokens, usesPerCombat } from "../scripts/rewind-math.js";
+import { DAILY, feetBetween, restorePlan, rewindCost, selectTokens, usesPerCombat, watchReady } from "../scripts/rewind-math.js";
 
 const rec = (x, y, extra = {}) => ({ name: "t", x, y, elevation: 0, disposition: 1, hp: 50, temp: 0, dying: 0, unconscious: 0, wounded: 0, ...extra });
 
@@ -36,8 +36,14 @@ test("restore puts back position, HP and temp HP; leaves conditions alone unless
     assert.deepEqual(restorePlan(rec(0, 0), rec(0, 0)), { position: null, hp: null, temp: null, conditions: {} });
 });
 
-test("uses per combat", () => {
-    assert.equal(usesPerCombat("loop-rewind", 5), 1);
-    assert.equal(usesPerCombat("loop-rewind", 13), 2);
+test("uses, costs and the watch (12-17 book)", () => {
     assert.equal(usesPerCombat("rewind-ally", 20), 1);
+    assert.equal(usesPerCombat("rewind-self", 5), 1);
+    // Loop's Rewind the Round: once per day, 2 Stand Points, 1 from 13th
+    assert.ok(DAILY.has("loop-rewind") && DAILY.has("rewind-undo") && DAILY.has("rewind-six"));
+    assert.deepEqual([5, 12, 13].map((l) => rewindCost("loop-rewind", l)), [2, 2, 1]);
+    assert.deepEqual(["rewind-ally", "rewind-undo", "rewind-six"].map((k) => rewindCost(k, 17)), [1, 1, 2]);
+    // after an attempt in round 1 the watch is ready in round 4
+    assert.equal(watchReady(undefined, 1), true);
+    assert.deepEqual([2, 3, 4].map((r) => watchReady(1, r)), [false, false, true]);
 });

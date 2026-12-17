@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): heal a creature within 30 feet for @Damage[(min(6,1+1*max(0,floor((@actor.level - 2)/4)+1)))d4[healing]] Hit Points (+1d4 at 2nd level and every 4 levels after, to 6d4 at 18th). Restore's healing can't target you or your stand.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): heal a creature within 30 feet for @Damage[(1+1*min(1,max(0,@actor.level - 1))+1*min(1,max(0,@actor.level - 5))+1*min(1,max(0,@actor.level - 9))+1*min(1,max(0,@actor.level - 13))+1*min(1,max(0,@actor.level - 17)))d4[healing]] Hit Points (+1d4 at 2nd level and every 4 levels after, to 6d4 at 18th). Restore's healing can't target you or your stand.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

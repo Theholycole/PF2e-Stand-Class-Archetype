@@ -78,6 +78,21 @@ test("Rewind: an ally's failure or an enemy's success within 30 ft", () => {
     assert.ok(!fires("rewind-rewind", check({ rollerRole: "ally", rollerDist: far })));
 });
 
+test("12-17 book triggers: Rewind 60 ft from 13th, Heartbeat on you or your stand, stand-hit reactions, crit-only miracle, any turn start", () => {
+    const at45 = { self: 45, stand: 45 };
+    assert.ok(!fires("rewind-rewind", check({ rollerRole: "ally", rollerDist: at45 }), { standToSelf: 5, level: 12 }));
+    assert.ok(fires("rewind-rewind", check({ rollerRole: "ally", rollerDist: at45 }), { standToSelf: 5, level: 13 }));
+    assert.ok(fires("rewind-undo-action", check({ rollerRole: "enemy", outcome: "success", rollerDist: at45 }), { standToSelf: 5, level: 13 }));
+    assert.ok(fires("rewind-heartbeat", attack({ targetRole: "stand" })));
+    assert.ok(fires("rewind-heartbeat", attack({ targetRole: "self" })));
+    assert.ok(fires("calamity-major-accident", attack({ targetRole: "stand" })));
+    assert.ok(fires("redirect-misfortune-redirect", { kind: "damage", role: "stand" }));
+    assert.ok(fires("lucky-break-once-a-day-miracle", check({ outcome: "criticalFailure" })));
+    assert.ok(!fires("lucky-break-once-a-day-miracle", check({ outcome: "failure" })));
+    assert.ok(fires("rewind-six-second-rewind", { kind: "turnStart", role: "enemy" }));
+    assert.ok(!fires("rewind-six-second-rewind", { kind: "roundStart" }));
+});
+
 test("Hit Points, death, turns, manifesting", () => {
     assert.ok(fires("still-heart", { kind: "zero", role: "self" }));
     assert.ok(!fires("still-heart", { kind: "zero", role: "ally" }));

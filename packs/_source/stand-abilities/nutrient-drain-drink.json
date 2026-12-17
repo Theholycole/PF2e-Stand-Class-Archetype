@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Drink</strong> <span class=\"action-glyph\">1</span> (1 action): your stand touches a creature within its reach and drinks from it, dealing 1d6 damage (2d6 from 13th level; @Check[fortitude|against:stand|basic]{basic Fortitude} save), and you regain Hit Points equal to half the damage dealt. Before 9th level, your stand can Drink only once per turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Drink</strong> <span class=\"action-glyph\">1</span> (1 action): your stand touches a creature within its reach and drinks from it, dealing @Damage[(1+1*min(1,max(0,@actor.level - 12)))d6] damage (2d6 from 13th level; @Check[fortitude|against:stand|basic]{basic Fortitude} save), and you regain Hit Points equal to half the damage dealt. Before 9th level, your stand can Drink only once per turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

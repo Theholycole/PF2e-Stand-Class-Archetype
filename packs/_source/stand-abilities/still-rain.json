@@ -47,7 +47,7 @@
     "rules": [
       {
         "key": "TempHP",
-        "value": "@actor.level",
+        "value": "1+2*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 13))+1*min(1,max(0,@actor.level - 14))+1*min(1,max(0,@actor.level - 15))+1*min(1,max(0,@actor.level - 17))+1*min(1,max(0,@actor.level - 19))",
         "events": {
           "onCreate": true,
           "onTurnStart": true
@@ -60,7 +60,7 @@
       },
       {
         "key": "TempHP",
-        "value": "max(1,@actor.level - 4)",
+        "value": "1+2*min(1,max(0,max(1,@actor.level - 4) - 4))+1*min(1,max(0,max(1,@actor.level - 4) - 8))+1*min(1,max(0,max(1,@actor.level - 4) - 13))+1*min(1,max(0,max(1,@actor.level - 4) - 14))+1*min(1,max(0,max(1,@actor.level - 4) - 15))+1*min(1,max(0,max(1,@actor.level - 4) - 17))+1*min(1,max(0,max(1,@actor.level - 4) - 19))",
         "events": {
           "onCreate": true,
           "onTurnStart": true

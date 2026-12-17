@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Resistance to physical damage equal to half your level (to all damage from 17th). Creatures that hit you in melee take acid damage equal to half your level; the module offers it as a button when the hit's damage is rolled. Put it on whoever the slime coats: you with an integrated stand, otherwise the stand.</p><p><em>From Devouring Flesh.</em></p>"
+      "value": "<p>For the coated creature, physical resistance and acid damage on a melee hit each start at half your level rounded down. At 5th they become 3 and 2 respectively, then 11 and 8 at 13th. Resistance covers all damage at 17th. The module offers the acid as a button when the hit's damage is rolled. Put it on whoever the slime coats: you with an integrated stand, otherwise the stand.</p><p><em>From Devouring Flesh.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -47,7 +47,7 @@
       {
         "key": "Resistance",
         "type": "physical",
-        "value": "floor(@actor.level/2)",
+        "value": "ternary(gte(@actor.level,13),11,ternary(gte(@actor.level,5),3,floor(@actor.level/2)))",
         "predicate": [
           {
             "lt": [
@@ -60,7 +60,7 @@
       {
         "key": "Resistance",
         "type": "all-damage",
-        "value": "floor(@actor.level/2)",
+        "value": "ternary(gte(@actor.level,13),11,ternary(gte(@actor.level,5),3,floor(@actor.level/2)))",
         "predicate": [
           {
             "gte": [

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Sneak Attack</strong> (passive): When you or your stand Strikes a creature that is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to the attacker, the Strike deals 3d6 additional precision damage if the attacker is hidden from or @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} by the target. This increases to 4d6 at 9th level, 5d6 at 11th, 6d6 at 13th and 7d6 at 17th.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Sneak Attack</strong> (passive): When you or your stand Strikes a creature that is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to the attacker, the Strike deals @Damage[(3+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 10))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d6] additional precision damage if the attacker is hidden from or @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} by the target. This increases to 4d6 at 9th level, 5d6 at 11th, 6d6 at 13th and 7d6 at 17th.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

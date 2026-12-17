@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>How Characters Fight</strong> (passive): Until 5th level, your characters fight with low attack for your level, and their hits deal 2d6 damage (2d6+1 at 3rd level and 2d6+3 at 4th). From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but always roll two damage dice (three from 13th level), and a character's critical hit leaves its target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>How Characters Fight</strong> (passive): Until 5th level, your characters fight with low attack for your level, and their hits deal @Damage[((2)d6+(0+1*min(1,max(0,@actor.level - 2))+2*min(1,max(0,@actor.level - 3))))] damage (2d6+1 at 3rd level and 2d6+3 at 4th). From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but always roll two damage dice (three from 13th level), and a character's critical hit leaves its target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} until the start of your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Weakness to all damage equal to half the marker's level + 1 (minimum 4), or half its level + 2 from its 17th level. Until the start of the marker's next turn on a success, 1 minute on a failure or when surged; a critical success negates. On a failure or critical failure you're also frightened 2. From the marker's 13th level, a creature that critically failed is also off-guard to its stand.</p><p><em>From Doom Mark.</em></p>"
+      "value": "<p>Weakness to all damage equals the marker’s level + 3 through 6th, then half the level rounded down + 6. At 17th, use half the level rounded down + 8. A success normally shortens the mark to the start of the marker’s next turn. Sure Mark lasts 1 minute even on a success. Critical success prevents the mark.</p><p><em>From Doom Mark.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -47,7 +47,7 @@
       {
         "key": "ChoiceSet",
         "flag": "weakness",
-        "prompt": "Doom Mark weakness (half the marker's level + 1, minimum 4; + 2 from its 17th level)",
+        "prompt": "Doom Mark weakness (marker's level + 3 through 6th; half level + 6 from 7th; half level + 8 from 17th)",
         "choices": [
           {
             "label": "4",
@@ -84,6 +84,30 @@
           {
             "label": "12",
             "value": 12
+          },
+          {
+            "label": "13",
+            "value": 13
+          },
+          {
+            "label": "14",
+            "value": 14
+          },
+          {
+            "label": "15",
+            "value": 15
+          },
+          {
+            "label": "16",
+            "value": 16
+          },
+          {
+            "label": "17",
+            "value": 17
+          },
+          {
+            "label": "18",
+            "value": 18
           }
         ]
       },

@@ -85,7 +85,7 @@ function distFrom(token, holder) {
 }
 function ctxFor(holder, scene) {
     const self = tokenOf(holder, scene), st = tokenOf(standOf(holder), scene);
-    return { standToSelf: self && st ? feet(self, st) : null, standReach: standOf(holder)?.system?.attributes?.reach?.base ?? 5 };
+    return { standToSelf: self && st ? feet(self, st) : null, standReach: standOf(holder)?.system?.attributes?.reach?.base ?? 5, level: holder.level ?? 0 };
 }
 
 /* ---------- sending ---------- */
@@ -239,7 +239,9 @@ Hooks.on("updateCombat", (combat, changes) => {
         const actor = combat.combatant?.actor;
         if (!actor) return;
         const helpless = ["unconscious", "paralyzed", "petrified", "stunned"].some((c) => actor.hasCondition?.(c));
-        dispatch((h) => (actor.id === h.id ? { kind: "turnStart", role: "self", helpless } : null), {}, `${combat.id}|${combat.round}.${combat.turn}`);
+        // (12-17 book) every creature's turn start goes out: Six-Second Rewind triggers on any of them
+        const t = combat.combatant?.token;
+        dispatch((h) => ({ kind: "turnStart", role: actor.id === h.id ? "self" : actor.id === standOf(h)?.id ? "stand" : t ? roleOf(t, h) : "other", helpless }), {}, `${combat.id}|${combat.round}.${combat.turn}`);
     }
 });
 

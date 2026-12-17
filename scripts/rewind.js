@@ -1,17 +1,18 @@
 // Rewind snapshots (0.5.1). During a combat the active GM's client saves every creature token on the combat's scene (position,
 // elevation, HP, temp HP, dying / unconscious / wounded) at the start of each round and at the start of each combatant's turn,
 // as flags on the Combat. Loop's and Rewind's chat cards get buttons that put creatures back from those snapshots:
-//   - Loop (5th): "Rewind the round": every creature back to its space and HP at the start of the round (once per combat,
-//     twice from 13th).
-//   - Rewind (5th): "+2 AC against that Strike" effect on the targeted ally, or on you or your stand (once per combat each).
-//   - Rewind (9th): "Undo last move": the targeted creature returns to where it was before its last move (the GM refunds the action).
+//   - Loop (5th): "Rewind the round": every creature back to its space and HP at the start of the round (once per day,
+//     2 Stand Points, 1 from 13th; 12-17 book).
+//   - Rewind (5th): Heartbeat, "+2 AC against that Strike" on the targeted ally, or on you or your stand (1 Stand Point, once per combat each).
+//   - Rewind (9th): Undo Action: the targeted creature returns to where it was before its last move (1 Stand Point, once per day).
+//   Rewind's watch reactions share one recovery: the next waits until the start of the third round after (12-17 book).
 //   - Rewind (17th): "Rewind 6 seconds": you, your stand and each ally within 30 ft back to their spaces and HP at the start of
 //     your last turn (2 Stand Points, once per day).
 // Conditions, spent actions and used resources stay as they are, except that a creature brought back above 0 HP loses the
 // dying and unconscious it gained since the snapshot, and its wounded goes back to the snapshot's value. Creatures that
 // appeared after the snapshot are left alone; ones that are gone are listed, not recreated. Every rewind posts a GM summary
 // with an Undo button. Players' clicks go to the GM through the module socket.
-import { restorePlan, selectTokens, usesPerCombat } from "./rewind-math.js";
+import { DAILY, restorePlan, rewindCost, selectTokens, usesPerCombat, watchReady } from "./rewind-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -134,6 +135,23 @@ async function use(combat, actor, key) {
 }
 
 /** Run by the active GM. */
+/** (12-17 book) Pay for a daily or watch reaction: once per day, the watch's recovery, and its Stand Points. False if it can't. */
+async function pay(combat, actor, key, { watch = false } = {}) {
+    const today = Math.floor(game.time.worldTime / 86400);
+    const dayFlag = `rewindDay.${key}`;
+    if (DAILY.has(key) && actor.getFlag(MODULE_ID, dayFlag) === today) { ui.notifications.warn(`${actor.name} has already used that today.`); return false; }
+    const last = combat?.getFlag(MODULE_ID, `watch.${actor.id}`);
+    if (watch && combat?.started && !watchReady(last, combat.round)) { ui.notifications.warn(`The watch isn't ready until round ${last + 3}.`); return false; }
+    const cost = rewindCost(key, actor.level ?? 1);
+    const focus = actor.system.resources?.focus;
+    if (!focus || focus.value < cost) { ui.notifications.warn(`That costs ${cost} Stand Point${cost > 1 ? "s" : ""}.`); return false; }
+    const upd = { "system.resources.focus.value": focus.value - cost };
+    if (DAILY.has(key)) upd[`flags.${MODULE_ID}.${dayFlag}`] = today;
+    await actor.update(upd);
+    if (watch && combat?.started) await combat.setFlag(MODULE_ID, `watch.${actor.id}`, combat.round).catch(() => ui.notifications.info(`GM: the watch is used this round (round ${combat.round}).`));
+    return true;
+}
+
 export async function runRewind({ kind, actorUuid, force = false }) {
     const combat = game.combat;
     if (!combat?.started) return ui.notifications.warn("Rewinds need a running combat.");
@@ -148,11 +166,7 @@ export async function runRewind({ kind, actorUuid, force = false }) {
     if (kind === "round") {
         const snap = combat.getFlag(MODULE_ID, "rewind.round");
         if (!snap) return ui.notifications.warn("No snapshot from the start of this round yet.");
-        if (actor && !force) {
-            const max = usesPerCombat("loop-rewind", actor.level);
-            if (used(combat, actor, "loop-rewind") >= max) return ui.notifications.warn(`${actor.name} has used Loop's rewind ${max === 1 ? "once" : "twice"} this combat.`);
-            await use(combat, actor, "loop-rewind");
-        }
+        if (actor && !force && !(await pay(combat, actor, "loop-rewind"))) return;
         const { lines, undo } = await restore(snap, selectTokens("round", snap, sceneRecords(game.scenes.get(snap.sceneId))));
         return summary(`${actor?.name ?? "The GM"} rewinds the round (back to the start of round ${snap.round})`, lines, undo, combat);
     }
@@ -163,18 +177,13 @@ export async function runRewind({ kind, actorUuid, force = false }) {
         const scene = game.scenes.get(snap.sceneId);
         const standUuid = actor.getFlag(MODULE_ID, "stand");
         const userTokenIds = scene.tokens.filter((t) => t.actor?.id === actor.id || (standUuid && t.actor?.uuid === standUuid)).map((t) => t.id);
-        if (!force) {
-            const today = Math.floor(game.time.worldTime / 86400);
-            if (actor.getFlag(MODULE_ID, "rewindDay") === today) return ui.notifications.warn(`${actor.name} has already rewound 6 seconds today.`);
-            const focus = actor.system.resources?.focus;
-            if (!focus || focus.value < 2) return ui.notifications.warn("Rewinding 6 seconds costs 2 Stand Points.");
-            await actor.update({ "system.resources.focus.value": focus.value - 2, [`flags.${MODULE_ID}.rewindDay`]: today });
-        }
+        if (!force && !(await pay(combat, actor, "rewind-six", { watch: true }))) return;
         const ids = selectTokens("turn", snap, sceneRecords(scene), { userTokenIds, gridSize: scene.grid.size, radius: 30 });
         const { lines, undo } = await restore(snap, ids);
         return summary(`${actor.name} rewinds 6 seconds (you and allies within 30 ft, back to the start of your last turn; 2 Stand Points spent)`, lines, undo, combat);
     }
     if (kind === "lastMove") {
+        if (actor && !force && !(await pay(combat, actor, "rewind-undo", { watch: true }))) return;
         const lm = combat.getFlag(MODULE_ID, "rewind.lastMove") ?? {};
         const lines = [];
         for (const t of game.user.targets ?? []) {
@@ -211,8 +220,12 @@ async function heartbeat(actor, who) {
     if (combat?.started) {
         if (used(combat, actor, key) >= usesPerCombat(key, actor.level)) return ui.notifications.warn(`${actor.name} has used that rewind this combat.`);
     }
-    const targets = who === "self" ? [actor] : [...game.user.targets].map((t) => t.actor).filter(Boolean);
+    // (12-17 book) "you or your stand": the targeted one if it's your stand, else you
+    const stand = [...game.user.targets].map((t) => t.actor).find((a) => a && a.uuid === actor.getFlag(MODULE_ID, "stand"));
+    const targets = who === "self" ? [stand ?? actor] : [...game.user.targets].map((t) => t.actor).filter(Boolean);
     if (!targets.length) return ui.notifications.warn("Target the ally the Strike hit first.");
+    // (12-17 book) Heartbeat costs 1 Stand Point and the watch's recovery
+    if (!(await pay(combat, actor, key, { watch: true }))) return;
     const pack = game.packs.get(`${MODULE_ID}.stand-effects`);
     const effect = (await pack.getDocuments({ name: AC_EFFECT }))[0];
     if (!effect) return ui.notifications.error(`${AC_EFFECT} is missing from the effects compendium.`);
@@ -229,7 +242,7 @@ export function rewindButtons(item, actor, button) {
     const out = [];
     const lv = actor.level ?? 1;
     if (item.system.slug === "loop" && lv >= 5) {
-        out.push(button("Rewind the round", () => requestRewind({ kind: "round", actorUuid: actor.uuid })));
+        out.push(button(`Rewind the round (${lv >= 13 ? 1 : 2} SP, 1/day)`, () => requestRewind({ kind: "round", actorUuid: actor.uuid })));
     }
     if (item.system.slug === "rewind") {
         const hint = document.createElement("p");
@@ -237,10 +250,10 @@ export function rewindButtons(item, actor, button) {
         hint.textContent = "Reroll: right-click the check's chat message and choose Reroll, keeping the new result.";
         out.push(hint);
         if (lv >= 5) {
-            out.push(button("+2 AC: targeted ally", () => heartbeat(actor, "ally")));
-            out.push(button("+2 AC: you or your stand", () => heartbeat(actor, "self")));
+            out.push(button("Heartbeat +2 AC: targeted ally (1 SP)", () => heartbeat(actor, "ally")));
+            out.push(button("Heartbeat +2 AC: you or your stand (1 SP)", () => heartbeat(actor, "self")));
         }
-        if (lv >= 9) out.push(button("Undo targeted creature's last move", () => requestRewind({ kind: "lastMove", actorUuid: actor.uuid })));
+        if (lv >= 9) out.push(button("Undo Action: targeted creature's last move (1 SP, 1/day)", () => requestRewind({ kind: "lastMove", actorUuid: actor.uuid })));
         if (lv >= 17) out.push(button("Rewind 6 seconds (2 Stand Points)", () => requestRewind({ kind: "turn", actorUuid: actor.uuid })));
     }
     return out;

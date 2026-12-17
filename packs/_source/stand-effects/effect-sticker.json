@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>A Duplicate sticker. On an enemy: off-guard until it comes off, plus the limb's effect. On you or a willing creature with a limb sticker: quickened (the extra action only to Strike or Stride). It comes off at the end of the sticker's owner's next turn: the copy flies back for the reunion damage (1d6 force, 2d6 from 9th, 3d6 from 17th; S for the duplicate-body sticker), no save, and from 9th an enemy falls prone.</p><p><em>From Duplicate.</em></p>"
+      "value": "<p>Until Peel or the end of your next turn, an enemy is off-guard and suffers the chosen part’s effect. A willing limb sticker grants quickened for Strike or Stride only. Reunion deals force damage without a save. You and willing creatures take only 1d6. Ordinary enemy stickers deal 1d6, 2d6 at 9th and 3d6 at 17th. A duplicate body on an enemy deals 4d6 at 5th plus 1d6 every two levels thereafter. From 9th an enemy also falls prone.</p><p><em>From Duplicate.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

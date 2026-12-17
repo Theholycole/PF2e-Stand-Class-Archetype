@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Repair Ally</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn, 30 ft): your stand's blocks rebuild an ally's wounds, healing 1d4+1 Hit Points (2d4+1 at 5th, 3d4+6 at 9th, 4d4+6 at 13th, 5d4+18 at 17th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Repair Ally</strong> <span class=\"action-glyph\">1</span> (1 action, once per turn, 30 ft): your stand's blocks rebuild an ally's wounds, healing @Damage[((1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+1*min(1,max(0,@actor.level - 16)))d4+(1+5*min(1,max(0,@actor.level - 8))+12*min(1,max(0,@actor.level - 16))))[healing]] Hit Points (2d4+1 at 5th, 3d4+6 at 9th, 4d4+6 at 13th, 5d4+18 at 17th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

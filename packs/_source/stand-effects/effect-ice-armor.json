@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>+1 circumstance bonus to AC and resistance 1 to physical damage (2 from 9th level). Creatures that hit you with a melee Strike take cold damage equal to a quarter of your level (minimum 1); the module offers it as a button when the hit's damage is rolled. Your Strikes deal 1d6 extra cold damage (2d6 from 13th). From 5th level you skate: +10-foot status bonus to Speed. You can't swim while wearing it. Put it on whoever wears the ice: you with an integrated stand, otherwise the stand.</p><p><em>From Ice Armor.</em></p>"
+      "value": "<p>+1 circumstance bonus to AC and physical resistance 1, increasing to 2 at 9th level. Only the first creature each round to hit the wearer with a melee Strike takes the cold backlash: 1 cold damage, 2 at 13th, 3 at 17th and 4 at 20th (the module offers it as a button). The wearer's Strikes deal 1 extra cold damage (1d6 at 13th and 2d6 at 17th). From 5th level the wearer skates: +10-foot status bonus to Speed. You can't swim while wearing it. Put it on whoever wears the ice: you with an integrated stand, otherwise the stand.</p><p><em>From Ice Armor.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -57,12 +57,35 @@
         "value": "ternary(gte(@actor.level,9),2,1)"
       },
       {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "value": 1,
+        "damageType": "cold",
+        "label": "Ice Armor",
+        "predicate": [
+          {
+            "lt": [
+              "self:level",
+              13
+            ]
+          }
+        ]
+      },
+      {
         "key": "DamageDice",
         "selector": "strike-damage",
-        "diceNumber": "ternary(gte(@actor.level,13),2,1)",
+        "diceNumber": "ternary(gte(@actor.level,17),2,1)",
         "dieSize": "d6",
         "damageType": "cold",
-        "label": "Ice Armor"
+        "label": "Ice Armor",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              13
+            ]
+          }
+        ]
       },
       {
         "key": "FlatModifier",

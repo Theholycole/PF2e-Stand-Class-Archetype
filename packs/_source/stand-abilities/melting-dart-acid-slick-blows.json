@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CptACnR4QoYDjgcW]{Melting Dart}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Acid-Slick Blows</strong> (passive): Your stand’s Strikes deal 1d6 additional acid damage on a hit. This increases to 2d6 at 5th level and 3d6 at 17th level. This damage applies to Strikes, not to the Dart attack roll.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CptACnR4QoYDjgcW]{Melting Dart}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Acid-Slick Blows</strong> (passive): Your stand’s Strikes deal @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 16)))d6[acid]] additional acid damage on a hit. This increases to 2d6 at 5th level and 3d6 at 17th level. This damage applies to Strikes, not to the Dart attack roll.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

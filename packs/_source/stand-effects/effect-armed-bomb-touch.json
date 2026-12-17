@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>This creature carries a creature bomb. When it's detonated it takes three times the bomb's damage with no save (six times if it critically failed the Fortitude save, one and a half times if it succeeded). The Bomb Touch card's Detonate armed creature button does it.</p><p><em>From Bomb Touch.</em></p>"
+      "value": "<p>Keep the arming save. A critical success prevents arming. Detonate Creature deals 18d6 force damage, 24d6 at 9th and 27d6 at 19th. Halve it for a success and double it for a critical failure. No second save. The Bomb Touch card's Detonate armed creature button does it.</p><p><em>From Bomb Touch.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

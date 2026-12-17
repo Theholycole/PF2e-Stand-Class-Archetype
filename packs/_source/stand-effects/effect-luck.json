@@ -17,7 +17,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p>Each point of luck (the badge) is a +1 status bonus to attack rolls, AC and saving throws. Lasts 1 minute; a new point restarts the minute and keeps the points.</p><p><em>From Lucky Break.</em></p>"
+      "value": "<p>Each point of luck (the badge) gives a +1 status bonus to attack rolls, AC and saves. Limit 2 points, rising to 4 at 17th. A new point refreshes the minute.</p><p><em>From Lucky Break.</em></p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
