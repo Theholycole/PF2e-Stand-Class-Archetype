@@ -66,9 +66,9 @@ Hooks.once("init", () => {
     // failure here can't stop the settings above from registering)
     try {
         game.settings.registerMenu(MODULE_ID, "priceCalculator", {
-            name: "Stand Ability Point Calculator",
-            label: "Open the calculator",
-            hint: "Price a Stand Ability you design yourself, piece by piece, at each level against its tier's budget (from Making Your Own Stand). It doesn't build anything.",
+            name: "Stand Ability Design Worksheet",
+            label: "Open the worksheet",
+            hint: "Find the design range for a Stand Ability you design yourself, and count the twenty d20 faces for a save or a Strike (from Making Your Own Stand). It doesn't build anything.",
             icon: "fa-solid fa-calculator",
             type: calculatorMenuClass(),
             restricted: false,
@@ -424,8 +424,8 @@ Hooks.on("renderJournalDirectory", (app, html) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "stand-calc-open";
-    b.innerHTML = '<i class="fa-solid fa-calculator"></i> Stand Points';
-    b.title = "Stand Ability Point Calculator";
+    b.innerHTML = '<i class="fa-solid fa-calculator"></i> Stand Design';
+    b.title = "Stand Ability Design Worksheet";
     b.addEventListener("click", (e) => { e.preventDefault(); openCalculator(); });
     where.append(b);
 });

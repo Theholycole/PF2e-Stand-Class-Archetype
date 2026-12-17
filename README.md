@@ -26,20 +26,19 @@ Foundry 13 or 14 and the PF2e system 7 or later.
 
 The **Stand Reference** compendium (in the Stand User folder) has three journals for looking things up:
 - **Stand User**: **Features by Level** (every class feature and each type's features at the level you gain them), the class archetype (rules, the progression next to the summoner's), **What the Grades Mean** (what A to E does for each of Power, Speed, Range, Durability, Precision and Potential, plus the limits by type), and one page per class feature (Stand Eidolon, Manifest Stand, Ghostly Stand Body, Stand Transcendence, Stand Instinct…) and per type feature and type action. Feats aren't in it: search the Stand Feats compendium.
-- **Stand Abilities**: indexes by theme, by combat tier and by out-of-combat tier (S to C, from the book's Chapter 3), then one page per ability, A to Z, with its full text (dice written out per level, actions with their icons, Outside combat uses). Each page links the ability's item, so you can drag it onto a character.
+- **Stand Abilities**: an index by theme and the book's *Choosing an Ability* page (design grades and ranges), then one page per ability, A to Z, with its full text (dice written out per level, actions with their icons, Outside combat uses). Each page links the ability's item, so you can drag it onto a character.
 - **Stand Types**: an index table ("Pick this if…"), then one page per type: size, attributes, grades, what it gains at each level, its actions, and a link to its item.
 
 Use the journal's page search to find an entry by name. Saves in the journal roll with no DC (there's no stand to read it from).
 
-## Stand Ability Point Calculator (0.5.16)
+## Stand Ability Design Worksheet
 
-For players and GMs designing their own Stand Ability. Open it with the **Stand Points** button at the top of the Journal tab, from **Configure Settings → PF2e Stand Class Archetype → Open the calculator**, or with `game.modules.get("pf2e-stand-class-archetype").api.calculator()`.
+For players and GMs designing their own Stand Ability, following *Making Your Own Stand* (Chapter 5). Open it with the **Stand Design** button at the top of the Journal tab, from **Configure Settings → PF2e Stand Class Archetype → Open the worksheet**, or with `game.modules.get("pf2e-stand-class-archetype").api.calculator()`.
 
-- Pick the tier (S, A, B or C) and any Price shifts. The budget follows *Making Your Own Stand*, step 4, and never goes past 28.
-- Add the pieces each level step gives, from the step 6 price table: damage and attacks, conditions, targets and areas, party and self effects, and action costs and Prices. Each row counts from its level until a later step replaces it.
-- Row options: quantity, or the defaults' D, C or S dice by level; critical only; even on a success; 1 minute; incapacitation; second and third targets; surge (counts a third); how often its setting comes up; and any other multiplier. **Your own piece** takes points you type.
-- The table shows the points at 1st, 5th, 9th, 13th, 17th and 20th, the budget verdict from 5th, any level that drops, and the stand user's total (type plus ability, fighter = 100).
-- **Post to chat** shares the design. The calculator remembers your last design. It only prices a design: it doesn't make items or change any stand.
+- **Step 4:** grade what the stand can do alone at 1st, 5th, 9th, 13th and 17th (S, A, B or C). The worksheet starts from the middle grade; you can pick a more conservative grade, or an existing ability's grade, instead.
+- **Step 5:** add the Price once: one obstacle rating (+0, +1 or +3) and danger to allies (+2), stopping at +5 and an upper end of 35. It shows the design range.
+- **Step 7:** count the twenty d20 faces for a basic save or a Strike, and see the mean damage.
+- **Post to chat** shares the range. The worksheet remembers your last design. It doesn't make items or change any stand.
 
 ## Making a Stand User
 
