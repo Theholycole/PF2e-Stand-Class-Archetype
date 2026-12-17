@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand Strikes, and as part of that Strike sticks a duplicate-body sticker on the creature it hits. It counts as a limb sticker. Its reunion deals @Damage[(min(20,6+2*max(0,floor((@actor.level - 7)/2)+1)))d6[force]] damage in all, no save (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand Strikes, and as part of that Strike sticks a duplicate-body sticker on the creature it hits. It counts as a limb sticker. On an enemy, its reunion deals @Damage[(min(11,4+1*max(0,floor((@actor.level - 7)/2)+1)))d6[force]] damage in all, no save (+1d6 at 7th level and every 2 levels after, to 11d6 at 19th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

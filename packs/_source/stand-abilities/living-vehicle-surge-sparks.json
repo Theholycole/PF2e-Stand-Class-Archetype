@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K]{Living Vehicle}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Sparks</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): sparks fly from the vehicle's frame. Each soaked creature within 60 ft takes @Damage[(min(20,2+2*max(0,floor((@actor.level - 3)/2)+1)))d6[fire]] damage (+2d6 at 3rd level and every 2 levels after, to 20d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}) and 1d6 persistent fire damage on a failure, and the oil burns away.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K]{Living Vehicle}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Sparks</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): sparks fly from the vehicle's frame. Each creature within 60 feet still soaked in this vehicle’s oil, friend or foe, takes @Damage[(3+1*min(1,max(0,@actor.level - 2))+2*min(1,max(0,@actor.level - 4))+2*min(1,max(0,@actor.level - 6))+4*min(1,max(0,@actor.level - 8))+10*min(1,max(0,@actor.level - 18)))d6[fire]] damage (4d6 at 3rd level, 6d6 at 5th, 8d6 at 7th, 12d6 at 9th and +2d6 every 2 levels thereafter, to 22d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}) and 1d6 persistent fire damage on a failure, and the oil burns away.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

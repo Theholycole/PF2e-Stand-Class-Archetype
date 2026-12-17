@@ -1,0 +1,50 @@
+{
+  "_id": "V75PbLtvJHpmAfki",
+  "_key": "!items!V75PbLtvJHpmAfki",
+  "name": "Invisibility: Sneak Attack",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "invisibility-sneak-attack",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Sneak Attack</strong> (passive): When you or your stand Strikes a creature that is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} to the attacker, the Strike deals 3d6 additional precision damage if the attacker is hidden from or @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{undetected} by the target. This increases to 4d6 at 9th level, 5d6 at 11th, 6d6 at 13th and 7d6 at 17th.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Invisibility"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

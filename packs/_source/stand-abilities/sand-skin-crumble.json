@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Crumble</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a Strike would hit your stand): your stand crumbles the struck part apart and gains a +1 circumstance bonus to AC against it. The first use each combat costs no Stand Point; after that it's a surge (1 Stand Point).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Crumble</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a Strike would hit your stand): your stand crumbles the struck part apart and gains a +1 circumstance bonus to AC against it. The first use each combat costs no Stand Point; after that it's a surge (1 Stand Point). When you pay, increase the bonus to +2. After the Strike resolves, your stand can reform by Stepping once, even if hit.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

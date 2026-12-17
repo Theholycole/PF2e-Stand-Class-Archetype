@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jLskEwjAQKXpTEap]{Phase Store}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Store a Blow</strong> <span class=\"action-glyph\">1</span> (1 action): your stand dives into an object or surface and stores one Strike for up to 1 hour. The next creature that touches it takes the Strike's weapon damage dice, without its modifiers (no attack roll; @Check[reflex|against:stand|basic]{basic Reflex} for half). If the stand dives into the ground, a wall or gear that a creature within its range is touching, the blow lands on that creature at once.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jLskEwjAQKXpTEap]{Phase Store}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Store a Blow</strong> <span class=\"action-glyph\">1</span> (1 action): your stand dives into an object or surface and stores one Strike for up to 1 hour. The next creature that touches it takes the Strike's weapon damage dice, without its usual modifiers (no attack roll, @Check[reflex|against:stand|basic]{basic Reflex}). Add 6 damage at 5th level, 10 at 13th and 12 at 17th. If the stand dives into the ground, a wall or gear that a creature within its range is touching, the blow lands on that creature at once.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

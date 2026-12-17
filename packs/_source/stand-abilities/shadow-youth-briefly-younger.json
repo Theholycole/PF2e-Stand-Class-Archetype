@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Briefly Younger</strong> (passive): once per turn, when your shadow's Strike hits, the creature attempts a @Check[fortitude|against:stand]{Fortitude} save against your stand DC (no Stand Point). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} until the end of your next turn, its body briefly younger (a regression). From 17th, the 17th-level free save takes the place of this one.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc]{Shadow Youth}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Briefly Younger</strong> (passive): once per turn, when your shadow's Strike hits, the creature attempts a @Check[fortitude|against:stand]{Fortitude} save against your stand DC (no Stand Point). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1} until the end of your next turn, its body briefly younger (a regression). At 17th level, this still applies on a hit. Roaming Shadow’s Free Save is separate.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

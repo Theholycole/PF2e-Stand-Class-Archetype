@@ -83,6 +83,7 @@ export const RULES = {
     "living-muscle-clamp": [hit(["self"], { attack: "melee" })],
     "loop-rewind-the-round": [{ on: "zero", who: ["ally"] }, crit(["self", "stand", { ally: 9999, from: "self" }], { attackerEnemy: true })],
     "lucky-break-glancing-blow": [crit(["self", "stand"])],
+    "void-slip-between": [crit(["self", "stand"], { attackerEnemy: true })],  // (12-17 book; from 17th an ordinary hit also qualifies: not reminded)
     "lucky-break-it-just-works-out": [fails(["self"])],
     "mirror-world-glass-guard": [targeted(["stand"])],
     "phase-store-dive-in": [hit([ALLY_ADJ_STAND])],
@@ -140,7 +141,9 @@ export function triggerText(html) {
         .replace(/\s+/g, " ");
     const block = plain.match(/\bTrigger\b\s*:?\s*(.+?\.)(?:\s|$)/);
     const inline = plain.match(/;\s*trigger:\s*([^)]+)\)/i);
-    return (inline?.[1] ?? block?.[1] ?? "").trim();
+    // (12-17 book: some reactions state the trigger as a "When …," sentence instead of "trigger:")
+    const when = plain.match(/\bWhen ([^,.]+)[,.]/);
+    return (inline?.[1] ?? block?.[1] ?? when?.[1] ?? "").trim();
 }
 
 /** Stand Points an action costs, read from its own "(reaction, 1 Stand Point; …)" bracket; 0 if none. */

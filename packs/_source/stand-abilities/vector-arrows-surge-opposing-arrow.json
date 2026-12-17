@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Opposing Arrow</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike or physical projectile would hit you or an adjacent ally): set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa]{Vector Arrows}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Opposing Arrow</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike or physical projectile would hit you or an adjacent ally): set an opposing arrow in its path; it veers between the two directions and misses. The first use each fight costs no Stand Point. When you pay, you can also protect an ally within 15 feet. If your stand touches a deflected physical projectile, it can immediately Throw it at a creature within 30 feet using Throw's damage and save. Ignore Stack arrows for this Throw.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

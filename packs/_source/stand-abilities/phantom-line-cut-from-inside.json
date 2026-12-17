@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Cut From Inside</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): the hook phases into a hooked creature and cuts from inside. It deals @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[slashing]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}; +1d6 at 7th level and every 2 levels after, to 10d6 at 19th), plus 1d6 persistent bleed damage on a failure.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Cut From Inside</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): the hook phases into a hooked creature and cuts from inside. It deals @Damage[(7+5*min(1,max(0,@actor.level - 6))+6*min(1,max(0,@actor.level - 8))+3*min(1,max(0,@actor.level - 10))+4*min(1,max(0,@actor.level - 12))+5*min(1,max(0,@actor.level - 14))+4*min(1,max(0,@actor.level - 16))+4*min(1,max(0,@actor.level - 18)))d6[slashing]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}, 12d6 at 7th, 18d6 at 9th, 21d6 at 11th, 25d6 at 13th, 30d6 at 15th, 34d6 at 17th, 38d6 at 19th), plus 1d6 persistent bleed damage on a failure or critical failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

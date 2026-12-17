@@ -162,11 +162,14 @@ export function standStats(b) {
     if (b.type === "automatic-stand" && lv >= 13 && g.precision === "E") g.precision = "D";
     if (b.type === "long-range-stand" && lv >= 17 && GRADES.indexOf(g.durability) > 1) g.durability = "B";
     const a = attributes(b);
-    // (2026-12-07 core cut C) stand unarmed attacks: expert at 7th, master at 15th (an eidolon's are 5th and 13th)
-    const unarmed = PROF[rank(lv, [[1, 1], [7, 2], [15, 3]])];
+    // (12-17 book) stand unarmed attacks: expert at 7th (11th for Close-Range Power, Automatic and Colony Stands), master at 15th;
+    // eidolon weapon specialization comes with expert
+    const lateExpert = ["close-range-power-stand", "automatic-stand", "colony-stand"].includes(b.type);
+    const expertAt = lateExpert ? 11 : 7;
+    const unarmed = PROF[rank(lv, [[1, 1], [expertAt, 2], [15, 3]])];
     const defense = PROF[rank(lv, [[1, 1], [11, 2], [19, 3]])];
     const prec = PRECISION[g.precision] ?? 0;
-    const spec = lv >= 15 ? 6 : lv >= 7 ? 2 : 0;
+    const spec = lv >= 15 ? 6 : lv >= expertAt ? 2 : 0;
     const cap = b.key === "str" ? 3 : 4;
     const itemAC = b.key === "str" ? 2 : 1;
     const p = PRIMARY[b.primary.form] ?? PRIMARY.maneuver;
@@ -184,7 +187,8 @@ export function standStats(b) {
         level: lv,
         attributes: a,
         // (2026-12-07 core cut C: 1 lower than an eidolon's at every level; Durability A +2 … E −2)
-        ac: 10 + lv + defense + Math.min(a.dex, cap) + itemAC - 1 + (DUR_AC[g.durability] ?? 0),
+        // (12-17 book: a Close-Range Power Stand's AC is 1 lower still from 5th through 10th level)
+        ac: 10 + lv + defense + Math.min(a.dex, cap) + itemAC - 1 + (DUR_AC[g.durability] ?? 0) - (b.type === "close-range-power-stand" && lv >= 5 && lv <= 10 ? 1 : 0),
         resistance: Math.max(1, Math.floor(lv / 2)) + (DUR_RESIST[g.durability] ?? 0),
         grades: g,
         saves: {
@@ -198,7 +202,7 @@ export function standStats(b) {
             strike(b.primary.name || "Primary", die, primaryTraits, b.primary.damageType),
             strike(b.secondary.name || "Secondary", 6, ["agile", "finesse"], b.secondary.damageType),
         ],
-        user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: prec },
+        user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: 0 },  // (12-17 book: Precision changes Strike attack rolls only, never the stand DC)
         power: { die, dieDown, forceful: p.traits.includes("forceful"), pointBlank: b.type === "close-range-power-stand" },
         tether: TETHER[g.range],
         potential: POTENTIAL[g.potential] ?? [0, 0],

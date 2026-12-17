@@ -14,7 +14,7 @@ From Echoes · Stick written sounds onto things, and they become real. **Price:*
 - **5:** You can keep two marks at once.
   - **Two Floor Marks** (passive): One Place a Mark activity can put SLIP or BOING floor marks under up to two creatures within 30 ft (one each).
   - Add **SIZZLE:** a mark on one creature that goes off like BOOM but only on that creature, with fire damage instead of sonic, and on a failed save it also takes 1d6 persistent fire damage.
-  - **BIG BOOM** [one-action] (1 action, 1 Stand Point): up to two creatures within 30 ft each get a mark that goes off at once: 3d6 sonic damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex). On a critical failure, the creature is also off-guard until the start of your next turn.
+  - **BIG BOOM** [one-action] (1 action, 1 Stand Point): up to two creatures within 30 ft each get a mark that goes off at once: 5d6 sonic damage (6d6 at 7th, 7d6 at 9th, 8d6 at 11th, 10d6 at 13th, 11d6 at 15th, 12d6 at 17th and 13d6 at 19th; basic Reflex). On a critical failure, the creature is also off-guard until the start of your next turn.
 - **9:** **Marks Deafen** (passive): A creature with a mark on it is deafened while the mark lasts, and a floor mark that goes off deafens the creature that set it off.
 - **13:** A mark can record the sounds around it for up to 1 hour, then replay them when touched or at a time you choose within 1 day.
   - **Out of Combat** (passive): Outside a fight, your marks last up to 1 day.
@@ -32,18 +32,18 @@ From Echoes · Stick written sounds onto things, and they become real. **Price:*
 
 ### Memory Discs
 
-From Whitesnake · Pull a disc of memory, skill or will out of a creature.
+From Whitesnake · **Price:** Tear Out a Disc requires touch. To erase an action, choose one the creature has used this fight.
 
-- **1:** **Tear Out a Disc** [one-action] (1 action): your stand touches a creature and tears out a disc: 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will). On a failure, the creature forgets one action of your choice that it has used this fight and can't use it for 1 round; on a critical failure, for 1 minute.
+- **1:** **Tear Out a Disc** [one-action] (1 action): your stand touches a creature and tears out a disc: 1d6 mental damage (2d6+12 at 5th level, 3d6+15 at 9th, 4d6+18 at 13th and 5d6+20 at 17th; basic Will). On a failure, the creature forgets one action of your choice that it has used this fight and can't use it for 1 round; on a critical failure, for 1 minute.
   - **Skill Disc** [one-action] (1 action): insert a skill disc into an ally, making them trained in one skill you know for 10 minutes.
 - **5:** **Read a Disc** [one-action] (1 action): reading a disc you pulled gives you one Recall Knowledge result about that creature, with no roll.
-  - **Command Disc** [two-actions] (2 actions, 1 Stand Point): rip a disc out and push a command disc in its place: 3d6 mental damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Will). On a failure, the creature obeys one short command, as the *command* spell.
+  - **Command Disc** [two-actions] (2 actions, 1 Stand Point): rip a disc out and push a command disc in its place: 3d6+12 mental damage (4d6+12 at 7th, 5d6+15 at 9th, 6d6+15 at 11th, 7d6+18 at 13th, 8d6+18 at 15th, 9d6+20 at 17th, 10d6+20 at 19th; basic Will). On a failure, the creature obeys one short command, as the *command* spell.
   - **Out of Combat** (passive): Outside a fight, a disc you pull on a failure can instead hold one memory of your choice (an event of up to 1 hour). The creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.
 - **9:** Your command discs can hold any command the *command* spell allows. You can insert one into a creature you pulled a disc from this fight without touching it again, if it's within 30 ft.
   - **Dream Disc** [two-actions] (2 actions, 1 Stand Point; outside a fight only; incapacitation, sleep): a creature you touch attempts a Will save. On a failure, it falls asleep for 1 minute into an illusion you shape. Each round it can attempt a Perception check against your DC to notice what's wrong and wake.
 - **13:** **Spell Disc** [two-actions] (2 actions, 1 Stand Point): pull a spell disc from a creature. You can cast one spell it knows of rank 4 or lower, once, before your next daily preparations.
 - **17:** Your Command Disc can target two creatures.
-  - **Soul Disc** [one-action] (1 action, 1 Stand Point; your first Soul Disc each combat costs no Stand Point; incapacitation): the target attempts a Will save. On a failure, it's slowed 1 for 1 minute. On a critical failure, it's unconscious until the disc is put back.
+  - **Soul Disc** [one-action] (1 action, 1 Stand Point; your first Soul Disc each combat costs no Stand Point; incapacitation): the target attempts a Will save. On a failure, it's slowed 1 for 1 minute. On a critical failure, it's unconscious until the disc is put back. When paid, a success leaves the target off-guard and unable to use reactions until the start of your next turn.
 
 **Outside combat**
 - **Lent expertise:** Before a lock, a negotiation or a climb, use Skill Disc [one-action] (1 action) so an ally is trained in one skill you know for 10 minutes. They can pick a lock, spot a forgery or treat wounds while you stay out of sight.
@@ -52,7 +52,7 @@ From Whitesnake · Pull a disc of memory, skill or will out of a creature.
 - **Stolen memory (5th):** On a failed save, a pulled disc can hold one memory of up to 1 hour. The creature forgets it until the disc is put back, and anyone who inserts the disc remembers it.
 - **Dream cell (9th):** Use Dream Disc [two-actions] (2 actions, 1 Stand Point) to put a touched creature to sleep for 1 minute inside an illusion you shape, to question it or slip away.
 - **Borrowed spell (13th):** Use Spell Disc [two-actions] (2 actions, 1 Stand Point) on a captured caster and cast one spell it knows of rank 4 or lower once before your next daily preparations, such as a utility spell like *translate*.
-- **Silencing a sentry (17th):** A Soul Disc [one-action] (1 action, 1 Stand Point) that the target critically fails against leaves it unconscious until the disc is put back.
+- **Silencing a sentry (17th):** Use Soul Disc [one-action] (1 action, 1 Stand Point outside combat, incapacitation). On a critical failure against Will, the sentry falls unconscious until the disc is put back. Your first Soul Disc each combat costs no Stand Point.
 
 ### Book Pages
 
@@ -64,6 +64,7 @@ From Heaven's Door · **Price:** the target must see your stand or your drawing 
     - **A command:** one of the *command* spell's orders (approach, run, release, drop prone, stand up).
     - **The safety lock:** it can't Strike you or your stand, target either of you with harmful effects, or use reactions against either of you. It picks another target.
   - **Tear Out a Page** [one-action] (1 action): the creature forgets the last minute.
+  - **Paper Shield.** When combat begins and at the start of each of your turns, you gain 3 temporary Hit Points. These refresh without stacking. You gain 6 at 9th level, 8 at 14th, 10 at 15th, 12 at 16th and 14 at 17th.
 - **9:** **Write an Order** [one-action] (1 action): write an order on yourself or on a willing ally your stand touches. It lasts 1 minute. Examples: "can't be frightened," "acts quickly" (+2 to initiative), "speaks this language."
 - **13:** Outside a fight, you can **Rewrite Pages** [two-actions] (2 actions; incapacitation): remove or rewrite pages, as the *rewrite memory* spell: up to a day of memories erased, or one memory rewritten.
   - **Critical Failure Stuns** (passive): A critical failure against Write in the Book also leaves the creature stunned 1.
@@ -105,7 +106,7 @@ From Man in the Mirror · **Price:** you need a mirror or reflective surface.
   - **Reach Out** [one-action] (1 action): your stand reaches out of a reflection at a creature within 30 ft: 1d4 bludgeoning damage (2d4 at 3rd level, +1d4 at 5th level and every 2 levels after, to 10d4 at 19th; basic Reflex). Only a critical failure has an extra effect: the creature is half-dragged into the glass, off-guard and immobilized for 1 round. Until 9th level, your stand can Reach Out only once per turn.
   - **Unseen in the glass** (passive): only you and the creature your stand reaches for can see your stand.
   - **Glass Guard** [reaction] (reaction, once per round; trigger: a creature targets your stand with an attack): your stand gains a +1 circumstance bonus to AC against that attack.
-- **5:** **Pull Through** [two-actions] (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.
+- **5:** **Pull Through** [two-actions] (2 actions, 1 Stand Point): pull a creature within 30 ft of the mirror into the mirror world, the glass cutting it as it passes: 4d6 slashing damage (6d6 at 7th, 8d6 at 11th, 10d6 at 15th, 12d6 at 19th; basic Will). On a failure, it's in the mirror world for 1 round: it can't affect anyone outside, but your stand can attack it.
 - **9:** You choose what comes into the mirror world with the creature (its weapons stay outside).
 - **13:** **Bring Allies In** [one-action] (1 action): you bring allies into the mirror world. You and allies there can walk through it and step out through any other reflective surface you reach.
 - **17:** Pull Through can pull in two creatures.
@@ -122,12 +123,13 @@ From Man in the Mirror · **Price:** you need a mirror or reflective surface.
 From Justice · **Price:** it affects only creatures with an open wound. *Friendly fire:* the fog's penalty also hits wounded allies in it, you and your stand included.
 
 - **1:** **Fog** [one-action] (1 action): fill a 20-ft burst within 30 ft with fog for 1 minute. Wounded creatures in it take a –1 status penalty to attack rolls.
-- **5:** **Puppet Strings** [one-action] (1 action, 1 Stand Point; incapacitation): a wounded creature attempts a Will save. The strings cut in: 8d6 mental damage (10d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 18d6 at 13th, 20d6 at 15th, 23d6 at 17th and 25d6 at 19th; basic Will). On a failure, you control its next action, and it's off-guard until the end of your next turn. On a critical failure, you control its whole next turn, and it's off-guard until the end of your next turn.
-- **9:** The fog fills a 30-ft burst.
+- **5:** **Puppet Strings** [one-action] (1 action, 1 Stand Point; incapacitation): a wounded creature within 30 feet attempts a Will save. The strings cut in: 11d6 mental damage (12d6 at 7th, 13d6 at 9th, 15d6 at 15th, 18d6 at 17th, 19d6 at 19th; basic Will). On a failure, you control its next action, and it's off-guard until the end of your next turn. On a critical failure, you control its whole next turn, and it's off-guard until the end of your next turn.
+  - **Cutting Thread** [one-action] (1 Stand Point). Cut the strings on one wounded creature within 30 feet. It takes 14d6 mental damage (15d6 at 7th, 16d6 at 9th, 21d6 at 11th, 26d6 at 13th, 30d6 at 15th, 35d6 at 17th and 37d6 at 19th, basic Will). This deals damage only. It has no incapacitation trait and Two Puppets does not apply.
+- **9:** The fog can fill a 20-ft or 30-ft burst.
 - **13:** The fog can make illusions of buildings or crowds.
   - **Two Puppets** (passive): Puppet Strings can control two creatures.
   - **Corpse Puppets** (passive): The fog can work up to six corpses in it like puppets for 1 hour: they walk, carry and say lines you give them, passing for living people (your Deception against their Perception), but they can't attack.
-- **17:** The fog's penalty also applies to AC: wounded creatures can't see the blows coming through the fog.
+- **17:** The fog's penalty can also apply to AC: wounded creatures can't see the blows coming through the fog.
 
 **Outside combat**
 - **Fog screen:** Use Fog [one-action] (1 action) to fill a 20-ft burst (30-ft from 9th) for 1 minute over a gate or a narrow pass. Its only rules effect is the penalty to wounded creatures; any concealment is up to the GM.
@@ -141,12 +143,12 @@ From Justice · **Price:** it affects only creatures with an open wound. *Friend
 From Tenore Sax · **Price:** the illusion breaks if a creature touches the walls to test them.
 
 - **1:** **Corridor** [two-actions] (2 actions): make an illusion of a 10-ft corridor.
-  - **Fold** [one-action] (1 action; once per turn until 9th level): fold the corridor around a creature within 30 ft. Walls that aren't there close in: 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Will). On a critical failure, it's turned around and off-guard until the start of your next turn.
+  - **Fold** [one-action] (1 action; once per turn until 9th level): fold the corridor around a creature within 30 ft. Walls that aren't there close in: 1d6 mental damage (6d6 at 5th level, 11d6 at 13th and 13d6 at 17th; basic Will). On a critical failure, it's turned around and off-guard until the start of your next turn.
 - **5:** **Lost in the Maze** [one-action] (1 action, 1 Stand Point): each creature you choose in a 5-ft burst within 30 ft attempts a Will save. On a failure, it's turned around and off-guard until the start of your next turn. On a critical failure, it's also lost in the maze for 1 round: it can only Stride, in a direction you choose.
 - **9:** Disbelieving the illusion takes a Recall Knowledge or Seek check against your DC. A creature that tracks by scent can attempt the disbelief check each round, with a +2 circumstance bonus.
-- **13:** A creature that fails its save against Lost in the Maze is also lost in the maze for 1 round.
+- **13:** **Dead End.** When you use Lost in the Maze, you can target one creature within range instead of the burst. Only in this mode does an ordinary failure also leave the creature lost for 1 round. A critical failure works as usual.
   - **Illusions Carry Sound** (passive): Your illusions also carry sound, wind, warmth and wet, though never smell.
-- **17:** Lost in the Maze has a range of 60 ft.
+- **17:** Lost in the Maze, including Dead End, has a range of 60 ft.
   - **Lasting Maze** (10 minutes): hold the maze as a lasting illusion over a whole building or a 60-ft burst for 1 hour, with endless hallways and false rooms. Touching a wall still breaks it, for that creature only.
 
 **Outside combat**
@@ -161,18 +163,18 @@ From The Lock · **Price:** the target must have harmed you or an ally.
 
 - **1:** **Lock** [one-action] (1 action): a creature that damaged you or an ally this fight feels guilt and attempts a Will save (success negates). Failure: frightened 1. Critical failure: frightened 2. Either way, in a fight it can't reduce its frightened value below 1 until the end of its next turn.
   - **Out of Combat** (passive): Outside a fight, you can Lock [one-action] (1 action) a creature that harmed you or an ally in the last day. That lock lasts until it makes amends (pays, apologizes, tends the wound), and while locked it can't reduce its frightened value below 1.
-- **5:** **Tighten the Lock** [two-actions] (2 actions, 1 Stand Point): the lock grows: 3d6 mental damage (+1d6 at 7th level and every 2 levels after; basic Will). On a failure, it's frightened 1 and enfeebled 1 for 1 round; on a critical failure, it's frightened 2 and enfeebled 2 for 1 round.
+- **5:** **Tighten the Lock** [two-actions] (2 actions, 1 Stand Point): the lock grows: 12d6 mental damage (13d6 at 7th, 18d6 at 9th, 19d6 at 11th, 24d6 at 13th, 25d6 at 15th; basic Will). On a failure, it's frightened 1 and enfeebled 1 for 1 round; on a critical failure, it's frightened 2 and enfeebled 2 for 1 round.
 - **9:** A creature that critically fails against Tighten the Lock is also slowed 1 for 1 round.
   - **Hear the Lies** (passive): While a creature is locked, you know whether what it tells you is a lie.
 - **13:** A locked creature can't take reactions for 1 round.
-- **17:** Tighten the Lock deals 18d6 mental damage (20d6 at 19th level).
+- **17:** Tighten the Lock deals 35d6 mental damage (37d6 at 19th level).
   - **Growing Guilt** (passive): At the end of each of its turns while locked, the creature attempts a new Will save; on a critical failure, its enfeebled value rises by 1 (maximum 4).
-  - **Helping Ends the Lock** (passive): Helping the creature it hurt ends the lock.
+  - **Offer Mercy** (passive): When you Lock a creature in combat, you can let it end the lock early by helping the creature it hurt.
 
 **Outside combat**
 - **Post-fight interrogation:** Lock [one-action] (1 action) an attacker at the end of a fight or a bar brawl. While it's frightened, its checks and DCs drop, so Coerce or Sense Motive works better on it.
 - **Guilty conscience:** Lock [one-action] (1 action) someone who harmed you or an ally in the last day. On a failed save, it can't drop below frightened 1 until it makes amends: pays you back, apologizes, or tends the wound. From 9th, you also know whether what it tells you is a lie.
-- **Make amends (17th):** Helping the creature it hurt ends the lock. A captured thug has a reason to give back stolen goods or treat the ally it struck.
+- **Make amends (1st):** Outside combat, making amends ends the lock. A captured thug has a reason to give back stolen goods or treat the ally it struck.
 - *GM note:* in a fight, the lock holds frightened at 1 only until the end of the creature's next turn, so it's a short window there. The lasting lock needs a failed save and ends as soon as the creature makes amends.
 
 ### Mimic Puppet
@@ -180,29 +182,32 @@ From The Lock · **Price:** the target must have harmed you or an ally.
 From Surface · **Price:** your stand is the copy of one creature at a time. That creature mirrors it only while face to face: it can see your stand, it's within 30 ft, and your stand is in front of it.
 
 - **1:** **Copy** [one-action] (1 action; touch): your stand takes a creature's appearance, voice and fingerprints until you copy another.
-  - **Forced Synchronization** [one-action] (1 action; 30 ft): your stand throws itself down and strikes itself, and the copied creature mirrors it with a Will save. Success: it's unaffected. Failure or critical failure: it falls prone, then makes its own best Strike against itself (it takes no multiple attack penalty and doesn't count toward it).
-- **5:** **Synchronize** [one-action] (1 action, 1 Stand Point; incapacitation; 30 ft): a deeper Forced Synchronization. The copied creature attempts a Will save. Success: it's unaffected. Failure: it falls prone and makes its own best Strike against itself, as Forced Synchronization, and its next action copies one action of your stand (Stride, Strike or drop an item); a copied Stride has it Stand first. Critical failure: as a failure, but it copies all your stand's actions on its next turn.
+  - **Forced Synchronization** [one-action] (1 action; 30 ft): your stand throws itself down and strikes itself, and the copied creature mirrors it with a Will save. Success: it avoids the forced actions. Failure or critical failure: it falls prone, then makes its own best Strike against itself (it takes no multiple attack penalty and doesn't count toward it).
+- **5:** **Synchronize** [one-action] (1 action, 1 Stand Point; incapacitation; 30 ft): a deeper Forced Synchronization. The copied creature attempts a Will save. On a success it avoids the forced actions. Failure: it falls prone and makes its own best Strike against itself, as Forced Synchronization, and its next action copies one action of your stand (Stride, Strike or drop an item); a copied Stride has it Stand first. Critical failure: as a failure, but it copies all your stand's actions on its next turn.
+  - **Feedback.** Use the same Will save for mental damage. Forced Synchronization deals 4d6. Synchronize deals 10d6 instead (16d6 at 9th, 22d6 at 13th and 24d6 at 17th). A critical success prevents this damage, a success halves it, a failure deals full damage and a critical failure doubles it. The forced Strike resolves separately.
+  - **Puppet Shell.** While your stand has a creature copied, reduce the damage from the first damaging enemy Strike each round that directly hits your stand by 4 (6 at 17th level). This does not apply to intercepted attacks.
 - **9:** A creature that fails its save against Synchronize is also off-guard to your stand until the end of your next turn.
   - **Impersonate the Copy** (passive): You gain a +4 circumstance bonus to Impersonate the copied creature, and once per 10 minutes your stand truthfully answers one question about what that creature knows.
-- **13:** A creature that fails its save against Synchronize moves when your stand Strides, even into hazards. The movement is forced and doesn't trigger reactions.
-- **17:** A creature that fails its save against Synchronize copies two of your stand's actions instead of one.
+- **13:** On a failure or critical failure against Synchronize, until the end of your next turn you can move the copied creature whenever your stand Strides. Decide before each Stride while face to face. It follows the same path relative to its own starting space, even into hazards, stopping if blocked or if it falls. This forced movement doesn't trigger reactions.
+- **17:** On a failure against Synchronize, choose whether the creature copies one or two actions on its next turn. On a critical failure, it still copies all its available actions. Check the face-to-face requirement before each copied action.
 
 **Outside combat**
 - **Body double:** Copy [one-action] (1 action; touch) someone you touched, and your stand stands in for them at a guard post, in a bed or at a window to fool watchers.
 - **Leading a guard away (5th):** Stand the copy where the copied creature can see it face to face and use Synchronize [one-action] (1 action, 1 Stand Point; incapacitation; 30 ft) to Stride or drop an item. On a failed save, the guard leaves its post or drops its keys.
-- **Impostor (9th):** With the +4 to Impersonate, your stand gives orders as a guard captain, attends a dinner as a noble, or answers a door in their place.
+- **Impostor (9th):** While your stand copies a guard captain, you gain a +4 circumstance bonus to Impersonate that captain when giving orders.
 - **Ask the copy (9th):** Once per 10 minutes, your stand truthfully answers one question about what the copied creature knows: a password, where the vault is, who it reports to.
 
 ### Paper Seal
 
-From Enigma · **Price:** you can seal a creature only while it's frightened 1 or more.
+From Enigma · **Price:** sealing a creature requires frightened 1 or more, except for Seal a Willing Creature from 13th level.
 
 - **1:** **Seal** [one-action] (1 action): fold a paper around an unattended object or a hazard within your stand's reach (a fire, boiling water, a falling stone). It stays sealed until the paper is unfolded.
-  - **Unfold** [one-action] (1 action): open a sealed paper at a creature within 30 ft, and what it held bursts out: 1d6 damage of that kind (2d6 at 9th level and 3d6 at 17th; basic Reflex; fire if unsure). On a failure, the creature is also frightened 1. On a critical failure, it also takes 1d6 persistent damage of that kind and is frightened 2. Until 9th level, you can Unfold only once per turn.
+  - **Unfold** [one-action] (1 action): open a sealed paper at a creature within 30 ft, and what it held bursts out: 1d6 damage of that kind (2d6 at 9th level; basic Reflex; fire if unsure). On a failure, the creature is also frightened 1. On a critical failure, it also takes 1d6 persistent damage of that kind and is frightened 2. Until 9th level, you can Unfold only once per turn.
   - **Unfold Gently** [one-action] (1 action): anyone can open a sealed paper this way, setting what it held down beside the paper, unharmed and unharming.
 - **5:** Unfold hits each creature you choose in a 10-ft burst within 30 ft.
   - **Fold Away** [one-action] (1 action, 1 Stand Point; incapacitation): up to two frightened creatures within 30 ft attempt Will saves. Failure: stunned 2 as the paper half-closes on it. Critical failure: sealed for 1 round. A sealed creature is folded into the paper: it can't act or perceive, it can't be targeted or harmed, and when the sealing ends it reappears where the paper is.
 - **9:** Outside a fight, you can **Fold Yourself** [one-action] (1 action) into a sheet of paper, and **Unfold Yourself** [one-action] (1 action). While folded you drift 10 ft with each Stride, slip under doors, and pass as an ordinary paper (Deception or Stealth against Perception).
+  - **Focused Unfold.** When you Unfold, you can choose a single creature within range instead of the burst. Increase the initial damage to 4d6 (5d6 at 13th and 6d6 at 17th). The save, fear and persistent damage stay the same.
 - **13:** Outside a fight, you can **Seal a Willing Creature** (1 minute) without frightening it. It can stay sealed for up to 8 hours, needs no air or food while sealed, and doesn't age.
   - **Paper Capacity** (passive): Each sealed paper can hold up to 10 Bulk.
 - **17:** Fold Away can seal up to three creatures.
@@ -221,15 +226,17 @@ From Enigma · **Price:** you can seal a creature only while it's frightened 1 o
 
 From Cheap Trick · **Price:** your stand must touch the target's back.
 
-- **1:** **Leap On** [one-action] (1 action): your stand leaps onto a creature's back unseen, and it attempts a Reflex save. On a failure, your stand rides it: you hear what it hears, it takes a –2 penalty to attack rolls against your stand while it rides, and it can't turn to face what's on its back, so it's off-guard until the start of your next turn. On a critical failure, it stays off-guard for as long as your stand rides, and it's frightened 1 by the voice at its ear.
-- **5:** **Scream** [one-action] (1 action, 1 Stand Point): your stand darts onto the back of a creature within 15 feet, which counts as touching its back, and screams into its ear: 6d6 mental damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it's frightened 1; on a critical failure, frightened 2.
+- **1:** **Leap On** [one-action] (1 action): your stand leaps unseen onto the back of a creature within 15 feet, and it attempts a Reflex save. On a failure, your stand rides it: you hear what it hears, it takes a –2 penalty to attack rolls against your stand while it rides, and it can't turn to face what's on its back, so it's off-guard until the start of your next turn. On a critical failure, it stays off-guard for as long as your stand rides, and it's frightened 1 by the voice at its ear.
+- **5:** **Scream** [one-action] (1 action, 1 Stand Point): your stand darts onto the back of a creature within 15 feet, which counts as touching its back, and screams into its ear: 9d6 mental damage (basic Will). On a failure, it's frightened 1; on a critical failure, frightened 2.
   - **Frightening Leap** (passive): A creature that fails its save against Leap On is also frightened 1.
   - **Borrowed Voice** (passive): While your stand rides a creature, it can speak in any language in a voice others take for the ridden creature's, and animals understand it.
 - **9:** The ridden creature can't see your stand at all.
+  - **Unseen Rider.** While your stand rides, the host must pass a DC 5 flat check on its first Strike against the stand each turn or lose that Strike.
   - **Topple** [one-action] (1 action): your stand darts onto the back of a creature within 15 feet, which counts as touching its back, and makes it drop prone (Fortitude negates).
 - **13:** While your stand rides, the creature can't reduce its frightened value below 1.
   - **Jump to Another Back** [one-action] (1 action): if another creature sees the back of the creature your stand rides, you can move your stand onto that creature's back instead (no save).
 - **17:** Attacks against your stand while it rides a creature also hit that creature: it takes the same damage.
+  - Unseen Rider now applies to each enemy, including the host. Each checks separately on its first Strike against the riding stand each turn.
 
 **Outside combat**
 - **Eavesdropping passenger:** Use Leap On [one-action] (1 action) to put your stand on a courier's, an official's or a willing ally's back and hear what they hear as they walk into a meeting you can't attend. Normal stand range limits still apply.
@@ -250,6 +257,7 @@ From Talking Head · **Price:** your stand must touch the target's tongue (an op
 - **9:** The curse lasts 1 hour.
 - **13:** You know the truth of what a cursed creature says, and it hears its own lies: a creature that fails its save against the Curse or Tongue Lock is frightened 1 (frightened 2 on a critical failure).
 - **17:** The curse lasts 1 day.
+  - Curse and Tongue Lock can each affect up to two eligible creatures. Resolve their Will saves separately.
   - **Two Targets** (passive): The Curse and Tongue Lock can each target up to two creatures.
 
 **Outside combat**
@@ -265,12 +273,14 @@ From Bohemian Rhapsody · **Price:** the target must know the story and share a 
 
 - **1:** **Pull a Character** [one-action] (1 action): pull a story character out of a book as a Small minion that lasts 1 minute.
   - **Living Performance** (passive): Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to Create a Diversion.
-  - **Command** [one-action] (1 action): command one of your characters (each character once per turn; from 13th, one Command can command your second and third characters together, each attacking a different creature).
+  - **Command** [one-action] (1 action): command one of your characters (each character once per turn; from 13th, one Command can command your second and third characters together, even against the same creature).
   - **How Characters Fight** (passive): Until 5th level, your characters fight with low attack for your level, and their hits deal 2d6 damage (2d6+1 at 3rd level and 2d6+3 at 4th). From 5th, they use your stand's Strike attack modifier, damage die and damage modifiers, but always roll two damage dice (three from 13th level), and a character's critical hit leaves its target off-guard until the start of your next turn.
 - **5:** You can have two characters.
+  - **Opening Command.** The first time you Pull a Character each encounter, you also Command that character as part of the action. This counts as its Command for the turn.
   - **Story Trance** [one-action] (1 action, 1 Stand Point): the story pulls in each creature you choose in a 10-ft burst within 30 ft that knows the story and shares a language with you (Will negates). Each is fascinated by its role for 1 round, and you choose one action it uses as its character (control, see Defaults).
 - **9:** Outside a fight, a creature that fails its save against Story Trance is caught in its role for 10 minutes (incapacitation) and acts out its character's part as the story goes (a wolf chases, a sleeping princess sleeps, a lost child wanders off).
 - **13:** You can have three characters.
+  - Opening Command applies to each of your first two pulls per encounter.
   - **Tough Characters** (passive): Your characters gain resistance to physical damage equal to half your level.
 - **17:** Story Trance's fascination lasts 2 rounds.
 
@@ -289,7 +299,7 @@ From King Nothing · **Price:** you need an item the target touched. In a fight,
   - **Pounce** [one-action] (1 action): your stand follows the scent of a creature within 30 ft and pounces where it's about to be (Reflex). On a failure, it's off-guard until the start of your next turn; on a critical failure, it's off-guard for 1 minute, as you smell each move before it makes it.
   - **Through Any Gap** (passive): Your stand can break into pieces to follow a scent through any gap an inch wide.
 - **5:** You know the target's location within 1 mile.
-  - **Waiting Trap** [one-action] (1 action, 1 Stand Point): in a fight, read the trail the creature is about to make, and your stand is waiting where it steps: 3d6 bludgeoning damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Reflex). On a failure, it's off-guard for 1 minute and frightened 1.
+  - **Waiting Trap** [one-action] (1 action, 1 Stand Point): in a fight, read the trail a creature within 30 feet is about to make, and your stand is waiting where it steps: 3d6+18 bludgeoning damage (4d6+18 at 7th, 5d6+24 at 9th, 6d6+24 at 11th, 7d6+30 at 13th, 8d6+30 at 15th, 9d6+36 at 17th, 10d6+36 at 19th; basic Reflex). On a failure, it's off-guard for 1 minute and frightened 1.
 - **9:** **Backtrack** [two-actions] (2 actions, 1 Stand Point): follow a scent back to learn where the target was 1 hour ago.
   - **Assemble** (10 minutes): your stand assembles into the shape of the creature or broken object whose scent it holds, showing its face or whole form for 1 minute.
 - **13:** You can track through teleportation.
@@ -309,7 +319,7 @@ From Paper Moon King · **Price:** it only affects a creature that touches your 
   - **Gift** [one-action] (1 action): fold a paper into a small gift and hand, leave or toss it to a creature within 30 ft. Taking it or picking it up touches your paper. In a fight, the toss itself counts as the creature touching your paper, without the touch's damage: it attempts a Will save, and on a failure it's off-guard until the start of your next turn.
   - **Slap** [free-action] (free action, once per turn; trigger: your stand's Strike hits a creature): your stand slaps a paper onto it, which counts as touching your paper. From 5th, a creature that fails or critically fails its save against your Slap is also frightened 2.
   - **Paper Animal** (1 minute): fold a Tiny paper animal or object that moves and works like what it shows for 10 minutes (a frog hops, a bird flies 30 ft and back, a peel makes a 5-ft square slick). It can't attack.
-- **5:** **Faceless** [one-action] (1 action, 1 Stand Point): a creature within 15 ft that touched your paper since your last turn sees every face melt into a stranger's: 6d6 mental damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Will). On a failure, it can't recognize faces for 1 minute, is frightened 1, and is off-guard for 1 round. On a critical failure, it's off-guard for as long as it can't recognize faces.
+- **5:** **Faceless** [one-action] (1 action, 1 Stand Point): a creature within 15 ft that touched your paper since your last turn sees every face melt into a stranger's: 6d6+5 mental damage (8d6+5 at 7th, 10d6+9 at 9th, 12d6+9 at 11th, 14d6+13 at 13th, 16d6+13 at 15th, 18d6+18 at 17th, 20d6+18 at 19th; basic Will). On a failure, it can't recognize faces for 1 minute, is frightened 1, and is off-guard for 1 round. On a critical failure, it's off-guard for as long as it can't recognize faces.
 - **9:** While a creature can't recognize faces, it can't tell allies from enemies: it can't Aid, and it doesn't benefit from its allies' auras or flanking. It also mistakes one object or creature you choose for another of similar size, and reads every piece of writing as one sentence you choose.
 - **13:** **Stranger's face** (passive): a creature that critically fails its save against your Slap is also confused for 1 round.
 - **17:** Not recognizing faces lasts 1 hour.
@@ -349,8 +359,8 @@ From Spiderweb Stand · **Price:** existing webs. Your stand spreads webs but ca
   - **Set Stored Web** [one-action] (1 action, Interact; once per fight): set your stored web on a square adjacent to you or within 5 ft of your stand.
   - **Spread** [one-action] (1 action): your stand spreads your webs. Every web within 30 ft of your stand grows by 5 ft (difficult terrain for 1 minute).
   - **Web Travel** [one-action] (1 action, as a Stride): unless it's integrated, your stand can travel through your webs. Instead of moving normally, it appears in a web square, or a square adjacent to one, that you sense within 60 ft of you. This doesn't trigger reactions for leaving its square.
-  - **Spin Web** [one-action] (1 action): your stand spreads a new web from an existing one, in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of your next turn. On a critical failure, it's immobilized until the start of your next turn, then takes the –10-foot penalty for 1 round.
-- **5:** **Snap Shut** [two-actions] (2 actions, 1 Stand Point): webs snap shut over creatures you choose in a 20-ft burst within 30 ft and within 30 ft of a web: 6d6 slashing damage (+2d6 at 7th level and every 2 levels after, to 20d6 at 19th; basic Reflex). On a failure, the –10-foot Speed penalty until the start of your next turn. On a critical failure, immobilized until the start of your next turn, then the penalty for 1 round.
+  - **Spin Web** [one-action] (1 action): your stand spreads a new web from an existing one, in a 10-ft burst within 30 ft of it and within 30 ft of an existing web (difficult terrain for 1 minute). Each creature you choose in it is cut by the tightening strands: 1d6 slashing damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 6d6 at 17th; basic Reflex). On a failure, it takes a –10-foot circumstance penalty to its Speeds until the start of your next turn. On a critical failure, it's immobilized until the start of your next turn, then takes the –10-foot penalty for 1 round.
+- **5:** **Snap Shut** [two-actions] (2 actions, 1 Stand Point): webs snap shut over creatures you choose in a 20-ft burst within 30 ft and within 30 ft of a web: 9d6 slashing damage (13d6 at 9th, 14d6 at 13th, 16d6 at 15th, 18d6 at 17th, 20d6 at 19th; basic Reflex). On a failure, the –10-foot Speed penalty until the start of your next turn. On a critical failure, immobilized until the start of your next turn, then the penalty for 1 round.
 - **9:** **Move Limbs** [one-action] (1 action): you move a creature's limbs through webs: it drops an item or uses one hand to Interact (open a latch, pull a lever, hand over what it holds).
   - **Snapping Disarm** (passive): A creature that fails or critically fails its save against Snap Shut also drops an item it holds.
   - **Jerk Limbs** [one-action] (1 action): your stand jerks the limbs of a creature standing in a web within 30 ft. It makes one Strike, with its own attack and damage, against an ally of its own within its reach or against itself (no save; no multiple attack penalty, and it doesn't count toward it).
@@ -374,13 +384,13 @@ From Spiderweb Stand · **Price:** existing webs. Your stand spreads webs but ca
 From Hermit Purple · **Price:** each spirit picture ruins its medium, and a creature far stronger than you can blur the picture or turn it back on you.
 
 - **1:** **Spirit Picture** (1 minute): thorny vines from your hands strike a medium (a sheet of paper, a pane of glass, a still bowl of water, dust on the ground) and draw a picture of one creature, place or object you name. You see it as it is at this moment, and you learn its rough direction and distance, up to 1 mile. The medium cracks, scorches or scatters and can't be used again. A creature of higher level than you can attempt a Will save against your stand DC when you picture it. On a success, the picture is only a blur. On a critical success, it also sees your face, and the picture lashes back: you take 1d6 mental damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th).
-  - **Vine Lash** [one-action] (1 action): in combat, your stand's vines lash a creature within 30 ft and read it as they bite: 1d6 piercing damage (2d6 at 3rd level, 3d6 at 7th, 4d6 at 11th, 5d6 at 15th and 6d6 at 19th; basic Reflex). On a failure, you learn which of its saves is lowest.
-- **5:** **Read Thoughts** [one-action] (1 action, 1 Stand Point): your vines bite a creature within 30 ft and spell out its thoughts on a medium you hold: 3d6 piercing damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th; basic Will). On a failure, you learn what it means to do on its next turn, and you and allies within 30 ft gain a +1 circumstance bonus to AC and saves against the first action it takes. Outside a fight, on a failure you can instead ask one question it knows the answer to, and the medium spells out the true answer.
+  - **Vine Lash** [one-action] (1 action): in combat, your stand's vines lash a creature within 30 ft and read it as they bite: 1d6 piercing damage (2d6 at 3rd level, 4d6+1 at 5th, 5d6+1 at 7th, 5d6+3 at 9th, 6d6+3 at 11th, 6d6+6 at 13th, 7d6+6 at 15th, 8d6+8 at 17th and 9d6+8 at 19th; basic Reflex). On a failure, you learn which of its saves is lowest.
+- **5:** **Read Thoughts** [one-action] (1 action, 1 Stand Point): your vines bite a creature within 30 ft and spell out its thoughts on a medium you hold: 5d6+1 piercing damage (6d6+1 at 7th, 7d6+3 at 9th, 8d6+3 at 11th, 9d6+6 at 13th, 10d6+6 at 15th, 12d6+8 at 17th, 13d6+8 at 19th; basic Will). On a failure, you learn what it means to do on its next turn, and you and allies within 30 ft gain a +1 circumstance bonus to AC and saves against the first action it takes. Outside a fight, on a failure you can instead ask one question it knows the answer to, and the medium spells out the true answer.
   - **Draw a Memory** [one-action] (1 action): your vines draw what is in your own mind on a medium, for every creature that can see it, so allies see a place, face or map exactly as you remember it.
 - **9:** Your vines can work a mechanism within 15 ft of your stand from the inside (a lock, clockwork, a trap's trigger, a cart's brake, a ship's rudder). You can Pick a Lock or Disable a Device through them without tools and with a +2 circumstance bonus.
   - **Steady** [one-action] (1 action): your vines steady a runaway vehicle; its pilot gets a +2 circumstance bonus to its next piloting check (Drive) this round.
 - **13:** Your life force runs down the vines. On a critical failure against Vine Lash, the target is grabbed until the start of your next turn.
-  - **Vine Wrap** [reaction] (reaction, once per round; trigger: a Strike hits you): wrap yourself in vines and gain resistance to the Strike's physical damage equal to half your level. Your stand has a Vine Wrap reaction of its own.
+  - **Vine Wrap** [reaction] (reaction, once per round; trigger: a Strike hits you): wrap yourself in vines and gain resistance to the Strike's physical damage equal to 2 plus half your level, rounded down. Your stand has a Vine Wrap reaction of its own.
 - **17:** A Spirit Picture can be a live window for up to 1 minute. You see and hear the place through it at any distance on the same plane, and you can use Read Thoughts on a creature you see through the window (it still gets its Will save).
 
 **Outside combat**
@@ -398,8 +408,8 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
   - **Blade Grows Sharper** (passive): Your stand's blade grows sharper as the fight goes on: its Strikes gain a +1 status bonus to damage for each round after the first in which it Struck (maximum +2), until the fight ends.
 - **5:** **Possess** [one-action] (1 action, 1 Stand Point; incapacitation): your stand presses the hilt into the hand of a creature within its reach, and the blade speaks into its mind. The creature attempts a Will save. On a failure, the blade controls it for 2 rounds (see Defaults). On a critical failure, the blade controls it for 1 minute. Either way, a stand it has is controlled too, and it drops the blade when the possession ends.
   - **Blade Snare** [reaction] (reaction, 1 Stand Point; incapacitation; trigger: a creature picks up or draws your blade): use Possess on that creature, with no action and no reach needed.
-  - **The blade remembers** (passive): when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus (+1 from 13th) to AC and saves against that same Strike or ability from that creature for the rest of the fight.
-- **9:** Your stand's blade grows sharper still: its Strikes gain a +2 status bonus to damage for each round after the first in which it Struck (maximum +4), until the fight ends.
+  - **The blade remembers** (passive): when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus to AC and saves against that same Strike or ability from that creature for the rest of the fight.
+- **9:** Blade Grows Sharper now adds +4 per qualifying round, to a maximum of +8. The bonus per round increases to +5 at 11th, +6 at 13th, +7 at 15th and +8 at 17th. The maximum is always twice the bonus per round.
   - **Blade memory** [one-action] (1 action): touch your blade to a weapon or a wound to learn what kind of weapon made the wound and roughly when (within the last day).
   - **Speaking Blade** (passive): The blade can speak into the mind of whoever holds it, in any language you know.
 - **13:** **The blade remembers its wielders** [one-action] (1 action): touch your blade to learn the names and faces of the last three creatures that held it, and roughly when each did.
@@ -419,13 +429,13 @@ From Anubis · **Price:** the blade's power works only in a hand that grips it, 
 From Under World · **Price:** only what really happened on this ground, and nothing in a memory can be changed. Your stand must keep digging: each effect lasts only while you **Sustain** [one-action] (1 action, concentrate) it, and it ends at once if your stand is moved, grabbed or knocked prone, or if you're stunned.
 
 - **1:** **Dig Up an Event** (10 minutes): dig up one event from the last day in a 30-ft burst of ground, replayed by earth figures that everyone can see. While you Sustain it, you learn what happened, and you can ask the figures of the people in it up to three questions, which they answer as they would have then.
-  - **Dig Up a Blow** [one-action] (1 action): in a fight, the earth replays a blow struck on this ground at a creature within 30 ft: 1d8 bludgeoning damage (2d8 at 3rd level, 3d8 at 7th, 4d8 at 11th and 5d8 from 15th to 20th; basic Reflex).
-- **5:** **Relive the Turn** [one-action] (1 action, 1 Stand Point): trap a creature within 30 ft in its own last turn (Will negates). The earth also replays a blow on it: the same damage as Dig Up a Blow (basic Will). On a failure, it's slowed 1 for 1 round, and on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure, it's also off-guard during that turn.
+  - **Dig Up a Blow** [one-action] (1 action): in a fight, the earth replays a blow struck on this ground at a creature within 30 ft: 1d8 bludgeoning damage (2d8 at 3rd level, 3d8+1 at 5th, 4d8+1 at 7th, 4d8+2 at 9th, 5d8+2 at 11th, 5d8+3 at 13th, 6d8+3 at 15th and 7d8+4 at 17th; basic Reflex).
+- **5:** **Relive the Turn** [one-action] (1 action, 1 Stand Point): trap a creature within 30 ft in its own last turn and replay a blow against it. Use one basic Will save for the damage of Dig Up a Blow and the following effects. On a failure, it's slowed 1 for 1 round, and on its next turn it can take only the actions it took on its previous turn, in the same order, against the same targets or spaces where it can. Any action it can't repeat is lost. On a critical failure, it's also off-guard during that turn.
 - **9:** You can dig up events up to 1 year old.
   - **Stray Pieces Strike** (passive): Stray pieces of a violent memory strike the living: each creature that ends its turn inside a replay of a violent event you Sustain takes 3d6 damage (4d6 at 13th level and 5d6 at 17th; basic Reflex) from a falling beam, a stray arrow or the like, of the kind that object deals.
 - **13:** **Memory Cavern** (1 minute): open a cavern of earth memory beneath the area, entered through an object you choose (a spoon, a doorframe, a cup). It holds up to 8 creatures and collapses into a shallow hole when you end it.
   - **Two Trapped Creatures** (passive): Relive the Turn can catch two creatures.
-- **17:** **Remembered Disaster** [two-actions] (2 actions, no Stand Point; once per combat; incapacitation): trap a creature in a disaster this ground remembers (the GM says what happened here: a collapse, a fire, a flood). It attempts a Will save. Failure: 9d6 damage of the disaster's kind (10d6 at 19th level) and stunned 1. Critical failure: it's caught in the memory for up to 1 minute and takes 9d6 persistent damage of that kind (10d6 at 19th level). While caught, it's out of the fight: it can't be targeted and can't act against anyone. Its only possible action is to look for a way out: each action it spends is an Athletics check against DC 30 (–5 on its second action, –10 on its third), and a success finds a spot where no one died and frees it.
+- **17:** **Remembered Disaster** [two-actions] (2 actions, no Stand Point; once per combat; incapacitation): trap a creature within 30 feet in a disaster this ground remembers (the GM says what happened here: a collapse, a fire, a flood). It attempts a Will save. Failure: 9d6 damage of the disaster's kind (10d6 at 19th level) and stunned 1. Critical failure: it's caught in the memory for up to 1 minute and takes 9d6 persistent damage of that kind (10d6 at 19th level). While caught, it's out of the fight: it can't be targeted and can't act against anyone. Its only possible action is to look for a way out: each action it spends is an Athletics check against DC 30 (–5 on its second action, –10 on its third), and a success finds a spot where no one died and frees it.
 
 **Outside combat**
 - **Dig up the past:** Use Dig Up an Event (10 minutes) to replay an event from the last day (the last year from 9th) in a 30-ft burst of ground, with earth figures everyone can see. Ask the figures up to three questions, and a crime scene or a ruin gives up its story.
@@ -436,13 +446,13 @@ From Under World · **Price:** only what really happened on this ground, and not
 
 From California King Bed · **Price:** the rule must be said aloud or made obvious, and it binds you too. If you break your own rule, you take its mental damage (no save) and are stupefied 1 for 1 round.
 
-- **1:** **State a Rule** [one-action] (1 action, auditory, linguistic, once per combat): state one simple rule ("nobody draws a weapon", "no one crosses the rug"). It holds for 1 minute in a 30-ft emanation around you, and your stand keeps score. Each foe in the emanation that heard it breaks it at once, and after that, each foe that ends its turn within 30 ft of you while the rule holds has broken it again (once per round per creature, no action from you). A creature that breaks the rule takes 1d6 mental damage (basic Will save). On a failure it's also stupefied 1 for 1 round; on a critical failure it's stupefied 2 for 1 round, and your stand pockets a chess piece of its memory: you know its moves, so you get a +1 circumstance bonus to attack rolls and AC against it for the rest of the fight.
-  - **Surge: New Rule** [one-action] (1 action, 1 Stand Point): state a new rule even while yours holds. It replaces your old rule, and every foe in the emanation breaks it at once.
-- **5:** You hold two rules at once, so a creature that breaks your rules takes 5d6 mental damage.
-- **9:** The damage is 13d6 mental (16d6 at 11th, 19d6 at 13th, 21d6 at 15th, 24d6 at 17th, 27d6 at 19th), and a rule-breaker is off-guard until the end of your next turn, even on a successful save.
+- **1:** **State a Rule** [one-action] (1 action, auditory, linguistic, once per encounter): state one simple rule ("nobody draws a weapon", "no one crosses the rug"). It holds for 1 minute in a 30-ft emanation around you, and your stand keeps score. In combat, each foe in the emanation that heard the rule breaks it at once. Each foe that ends its turn there breaks it again, once per round without costing you an action. Outside combat, only an actual breach counts. A creature that breaks the rule takes 1d6 mental damage (basic Will save). On a failure it's also stupefied 1 for 1 round; on a critical failure it's stupefied 2 for 1 round, and your stand pockets a chess piece of its memory: you know its moves, so you get a +1 circumstance bonus to attack rolls and AC against it for the rest of the fight.
+  - **Surge: New Rule** [one-action] (1 action, 1 Stand Point): state a new rule even while yours holds. It replaces your old rule. In combat, every foe in the emanation that hears it breaks it at once.
+- **5:** You hold two rules at once, so a creature that breaks your rules takes 2d6+2 mental damage per breach, even if both rules are broken together.
+- **9:** The damage rises to 7d6+2 at 11th, 8d6+2 at 13th, 13d6+2 at 15th, 14d6+2 at 17th and 20d6+2 at 19th. Starting at 9th, a rule-breaker is off-guard until the end of your next turn, even on a successful save.
 - **13:** **Surge: Double Penalty** [reaction] (reaction, 1 Stand Point; trigger: a creature breaks your rule): it loses its reactions until the start of its next turn, and on a failed save it takes the damage again.
 - **17:** On a critical failure, the creature also can't target you with a Strike or a harmful effect until the end of its next turn.
 
 **Outside combat**
-- **Read the room (1st):** State a Rule [one-action] (1 action, auditory, linguistic, once per combat) at a negotiation ("no lies at this table"). Whoever breaks it flinches visibly, and on a critical failure your stand pockets a chess piece of its memory: you learn one fact it knew.
+- **Read the room (1st):** During a negotiation, use **State a Rule** [one-action] (1 action, once per encounter) to forbid lying at the table. Anyone who lies flinches visibly. On a critical failure, your stand pockets a chess piece of their memory and you learn one fact they knew. Your own rule binds you too. If the negotiation turns into a fight, it is still the same encounter.
 - *GM note:* the rule must be simple and clear. The weaker your stand, the more this comes down to choosing the right rule.

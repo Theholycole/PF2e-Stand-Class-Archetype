@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>The blade remembers</strong> (passive): when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus (+1 from 13th) to AC and saves against that same Strike or ability from that creature for the rest of the fight.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX]{Possessing Blade}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>The blade remembers</strong> (passive): when a creature hits you or your stand with a Strike or harms you with an ability, you and your stand gain a +2 circumstance bonus to AC and saves against that same Strike or ability from that creature for the rest of the fight.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

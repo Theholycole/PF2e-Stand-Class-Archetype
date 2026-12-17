@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Share Pain</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, no Stand Point; trigger: you take damage): a creature within 30 feet takes half that damage (@Check[will|against:stand|basic]{basic Will}).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Share Pain</strong> <span class=\"action-glyph\">R</span> (reaction, once per round, no Stand Point; trigger: you take damage): a creature within 30 feet takes half that amount as force damage (@Check[will|against:stand|basic]{basic Will}).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

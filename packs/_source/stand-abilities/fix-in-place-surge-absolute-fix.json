@@ -1,0 +1,50 @@
+{
+  "_id": "fE75uBvtIcxF58vN",
+  "_key": "!items!fE75uBvtIcxF58vN",
+  "name": "Fix in Place: Surge: Absolute Fix",
+  "type": "action",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "fix-in-place-surge-absolute-fix",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5]{Fix in Place}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Absolute Fix</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): once per turn, Strike without Fixing Strike's bonus dice. You can use both actions in either order with the normal multiple attack penalty. On a hit, the target attempts a @Check[fortitude|against:stand]{Fortitude} save. Critical success: no further effect. Success: @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round. Failure: @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round. Critical failure: @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 minute. Escape against your stand DC, Release Fix or losing reach ends the fix and its conditions.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Fix in Place"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

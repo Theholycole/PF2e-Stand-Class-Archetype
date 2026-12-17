@@ -198,13 +198,7 @@ function parsePublished() {
     return out;
 }
 /** Abilities with no player-facing rewrite: their actions by hand, in the module's own text. */
-const MANUAL_ACTIONS = {
-    "Living Graffiti": [
-        { name: "Paint Goop", token: "one-action", level: 1, text: "**Paint Goop** [one-action] (1 action): your stand paints a patch of goop, a 10-ft burst within 30 ft of it, for 1 minute (one patch at a time; a new one ends the old one). The patch is difficult terrain. A creature you choose that's in it when you paint it, or that enters it or ends its turn there, takes D acid damage (basic Reflex, once per turn); on a failure it takes a –10-ft status penalty to its Speeds for 1 round, and on a critical failure it's immobilized for 1 round instead." },
-        { name: "Electric Goop", token: "two-actions", level: 5, text: "**Electric Goop** [two-actions] (2 actions, 1 Stand Point): electric goop splashes a 10-ft burst within 60 ft: S electricity damage (basic Reflex); on a failure a creature is stunned 1, and on a critical failure stunned 2. Your patch moves there." },
-        { name: "Painted Doorway", token: "one-action", level: 17, text: "**Painted Doorway** [one-action] (1 action): paint a doorway within 120 ft of your stand; until the end of your next turn, you and allies adjacent to your stand can Stride into a doorway beside your stand and out of the painted one." },
-    ],
-};
+const MANUAL_ACTIONS = {};
 const PUBLISHED = parsePublished();
 function abilityActions(abilityName) {
     const found = MANUAL_ACTIONS[abilityName] ?? PUBLISHED.get(abilityName) ?? [];

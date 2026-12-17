@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Air cushion</strong> (passive): your stand keeps a pocket of compressed air around you, day or night. You have resistance 1 to physical damage (2 from 5th, 3 from 13th), and at the start of each of your turns it heals you 4 Hit Points. The resistance and the healing are yours only, not the stand's.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Air cushion</strong> (passive): your stand keeps a pocket of compressed air around you, day or night. You have resistance 1 to physical damage (2 from 5th, 3 from 13th). This resistance applies only to you.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

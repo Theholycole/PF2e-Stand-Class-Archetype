@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Void Pass</strong> <span class=\"action-glyph\">1</span> (1 action): while your stand is the void, it passes through creatures in a @Template[line|distance:30]{30-ft line}, 10 ft wide. Creatures and objects in the line take @Damage[1d6[force]]{1d6 force} damage (6d6 from 5th level on; @Check[reflex|against:stand|basic]{basic Reflex}). The void passes through creatures only once per round (with this pass or the surge pass).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Void Pass</strong> <span class=\"action-glyph\">1</span> (1 action): while your stand is the void, it passes through creatures in a @Template[line|distance:30]{30-ft line}, 10 ft wide. Creatures and objects in the line take @Damage[(1+1*min(1,max(0,@actor.level - 4))+1*min(1,max(0,@actor.level - 8))+1*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 14))+2*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6[force]] damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th, 6d6 at 15th, 8d6 at 17th and 10d6 at 19th; @Check[reflex|against:stand|basic]{basic Reflex}). The void passes through creatures only once per round (with this pass or the surge pass).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

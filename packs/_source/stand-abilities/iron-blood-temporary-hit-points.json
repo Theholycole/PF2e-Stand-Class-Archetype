@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): at the start of each of your turns, you automatically gain 3 temporary Hit Points. You have them when combat begins, and they refill rather than stack.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy]{Iron Blood}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): at the start of each of your turns, you automatically gain 1 temporary Hit Point, increasing to 2 at 10th level, 3 at 12th, 4 at 13th, 5 at 15th and 6 at 17th. You have them when combat begins, and they refill rather than stack.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

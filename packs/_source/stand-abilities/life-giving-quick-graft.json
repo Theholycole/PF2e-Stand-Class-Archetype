@@ -1,11 +1,11 @@
 {
-  "_id": "yBvC2YKloQvBstF7",
-  "_key": "!items!yBvC2YKloQvBstF7",
-  "name": "Fix in Place: Surge",
+  "_id": "lnlvdd2U49Gs275N",
+  "_key": "!items!lnlvdd2U49Gs275N",
+  "name": "Life-Giving: Quick Graft",
   "type": "action",
   "img": "systems/pf2e/icons/actions/OneAction.webp",
   "system": {
-    "slug": "fix-in-place-surge",
+    "slug": "life-giving-quick-graft",
     "category": "offensive",
     "actionType": {
       "value": "action"
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5]{Fix in Place}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand Strikes, and a creature it hits is @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{immobilized} and @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round (@Check[fortitude|against:stand]{Fortitude} negates).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NOdW2MSsXH8z5fVj]{Life-Giving}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Quick Graft</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point). Heal a living creature within 30 feet for 4d8 Hit Points plus your key attribute modifier. You can target yourself.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -41,7 +41,7 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Fix in Place"
+      "grantedBy": "Life-Giving"
     }
   },
   "ownership": {

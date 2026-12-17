@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Creature Bomb</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): arm a creature within your stand's reach that your stand touches (@Check[fortitude|against:stand]{Fortitude} negates; on a success it carries a weaker charge that deals half the damage).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Creature Bomb</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): arm a creature within your stand's reach that your stand touches (@Check[fortitude|against:stand]{Fortitude} save). A critical success prevents arming. On any other result the creature carries a charge until detonation.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

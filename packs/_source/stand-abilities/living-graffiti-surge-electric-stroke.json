@@ -1,0 +1,50 @@
+{
+  "_id": "PqEcoLm6u1VoRcCK",
+  "_key": "!items!PqEcoLm6u1VoRcCK",
+  "name": "Living Graffiti: Surge · Electric Stroke",
+  "type": "action",
+  "img": "systems/pf2e/icons/actions/OneAction.webp",
+  "system": {
+    "slug": "living-graffiti-surge-electric-stroke",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Gy8VAQ61eFMjtRyh]{Living Graffiti}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge · Electric Stroke</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point, once per turn). Paint a bolt across one creature within 90 feet. It takes @Damage[(9+2*min(1,max(0,@actor.level - 6))+2*min(1,max(0,@actor.level - 8))+2*min(1,max(0,@actor.level - 10))+4*min(1,max(0,@actor.level - 12))+2*min(1,max(0,@actor.level - 14))+5*min(1,max(0,@actor.level - 16))+2*min(1,max(0,@actor.level - 18)))d6[electricity]] damage (11d6 at 7th level, 13d6 at 9th, 15d6 at 11th, 19d6 at 13th, 21d6 at 15th, 26d6 at 17th and 28d6 at 19th) with a @Check[reflex|against:stand|basic]{basic Reflex} save. It is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1} on a failure or @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 2} on a critical failure. This creates no patch.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Living Graffiti"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "_id": "7x3Be4Y42Rwo8ZYP",
+  "_key": "!items!7x3Be4Y42Rwo8ZYP",
+  "name": "Still Rain: Surge: Rainprint",
+  "type": "action",
+  "img": "systems/pf2e/icons/actions/TwoActions.webp",
+  "system": {
+    "slug": "still-rain-surge-rainprint",
+    "category": "offensive",
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Rainprint</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point, exploration only): Touch a 5-foot square in falling rain. For 1 minute, suspended drops show one footprint, inscription or other surface mark the rain washed away there within the last minute. Choose the kind of mark. If several qualify, the most recent appears. Anyone can see or copy it. Only lost details return. You learn nothing about who made the mark beyond what it shows.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

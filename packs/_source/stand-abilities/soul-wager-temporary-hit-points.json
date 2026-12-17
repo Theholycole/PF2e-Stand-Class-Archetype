@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): at the start of each of your turns, you automatically gain temporary Hit Points equal to your level + 3. You have them when combat begins, and they refill rather than stack.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi]{Soul Wager}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): at the start of each of your turns, you automatically gain temporary Hit Points according to your level. You gain 4 at 1st level, 5 at 2nd, 6 at 4th, 7 at 8th, 9 at 14th, 12 at 15th and 15 at 16th. From 17th level, gain temporary Hit Points equal to your level. You have them when combat begins, and they refill rather than stack.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

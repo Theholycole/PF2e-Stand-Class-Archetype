@@ -1,0 +1,50 @@
+{
+  "_id": "HFPMm3glUVXfQFJf",
+  "_key": "!items!HFPMm3glUVXfQFJf",
+  "name": "Guilt Lock: Offer Mercy",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "guilt-lock-offer-mercy",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9]{Guilt Lock}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Offer Mercy</strong> (passive): When you Lock a creature in combat, you can let it end the lock early by helping the creature it hurt.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Guilt Lock"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

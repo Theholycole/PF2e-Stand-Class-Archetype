@@ -88,24 +88,18 @@ function abilitiesJournal() {
         "<p>Every Stand Ability, one page each (A to Z in the page list; use the journal's page search to find one by name). Each page has the ability's full text and a link to its item.</p>",
         ...themes.map((t) => `<h2>${t}</h2><ul>${rows.filter((r) => r.theme === t).map((r) => `<li>@UUID[${pageUuid(E, slugify(r.name))}]{${r.name}}: ${r.tagline}</li>`).join("")}</ul>`),
     ].join("\n");
-    // (Cole 12-08) indexes by combat and out-of-combat tier, from the book's Chapter 3 tier tables (content/book/tiers.json,
-    // out-of-combat tier per ability; the combat tier is its inverse)
-    const TIER = JSON.parse(fs.readFileSync(new URL("./book/tiers.json", import.meta.url), "utf8"));
-    const INV = { S: "C", A: "B", B: "A", C: "S" };
-    const OOC = { S: "Solves whole scenes: hidden rooms, invisibility, frozen time, reading minds. Useful almost every session, often at will.",
-        A: "Strong, common tricks that need some setup or fit a narrower problem: travel, sealing, second chances.",
-        B: "Situational tools: handy in the right scene, but mostly made for fights.", C: "Almost only for fighting." };
-    const CB = { S: "The hardest hitters and strongest controllers in a fight.", A: "Strong in a fight.", B: "Solid in a fight, with more of their strength outside it.",
-        C: "The lightest in a fight; their strength is outside it." };
-    const tierIntro = "<p>Every Stand Ability has two tiers, from S (most) to C (least). Its <strong>out-of-combat tier</strong> says how much it does while exploring, in social scenes and in downtime; its <strong>combat tier</strong> says how much it does in a fight. The two are inverse: an S-tier out-of-combat ability is a C-tier combat ability, A pairs with B, B with A, and C with S. Every ability is about as useful over a whole adventure; they differ in when they shine.</p>";
-    const tierPage = (label, key, txt) => [tierIntro, ...["S", "A", "B", "C"].map((t) => {
-        const list = rows.filter((r) => key(r.name) === t);
-        return `<h2>${label} ${t}</h2><p><em>${txt[t]}</em></p><ul>${list.map((r) => `<li>@UUID[${pageUuid(E, slugify(r.name))}]{${r.name}} (${r.theme}): ${r.tagline}</li>`).join("")}</ul>`;
-    }), ...(rows.some((r) => !TIER[r.name]) ? [`<p><em>Not in the tier tables:</em> ${rows.filter((r) => !TIER[r.name]).map((r) => `@UUID[${pageUuid(E, slugify(r.name))}]{${r.name}}`).join(", ")}.</p>`] : [])].join("\n");
+    // (12-17 book: the tier tables gave way to "Choosing an Ability", content/book/design-index.md, a copy of the book source)
+    const byName = new Map(rows.map((r) => [r.name, r]));
+    const idxMd = fs.readFileSync(new URL("./book/design-index.md", import.meta.url), "utf8").split("\n").slice(1).join("\n").trim();
+    const choosing = idxMd.split(/\n\s*\n/).map((para) => {
+        const html = para.trim()
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/(^|, |\s)([A-Z][^,()]*?) \(([SABC])\)/g, (m, pre, n, g) => byName.has(n) ? `${pre}@UUID[${pageUuid(E, slugify(n))}]{${n}} (${g})` : m);
+        return `<p>${html}</p>`;
+    }).join("\n");
     const pages = [
         page(E, "Index by Theme", index, 0),
-        page(E, "Index by Combat Tier", tierPage("Combat tier", (n) => TIER[n] && INV[TIER[n]], CB), 10),
-        page(E, "Index by Out-of-Combat Tier", tierPage("Out-of-combat tier", (n) => TIER[n], OOC), 20),
+        page(E, "Choosing an Ability", choosing, 10),
         ...rows.map((r, i) => page(E, r.name, r.content, (i + 1) * 100)),
     ];
     return journal(E, "Stand Abilities", pages, 100);

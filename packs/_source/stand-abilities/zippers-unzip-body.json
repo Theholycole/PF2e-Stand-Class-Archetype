@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Unzip Body</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a melee attack would hit you): unzip your body out of its path. You gain a +2 circumstance bonus to AC against that attack, which can turn the hit into a miss. Your first two uses each combat cost no Stand Point; after that, each use is a surge and costs 1 Stand Point.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Unzip Body</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: a melee attack would hit you): unzip your body out of its path. You gain a +1 circumstance bonus to AC against that attack, which can turn the hit into a miss. Your stand can also use this reaction to protect itself. Together you can use this reaction once per round and share its free uses. Your first two uses each combat cost no Stand Point; after that, each use is a surge and costs 1 Stand Point. When you pay, choose +2 instead or keep +1 and halve the triggering Strike's physical damage to the defender after resistance, rounding down.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

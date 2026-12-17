@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.81ka0s3QE48JiUVF]{House Rules}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: New Rule</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): state a new rule even while yours holds. It replaces your old rule, and every foe in the emanation breaks it at once.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.81ka0s3QE48JiUVF]{House Rules}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: New Rule</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): state a new rule even while yours holds. It replaces your old rule. In combat, every foe in the emanation that hears it breaks it at once.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

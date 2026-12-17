@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Bubble Volley</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): fire 3 bubbles at different targets. Each hit deals @Damage[(min(120,36+12*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (+12d6 at 7th level and every 2 levels after, to 120d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw]{Air Shots}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Bubble Volley</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): make a separate attack roll for each of up to 3 different targets within 30 feet in sunlight. Each hit deals @Damage[(min(110,33+11*max(0,floor((@actor.level - 7)/2)+1)))d6[bludgeoning]] damage (+11d6 at 7th level and every 2 levels after, to 110d6 at 19th).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

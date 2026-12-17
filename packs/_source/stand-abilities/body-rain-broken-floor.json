@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Broken Floor</strong> (passive): your Downpour also breaks a 10-ft square of floor or roof under the rain into difficult terrain.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU]{Body Rain}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Broken Floor</strong> (passive): Downpour breaks a 10-ft square of floor or roof under the rain into difficult terrain for the rest of the fight. Before using either form of Downpour, you can choose its earlier version instead. It deals @Damage[17d6[piercing]]{17d6 piercing} damage at your current DC, leaves the floor intact and supplies no drop for Splash Drop. Keep the usual action cost, Stand Point cost and any requirement to fall @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

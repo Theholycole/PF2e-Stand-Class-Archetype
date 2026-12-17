@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Capsule Fist</strong> <span class=\"action-glyph\">1</span> (1 action): your stand's fist breaks a capsule on one creature it hits or touches, so only that creature is exposed. The bite's @Damage[1d6[poison]]{1d6 poison} damage is a @Check[fortitude|against:stand|basic]{basic Fortitude} save, and a failure also brings the persistent poison damage and @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{sickened} as above.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2]{Virus}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Capsule Fist</strong> <span class=\"action-glyph\">1</span> (1 action): your stand's fist breaks a capsule on one creature it hits or touches, so only that creature is exposed. Use a @Check[fortitude|against:stand|basic]{basic Fortitude} save for the 1d6 bite. Apply Capsule Burst's persistent poison and conditions for the same degree of failure.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

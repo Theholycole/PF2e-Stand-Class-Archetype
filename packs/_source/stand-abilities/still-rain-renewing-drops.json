@@ -1,0 +1,50 @@
+{
+  "_id": "FBJLyOM5qFumVA3O",
+  "_key": "!items!FBJLyOM5qFumVA3O",
+  "name": "Still Rain: Renewing Drops",
+  "type": "action",
+  "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "system": {
+    "slug": "still-rain-renewing-drops",
+    "category": "offensive",
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action",
+        "stand-ability-passive"
+      ]
+    },
+    "description": {
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Renewing Drops</strong> (passive): Even in dry weather, you gain temporary Hit Points when combat begins and at the start of each of your turns. Apply them once to your shared Hit Points. They do not stack. You gain 1 temporary Hit Point, increasing to 3 at 5th level, 4 at 9th, 5 at 14th, 6 at 15th, 7 at 16th, 8 at 18th and 9 at 20th. From 9th level, add 1 to each grant if continuous rain covered the whole battlefield when combat began. Keep that starting weather for this calculation throughout the encounter.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Still Rain"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

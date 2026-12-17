@@ -8,7 +8,7 @@ The Stand User is the most versatile and powerful summoner, but the stronger an 
 
 1. **Range.** Full-power melee only works close to you. Barrage and other heavy blows need the stand within 10 ft and keep it there until your next turn, so you and your stand end up side by side.
 2. **Condition.** Spell- or impulse-level effects only work in a set situation: by touch, through metal, in water, in a mirror, on a sleeping target.
-3. **Limited use.** A few effects have almost no condition but work a set number of times or cost Stand Points. Time Stop is the model: 1 charge (3 from 5th level) that comes back when you rest for 10 minutes, and no Stand Point cost or other catch.
+3. **Limited use.** A few effects have almost no condition but work a set number of times or cost Stand Points. Time Stop is the model: 1 charge (2 from 13th level), recovered after a 10-minute rest. From 5th level, Surge Stop lets you spend a Stand Point instead of a charge on your turn.
 
 Weak or utility effects stay free. Every feat and Stand Ability in this book follows these rules.
 
@@ -26,17 +26,17 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 | 2 | Skill feat, summoner feat | Your summoner feat must be **Stand User Dedication** |
 | 3 | 2nd-rank spells, general feat, shared vigilance, signature spells, skill increase | No spells or signature spells; the rest is the same |
 | 4 | Skill feat, summoner feat | Same |
-| 5 | 3rd-rank spells, ancestry feat, attribute boosts, eidolon unarmed expertise, skill increase | No spells. Your stand's unarmed attacks stay trained until 7th. Your Stand Ability's 5th-level step (its first surge). |
+| 5 | 3rd-rank spells, ancestry feat, attribute boosts, eidolon unarmed expertise, skill increase | No spells. Your stand’s unarmed attacks remain trained. A Close-Range Power Stand delays 1 point of its AC increase until 11th level. Your Stand Ability's 5th-level step. |
 | 6 | Skill feat, summoner feat | Same |
-| 7 | 4th-rank spells, eidolon symbiosis, eidolon weapon specialization, general feat, skill increase | No spells. Your stand's unarmed attacks become expert. Your **type's 7th-level feature**; the rest is the same |
+| 7 | 4th-rank spells, eidolon symbiosis, eidolon weapon specialization, general feat, skill increase | No spells. You gain your **type’s 7th-level feature**. Long-Range, Bound, Integrated, and Evolving Stands gain expert unarmed attacks and eidolon weapon specialization. |
 | 8 | Skill feat, summoner feat | Same |
 | 9 | 5th-rank spells, ancestry feat, expert spellcaster, shared reflexes, skill increase | No spells. Your Stand Ability's 9th-level step. |
 | 10 | Attribute boosts, skill feat, summoner feat | Same |
-| 11 | 6th-rank spells, eidolon defensive expertise, general feat, simple weapon expertise, skill increase, twin juggernauts | No spells. **Expert Stand**: your stand DC becomes expert. Potential B or D: one bonus evolution feat. The rest is the same |
+| 11 | 6th-rank spells, eidolon defensive expertise, general feat, simple weapon expertise, skill increase, twin juggernauts | No spells. **Expert Stand** improves your stand DC. Close-Range Power, Automatic, and Colony Stands gain expert unarmed attacks and eidolon weapon specialization. Potential B or D: one bonus evolution feat. The rest is the same |
 | 12 | Skill feat, summoner feat | Same |
-| 13 | 7th-rank spells, ancestry feat, defensive robes, eidolon unarmed mastery, skill increase, weapon specialization | No spells. Eidolon unarmed mastery moves to 15th. Your **type's 13th-level feature** and your Stand Ability's 13th-level step. |
+| 13 | 7th-rank spells, ancestry feat, defensive robes, eidolon unarmed mastery, skill increase, weapon specialization | No spells. Eidolon unarmed mastery moves to 15th. Your Stand Ability advances. Every standard type except Evolving gains its third feature. |
 | 14 | Skill feat, summoner feat | Same |
-| 15 | 8th-rank spells, attribute boosts, general feat, greater eidolon specialization, shared resolve, skill increase | No spells. Your stand's unarmed attacks become master. The rest is the same |
+| 15 | 8th-rank spells, attribute boosts, general feat, greater eidolon specialization, shared resolve, skill increase | No spells. Your stand's unarmed attacks become master. Evolving gains Act Three. |
 | 16 | Skill feat, summoner feat | Same |
 | 17 | 9th-rank spells, ancestry feat, eidolon transcendence, master spellcaster, skill increase | No spells. **Stand Transcendence**: the stand raises one attribute modifier by 1 and your stand DC becomes master. Your Stand Ability's 17th-level step. |
 | 18 | Skill feat, summoner feat | Same |
@@ -62,7 +62,7 @@ You can take any other summoner feat you qualify for, but these change for a Sta
 
 **Type features (1st, 7th, 13th).** Your stand type grants a feature at 1st, 7th and 13th level, on top of the summoner's own features (Eidolon Symbiosis stays). The evolving stand's third feature, Act Three, comes at 15th.
 
-**Expert Stand (11th).** Your stand DC becomes expert (master at 17th). Your Stand Points maximum stays 3.
+**Expert Stand (11th).** Your stand DC becomes expert (master at 17th). Your Stand Points maximum stays 3. If your stand’s unarmed attacks are still trained, they become expert and gain eidolon weapon specialization. A Close-Range Power Stand gains the point of AC delayed at 5th level.
 
 ## Stand Attacks and Grade Effects
 
@@ -78,18 +78,18 @@ Your stand's grades work as follows, on top of the Power, Range and Durability g
 
 - **Speed.** Your initiative gets +2 at A, +1 at B, −1 at D and −2 at E. Your stand's Speed is 25 feet, +10 feet at A and +5 feet at B.
 - **Durability.** Your stand's AC is +2 at A, +1 at B, −1 at D and −2 at E. Its ghostly resistance goes up by 2 at A and by 1 at B. The guard bonus to your AC (+2 at A, +1 at B) still applies while it's adjacent to you (a one-body stand, merged or held, counts as adjacent).
-- **Precision.** Your stand's Strikes and your stand DC get +1 at A and −1 at E (+0 at B, C and D).
+- **Precision.** Your stand's Strike attack rolls get +1 at A and −1 at E (+0 at B, C and D).
 - **Potential.** Your stand gains bonus evolution feats: two at 1st level at A; one at 1st and one at 11th at B; one at 1st at C; one at 11th at D; none at E. A bonus evolution feat must be one you could take at the level you gain it.
 
 ## Stand Grades Defined
 
-Your stand has six stats: Power, Speed, Range, Durability, Precision and Potential. Each is graded A (best), B, C, D or E. At creation, give it one A, one B, two C, one D and one E; your stand type can require or forbid some grades (see the table below). Every grade does the following.
+Your stand has six stats: Power, Speed, Range, Durability, Precision and Potential. Each is graded A (best), B, C, D or E. Use one A, one B, two C, one D and one E unless your type gives a different spread. Apply its restrictions below. Every grade does the following.
 
 - **Power** sets the size of your stand's primary attack die. **A:** one size up (1d6 becomes 1d8, 1d8 becomes 1d10). **B** and **C:** no change. **D** and **E:** one size down.
 - **Speed** adjusts your initiative and your stand's Speed (base 25 feet). **A:** +2 initiative, +10 feet. **B:** +1 initiative, +5 feet. **C:** no change. **D:** −1 initiative. **E:** −2 initiative.
 - **Range** is your stand's tether, the farthest it can be from you. **A:** 1 mile. **B:** 500 feet. **C:** 100 feet. **D:** 30 feet. **E:** 10 feet. It can't willingly go beyond it; if forced beyond it, it unmanifests.
 - **Durability** adjusts your stand's AC and ghostly resistance, and lets it guard you. **A:** +2 AC, +2 ghostly resistance, and +2 circumstance bonus to your AC while it's adjacent to you (guard). **B:** +1 AC, +1 ghostly resistance, +1 guard. **C:** no change. **D:** −1 AC. **E:** −2 AC. A stand that shares your space as one body (merged or held) counts as adjacent.
-- **Precision** adjusts your stand's Strikes and your stand DC. **A:** +1. **B**, **C** and **D:** +0. **E:** −1.
+- **Precision** adjusts your stand's Strike attack rolls. Grades A through E leave your stand DC unchanged. **A:** +1. **B**, **C** and **D:** +0. **E:** −1.
 - **Potential** grants bonus evolution feats. **A:** two at 1st level. **B:** one at 1st and one at 11th. **C:** one at 1st. **D:** one at 11th. **E:** none. Each must be one you could take at the level you gain it.
 
 | Grade | A | B | C | D | E |

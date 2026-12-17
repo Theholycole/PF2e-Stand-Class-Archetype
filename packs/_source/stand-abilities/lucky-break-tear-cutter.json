@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Tear Cutter</strong> (passive): whenever your stand's Strike hits, the target gets 1 bad luck (2 on a critical hit).</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Tear Cutter</strong> (passive): whenever your stand's Strike hits, the target gets 1 bad luck (2 on a critical hit). With a Useless Stand, use the two-action activity under Self-Made (page 12).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

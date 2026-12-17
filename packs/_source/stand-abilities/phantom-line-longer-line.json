@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Longer Line</strong> (passive): cast range and line length become 60 ft.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs]{Phantom Line}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Longer Line</strong> (passive): when you cast each hook, choose a line length of 30 or 60 ft. The chosen length sets both cast range and the distance the hooked creature can move away from you.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

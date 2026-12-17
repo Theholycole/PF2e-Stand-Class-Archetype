@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE]{Fortune Directions}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Lucky Extra Die</strong> (passive): your and your stand's Strikes automatically deal one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE]{Fortune Directions}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Lucky Extra Die</strong> (passive): when you or your stand Strike, add one extra weapon damage die while the attacker is in a lucky square or the target is in an unlucky square.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

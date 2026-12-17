@@ -1,11 +1,11 @@
 {
-  "_id": "HDiXvjImJukqQISu",
-  "_key": "!items!HDiXvjImJukqQISu",
-  "name": "Guilt Lock: Helping Ends the Lock",
+  "_id": "MFCyTKSKIMw1amDs",
+  "_key": "!items!MFCyTKSKIMw1amDs",
+  "name": "Slow Shot: Covering Shot",
   "type": "action",
   "img": "icons/magic/symbols/runes-star-pentagon-blue.webp",
   "system": {
-    "slug": "guilt-lock-helping-ends-the-lock",
+    "slug": "slow-shot-covering-shot",
     "category": "offensive",
     "actionType": {
       "value": "passive"
@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9]{Guilt Lock}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Helping Ends the Lock</strong> (passive): Helping the creature it hurt ends the lock.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Cvx3sfAeuf6JXBtn]{Slow Shot}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Covering Shot</strong> (passive): While your Slowed Shot is in flight, reduce the first damage you or your stand takes from an enemy Strike by 3. This protection applies once per shot, shared between you and your stand. It increases to 4 at 9th level and 5 at 13th.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -41,7 +41,7 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Guilt Lock"
+      "grantedBy": "Slow Shot"
     }
   },
   "ownership": {

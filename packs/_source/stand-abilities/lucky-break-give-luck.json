@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Give Luck</strong> <span class=\"action-glyph\">2</span> (2 actions): your stand touches a willing ally (not itself) to give it 1 luck. Each point of luck is a +1 status bonus to attack rolls, AC and saving throws; each point of bad luck is a –1 status penalty to them. A creature can have up to 2 points (3 from 9th level, 4 from 17th). They last 1 minute; a new point restarts the minute and keeps the points.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz]{Lucky Break}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Give Luck</strong> <span class=\"action-glyph\">2</span> (2 actions): your stand touches a willing ally (not itself) to give it 1 luck. Luck and bad luck accumulate point by point up to their separate limits. Add the recipient's luck as a status bonus to attack rolls, AC and saving throws. A creature can hold up to 2 luck (4 at 17th level). Bad luck has a separate limit of 2 points, increasing to 3 at 9th level and 4 at 17th. Luck and bad luck each last 1 minute. Adding a point refreshes the duration of that kind of luck.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

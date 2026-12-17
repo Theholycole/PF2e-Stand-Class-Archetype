@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Bigger Bursts</strong> (passive): your bursts are now 10 ft.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn]{Bomb Touch}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Bigger Bursts</strong> (passive): when you arm a bomb, choose a 5-foot or @Template[burst|distance:10]{10-ft burst} for that bomb. For a seeking bomb, choose when you release it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

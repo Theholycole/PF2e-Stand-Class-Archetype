@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g4P8gEcUduPulDuV]{Redirect Misfortune}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Redirect</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: you take damage): three quarters of the damage goes to a creature within 30 feet instead (@Check[will|against:stand]{Will} negates). The first four times each combat cost no Stand Point; after that, each Redirect costs 1 Stand Point.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g4P8gEcUduPulDuV]{Redirect Misfortune}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Redirect</strong> <span class=\"action-glyph\">R</span> (reaction, once per round; trigger: you or your stand take damage): three quarters of the damage, rounded down after resistance, goes to an enemy within 30 feet instead (@Check[will|against:stand]{Will} negates). You and your stand share the round limit and the free uses. The first four times each combat cost no Stand Point; after that, each Redirect costs 1 Stand Point. When you pay, extend the range by 15 feet. If a recipient rolls a success, transfer half its intended damage share, rounded down, without conditions. A critical success negates that share. Neither benefit applies to Return to Sender.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

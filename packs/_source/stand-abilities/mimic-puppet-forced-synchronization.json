@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UerXZStkGNXwW8Cr]{Mimic Puppet}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Forced Synchronization</strong> <span class=\"action-glyph\">1</span> (1 action; 30 ft): your stand throws itself down and strikes itself, and the copied creature mirrors it with a @Check[will|against:stand]{Will} save. Success: it's unaffected. Failure or critical failure: it falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}, then makes its own best Strike against itself (it takes no multiple attack penalty and doesn't count toward it).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UerXZStkGNXwW8Cr]{Mimic Puppet}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Forced Synchronization</strong> <span class=\"action-glyph\">1</span> (1 action; 30 ft): your stand throws itself down and strikes itself, and the copied creature mirrors it with a @Check[will|against:stand]{Will} save. Success: it avoids the forced actions. Failure or critical failure: it falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}, then makes its own best Strike against itself (it takes no multiple attack penalty and doesn't count toward it).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

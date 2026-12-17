@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU]{Stored Heat}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Heat Trap</strong> <span class=\"action-glyph\">1</span> (1 action): your stand stores heat in one point on an unattended object (a coin, a page, a handle) for up to 1 day. The first creature that touches the point, wherever the object is by then, takes the same fire damage (@Check[reflex|against:stand|basic]{basic Reflex} save) and carries the heated spot.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU]{Stored Heat}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Heat Trap</strong> <span class=\"action-glyph\">1</span> (1 action): your stand stores heat in one point on an unattended object (a coin, a page, a handle) for up to 1 day. The first creature that touches the point, wherever the object is by then, takes the damage listed for Store Heat (@Check[reflex|against:stand|basic]{basic Reflex} save) and carries the heated spot.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

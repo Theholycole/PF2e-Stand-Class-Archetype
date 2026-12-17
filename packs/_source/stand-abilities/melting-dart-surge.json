@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CptACnR4QoYDjgcW]{Melting Dart}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): your stand fires three darts at different targets, each dealing @Damage[(min(10,3+1*max(0,floor((@actor.level - 7)/2)+1)))d6[acid]] damage (+1d6 at 7th level and every 2 levels after, to 10d6 at 19th).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CptACnR4QoYDjgcW]{Melting Dart}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point): fire up to three Darts at different legal targets. Each uses your full Dart damage, persistent acid and other Dart effects at your level. Roll separately using your current multiple attack penalty, then count all attacks toward it. Instead of the volley, fire one Dart with a +1 circumstance bonus to hit. On a hit, the acid also eats through the target's footing, reducing its land Speed by 10 feet until the end of your next turn (minimum 5 feet, never increasing its Speed).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

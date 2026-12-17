@@ -45,17 +45,28 @@ test("1st-level close-range stand", () => {
 });
 
 test("boosts, specialization and proficiency steps", () => {
+    // (12-17 book) a Close-Range Power Stand's unarmed attacks stay trained until 11th; Long-Range (and Bound, Integrated, Evolving)
+    // become expert at 7th; eidolon weapon specialization comes with expert; all reach master at 15th
     const s7 = standStats({ ...base, level: 7 });
     assert.equal(s7.attributes.str, 4); // a boost at +4 is only half a step
-    assert.equal(s7.strikes[0].bonus, 7 + 4 + 4); // expert at 7th
-    assert.equal(standStats({ ...base, level: 6 }).strikes[0].bonus, 6 + 2 + 4); // still trained at 6th
-    assert.equal(s7.strikes[0].damage, "1d10+6"); // +2 specialization at 7th
+    assert.equal(s7.strikes[0].bonus, 7 + 2 + 4); // still trained at 7th
+    assert.equal(s7.strikes[0].damage, "1d10+4"); // no specialization yet
+    const s11 = standStats({ ...base, level: 11 });
+    assert.equal(s11.strikes[0].bonus, 11 + 4 + 5); // expert at 11th
+    assert.equal(s11.strikes[0].damage, "1d10+7"); // +2 specialization at 11th
+    const lr = { ...base, type: "long-range-stand", grades: { power: "C", speed: "C", range: "A", durability: "C", precision: "A", potential: "E" } };
+    assert.equal(standStats({ ...lr, level: 7 }).strikes[0].bonus - standStats({ ...lr, level: 6 }).strikes[0].bonus, 1 + 2); // expert at 7th
     const s10 = attributes({ ...base, level: 10 });
     assert.equal(s10.str, 5);
     const s15 = standStats({ ...base, level: 15 });
     assert.equal(s15.strikes[0].damage, `1d10+${5 + 6}`); // master, greater specialization
     const s17 = attributes({ ...base, level: 17, transcend: "cha" });
     assert.equal(s17.cha, 1 + 1);
+});
+
+test("Close-Range Power AC is 1 lower from 5th through 10th", () => {
+    const gap = (lv) => standStats({ ...base, level: lv }).ac - standStats({ ...base, type: "bound-stand", level: lv }).ac;
+    assert.deepEqual([4, 5, 10, 11].map(gap), [0, -1, -1, 0]);
 });
 
 test("Dex key, finesse attack, Power E and the user's effects", () => {

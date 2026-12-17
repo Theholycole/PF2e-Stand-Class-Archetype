@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kcmsuVTPj0mc5rFa]{Gravel Body}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): At the start of each of your turns you gain temporary Hit Points equal to 4 plus 1 per 4 levels you have (4 at 1st, 5 at 4th, 6 at 8th, 7 at 12th, 8 at 16th, 9 at 20th). You have them when combat begins, and they refill rather than stack.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kcmsuVTPj0mc5rFa]{Gravel Body}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive). Gain 2 temporary Hit Points at the start of combat and at the start of each of your turns. Gain 3 at 5th level, 4 at 10th, 5 at 15th and 6 at 20th. These grants do not stack.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Deep Share</strong> <span class=\"action-glyph\">2</span> (2 actions): a Share Wounds with a maximum of @Damage[(10+1*min(1,max(0,@actor.level - 18)))d6] (11d6 at 19th level).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml]{Shared Fate}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Deep Share</strong> <span class=\"action-glyph\">2</span> (2 actions): a Share Wounds with a maximum of @Damage[(9+2*min(1,max(0,@actor.level - 18)))d6] (11d6 at 19th level).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

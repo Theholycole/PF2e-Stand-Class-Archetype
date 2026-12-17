@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NOdW2MSsXH8z5fVj]{Life-Giving}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): grow a living patch onto a wound, healing @Damage[(min(12,4+1*max(0,floor((@actor.level - 6)/2)+1)))d8] + your key attribute modifier (+1d8 at 6th level and every 2 levels after, to 12d8 at 20th). This can target you.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NOdW2MSsXH8z5fVj]{Life-Giving}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): grow a living patch onto a wound within 30 feet, healing @Damage[(min(12,4+1*max(0,floor((@actor.level - 6)/2)+1)))d8] + your key attribute modifier (+1d8 at 6th level and every 2 levels after, to 12d8 at 20th). This can target you.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

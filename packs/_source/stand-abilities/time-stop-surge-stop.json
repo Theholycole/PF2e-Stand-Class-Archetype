@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb]{Time Stop}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Stop</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): stop time without spending a charge.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb]{Time Stop}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge Stop</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point): stop time without spending a charge. During this stop you can also Step once or Interact once with an unattended object within reach without spending a stopped-time action. All stops share the once-per-turn limit.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

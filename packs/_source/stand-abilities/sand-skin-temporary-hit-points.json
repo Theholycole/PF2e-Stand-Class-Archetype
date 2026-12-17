@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): While your skin is hard, at the start of each of your turns you gain temporary Hit Points equal to your level + 1. You have them when combat begins, and they refill rather than stack.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Temporary Hit Points</strong> (passive): While your skin is hard, at the start of each of your turns you gain 2 temporary Hit Points, increasing to 3 at 6th level, 4 at 10th, 5 at 11th, 6 at 13th, 7 at 14th, 8 at 16th and 1 more at every level thereafter, to 12 at 20th. You have them when combat begins, and they refill rather than stack.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

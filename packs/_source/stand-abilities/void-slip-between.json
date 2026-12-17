@@ -1,0 +1,50 @@
+{
+  "_id": "HSuPT44QWjlISskW",
+  "_key": "!items!HSuPT44QWjlISskW",
+  "name": "Void: Slip Between",
+  "type": "action",
+  "img": "systems/pf2e/icons/actions/Reaction.webp",
+  "system": {
+    "slug": "void-slip-between",
+    "category": "offensive",
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "traits": {
+      "value": [
+        "concentrate",
+        "occult",
+        "stand"
+      ],
+      "rarity": "common",
+      "otherTags": [
+        "stand-ability-action"
+      ]
+    },
+    "description": {
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu]{Void}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Slip Between</strong> <span class=\"action-glyph\">R</span>. When an enemy critically hits you or your stand with a Strike that deals physical damage, gain resistance 10 to the triggering physical damage. You and your stand share this reaction. Resistance increases to 11 at 9th level, 17 at 13th and 38 at 17th. From 17th, an ordinary hit also qualifies.</p>"
+    },
+    "publication": {
+      "title": "PF2e Stand Class Archetype (homebrew)",
+      "authors": "TheHolyCole",
+      "license": "ORC",
+      "remaster": true
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    },
+    "rules": []
+  },
+  "flags": {
+    "pf2e-stand-class-archetype": {
+      "grantedBy": "Void"
+    }
+  },
+  "ownership": {
+    "default": 0
+  }
+}

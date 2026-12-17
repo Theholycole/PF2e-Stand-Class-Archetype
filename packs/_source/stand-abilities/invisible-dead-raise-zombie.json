@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5IDDCq47CygQvDOV]{Invisible Dead}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Raise Zombie</strong> <span class=\"action-glyph\">1</span> (1 action): raise one @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} zombie from a corpse within 30 ft. It's a minion that you command with 1 action, and it lasts 1 minute. You can have two zombies. Your zombies use Moderate attack and damage for their level (GM Core), not Low.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5IDDCq47CygQvDOV]{Invisible Dead}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Raise Zombie</strong> <span class=\"action-glyph\">1</span> (1 action): raise one @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} zombie from a corpse within 30 ft. It's a minion that you command with 1 action, and it lasts 1 minute. You can have two zombies. Each zombie has Speed 25 feet and a bludgeoning Fist. Command each zombie separately. See the table below.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
