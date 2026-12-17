@@ -55,8 +55,8 @@ const RULES = {
     // (12-17 book) temporary HP step tables
     "Still Rain": [{ key: "TempHP", value: steps([[1, 1], [5, 3], [9, 4], [14, 5], [15, 6], [16, 7], [18, 8], [20, 9]]), events: { onCreate: true, onTurnStart: true } }],
     "Devouring Flesh": [{ key: "TempHP", value: steps([[1, 2], [13, 5]]), events: { onCreate: true, onTurnStart: true } }],
-    "Soul Wager": [{ key: "TempHP", value: `${steps([[1, 4], [2, 5], [4, 6], [8, 7], [14, 9], [15, 12], [16, 15]])}+max(0,@actor.level-15)*${atLv(17)}`, events: { onCreate: true, onTurnStart: true } }],  // level from 17th
-    "Sand Skin": [{ key: "TempHP", value: `${steps([[1, 2], [6, 3], [10, 4], [11, 5], [13, 6], [14, 7], [16, 8]])}+max(0,@actor.level-16)`, events: { onCreate: true, onTurnStart: true } }],  // then level − 8
+    "Soul Wager": [{ key: "TempHP", value: `${steps([[1, 4], [2, 5], [4, 6], [8, 7], [14, 9], [15, 12], [16, 15]])}+max(0,@actor.level - 15)*${atLv(17)}`, events: { onCreate: true, onTurnStart: true } }],  // level from 17th
+    "Sand Skin": [{ key: "TempHP", value: `${steps([[1, 2], [6, 3], [10, 4], [11, 5], [13, 6], [14, 7], [16, 8]])}+max(0,@actor.level - 16)`, events: { onCreate: true, onTurnStart: true } }],  // then level − 8
     "Ice Armor": [{ key: "TempHP", value: steps([[1, 1], [13, 2], [17, 5], [20, 6]]), events: { onCreate: true, onTurnStart: true } }],
     "Iron Blood": [{ key: "TempHP", value: steps([[1, 1], [10, 2], [12, 3], [13, 4], [15, 5], [17, 6]]), events: { onCreate: true, onTurnStart: true } }],
     "Rage Field": [{ key: "TempHP", value: "ternary(gte(@actor.level,9),2,1)", events: { onCreate: true, onTurnStart: true }, predicate: [{ gte: ["self:level", 5] }] }],
