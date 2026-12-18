@@ -26,17 +26,17 @@ The left column is everything a summoner gains at each level (Player Core 2). Th
 | 2 | Skill feat, summoner feat | Your summoner feat must be **Stand User Dedication** |
 | 3 | 2nd-rank spells, general feat, shared vigilance, signature spells, skill increase | No spells or signature spells; the rest is the same |
 | 4 | Skill feat, summoner feat | Same |
-| 5 | 3rd-rank spells, ancestry feat, attribute boosts, eidolon unarmed expertise, skill increase | No spells. Your stand’s unarmed attacks remain trained. A Close-Range Power Stand delays 1 point of its AC increase until 11th level. Your Stand Ability's 5th-level step. |
+| 5 | 3rd-rank spells, ancestry feat, attribute boosts, eidolon unarmed expertise, skill increase | No spells. Stand attacks stay trained. Useless users gain expert weapons and unarmed attacks. A Close-Range Power Stand delays 1 point of its AC increase until 11th level. Your Stand Ability's 5th-level step. |
 | 6 | Skill feat, summoner feat | Same |
-| 7 | 4th-rank spells, eidolon symbiosis, eidolon weapon specialization, general feat, skill increase | No spells. You gain your **type’s 7th-level feature**. Long-Range, Bound, Integrated, and Evolving Stands gain expert unarmed attacks and eidolon weapon specialization. |
+| 7 | 4th-rank spells, eidolon symbiosis, eidolon weapon specialization, general feat, skill increase | No spells. You gain your **type’s 7th-level feature**. Long-Range, Bound, Integrated, Evolving and Suicidal gain expert unarmed attacks and eidolon weapon specialization. |
 | 8 | Skill feat, summoner feat | Same |
 | 9 | 5th-rank spells, ancestry feat, expert spellcaster, shared reflexes, skill increase | No spells. Your Stand Ability's 9th-level step. |
 | 10 | Attribute boosts, skill feat, summoner feat | Same |
 | 11 | 6th-rank spells, eidolon defensive expertise, general feat, simple weapon expertise, skill increase, twin juggernauts | No spells. **Expert Stand** improves your stand DC. Close-Range Power, Automatic, and Colony Stands gain expert unarmed attacks and eidolon weapon specialization. Potential B or D: one bonus evolution feat. The rest is the same |
 | 12 | Skill feat, summoner feat | Same |
-| 13 | 7th-rank spells, ancestry feat, defensive robes, eidolon unarmed mastery, skill increase, weapon specialization | No spells. Eidolon unarmed mastery moves to 15th. Your Stand Ability advances. Every standard type except Evolving gains its third feature. |
+| 13 | 7th-rank spells, ancestry feat, defensive robes, eidolon unarmed mastery, skill increase, weapon specialization | No spells. Useless users gain master weapons and unarmed attacks. Your Stand Ability advances. Every standard type except Evolving gains its third feature. |
 | 14 | Skill feat, summoner feat | Same |
-| 15 | 8th-rank spells, attribute boosts, general feat, greater eidolon specialization, shared resolve, skill increase | No spells. Your stand's unarmed attacks become master. Evolving gains Act Three. |
+| 15 | 8th-rank spells, attribute boosts, general feat, greater eidolon specialization, shared resolve, skill increase | No spells. Striking stands gain master unarmed attacks. Useless users gain expert armor. Evolving gains Act Three. |
 | 16 | Skill feat, summoner feat | Same |
 | 17 | 9th-rank spells, ancestry feat, eidolon transcendence, master spellcaster, skill increase | No spells. **Stand Transcendence**: the stand raises one attribute modifier by 1 and your stand DC becomes master. Your Stand Ability's 17th-level step. |
 | 18 | Skill feat, summoner feat | Same |
