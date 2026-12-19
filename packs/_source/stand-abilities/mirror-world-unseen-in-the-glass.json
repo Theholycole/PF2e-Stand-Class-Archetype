@@ -16,6 +16,7 @@
     "traits": {
       "value": [
         "occult",
+        "space",
         "stand"
       ],
       "rarity": "common",

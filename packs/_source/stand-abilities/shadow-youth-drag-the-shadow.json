@@ -15,8 +15,10 @@
     },
     "traits": {
       "value": [
+        "darkness",
         "occult",
-        "stand"
+        "stand",
+        "time"
       ],
       "rarity": "common",
       "otherTags": [

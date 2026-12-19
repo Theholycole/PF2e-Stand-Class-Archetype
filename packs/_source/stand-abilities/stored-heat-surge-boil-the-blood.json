@@ -16,9 +16,10 @@
     "traits": {
       "value": [
         "concentrate",
+        "fire",
+        "incapacitation",
         "occult",
-        "stand",
-        "incapacitation"
+        "stand"
       ],
       "rarity": "common",
       "otherTags": [

@@ -1,3 +1,4 @@
+import { registerStandElements } from "./stand-elements.js";
 // PF2e Stand Class Archetype: registers the Stand trait, adds a "Spend Stand Point" button to Stand Ability surges,
 // and links a stand actor to its user (Manifest Stand places or removes the stand's token; the two share Hit Points).
 import { registerLinkSpells } from "./link-spells.js";
@@ -44,6 +45,7 @@ registerStandPassives();
 registerColonyFlank();
 registerStandAlliance();
 registerActionCosts();
+registerStandElements({ standOf, userOf, runsHere });
 
 Hooks.once("init", () => {
     const label = "Stand";

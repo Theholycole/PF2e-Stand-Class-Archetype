@@ -16,8 +16,10 @@
     "traits": {
       "value": [
         "concentrate",
+        "darkness",
         "occult",
-        "stand"
+        "stand",
+        "time"
       ],
       "rarity": "common",
       "otherTags": [

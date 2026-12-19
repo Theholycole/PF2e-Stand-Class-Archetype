@@ -16,7 +16,8 @@
     "traits": {
       "value": [
         "occult",
-        "stand"
+        "stand",
+        "time"
       ],
       "rarity": "common",
       "otherTags": [

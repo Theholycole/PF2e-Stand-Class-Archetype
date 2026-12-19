@@ -1,3 +1,4 @@
+import { abilityTraits } from "../scripts/stand-elements.js";
 // content/*.mjs -> packs/_source/<pack>/<slug>.json. `node tools/build-items.mjs`
 import fs from "node:fs";
 import { standFeatures } from "../content/features.mjs";
@@ -39,6 +40,7 @@ for (const [pack, items] of Object.entries(packs)) {
     for (const item of items) {
         if (seen.has(item._id)) throw new Error(`${pack}: duplicate id for ${item.name}`);
         seen.add(item._id);
+        if (pack === "stand-abilities" && abilityTraits(item).length) item.system.traits.value = [...new Set([...item.system.traits.value, ...abilityTraits(item)])].sort();
         // (12-19) the Stand Point cost, stored once on each action (the spend button reads it)
         if (item.type === "action") {
             // (round 31) the action's own cost: the text before any later-level section printed on its card

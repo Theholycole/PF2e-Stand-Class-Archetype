@@ -18,7 +18,8 @@
     },
     "traits": {
       "value": [
-        "stand"
+        "stand",
+        "water"
       ],
       "rarity": "uncommon",
       "otherTags": [

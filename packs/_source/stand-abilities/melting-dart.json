@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "acid",
         "stand"
       ],
       "rarity": "uncommon",

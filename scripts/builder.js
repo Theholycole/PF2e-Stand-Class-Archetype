@@ -1,3 +1,4 @@
+import { syncElements } from "./stand-elements.js";
 // Stand builder: a guided form that asks every question a stand needs (type, name, size, key attribute, the six
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
@@ -339,6 +340,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
         if (doc) await user.createEmbeddedDocuments("Item", [doc.toObject()]);
     }
     await user.setFlag(MODULE_ID, "build", b);
+    await syncElements(stand, user);
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: user }), content: summary(b, stats) });
     return stand;
 }

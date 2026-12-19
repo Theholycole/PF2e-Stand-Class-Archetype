@@ -18,7 +18,8 @@
     },
     "traits": {
       "value": [
-        "stand"
+        "stand",
+        "wood"
       ],
       "rarity": "uncommon",
       "otherTags": [

@@ -12,6 +12,14 @@ https://github.com/Theholycole/PF2e-Stand-Class-Archetype/releases/latest/downlo
 
 Foundry 13 or 14 and the PF2e system 7 or later.
 
+## Elemental Stands
+
+The green traits in *Manifest Will*, page 20, belong to the indicated Stand Abilities and their actions. Your Stand’s Strikes use the traits of its active abilities. Only the current Act contributes on an Evolving Stand. Some abilities have exceptions. Weather gives Strikes Air, but Hail uses Cold. Restore's healing actions gain Vitality while its repairs and Strikes stay unchanged.
+
+With PF2e Automatic Element Resolution, try a Flame Strike on grass or aim Time Skip at temporary ground from its chat card. Only a Strike or ability carries the new tags. Simply walking across grass with Flame does not light it. A separate effect that sets the creature on fire still works normally. A trait never adds damage dice or changes a Strike's damage type.
+
+The active GM synchronizes older copies at world load. The builder also updates linked attacks. Keep Stand users and their Stands linked in both directions. The module still works on its own. The build reads the trait list in `scripts/stand-elements.js`.
+
 ## What's in it
 
 | Compendium | Contents |

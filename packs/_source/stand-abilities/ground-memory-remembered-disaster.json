@@ -16,9 +16,10 @@
     "traits": {
       "value": [
         "concentrate",
+        "earth",
+        "incapacitation",
         "occult",
-        "stand",
-        "incapacitation"
+        "stand"
       ],
       "rarity": "common",
       "otherTags": [

@@ -15,6 +15,7 @@
     },
     "traits": {
       "value": [
+        "electricity",
         "occult",
         "stand"
       ],

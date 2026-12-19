@@ -16,6 +16,7 @@
     "traits": {
       "value": [
         "occult",
+        "poison",
         "stand"
       ],
       "rarity": "common",

@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "music",
         "stand"
       ],
       "rarity": "uncommon",

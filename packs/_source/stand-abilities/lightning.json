@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "electricity",
         "stand"
       ],
       "rarity": "uncommon",

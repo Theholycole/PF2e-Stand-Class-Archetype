@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "earth",
         "stand"
       ],
       "rarity": "uncommon",

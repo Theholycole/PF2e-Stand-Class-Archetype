@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "metal",
         "stand"
       ],
       "rarity": "uncommon",

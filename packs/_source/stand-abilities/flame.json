@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "fire",
         "stand"
       ],
       "rarity": "uncommon",

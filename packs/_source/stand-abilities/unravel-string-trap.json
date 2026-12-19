@@ -15,6 +15,7 @@
     },
     "traits": {
       "value": [
+        "body",
         "concentrate",
         "occult",
         "stand"

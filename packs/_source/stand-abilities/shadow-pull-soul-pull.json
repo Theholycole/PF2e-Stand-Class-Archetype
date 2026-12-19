@@ -16,7 +16,9 @@
     "traits": {
       "value": [
         "concentrate",
+        "darkness",
         "occult",
+        "spirit",
         "stand"
       ],
       "rarity": "common",

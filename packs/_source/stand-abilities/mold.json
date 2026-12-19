@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "poison",
         "stand"
       ],
       "rarity": "uncommon",

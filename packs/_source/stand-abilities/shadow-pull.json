@@ -18,6 +18,8 @@
     },
     "traits": {
       "value": [
+        "darkness",
+        "spirit",
         "stand"
       ],
       "rarity": "uncommon",

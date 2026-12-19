@@ -18,6 +18,8 @@
     },
     "traits": {
       "value": [
+        "space",
+        "spirit",
         "stand"
       ],
       "rarity": "uncommon",

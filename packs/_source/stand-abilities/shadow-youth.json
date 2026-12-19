@@ -18,7 +18,9 @@
     },
     "traits": {
       "value": [
-        "stand"
+        "darkness",
+        "stand",
+        "time"
       ],
       "rarity": "uncommon",
       "otherTags": [

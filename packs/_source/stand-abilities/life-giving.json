@@ -18,7 +18,8 @@
     },
     "traits": {
       "value": [
-        "stand"
+        "stand",
+        "vitality"
       ],
       "rarity": "uncommon",
       "otherTags": [

@@ -16,9 +16,11 @@
     "traits": {
       "value": [
         "concentrate",
+        "darkness",
+        "incapacitation",
         "occult",
-        "stand",
-        "incapacitation"
+        "spirit",
+        "stand"
       ],
       "rarity": "common",
       "otherTags": [

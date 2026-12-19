@@ -18,6 +18,7 @@
     },
     "traits": {
       "value": [
+        "force",
         "stand"
       ],
       "rarity": "uncommon",
