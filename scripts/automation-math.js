@@ -511,7 +511,13 @@ export function conditionOutcomes(html, level = 20) {
         const deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
         const timer = DURATIONS.find(([re]) => re.test(rest))?.[1] ?? null;
         const prev = out.find((o) => o.slug === slug && o.value === value && o.kind === kind);
+        // (round 32) the same condition with a different printed duration on a narrower degree is its own row ("On a failure, off-guard
+        // for 1 round. On a critical failure, … off-guard for 1 minute"): those degrees leave the earlier row. The same degrees again
+        // merge as before.
+        const own = prev && prev.timer && timer && prev.timer !== timer && deg?.length && prev.degrees.length
+            && (deg.every((d) => prev.degrees.includes(d)) ? prev.degrees.length > deg.length : !deg.some((d) => prev.degrees.includes(d)));
         const instead = !!deg && deg.length === 1 && deg[0] === "crit" && /\binstead\b/i.test(lead);
+        if (own) { prev.degrees = prev.degrees.filter((d) => !deg.includes(d)); out.push({ id: m[1], slug, value, kind, degrees: [...deg], timer, instead: false }); continue; }
         if (prev) { for (const d of deg ?? []) if (!prev.degrees.includes(d)) prev.degrees.push(d); prev.timer ??= timer; prev.instead ||= instead; continue; }
         out.push({ id: m[1], slug, value, kind, degrees: deg ? [...deg] : [], timer, instead });
     }

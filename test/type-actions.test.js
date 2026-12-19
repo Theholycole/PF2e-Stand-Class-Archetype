@@ -1049,6 +1049,15 @@ test("round 32: Absolute Fix's 9th- and 17th-level lines are on Surge: Absolute 
     const o = (lv) => M.conditionOutcomes(abs, lv).filter((x) => x.kind === "apply" && ["immobilized", "restrained"].includes(x.slug)).map((x) => [x.slug, x.degrees, x.timer]);
     assert.deepEqual(o(16), [["restrained", [0], "start-user"]]);
     assert.deepEqual(o(17), [["restrained", [0], "start-user"], ["immobilized", [0], "minute"]]);
+    // off-guard: success for 1 round, critical failure for 1 minute (two rows, each with its printed duration); Fix the same
+    const og = (h, lv) => M.conditionOutcomes(h, lv).filter((x) => x.slug === "off-guard" && x.kind === "apply").map((x) => [x.degrees, x.timer]);
+    assert.deepEqual(og(abs, 17), [[[2], "start-user"], [[0], "minute"]]);
+    assert.deepEqual(og(fix, 1), [[[1], "start-user"], [[0], "minute"]]);
+    // a different duration on the same degrees merges as before (no duplicate rows)
+    for (const slug of ["photo-prison", "ice-armor", "puppet-marks", "scent-tracking"]) {
+        const outs = M.conditionOutcomes(builtCard(slug), 17).filter((x) => x.kind === "apply");
+        for (const [i, x] of outs.entries()) for (const y of outs.slice(i + 1)) if (x.slug === y.slug && x.value === y.value) assert.ok(!x.degrees.some((d) => y.degrees.includes(d)), `${slug} ${x.slug} rows overlap`);
+    }
     // the parent's free-use and the action's own lines go to the action they name
     assert.match(builtCard("time-skip-erased-moment"), /<p><strong>9th level\.<\/strong><\/p>\n<p>Your first Erased Moment each combat costs no Stand Point\.<\/p>/);
     assert.match(builtCard("time-skip-skip"), /<p><strong>9th level\.<\/strong><\/p>\n<p>After a Skip,/);
