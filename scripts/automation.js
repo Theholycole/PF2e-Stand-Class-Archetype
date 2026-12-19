@@ -1416,6 +1416,18 @@ async function phaseReleaseNow({ actorUuid, targetIds, index, entry }) {
     } catch (e) { if (e instanceof SaveIncomplete) { await putBack(); return refuse(`${e.message} The blow stays stored.`); } throw e; }
     return card(actor, `A stored blow lands on ${shownName(t)}`, lines.length ? lines : ["The GM resolves it."]);
 }
+/** (12-19, round-20 button pass) Phase Store's surge: pay 1 Stand Point and store the surge blow (released like any stored blow). */
+OPS.phaseStoreSurge = async (args) => storeQueue(storeOwner(actorFrom(args.actorUuid)), "phase", async () => {
+    const { actorUuid, where, messageId } = args;
+    const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), list = [...(owner.getFlag(MODULE_ID, "phase") ?? [])];
+    if (lv < 5) return refuse("Surge Blow comes at 5th level.");
+    const max = STORE_MAX.phase(lv);
+    if (list.length >= max) return refuse(`Phase Store holds ${max} blow${max > 1 ? "s" : ""}: release one first.`);
+    if (!(await spendPoint(actor, 1, messageId))) return;
+    list.push({ where: String(where ?? "an object").slice(0, 80), dice: M.phaseSurge(lv), type: "bludgeoning", surge: true });
+    await owner.setFlag(MODULE_ID, "phase", list);
+    return card(actor, `${actor.name}'s stand stores a surge blow`, [`In ${esc(list.at(-1).where)}: ${M.phaseSurge(lv)} bludgeoning to the next creature that touches it (basic Reflex).`]);
+});
 OPS.unfold = async (args) => storeQueue(storeOwner(actorFrom(args.actorUuid)), "seals", () => unfoldNow(args));
 async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
     const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), list = owner.getFlag(MODULE_ID, "seals") ?? [];
@@ -2174,7 +2186,7 @@ export function autoButtons(message, button) {
 /** Pick one (or several) of an actor's conditions: [{ slug, value }], or null if cancelled. */
 async function pickConditions(actor, { multi = false } = {}) {
     const list = (actor?.itemTypes.condition ?? []).filter((c) => !c.isLocked && c.active !== false);
-    if (!list.length) { ui.notifications.warn(`${actor?.name ?? "You"} have no conditions to pass on.`); return null; }
+    if (!list.length) { ui.notifications.warn(actor?.name ? `${actor.name} has no conditions to pass on.` : "You have no conditions to pass on."); return null; }
     const rows = list.map((c, i) => `<div class="form-group"><label><input type="${multi ? "checkbox" : "radio"}" name="${multi ? `c${i}` : "c"}" value="${i}" ${i === 0 && !multi ? "checked" : ""}> ${esc(c.name)}</label></div>`).join("");
     const r = await promptForm(multi ? "Conditions to share" : "Condition to pass on", rows);
     if (!r) return null;
@@ -2313,9 +2325,12 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Plant the bomb in targeted ally", () => run("loopPlant", { ...A, targetIds: T() }));
             break;
         // group 3
+        // (12-19, round-20 button pass) each action's own card gets the same dedicated handler as the parent, on both sheets
         case "pain-link":
-            add("Link targeted creature", () => run("painLink", { ...A, targetIds: T() }));
-            add("Pass a condition to the host (surge)", async () => { const c = await pickConditions(actor); if (c) run("painTransfer", { ...A, targetIds: T(), conditions: c }); }, 5);
+        case "pain-link-link":
+        case "pain-link-surge":
+            if (slug !== "pain-link-surge") add("Link targeted creature", () => run("painLink", { ...A, targetIds: T() }));
+            if (slug !== "pain-link-link") add("Pass a condition to the host (surge)", async () => { const c = await pickConditions(actor); if (c) run("painTransfer", { ...A, targetIds: T(), conditions: c }); }, 5);
             break;
         case "shared-fate":
             add(`Share your wounds with target${lv >= 13 ? "(s)" : ""}`, () => run("woundShare", { ...A, targetIds: T() }));
@@ -2356,13 +2371,22 @@ export function abilityButtons(item, actor, button, message = null) {
             break;
         }
         case "phase-store":
-            add("Stored blows", () => editStore(actor, "phase", { label: "Phase Store", max: lv >= 17 ? 2 : 1, fields: [{ name: "where", placeholder: "object or surface" }, { name: "dice", placeholder: "weapon dice, e.g. 2d8" }, { name: "type", options: ["bludgeoning", "piercing", "slashing", "force"] }] }));
-            add("Release on target", async () => { const p = await pickStored(actor, "phase", "Which blow?", (e) => `${e.where}: ${e.dice} ${e.type}`); if (p) run("phaseRelease", { ...A, targetIds: T(), ...p }); });
+        case "phase-store-store-a-blow":
+        case "phase-store-surge-blow": {
+            const showBlow = (e) => (e.surge ? `${e.where}: surge blow` : `${e.where}: ${e.dice} ${e.type}`);
+            if (slug !== "phase-store-surge-blow") add("Stored blows", () => editStore(actor, "phase", { label: "Phase Store", max: lv >= 17 ? 2 : 1, fields: [{ name: "where", placeholder: "object or surface" }, { name: "dice", placeholder: "weapon dice, e.g. 2d8" }, { name: "type", options: ["bludgeoning", "piercing", "slashing", "force"] }] }));
+            if (slug === "phase-store-surge-blow") add("Store a surge blow (surge)", async () => { const r = await promptForm("Surge Blow: where?", `<div class="form-group"><input name="where" placeholder="object or surface"></div>`); if (r) run("phaseStoreSurge", { ...A, where: r.where || "an object" }); }, 5);
+            add("Release on target", async () => { const p = await pickStored(actor, "phase", "Which blow?", showBlow); if (p) run("phaseRelease", { ...A, targetIds: T(), ...p }); });
             break;
+        }
         case "paper-seal":
-            add("Sealed papers", () => editStore(actor, "seals", { label: "Paper Seal", max: 6, fields: [{ name: "name", placeholder: "what's sealed" }, { name: "type", options: ["fire", "cold", "bludgeoning", "piercing", "slashing", "acid", "electricity", "sonic", "poison"] }] }));
-            add("Unfold at target(s)", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p }); });
-            add("Focused Unfold at one target", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p, focused: true }); }, 9);
+        case "paper-seal-seal":
+        case "paper-seal-unfold":
+            if (slug !== "paper-seal-unfold") add("Sealed papers", () => editStore(actor, "seals", { label: "Paper Seal", max: 6, fields: [{ name: "name", placeholder: "what's sealed" }, { name: "type", options: ["fire", "cold", "bludgeoning", "piercing", "slashing", "acid", "electricity", "sonic", "poison"] }] }));
+            if (slug !== "paper-seal-seal") {
+                add("Unfold at target(s)", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p }); });
+                add("Focused Unfold at one target", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p, focused: true }); }, 9);
+            }
             break;
         case "time-skip":
             add("Skip (1 Stand Point, once per combat)", () => run("freeUse", { ...A, key: "time-skip", label: "Time Skip" }));
@@ -2449,7 +2473,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }

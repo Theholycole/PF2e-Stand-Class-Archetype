@@ -158,7 +158,7 @@ test("round 18: one user-owned store for both sheets, Bulk cap enforced, dedicat
     assert.ok(flick.indexOf('hasSave(t.actor, "reflex")') < flick.indexOf("spendReceipt("));
     assert.ok(flick.indexOf("claimEntry(owner, \"deck\", index)") < flick.indexOf("await resolve("));
     assert.match(src, /case "card-storage-flick-a-card":\n\s+case "card-storage-card-burst": \{/);
-    assert.match(src, /"card-storage", "card-storage-flick-a-card", "card-storage-card-burst"\]/);
+    assert.match(src, /"card-storage", "card-storage-flick-a-card", "card-storage-card-burst",/);
     const { cardCap } = await import("../scripts/automation-math.js");
     const fits = (b, lv) => (b === "L" ? 0.1 : Number(b)) <= cardCap(lv);
     assert.deepEqual([1, 5, 9, 13, 17].map((lv) => ["L", "1", "2", "3", "4", "6", "12"].filter((b) => fits(b, lv)).at(-1)), ["1", "3", "4", "6", "12"]);
@@ -203,4 +203,15 @@ test("round 19: hidden rows leave resolve's public lines for a GM-only card; Pai
     assert.match(src, /\{ gmOnly: !!t\.hidden \}\);/);
     assert.match(src, /`A stored blow lands on \$\{shownName\(t\)\}`/);
     assert.match(src, /if \(\(dg\.get\(t\) \?\? 3\) <= 1\)/);
+});
+
+test("round 20 button pass: Pain Link, Paper Seal and Phase Store action cards get their dedicated handlers, no generic Resolve", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    for (const slugs of [["pain-link", "pain-link-link", "pain-link-surge"], ["paper-seal", "paper-seal-seal", "paper-seal-unfold"], ["phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"]]) {
+        assert.match(src, new RegExp(slugs.map((x) => `case "${x}":`).join("\\n\\s+")));
+        for (const x of slugs) assert.match(src.slice(src.indexOf("const ownResolver")), new RegExp(`"${x}"`));
+    }
+    const op = src.slice(src.indexOf("OPS.phaseStoreSurge"), src.indexOf("OPS.unfold = async"));
+    assert.ok(op.indexOf("refuse(`Phase Store holds") < op.indexOf("spendPoint("));
+    assert.match(op, /surge: true/);
 });
