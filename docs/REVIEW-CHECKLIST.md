@@ -75,3 +75,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Adjacency counts elevation; listen for elevation-only changes; recompute derived toggles when the effect is rebuilt or a token is placed.
   - Test movement live on a scene without walls (a probe scene), moving and reversing, and read the actual damage formula.
   - A card the parser can't fully read gets a typed-input fallback plus a short manual note, not silence.
+- Round 13 (Astra round 12):
+  - Damage from an area (burst, cone, emanation, line) passes PF2e's area options to applyDamage; check area weakness and area exceptions by actual HP lost.
+  - A rebuilt document recomputes every derived toggle at once, not only the ones tied to a target.
+  - A "one creature" ability enforces one target and its range or reach, or asks the GM when it can't be measured.
+  - Resistances an ability increases inherit the original's exceptions (ghost touch).
+  - Feats that change a built value rebuild on being gained or lost.
+  - Premade checks use a fresh build; a world reused for level tests isn't evidence.
