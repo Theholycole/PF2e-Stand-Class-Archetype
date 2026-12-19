@@ -2973,7 +2973,8 @@ export function firstUseOf(item, actor, messageId = null) {
 /** (12-19, Astra round 13) Distance in feet from the user's stand token to a creature, counting elevation (null without a stand token),
  *  and the stand's reach (its Strikes' reach traits, 5 ft by default). */
 function standReachTo(user, target) {
-    const stand = resolvedStand(user), st = stand ? tokenOf(stand) : null, t = target?.document ?? target;
+    // (round 22) merged (Worn Stand): the stand reaches from its user's space
+    const stand = resolvedStand(user), st = stand ? (wornMerged(typeUser(user)) ? tokenOf(typeUser(user)) : tokenOf(stand)) : null, t = target?.document ?? target;
     const reach = Math.max(5, ...(stand?.itemTypes?.melee ?? []).flatMap((m) => m.system.traits.value).map((tr) => Number(tr.match(/^reach-(\d+)$/)?.[1] ?? 0)));
     if (!st || !t) return { stand, d: null, reach };
     const h = M.tokenDistance(sq(st), sq(t)), v = Math.abs((st.elevation ?? 0) - (t.elevation ?? 0));
