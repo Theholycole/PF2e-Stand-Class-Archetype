@@ -108,3 +108,11 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Test hidden as the starting state (hidden before the action), not only hidden partway through. Every branch, failures and critical successes included, follows the same privacy.
   - A variable moved from one function into another needs passing in. Run a click-every-button pass after any refactor: unit tests and mocks never rendered that path.
   - An inline DC that reads 0 means the actor lacks the statistic. Check a fully built user and stand before suspecting the formula.
+- Round 19 (Astra round 18):
+  - Each standalone action card of an ability (not only the parent) gets the dedicated handler, on the user's and the stand's sheets, and generic Resolve is suppressed there.
+  - A store an ability keeps (deck, blows, papers) belongs to the user: both sheets edit, pick and spend the same list.
+  - A book cap (Bulk, count) is enforced three times: the editor offers only legal values, the GM rejects illegal stores, and use refuses an over-cap entry.
+  - Refusals (empty, missing, over cap, wrong level) come before any payment. The used entry leaves the store before the roll, so a repeat can't use it again.
+  - Results split by visibility: public rows for visible creatures, a GM-only card for hidden ones, failures included. Every save ability, not only the one reported.
+  - A preview sends what the player saw (who, and how many areas each), and the GM compares that before rolling. Ids alone miss a move from one area into two.
+  - The button pass records Stand Point, target HP and condition, and store changes per click, for GM and Player alike.
