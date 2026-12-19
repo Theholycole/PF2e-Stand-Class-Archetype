@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Vanish</strong> <span class=\"action-glyph\">2</span> (2 actions; concentrate): you become @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} until you attack, for up to 1 minute.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2]{Invisibility}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Vanish</strong> <span class=\"action-glyph\">2</span> (2 actions; concentrate): you become @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{invisible} until you attack, for up to 1 minute.</p>\n<p><strong>17th level.</strong></p>\n<p>Vanish lasts up to 10 minutes.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

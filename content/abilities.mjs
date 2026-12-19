@@ -118,11 +118,13 @@ function grantStep(uuid, level) {
     const late = level < 17 ? [{ and: ["corpse-bearer", { gte: ["self:level", level + 4] }] }] : [];
     return { key: "GrantItem", uuid, predicate: [{ or: [own, ...late] }], reevaluateOnUpdate: true };
 }
+/** (round 30) passives that change an earlier action's rules, keyed by ability: they print on that action's card at their level too. */
+const UPGRADE_PASSIVES = { "Paper Seal": { "Out of Combat": "Fold Away" } };
 function parsePublished() {
     const dir = new URL("./publish/", import.meta.url);
     const out = new Map();
     for (const f of fs.readdirSync(dir).filter((f) => /^out-.*\.md$/.test(f)).sort()) {
-        let ability = null, level0 = null, stepLast = null;
+        let ability = null, level0 = null, stepLast = null, stepUp = null;
         for (const line of fs.readFileSync(new URL(f, dir), "utf8").split("\n")) {
             if (line.startsWith("### ")) { ability = line.slice(4).trim(); out.set(ability, []); level0 = null; continue; }
             const step = line.match(/^- \*\*(\d+):\*\* (.*)$/);
@@ -132,13 +134,23 @@ function parsePublished() {
             if (!step && line.trim() && !/^\s/.test(line)) level0 = null;  // (a blank line inside a step keeps it; an unindented line ends it)
             if (!ability || (!step && !sub)) continue;
             const text = step ? step[2] : sub[1], level = step ? Number(step[1]) : level0;
-            if (step) { level0 = level; stepLast = null; }
+            if (step) { level0 = level; stepLast = null; stepUp = null; }
             const hits = [...text.matchAll(ACTION_RE)];
             // (2026-12-09 Cole 21:55Z: an indented line with no action of its own — "Choose one:" options, Scatter's rules — is part of the
             // last action in the same step, so its card carries it, right under the action's own text)
             // (2026-12-09 Cole 22:08Z: only an option block — lines after a text ending in ":" such as "Choose one:" or "While scattered:" —
             // joins the card; an indented line that is a feature of its own, "**Damage Runs Down the Line:** …", stays off it)
             if (!step && !hits.length) { if (stepLast && stepLast.open) stepLast.text += "\n" + text.trim(); continue; }
+            // (round 30, Astra round 29) a later step that upgrades an earlier action of this ability ("**17:** Fold Away can seal up to
+            // three creatures.") goes on that action's card too, with the passives in the same step (its out-of-combat duration)
+            if (step && !hits.length) {
+                const up = out.get(ability).find((e) => e.token !== "passive" && text.startsWith(e.name + " "));
+                // the upgrade sentence only: a bold label after it starts a feature of its own (Age an Object, a passive)
+                const cut = text.search(/(?<=[.:;)])\s+\*\*/);
+                if (up) { const entry = { name: up.name, token: up.token, level, text: (cut < 0 ? text : text.slice(0, cut)).trim(), upgrade: true }; out.get(ability).push(entry); stepUp = entry; continue; }
+            }
+            // a passive in that step that changes the same action (UPGRADE_PASSIVES) joins it; other passives keep only their own card
+            for (const h of hits) if (h[3] === "passive" && stepUp && stepUp.level === level && UPGRADE_PASSIVES[ability]?.[h[1].trim()] === stepUp.name) stepUp.text += " " + text.slice(h.index).trim();
             let tail = null;
             hits.forEach((h, i) => {
                 // (2026-12-09: the action's text runs to the next bold label that starts a new sentence — not to a bold word inside its own

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Zip Open</strong> <span class=\"action-glyph\">1</span> (1 action): your stand places a zipper on a surface up to 5 ft thick and opens a passage through it until your next turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2]{Zippers}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Zip Open</strong> <span class=\"action-glyph\">1</span> (1 action): your stand places a zipper on a surface up to 5 ft thick and opens a passage through it until your next turn.</p>\n<p><strong>13th level.</strong></p>\n<p>Zip Open works through surfaces up to 20 ft thick. The passage lasts 1 minute. For a surface up to 5 ft thick, you can choose the original duration when you open it, so it closes at your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

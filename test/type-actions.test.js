@@ -882,3 +882,56 @@ test("round 29: Fold Away measures in 3D before payment (30 ft; 60 with Long Arm
     assert.deepEqual([x.foes[0].rolls, x.r.u.system.resources.focus.value], [1, 1]);
     assert.match(JSON.stringify(x.w.messages.at(-1)), /GM's ruling/);
 });
+
+test("round 30: Manipulate Body critical failure, clumsy cleared, a fresh clumsy 1 gained, then a failure: the new item is tracked and goes back to 1 next turn", async () => {
+    const x = actionWorld(), f = x.foes[0];
+    f.deg = 0; await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+    const c2 = x.cond(f, "clumsy").id;
+    await x.cond(f, "clumsy").delete(); const c3 = f.mk("clumsy", 1).id;
+    assert.notEqual(c3, c2);
+    f.deg = 1; x.msg.flags = {}; x.r.u.system.resources.focus.value = 2;
+    await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+    assert.deepEqual([x.cond(f, "clumsy").id, x.cond(f, "clumsy").value], [c3, 2]);
+    assert.deepEqual(x.timers.timers.filter((t) => t.slug === "clumsy").map((t) => [t.kind, t.prev, t.condId]), [["start-user", 1, c3]], "the stale minute on the deleted item is replaced");
+    assert.equal(x.timers.timers.filter((t) => t.note).length, 1, "the first-action reminder is untouched");
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.deepEqual([x.cond(f, "clumsy").id, x.cond(f, "clumsy").value], [c3, 1], "c3 back to 1 at your next turn");
+    game.time.worldTime += 61; await A._delayed.runTimers(game.combat, x.s, {}); game.time.worldTime = 1000;
+    assert.deepEqual([x.cond(f, "clumsy").id, x.cond(f, "clumsy").value], [c3, 1], "still 1 after the minute");
+});
+for (const [lv, inCombat] of [[16, true], [16, false], [17, true], [17, false]]) test(`round 30: Fold Away critical failure at ${lv}th ${inCombat ? "in" : "out of"} combat: the result line and the card's tail state one duration`, async () => {
+    const x = actionWorld(); x.r.u.level = lv; x.foes[0].deg = 0;
+    const was = game.combat.started; game.combat.started = inCombat;
+    try {
+        await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+        const text = JSON.stringify(x.w.messages.at(-1));
+        const until = !inCombat && lv >= 17;
+        assert.equal(/for 1 round/.test(text), !until, text);
+        assert.equal(/until someone unfolds/.test(text), until, text);
+        if (!until) assert.match(text, inCombat ? /reappear at the start of your next turn/ : /unfold it by hand after 1 round/);
+    } finally { game.combat.started = was; }
+});
+test("round 30: the built standalone action cards carry their later-level upgrades (Fold Away's three targets and out-of-combat duration)", async () => {
+    const fs = await import("node:fs");
+    const fa = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/paper-seal-fold-away.json", import.meta.url), "utf8")).system.description.value;
+    assert.match(fa, /<strong>17th level\.<\/strong><\/p>\n<p>Fold Away can seal up to three creatures\. <strong>Out of Combat<\/strong> \(passive\): Outside a fight, a sealed creature stays sealed until someone unfolds the paper\./);
+    // every step line in the published text that starts with an earlier action's name is printed on that action's card
+    const dir = new URL("../content/publish/", import.meta.url), slug = (s) => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    let checked = 0;
+    for (const f of fs.readdirSync(dir).filter((f) => /^out-.*\.md$/.test(f))) {
+        let ab = null; const acts = new Set();
+        for (const line of fs.readFileSync(new URL(f, dir), "utf8").split("\n")) {
+            if (line.startsWith("### ")) { ab = line.slice(4).trim(); acts.clear(); continue; }
+            for (const m of line.matchAll(/\*\*([^*]+?)\*\* \[(?:one-action|two-actions|three-actions|reaction|free-action)\]/g)) acts.add(m[1].trim());
+            const st = line.match(/^- \*\*(\d+):\*\* (.*)$/); if (!st || /\[(?:one|two|three)-actions?\]|\[reaction\]|\[free-action\]|\(passive\)/.test(st[2].split(/(?<=[.:;)])\s+\*\*/)[0])) continue;
+            const a = [...acts].find((n) => st[2].startsWith(n + " ")); if (!a) continue;
+            const p = new URL(`../packs/_source/stand-abilities/${slug(`${ab} ${a}`)}.json`, import.meta.url);
+            if (!fs.existsSync(p)) continue;
+            const d = JSON.parse(fs.readFileSync(p, "utf8")).system.description.value;
+            const ord = (n) => n + (n == 1 ? "st" : n == 2 ? "nd" : n == 3 ? "rd" : "th");
+            assert.match(d, new RegExp(`<strong>${ord(Number(st[1]))} level\\.</strong></p>\\n<p>${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} `), `${ab}: ${a} at ${st[1]}`);
+            checked++;
+        }
+    }
+    assert.ok(checked >= 15, `checked ${checked}`);
+});

@@ -408,8 +408,10 @@ async function addTimer(t, slug, value, kind, user, extra = {}) {
     const list = combat.getFlag(MODULE_ID, "timers") ?? [];
     // (round 28) the value the creature had before this timed increase, and the condition item it raised: expiry puts that value back
     // on that same item (a removed or replaced condition is left alone). An earlier timer on the same condition passes its value on.
-    const older = slug ? list.find((x) => sameTimer(x, { tokenId: t.id, slug })) : null;
     const cond = slug ? t.actor?.itemTypes?.condition?.find((c) => c.slug === slug) : null;
+    // (round 30) an older timer counts only while it still tracks the live condition item: one left over from a removed condition
+    // passes on no baseline, expiry or ownership
+    const older = slug ? list.find((x) => sameTimer(x, { tokenId: t.id, slug }) && liveCond(x, cond?.id)) : null;
     extra = { prev: older?.prev ?? extra.prev ?? 0, condId: cond?.id ?? null, ...(({ prev, ...rest }) => rest)(extra) };
     const cur = combat.combatant?.actor;
     const who = kind === "end-turn" ? combat.combatant?.id ?? null : user?.uuid ?? null;
@@ -423,13 +425,16 @@ async function addTimer(t, slug, value, kind, user, extra = {}) {
 /** (round 29) one identity rule for both insertion paths: a condition timer is replaced only by a timer for the same creature and
  *  condition; reminders and fold endings (no condition) never replace each other. */
 const sameTimer = (x, e) => !!x.slug && !!e.slug && x.tokenId === e.tokenId && x.slug === e.slug;
+/** (round 30) does this timer still track that condition item? (a timer from before round 28 has no condId and counts) */
+const liveCond = (x, id) => !x.condId || !id || x.condId === id;
 /** (round 29) a module-owned increase extended by a second use keeps the longer expiry (a minute outlasts a round) and its first
  *  baseline (prev and condId come from the older timer). */
 const timerSpan = (x) => (x.kind === "minute" ? (x.until ?? 0) - game.time.worldTime : 6 * (1 + (x.skip ?? 0)));
 async function addTimerEntry(combat, list, entry) {
     const older = list.find((x) => sameTimer(x, entry));
     let keep = entry;
-    if (older) {
+    // (round 30) a stale timer (its condition item was removed and a new one gained) is simply replaced
+    if (older && liveCond(older, entry.condId)) {
         const longer = timerSpan(older) > timerSpan(entry) ? older : entry;
         keep = { ...longer, value: Math.max(older.value ?? 1, entry.value ?? 1), prev: older.prev ?? entry.prev ?? 0, condId: older.condId ?? entry.condId ?? null };
     }
@@ -532,7 +537,8 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         // (12-19, Astra round 20) a condition the creature already had at that value or higher came from elsewhere: no timer takes it off
         const pre = new Map((t.actor.itemTypes?.condition ?? []).map((c) => [c.slug, c.value ?? 1]));
         // (round 29) unless a module timer already owns it on this creature: then the new use extends that timer (longer expiry kept)
-        const owned = new Set((game.combat?.getFlag?.(MODULE_ID, "timers") ?? []).filter((x) => x.tokenId === t.id && x.slug).map((x) => x.slug));
+        // (round 30) and only while that timer tracks the live condition item
+        const owned = new Set((game.combat?.getFlag?.(MODULE_ID, "timers") ?? []).filter((x) => x.tokenId === t.id && x.slug && liveCond(x, t.actor?.itemTypes?.condition?.find((c) => c.slug === x.slug)?.id)).map((x) => x.slug));
         o.timers = (o.timers ?? []).filter(([x]) => !x || owned.has(x) || !(pre.has(x) && pre.get(x) >= ((o.conditions ?? []).find((c) => c[0] === x)?.[1] ?? 1)));
         for (const [slug, v] of o.conditions ?? []) if (immuneTo(t.actor, slug)) { (o.notes ??= []).push(`immune to ${slug}`); o.timers = (o.timers ?? []).filter(([x]) => x !== slug); } else await addCondition(t.actor, slug, v);
         if (o.conditions) o.conditions = o.conditions.filter(([slug]) => !immuneTo(t.actor, slug));
@@ -3394,9 +3400,13 @@ OPS.foldAway = async ({ actorUuid, targetIds, messageId, gmRuling = false, from 
     if (noWill.length) return refuse(noSave(noWill.map((t) => shownName(t)).join(", "), "Will", "Fold Away"));
     return paidResolve(actor, messageId, "Fold Away", async () => {
         const folded = [];
+        // (round 30) one duration rule for the result line and the card's tail: in combat 1 round; out of combat from 17th until
+        // someone unfolds the paper; out of combat before 17th 1 round, unfolded by hand
+        const untilUnfolded = !game.combat?.started && lvOf(user) >= 17;
+        const sealedFor = untilUnfolded ? "sealed in the paper until someone unfolds it" : "sealed in the paper for 1 round";
         const { lines } = await resolve({ actor: user, tokens: T, title: "Fold Away", save: "will", traits: ["incapacitation"], outcome: (d, t) => {
             if (d === 1) return { conditions: [["stunned", 2]], notes: ["the paper half-closes on it"] };
-            if (d === 0) { folded.push(t); return { notes: ["sealed in the paper for 1 round: it can't act or perceive, can't be targeted or harmed"] }; }
+            if (d === 0) { folded.push(t); return { notes: [`${sealedFor}: it can't act or perceive, can't be targeted or harmed`] }; }
             return {};
         } });
         for (const t of folded) {
@@ -3405,7 +3415,7 @@ OPS.foldAway = async ({ actorUuid, targetIds, messageId, gmRuling = false, from 
             if (game.combat?.started) await addTimer(t, null, 1, "start-user", user, { unfold: true, owner: user.uuid });
         }
         const actions = folded.map((t) => ({ label: `Unfold ${shownName(t)} now`, op: "unfoldSealed", args: { tokenId: t.id }, who: "gm" }));
-        const tail = folded.length ? [game.combat?.started ? "Folded creatures reappear at the start of your next turn, where the paper is (move the token if the paper moved)." : lvOf(user) >= 17 ? "Out of combat: it stays sealed until someone unfolds the paper (the button)." : "Out of combat: unfold it by hand after 1 round (the button), where the paper is."] : [];
+        const tail = folded.length ? [game.combat?.started ? "Folded creatures reappear at the start of your next turn, where the paper is (move the token if the paper moved)." : untilUnfolded ? "Out of combat: it stays sealed until someone unfolds the paper (the button)." : "Out of combat: unfold it by hand after 1 round (the button), where the paper is."] : [];
         return card(user, "Paper Seal: Fold Away", [...(lines.length ? lines : ["No visible targets were affected."]), ...tail, ...(!src ? ["Range: GM's ruling (no stand or user token on the scene)."] : [])], { actions });
     });
 };

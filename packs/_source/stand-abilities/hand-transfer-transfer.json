@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB]{Hand Transfer}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Transfer</strong> <span class=\"action-glyph\">1</span> (1 action): anything your left hand touches (Bulk 1 or less, unattended) moves to your right hand. Your stand's hands can serve as your left and right hands.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB]{Hand Transfer}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Transfer</strong> <span class=\"action-glyph\">1</span> (1 action): anything your left hand touches (Bulk 1 or less, unattended) moves to your right hand. Your stand's hands can serve as your left and right hands.</p>\n<p><strong>5th level.</strong></p>\n<p>Transfer also works on attended objects (@Check[reflex|against:stand]{Reflex} negates).</p>\n<p><strong>13th level.</strong></p>\n<p>Transfer can move a Medium or smaller creature your left hand touches to any space within 10 ft of you. It takes @Damage[((4+1*min(1,max(0,@actor.level - 16)))d6+(10+5*min(1,max(0,@actor.level - 16))))[force]] damage (@Check[fortitude|against:stand|basic]{basic Fortitude}, 5d6+15 at 17th level); on a failure or critical failure, it's moved, lands @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone} and, as with Take a Scrap, drops its held weapon.</p>\n<p><strong>17th level.</strong></p>\n<p>Transfer can move a Large or smaller creature.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
