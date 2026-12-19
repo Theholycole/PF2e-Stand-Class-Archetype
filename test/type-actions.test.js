@@ -1146,3 +1146,15 @@ test("round 32: a manual Spend on the Erased Moment card takes nothing while the
     pay = await A.payAsGM({ actorUuid: x.r.u.uuid, messageId: x.msg.id, cost: 1 });
     assert.equal(pay.ok, false); assert.equal(x.r.u.system.resources.focus.value, 2, "the card that took the free use stays free");
 });
+test("round 32: the stand's Aging Gas card raises the user's gas aura (owner, level and the user's token without a stand token); ending it from either sheet works", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 5; x.r.st.level = 5;
+    const store = {};
+    game.combat.getFlag = (m, k) => store[k];
+    game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) store[k.replace(/^flags\.[^.]+\./, "")] = v; };
+    game.combat.started = true;
+    await x.w.send("zone", { actorUuid: x.r.st.uuid, slug: "aging", size: 20 });
+    assert.equal(store.zones?.length, 1, "zone placed");
+    assert.equal(store.zones[0].owner, x.r.u.uuid);
+    await x.w.send("endZone", { actorUuid: x.r.st.uuid, slug: "aging" });
+    assert.equal((store.zones ?? []).length, 0);
+});

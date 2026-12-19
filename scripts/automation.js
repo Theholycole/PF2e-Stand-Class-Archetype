@@ -2232,6 +2232,8 @@ async function drawArea({ label, point, radius, square = false, user, follow = n
 }
 
 OPS.zone = async ({ actorUuid, slug, point, size, intense }) => {
+    // (round 32) from the stand's sheet (the standalone Aging Gas card) the zone is the user's: its level, its owner, its stand's token
+    actorUuid = (linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid))?.uuid ?? actorUuid;
     const actor = actorFrom(actorUuid), lv = lvOf(actor), spec = M.zoneSpec(slug, lv, size), combat = game.combat;
     if (!spec) return;
     if (!combat?.started) return refuse("Zones are tracked in a running combat.");
@@ -2252,6 +2254,7 @@ OPS.zone = async ({ actorUuid, slug, point, size, intense }) => {
     if (slug === "fog-puppets") await refreshFog(combat);
 };
 OPS.endZone = async ({ actorUuid, slug }) => {
+    actorUuid = (linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid))?.uuid ?? actorUuid;
     const combat = game.combat;
     const zones = combat?.getFlag(MODULE_ID, "zones") ?? [];
     for (const z of zones.filter((x) => x.owner === actorUuid && (!slug || x.slug === slug))) if (z.region) await canvas.scene.regions.get(z.region)?.delete();
