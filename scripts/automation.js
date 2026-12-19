@@ -2916,6 +2916,8 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Hold my last shot (lands next turn)", () => run("slowShot", { ...A, targetIds: T() }));
             volleyButtons();
             hangButton();
+            // (round 33) the parent's other moves open their own cards (their own Resolve), instead of a mixed Resolve here
+            actionCard("slow-shot-slowed-shot", "Slowed Shot"); actionCard("slow-shot-covering-shot", "Covering Shot");
             break;
         // (round 32) the standalone Volley card: the same delayed volley (lands at the start of your next turn), paid once per card
         case "slow-shot-volley":
