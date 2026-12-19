@@ -730,7 +730,7 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
     if (region) await actor.setFlag(MODULE_ID, "bombRegions", [...(actor.getFlag(MODULE_ID, "bombRegions") ?? []), region.id].slice(-b.max));
 };
 
-OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
+OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds = null }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), b = M.bomb(lv), scene = canvas.scene;
     const formula = `(${b.dice}d6)[force]`;
     if (which === "touch") {
@@ -758,7 +758,8 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
     const count = new Map();
     for (const p of going) for (const t of scene.tokens) if (t.actor && M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)) count.set(t.id, (count.get(t.id) ?? 0) + 1);
     const all = [...count.keys()].map((id) => scene.tokens.get(id));
-    const spared = all.filter((t) => isAlly(t, actor) || isUserSide(t, actor));
+    // (12-19, Astra round 14) the user chooses who the blast spares (the dialog's choice; allies by default without one)
+    const spared = all.filter((t) => (spareIds ? spareIds.includes(t.id) : isAlly(t, actor) || isUserSide(t, actor)));
     const hit = all.filter((t) => !spared.includes(t));
     // (12-17 book; 12-19 Astra round 13) a creature in several bursts takes the damage once plus 1d6 per extra burst: the extra dice
     // join its one damage roll, so its save multiplier and IWR (area weakness) apply once
@@ -770,9 +771,9 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
         extra[t.id] = partsOf(r);
         extraNote.set(t.id, `${esc(t.name)}: in ${more + 1} bursts, +${more}d6 (${r.total}) in the same roll`);
     }
-    const { lines } = await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
+    const { lines } = hit.length ? await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { lines: [] };
     lines.push(...extraNote.values());
-    if (spared.length) lines.push(`Spared (you choose): ${names(spared)}`);
+    if (spared.length) lines.push(hit.length ? `Spared (you chose): ${names(spared)}` : `Everyone in the blast was spared (you chose): ${names(spared)}`);
     const left = bombs.filter((p) => !going.includes(p));
     await actor.setFlag(MODULE_ID, "bombs", left);
     const regions = actor.getFlag(MODULE_ID, "bombRegions") ?? [];
@@ -781,15 +782,17 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
     return card(actor, `${actor.name} detonates ${going.length > 1 ? "every bomb" : "a bomb"} (${going.map((p) => `${p.burst ?? 5}-ft`).join(", ")} burst)`, lines.length ? lines : ["Nobody was in the blast."]);
 };
 
-/* Bomb Touch's seeking bomb (13th surge). (12-19, Astra round 13) The user picks the burst at release (Bigger Bursts); the GM, who knows
-   which creature is hottest, clicks where it explodes and sees who the burst covers; every creature in it takes the damage once, except
-   those the user spares, as with Detonate. The creature it chased is always hit (its Price: it may chase an ally). */
+/* Bomb Touch's seeking bomb (13th surge). (12-19, Astra rounds 13-14) The user picks the burst at release (Bigger Bursts); the GM, who
+   knows which creature is hottest, targets it and clicks the burst's centre, which must cover it; the dialog shows who the burst covers.
+   Every creature in it takes the damage once, except those spared, as with Detonate: allies start ticked, the chased creature starts
+   unticked and labelled (its Price: it may chase an ally), and any box can be changed deliberately. One release explodes once. */
 OPS.seekingRelease = async ({ actorUuid, messageId, burst = 5 }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     if (lv < 13 || !(await spendPoint(actor, 1, messageId))) return;
     const size = M.bomb(lv).bursts.includes(Number(burst)) ? Number(burst) : 5;
-    await card(actor, `${actor.name} releases a seeking bomb (${size}-ft burst)`, [`A minion with 20-ft Speed runs to the hottest creature within 60 ft (the GM decides which; it may be an ally) and explodes in a ${size}-ft burst: ${M.seekingBombDice(lv)}d6 force, basic Reflex.`, "GM: target the creature it reaches, press the button and click the burst's centre (a grid point)."], {
-        whisperGM: true, actions: [{ label: "Explode: pick the burst's centre", op: "seekingBomb", args: { actorUuid, burst: size }, who: "gm", targets: true, pick: "seeking" }],
+    const releaseId = `sb${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    await card(actor, `${actor.name} releases a seeking bomb (${size}-ft burst)`, [`A minion with 20-ft Speed runs to the hottest creature within 60 ft (the GM decides which; it may be an ally) and explodes in a ${size}-ft burst: ${M.seekingBombDice(lv)}d6 force, basic Reflex.`, "GM: target the creature it reaches (only that one), press the button and click the burst's centre (a grid point the burst covers it from)."], {
+        whisperGM: true, actions: [{ label: "Explode: pick the burst's centre", op: "seekingBomb", args: { actorUuid, burst: size, releaseId }, who: "gm", targets: true, pick: "seeking" }],
     });
 };
 /** The creatures a seeking bomb's burst covers, and the ones the user's side spares by default. */
@@ -797,26 +800,57 @@ function seekingCover(actor, point, burst, chasedId = null) {
     const inside = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
     return inside.map((t) => ({ t, spare: t.id !== chasedId && (isAlly(t, actor) || isUserSide(t, actor)) }));
 }
+/** (12-19, Astra round 14) Detonate: who the next blast covers, with the user's spare choices (allies ticked; any creature, a neutral
+ *  hostage included, can be ticked or unticked). Nobody covered: no dialog, the GM reports it. */
+async function pickDetonateSpares(actor, lv, allAtOnce) {
+    const bombs = actor.getFlag(MODULE_ID, "bombs") ?? [];
+    if (!bombs.length) return { spareIds: null };
+    const going = lv >= 17 && allAtOnce ? bombs : [bombs[0]];
+    const cover = canvas.scene.tokens.filter((t) => t.actor && going.some((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)));
+    if (!cover.length) return { spareIds: [] };
+    const rows = cover.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><input type="checkbox" name="spare-${t.id}" ${isAlly(t, actor) || isUserSide(t, actor) ? "checked" : ""}><span>spare</span></div>`).join("");
+    const r = await promptForm("Detonate: the blast spares creatures you choose", `<p>The blast covers:</p>${rows}`);
+    if (!r) return null;
+    return { spareIds: cover.filter((t) => r[`spare-${t.id}`]).map((t) => t.id) };
+}
 async function pickSeeking(args) {
-    const actor = actorFrom(args.actorUuid), chased = targetsNow()[0] ?? null;
-    const point = await pickPoint(`Seeking bomb: click the ${args.burst}-ft burst's centre (a grid point)`);
+    const actor = actorFrom(args.actorUuid), T = targetsNow();
+    if (seekingDone(args.releaseId, actor)) { ui.notifications.warn("This seeking bomb has already exploded."); return null; }
+    if (T.length !== 1) { ui.notifications.warn("Seeking bomb: target the one creature it chased (the hottest), then press again."); return null; }
+    const chased = T[0];
+    const point = await pickPoint(`Seeking bomb: click the ${args.burst}-ft burst's centre (a grid point next to ${chased.name})`);
     if (!point) return null;
-    const cover = seekingCover(actor, point, args.burst, chased?.id);
-    if (!cover.length) { ui.notifications.warn("Nobody is in that burst; pick again."); return null; }
-    const rows = cover.map(({ t, spare }) => `<div class="form-group"><label>${esc(t.name)}${t.id === chased?.id ? " (chased)" : ""}</label><input type="checkbox" name="spare-${t.id}" ${spare ? "checked" : ""}><span>spare</span></div>`).join("");
+    const cover = seekingCover(actor, point, args.burst, chased.id);
+    if (!cover.some(({ t }) => t.id === chased.id)) { ui.notifications.warn(`That burst doesn't cover ${chased.name}, the creature it chased; pick again.`); return null; }
+    const rows = cover.map(({ t, spare }) => `<div class="form-group"><label>${esc(t.name)}${t.id === chased.id ? " — the creature it chased (spare only on purpose)" : ""}</label><input type="checkbox" name="spare-${t.id}" ${spare ? "checked" : ""}><span>spare</span></div>`).join("");
     const r = await promptForm("Seeking bomb burst", `<p>${args.burst}-ft burst covers:</p>${rows}<p style="font-size:var(--font-size-12)">The user chooses who the blast spares (allies are ticked).</p>`);
     if (!r) return null;
-    return { point, spareIds: cover.filter(({ t }) => r[`spare-${t.id}`]).map(({ t }) => t.id) };
+    return { point, chasedId: chased.id, spareIds: cover.filter(({ t }) => r[`spare-${t.id}`]).map(({ t }) => t.id) };
 }
-OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [] }) => {
+const SEEKING_BUSY = new Set(), SEEKING_FINISHED = new Set();
+const seekingRelease = (releaseId) => (releaseId ? game.messages?.find?.((m) => (m.getFlag(MODULE_ID, "auto") ?? []).some((a) => a.args?.releaseId === releaseId) || m.getFlag(MODULE_ID, "seekingDone") === releaseId) ?? null : null);
+/** A release that exploded: this client saw it, the user's record (kept across reloads) or its card says so. */
+const seekingDone = (releaseId, actor = null) => !!releaseId && (SEEKING_FINISHED.has(releaseId) || !!actor?.getFlag?.(MODULE_ID, "seekingDone")?.includes?.(releaseId) || seekingRelease(releaseId)?.getFlag(MODULE_ID, "seekingDone") === releaseId);
+OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], chasedId = null, releaseId = null, from = null }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
-    if (!point) return ui.notifications.warn("Seeking bomb: click the burst's centre.");
-    const cover = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
-    const hit = cover.filter((t) => !spareIds.includes(t.id)), spared = cover.filter((t) => spareIds.includes(t.id));
-    if (!hit.length) return card(actor, "The seeking bomb explodes", ["Nobody was in the blast."]);
-    const { lines } = await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
-    if (spared.length) lines.push(`Spared (you choose): ${names(spared)}`);
-    return card(actor, `The seeking bomb explodes (${burst}-ft burst)`, lines);
+    if (!releaseId) return notice(from, "Seeking bomb: press the button on its release card.");
+    if (SEEKING_BUSY.has(releaseId) || seekingDone(releaseId, actor)) return notice(from, "This seeking bomb has already exploded.");
+    const release = seekingRelease(releaseId);
+    const chased = chasedId ? canvas.scene.tokens.get(chasedId) : null;
+    if (!point || !chased?.actor) return notice(from, "Seeking bomb: target the creature it chased and click the burst's centre.");
+    if (!M.inBurst(point.x, point.y, sq(chased), burst)) return notice(from, `Seeking bomb: that burst doesn't cover ${chased.name}, the creature it chased. Nothing was rolled; press the button again.`);
+    SEEKING_BUSY.add(releaseId);
+    try {
+        const cover = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
+        const hit = cover.filter((t) => !spareIds.includes(t.id)), spared = cover.filter((t) => spareIds.includes(t.id));
+        const { lines } = hit.length ? await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { lines: [] };
+        if (spared.length) lines.push(hit.length ? `Spared (you chose): ${names(spared)}${spared.includes(chased) ? ` (including ${chased.name}, the creature it chased)` : ""}` : `Everyone in the blast was spared (you chose): ${names(spared)}`);
+        // done: remembered here and on the user; the release card shows it and loses its button
+        SEEKING_FINISHED.add(releaseId);
+        await actor.setFlag?.(MODULE_ID, "seekingDone", [...(actor.getFlag(MODULE_ID, "seekingDone") ?? []), releaseId].slice(-20));
+        await release?.update({ [`flags.${MODULE_ID}.seekingDone`]: releaseId, [`flags.${MODULE_ID}.auto`]: [], content: `${release.content}<p><em>Exploded at ${esc(chased.name)}.</em></p>` });
+        return card(actor, `The seeking bomb reaches ${esc(chased.name)} and explodes (${burst}-ft burst)`, lines);
+    } finally { SEEKING_BUSY.delete(releaseId); }
 };
 
 /* Loop's bomb in a willing ally: goes off on the first enemy that Strikes or targets it. */
@@ -2001,15 +2035,23 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Charges back (10 min rest)", () => run("timeStop", { ...A, mode: "refill" }));
             break;
         }
+        // (12-19, Astra round 14) the separate Bomb Touch actions carry the same buttons as the parent, and no generic resolver
         case "bomb-touch":
-            add("Arm a bomb (click its square)", async () => { const r = await pickSize("Bomb burst", M.bomb(lv).bursts); if (!r) return; const p = await pickPoint("Click the armed object's square", { square: true }); if (p) run("bombArm", { ...A, point: p, burst: r.size }); });
-            add("Detonate", () => run("bombDetonate", { ...A, which: "object" }));
-            add("Detonate every bomb at once", () => run("bombDetonate", { ...A, which: "object", all: true }), 17);
-            add("Touch: detonate target (after a hit)", () => run("bombDetonate", { ...A, which: "touch", touchIds: T() }));
-            add("Arm targeted creature (surge)", () => run("bombArm", { ...A, creature: true, targetIds: T() }), 5);
-            add("Detonate armed creature", () => run("bombDetonate", { ...A, which: "creature" }), 5);
-            add("Seeking bomb (surge)", async () => { const r = await pickSize("Seeking bomb burst", M.bomb(lv).bursts); if (r) run("seekingRelease", { ...A, burst: r.size }); }, 13);
+        case "bomb-touch-detonate":
+        case "bomb-touch-killer-queens-touch":
+        case "bomb-touch-surge-creature-bomb":
+        case "bomb-touch-detonate-creature":
+        case "bomb-touch-surge-seeking-bomb": {
+            const all = slug === "bomb-touch", is = (s) => all || slug === s;
+            const detonate = async (allAtOnce) => { const spare = await pickDetonateSpares(actor, lv, allAtOnce); if (spare) run("bombDetonate", { ...A, which: "object", all: allAtOnce, spareIds: spare.spareIds }); };
+            if (all) add("Arm a bomb (click its square)", async () => { const r = await pickSize("Bomb burst", M.bomb(lv).bursts); if (!r) return; const p = await pickPoint("Click the armed object's square", { square: true }); if (p) run("bombArm", { ...A, point: p, burst: r.size }); });
+            if (is("bomb-touch-detonate")) { add("Detonate", () => detonate(false)); add("Detonate every bomb at once", () => detonate(true), 17); }
+            if (is("bomb-touch-killer-queens-touch")) add("Touch: detonate target (after a hit)", () => run("bombDetonate", { ...A, which: "touch", touchIds: T() }));
+            if (is("bomb-touch-surge-creature-bomb")) add("Arm targeted creature (surge)", () => run("bombArm", { ...A, creature: true, targetIds: T() }), 5);
+            if (is("bomb-touch-detonate-creature")) add("Detonate armed creature", () => run("bombDetonate", { ...A, which: "creature" }), 5);
+            if (is("bomb-touch-surge-seeking-bomb")) add("Seeking bomb (surge)", async () => { const r = await pickSize("Seeking bomb burst", M.bomb(lv).bursts); if (r) run("seekingRelease", { ...A, burst: r.size }); }, 13);
             break;
+        }
         case "loop":
             add("Plant the bomb in targeted ally", () => run("loopPlant", { ...A, targetIds: T() }));
             break;
@@ -2144,7 +2186,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst", "restore-surge"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }

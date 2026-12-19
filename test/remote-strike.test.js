@@ -74,3 +74,15 @@ test("round 13: area flags on Freeze the Air, unfocused Paper Seal, zones, seeki
     assert.match(src, /if \(args\.reachCheck\)/);
     assert.match(src, /DialogV2\.confirm\(\{ window: \{ title \}, content: `<p>The stand's token isn't on the scene/);
 });
+
+test("round 14: Bomb Touch actions route to their own buttons; seeking bomb bound to its release, must cover the chased creature", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    for (const s of ["bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb"]) {
+        assert.match(src, new RegExp(`case "${s}":`));
+        assert.match(src, new RegExp(`const ownResolver = \\[[^\\]]*"${s}"`));
+    }
+    assert.match(src, /SEEKING_BUSY\.has\(releaseId\) \|\| seekingDone\(releaseId, actor\)/);
+    assert.match(src, /if \(!M\.inBurst\(point\.x, point\.y, sq\(chased\), burst\)\)/);
+    assert.match(src, /spareIds \? spareIds\.includes\(t\.id\)/);
+    assert.match(src, /Everyone in the blast was spared/);
+});
