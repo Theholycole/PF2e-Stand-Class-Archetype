@@ -4,7 +4,7 @@ import { registerLinkSpells } from "./link-spells.js";
 import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
-import { abilityButtons, autoButtons, autoFromSocket, firstUseOf, freeReceipt, payCard, payReply, run as runAuto, waivedCost } from "./automation.js";
+import { abilityButtons, actGate, autoButtons, autoFromSocket, firstUseOf, freeReceipt, payCard, payReply, run as runAuto, waivedCost } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
 import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
@@ -235,7 +235,8 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     // double click and a second viewer all share one payment.
     const pool = standPointPool(actor);
     const cost = item.getFlag(MODULE_ID, "pointCost") ?? 0;
-    if (cost && pool.system.resources?.focus) {
+    // (round 22) an evolving stand's card from an Act that isn't current gets no Spend button (the GM refuses its payment too)
+    if (cost && pool.system.resources?.focus && !actGate(actor, item)) {
         const spent = message.getFlag(MODULE_ID, "spent");
         // (12-19, Astra round 5) the first use each combat costs no Stand Point (Pull Across): no Spend button on that card
         const fu = firstUseOf(item, actor, message.id);

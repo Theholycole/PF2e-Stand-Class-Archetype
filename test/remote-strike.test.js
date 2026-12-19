@@ -143,8 +143,8 @@ test("round 17: coverage and overlap counts read again after every dialog; hidde
 
 test("button pass: resolveChosen receives reachCheck (a free name there threw for every generic Resolve)", () => {
     const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
-    assert.match(src, /async function resolveChosen\([^)]*reachCheck = null\)/);
-    assert.match(src, /resolveChosen\(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark, reachCheck\)/);
+    assert.match(src, /async function resolveChosen\([^)]*reachCheck = null, message = null\)/);
+    assert.match(src, /resolveChosen\(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark, reachCheck, message\)/);
 });
 
 test("round 18: one user-owned store for both sheets, Bulk cap enforced, dedicated deck handlers on each card", async () => {

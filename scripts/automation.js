@@ -336,6 +336,8 @@ export function payAsGM(args) {
 async function payNow({ actorUuid, messageId, cost, use = false, receipt = false }) {
     const message = game.messages.get(messageId);
     if (!message) return { ok: false, text: "That card is gone." };
+    // (round 22) an evolving stand's card from an Act that isn't current is never paid (the GM's own Spend included)
+    { const gate = actGate(actorFrom(actorUuid), message.item); if (gate) return { ok: false, text: gate }; }
     // a paid use (an automation button) happens once per card; the plain Spend button only pays (cost-math.js payDecision)
     let pool = actorFrom(actorUuid);
     const user = pool?.type !== "character" ? userActor(pool) : null;
@@ -552,8 +554,15 @@ export async function autoFromSocket({ op, args }) {
     const from = args?.from, toSender = (text) => { if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text: scrubHidden(text) }); };
     try {
         // (12-19, round 21) an evolving stand: only the current Act's Stand Ability works (checked on the GM for every card's op)
-        const gate = actGate(actorFrom(args?.actorUuid), args?.messageId ? game.messages?.get?.(args.messageId)?.item : null);
-        if (gate) { const r = refuse(gate); toSender(r.text); return r; }
+        // (round 22) a card that's gone can't prove its Act; a refused payment answers through the payment channel (payReply)
+        const msg = args?.messageId ? game.messages?.get?.(args.messageId) : null, gActor = actorFrom(args?.actorUuid);
+        const gate = actGate(gActor, msg?.item ?? null) ?? (args?.messageId && !msg && actsOf(typeUser(gActor)).length >= 2 ? "That card is gone: post it again from the sheet." : null);
+        if (gate) {
+            const r = refuse(gate);
+            if (op === "payCard" && args.reqId) game.socket?.emit?.(SOCKET, { type: "payReply", reqId: args.reqId, to: from, ok: false, text: scrubHidden(gate) });
+            else toSender(r.text);
+            return r;
+        }
         const r = await OPS[op](args);
         if (r instanceof Refusal) toSender(r.text);
         return r;
@@ -1527,10 +1536,11 @@ async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
 /* and Leave Host (Suicidal)                                              */
 /* ==================================================================== */
 /** Put a token at a point (pixels) at once: Foundry's "displace" movement, no path or animation (a plain x/y update can lag a move). */
-async function placeAt(doc, x, y) {
+async function placeAt(doc, x, y, elevation = undefined) {
     if (!doc) return;
-    await doc.parent.updateEmbeddedDocuments("Token", [{ _id: doc.id, x, y }], { animate: false, [MODULE_ID]: { follow: true },
-        movement: { [doc.id]: { waypoints: [{ x, y, action: "displace" }], showRuler: false, autoRotate: false } } });
+    const z = elevation ?? doc.elevation ?? 0;
+    await doc.parent.updateEmbeddedDocuments("Token", [{ _id: doc.id, x, y, elevation: z }], { animate: false, [MODULE_ID]: { follow: true },
+        movement: { [doc.id]: { waypoints: [{ x, y, elevation: z, action: "displace" }], showRuler: false, autoRotate: false } } });
 }
 const hasFeat = (a, slug) => !!a?.itemTypes?.feat?.some((i) => i.system?.slug === slug);
 const typeUser = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
@@ -1581,6 +1591,12 @@ OPS.switchAct = async ({ actorUuid, act }) => {
 };
 
 /* ---------- Integrated: Worn Stand ---------- */
+/** (round 22) merged: the integrated stand acts from its user's space (Worn Stand) */
+export const wornMerged = (user) => !!user?.itemTypes?.effect?.some((e) => e.name === "Effect: Worn Stand") && hasFeat(user, "integrated-stand");
+/** Where the stand acts from: its own token, or its user's token while merged. */
+export const standSource = (user) => { const u = typeUser(user), st = standActor(u); return wornMerged(u) ? tokenOf(u) : st ? tokenOf(st) : null; };
+/** The stand's prepared Strike (runes, Power, item bonuses): what a merged unarmed Strike uses. */
+export const standPreparedStrike = (user) => standActor(typeUser(user))?.system?.actions?.find((a) => a.type === "strike") ?? null;
 OPS.wornToggle = async ({ actorUuid }) => {
     const user = typeUser(actorFrom(actorUuid)), stand = standActor(user), scene = canvas.scene;
     if (!hasFeat(user, "integrated-stand")) return refuse("Worn Stand: only an integrated stand merges with its user.");
@@ -1601,8 +1617,18 @@ OPS.wornToggle = async ({ actorUuid }) => {
     const st = scene ? scene.tokens.filter((t) => t.actor?.id === stand.id).map((t) => t.id) : [];
     if (st.length) await scene.deleteEmbeddedDocuments("Token", st);
     const lv = lvOf(user);
-    return card(user, `${user.name} merges with the stand (Worn Stand)`, [`It shares your space: your unarmed Strikes use its attack modifier and damage, and Act Together happens from your space.`, `Ghostly resistance ${lv >= 17 ? Math.floor(lv * 3 / 4) : Math.max(1, Math.floor(lv / 2))} (not force, spirit, ghost touch or area)${lv >= 7 ? "; +1 status to Athletics (Second Skin)" : ""}.`]);
+    const ps = standPreparedStrike(user);
+    return card(user, `${user.name} merges with the stand (Worn Stand)`, [`It shares your space: your unarmed Strikes use its attack modifier and damage${ps ? ` (${esc(ps.label)} ${ps.totalModifier >= 0 ? "+" : ""}${ps.totalModifier}; use the Worn Stand card's "Unarmed Strike (merged)" buttons)` : ""}, and Act Together happens from your space.`, `Ghostly resistance ${lv >= 17 ? Math.floor(lv * 3 / 4) : Math.max(1, Math.floor(lv / 2))} (not force, spirit, ghost touch or area)${lv >= 7 ? "; +1 status to Athletics (Second Skin)" : ""}.`]);
 };
+
+/** Roll the merged unarmed Strike with the stand's prepared Strike, after checking the merge is still on. */
+async function mergedStrike(actor, fn) {
+    const u = typeUser(actor);
+    if (!wornMerged(u)) return ui.notifications.warn("Worn Stand: your stand isn't merged with you any more.");
+    const ps = standPreparedStrike(u);
+    if (!ps) return ui.notifications.warn("Worn Stand: your stand has no Strike yet (build it).");
+    return fn(ps);
+}
 
 /* ---------- Bound: Vessel, Living Vessel, Vessel Guard ---------- */
 export const vesselOf = (user) => user?.getFlag?.(MODULE_ID, "vessel") ?? null;
@@ -1634,6 +1660,14 @@ async function vesselGuardNow({ actorUuid }) {
     const fresh = hit && !hit.guarded && (hit.round ? hit.round === rk : !rk && Date.now() - hit.at < 120000);
     if (!fresh) return refuse("Vessel Guard: no hit to answer (its trigger is a Strike hitting you).");
     if (rk && user.getFlag(MODULE_ID, "vesselGuardRound") === rk) return refuse("Vessel Guard: once per round.");
+    // (round 22) the trigger is a Strike, while you hold the vessel: known from the damage's source and the held item; the GM
+    // answers what isn't known (damage typed in by hand, a named object). A refusal leaves the reaction unused.
+    if (hit.strike === false) return refuse(`Vessel Guard: that damage${hit.source ? ` (${esc(hit.source)})` : ""} wasn't a Strike (its trigger is a Strike hitting you).`);
+    const ask = [hit.strike == null ? `Was the last ${hit.loss} damage to ${esc(user.name)} from a Strike?` : null, !v.itemId ? `Is ${esc(user.name)} holding ${esc(v.name)}?` : null].filter(Boolean);
+    if (ask.length) {
+        const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Vessel Guard" }, content: `<p>${ask.join("</p><p>")}</p><p>Yes to all: the vessel takes the blow.</p>`, rejectClose: false });
+        if (!ok) return refuse("Vessel Guard: the GM ruled the trigger isn't met (a Strike hitting you while you hold the vessel). The reaction is still unused.");
+    }
     // the reduced damage is the last of the hit: it comes off the Hit Points it took first, then the temporary Hit Points
     const hp = user.system.attributes.hp, back = Math.min(lv, hit.loss);
     const hpPart = Math.min(back, hit.loss - (hit.tempLoss ?? 0)), tempPart = back - hpPart;
@@ -1650,7 +1684,7 @@ async function makeEffect(actor, name, flags, description, rules = []) {
     const [e] = await actor.createEmbeddedDocuments("Item", [{ type: "effect", name, img: "icons/magic/unholy/silhouette-evil-horned-giant.webp", system: { description: { value: description }, duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, start: { value: game.time.worldTime }, rules, tokenIcon: { show: true } }, flags: { [MODULE_ID]: flags } }]);
     return e;
 }
-OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "" }) => {
+OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", from = null }) => {
     // (a mirror card on a prepared stand actor still means the suicidal stand itself)
     const me = typeUser(actorFrom(actorUuid)), lv = lvOf(me), scene = canvas.scene;
     if (!hasFeat(me, "suicidal-stand")) return refuse("Possession: only a suicidal stand possesses.");
@@ -1663,13 +1697,18 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "" })
         return card(me, `${me.name} slips into ${String(objectName).slice(0, 80)} (Possession)`, ["You're inside the held object. Leave Host takes 1 action."]);
     }
     if (!t?.actor || !mt) return refuse("Possession: target the adjacent creature (or name a held object).");
-    if (M.tokenDistance(sq(mt), sq(t)) > 5) return refuse(`Possession: ${shownName(t)} isn't adjacent.`);
+    // (round 22) adjacent in 3D: next to you on the grid and within 5 feet of your elevation
+    const dz = Math.abs((mt.elevation ?? 0) - (t.elevation ?? 0));
+    if (M.tokenDistance(sq(mt), sq(t)) > 5 || dz > 5) return refuse(`Possession: ${shownName(t)} isn't adjacent${dz > 5 ? ` (${dz} feet ${(t.elevation ?? 0) > (mt.elevation ?? 0) ? "above" : "below"} you)` : ""}.`);
     if (hostEffect(t.actor)) return refuse(`Possession: ${shownName(t)} already carries a stand.`);
     const imm = t.actor.getFlag(MODULE_ID, "possessionImmune");
     if (imm && imm.until > game.time.worldTime && imm.by === me.uuid) return refuse(`Possession: ${shownName(t)} resisted you today and is immune for 1 day.`);
     const unconscious = t.actor.itemTypes?.condition?.some((c) => c.slug === "unconscious");
-    const ally = mt.disposition === t.disposition;
-    const noSaveNeeded = unconscious || (willing && ally);
+    // (round 22) willingness isn't a faction: an ally on your side is taken at its word; anyone else's willingness is the GM's call
+    const ally = mt.disposition === t.disposition, byGM = !from || !!game.users?.get?.(from)?.isGM;
+    let isWilling = false;
+    if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications.api.DialogV2.confirm({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
+    const noSaveNeeded = unconscious || isWilling;
     const lines = [];
     if (!noSaveNeeded) {
         if (!hasSave(t.actor, "will")) return refuse(noSave(shownName(t), "Will", "Possession"));
@@ -1684,7 +1723,7 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "" })
     const unwilling = !noSaveNeeded;
     await makeEffect(me, "Effect: Possessing", { host: t.uuid, hostActor: t.actor.uuid, unwilling }, `<p>Inside ${esc(t.name)}: you share its space and move with it. Area effects that hit it also hit you.</p>`);
     await makeEffect(t.actor, "Effect: Possessed", { rider: me.uuid, riderToken: mt.uuid, unwilling, since: game.time.worldTime, drained: 0 }, `<p>Carries ${esc(me.name)}. Damage it takes is split: half to it, half to the stand.</p>`);
-    await placeAt(mt, t.x, t.y);
+    await placeAt(mt, t.x, t.y, t.elevation ?? 0);
     lines.push("You share its space and move with it, and can Strike through its body with your numbers or its weapon's damage die.", "Damage it takes is split: it takes half and you take the other half. Area effects that hit it also hit you.", "Price: each hour a living host carries you, it's drained 1 more (ends 1 day after you leave). Leave Host takes 1 action.");
     return card(me, `${me.name} possesses ${shownName(t)} (Possession)`, lines, { gmOnly: !!t.hidden });
 };
@@ -1693,7 +1732,12 @@ async function eject(me, { stun = false, why = "" } = {}) {
     if (!e) return null;
     const host = e.getFlag(MODULE_ID, "host") ? fromUuidSync(e.getFlag(MODULE_ID, "host")) : null;
     const he = hostEffect(host?.actor);
-    if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) await he.delete();
+    if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) {
+        // (round 22) Price: the drained this possession gave ends 1 day after the rider leaves (only this source's share)
+        const n = Number(he.getFlag(MODULE_ID, "drained") ?? 0);
+        if (n > 0) await host.actor.setFlag(MODULE_ID, "possessionDrain", [...(host.actor.getFlag(MODULE_ID, "possessionDrain") ?? []), { amount: n, until: game.time.worldTime + DAY, by: me.uuid }]);
+        await he.delete();
+    }
     await e.delete();
     const mt = tokenOf(me, scene);
     if (mt && host) { const p = freeNextTo(host, scene); await placeAt(mt, p.x, p.y); }
@@ -1709,11 +1753,12 @@ OPS.leaveHost = async ({ actorUuid }) => {
 };
 /** GM hooks: the rider moves with its host; a host's damage is split; an unwilling host saves at the end of its turns; the hourly Price. */
 Hooks.on("updateToken", (doc, changes, options) => {
-    if (!isGM() || options?.[MODULE_ID]?.follow || !("x" in changes || "y" in changes)) return;
+    if (!isGM() || options?.[MODULE_ID]?.follow || !("x" in changes || "y" in changes || "elevation" in changes)) return;
     const he = hostEffect(doc.actor);
     if (!he) return;
     const rt = fromUuidSync(he.getFlag(MODULE_ID, "riderToken") ?? "");
-    if (rt && rt.parent?.id === doc.parent?.id) placeAt(rt, changes.x ?? doc.x, changes.y ?? doc.y).catch((e) => console.error(MODULE_ID, e));
+    // (round 22) the rider follows its host's elevation too (a vertical-only move included)
+    if (rt && rt.parent?.id === doc.parent?.id) placeAt(rt, changes.x ?? doc.x, changes.y ?? doc.y, changes.elevation ?? doc.elevation ?? 0).catch((e) => console.error(MODULE_ID, e));
 });
 async function splitHostDamage(host, loss, tempLoss = 0) {
     const he = hostEffect(host);
@@ -1742,8 +1787,25 @@ async function possessionTurnEnd(pt) {
     }
     return card(me, `Possession: ${shownName(pt, "the host")} fails to throw ${me.name} out`, [`${DEGREE[d]}.`], { gmOnly: !!pt.hidden });
 }
+/** (round 22) Possession's drained ends 1 day after the rider left: take off this source's share, keep any other drained. */
+export async function possessionDrainRecover(actor, now = game.time.worldTime) {
+    const list = actor?.getFlag?.(MODULE_ID, "possessionDrain") ?? [];
+    const due = list.filter((x) => x.until <= now);
+    if (!due.length) return 0;
+    const amount = due.reduce((a, x) => a + (Number(x.amount) || 0), 0);
+    await actor.setFlag(MODULE_ID, "possessionDrain", list.filter((x) => x.until > now));
+    const cur = actor.itemTypes?.condition?.find((c) => c.slug === "drained");
+    if (cur) { const next = (cur.value ?? 1) - amount; if (next > 0) await cur.update({ "system.value.value": next }); else await cur.delete(); }
+    return amount;
+}
 Hooks.on("updateWorldTime", (now) => {
     if (!isGM()) return;
+    const seen = new Set();
+    for (const a of [...(game.actors ?? []), ...(canvas.scene?.tokens ?? []).map((t) => t.actor)]) {
+        if (!a || seen.has(a.uuid) || !(a.getFlag?.(MODULE_ID, "possessionDrain") ?? []).length) continue;
+        seen.add(a.uuid);
+        possessionDrainRecover(a, now).then((n) => n && card(a, `Possession's Price ends for ${a.name}`, [`1 day after the stand left: drained ${n} lower (any other drained stays).`], { gmOnly: true })).catch((e) => console.error(MODULE_ID, e));
+    }
     for (const t of canvas.scene?.tokens ?? []) {
         const he = hostEffect(t.actor);
         if (!he) continue;
@@ -2178,6 +2240,29 @@ Hooks.on("preUpdateActor", (actor, changes, options) => {
     if (!("system" in changes) || options?.[MODULE_ID]?.quiet || options?.[MODULE_ID]?.rewind) return;
     const hp = actor.system.attributes?.hp;
     if (hp) { options[`${MODULE_ID}-hp`] = (hp.value ?? 0) + (hp.temp ?? 0); options[`${MODULE_ID}-temp`] = hp.temp ?? 0; }
+    // (round 22) the source of damage PF2e is applying (recorded by the applyDamage wrapper on this client; travels with the update)
+    const ctx = DMG_CTX.get(actor.uuid) ?? DMG_CTX.get(actor.id);
+    if (ctx) options[`${MODULE_ID}-dmg`] = ctx;
+});
+/* (round 22) Vessel Guard's trigger: was the damage from a Strike? PF2e's applyDamage knows the item it comes from. */
+const DMG_CTX = new Map();
+export function damageSource({ item = null, final = false } = {}) {
+    if (final) return { strike: null, source: null };            // a Hit Point edit (the sheet or token bar): unknown
+    if (!item) return { strike: null, source: null };
+    return { strike: ["weapon", "melee"].includes(item.type), source: item.name ?? null };
+}
+Hooks.once("ready", () => {
+    let proto = CONFIG.PF2E?.Actor?.documentClasses?.character?.prototype;
+    while (proto && !Object.prototype.hasOwnProperty.call(proto, "applyDamage")) proto = Object.getPrototypeOf(proto);
+    if (!proto || proto.applyDamage.__stand) return;
+    const orig = proto.applyDamage;
+    const wrapped = async function (args = {}) {
+        const ctx = damageSource(args), keys = [this.uuid, this.id];
+        for (const k of keys) DMG_CTX.set(k, ctx);
+        try { return await orig.call(this, args); } finally { for (const k of keys) if (DMG_CTX.get(k) === ctx) DMG_CTX.delete(k); }
+    };
+    wrapped.__stand = true;
+    proto.applyDamage = wrapped;
 });
 Hooks.on("updateActor", (actor, changes, options) => {
     if (!isGM() || options?.[MODULE_ID]?.quiet || options?.[MODULE_ID]?.rewind) return;
@@ -2187,7 +2272,9 @@ Hooks.on("updateActor", (actor, changes, options) => {
     const loss = before - ((hp?.value ?? 0) + (hp?.temp ?? 0));
     // (12-19, round 21) Vessel Guard's trigger (the last hit a bound user took) and Possession's split (a host's damage)
     if (loss > 0 && actor.type === "character" && actor.itemTypes?.action?.some((i) => i.system.slug === "vessel-guard"))
-        actor.setFlag(MODULE_ID, "lastHit", { loss, tempLoss: Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0)), round: roundKey(), at: Date.now(), guarded: false }).catch((e) => console.error(MODULE_ID, e));
+        actor.setFlag(MODULE_ID, "lastHit", { loss, tempLoss: Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0)), round: roundKey(), at: Date.now(), guarded: false,
+            // (round 22) the damage's source, when PF2e applied it: true from a Strike (a weapon or NPC attack), false from anything else, null unknown
+            strike: options[`${MODULE_ID}-dmg`]?.strike ?? null, source: options[`${MODULE_ID}-dmg`]?.source ?? null }).catch((e) => console.error(MODULE_ID, e));
     if (loss > 0 && hostEffect(actor)) splitHostDamage(actor, loss, Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0))).catch((e) => console.error(MODULE_ID, e));
     const holds = (a) => a?.itemTypes?.feat?.some((i) => ["pain-link", "shared-fate", "redirect-misfortune"].includes(i.system.slug));
     if (loss > 0 && actor.type === "character" && (holds(actor) || holds(standActor(actor))))
@@ -2660,6 +2747,16 @@ export function abilityButtons(item, actor, button, message = null) {
         case "worn-stand":
         case "worn-stand-feature":
             add(typeUser(actor)?.itemTypes?.effect?.some((e) => e.name === "Effect: Worn Stand") ? "Separate the stand (Worn Stand)" : "Merge with the stand (Worn Stand)", () => run("wornToggle", { ...A }));
+            // (round 22) merged: your unarmed Strike rolls with the stand's prepared Strike (its attack modifier and damage)
+            if (wornMerged(typeUser(actor))) {
+                const ps = standPreparedStrike(actor);
+                if (!ps) out.push(button("Unarmed Strike (merged): build the stand first", () => ui.notifications.warn("Worn Stand: your stand has no Strike yet (build it).")));
+                else {
+                    (ps.variants ?? []).slice(0, 3).forEach((v, i) => add(`Unarmed Strike (merged) ${v.label ?? ""}`.trim(), (ev) => mergedStrike(actor, (x) => x.variants[i].roll({ event: ev }))));
+                    add("Merged Strike: damage", (ev) => mergedStrike(actor, (x) => x.damage({ event: ev })));
+                    add("Merged Strike: critical", (ev) => mergedStrike(actor, (x) => x.critical({ event: ev })));
+                }
+            }
             break;
         case "switch-acts":
         case "evolving-stand": {
@@ -2676,7 +2773,7 @@ export function abilityButtons(item, actor, button, message = null) {
             const inside = !!riderEffect(typeUser(actor));
             if (slug !== "leave-host" && !inside) add("Possess the targeted adjacent creature", async () => {
                 const t = targetsNow()[0];
-                const r = await promptForm("Possession", t ? `<p>${esc(t.name)}</p><div class="form-group"><label><input type="checkbox" name="willing"> it's willing (an ally)</label></div>` : `<p>No creature targeted: enter a held object.</p><div class="form-group"><input name="objectName" placeholder="held object"></div>`);
+                const r = await promptForm("Possession", t ? `<p>${esc(t.name)}</p><div class="form-group"><label><input type="checkbox" name="willing"> it's willing (the GM confirms unless it's on your side)</label></div>` : `<p>No creature targeted: enter a held object.</p><div class="form-group"><input name="objectName" placeholder="held object"></div>`);
                 if (r) run("possess", { ...A, targetIds: T(), willing: !!r.willing, objectName: r.objectName ?? "" });
             }, 7);
             if (slug === "leave-host" || inside) add("Leave the host (1 action)", () => run("leaveHost", { ...A }), 7);
@@ -2799,12 +2896,13 @@ export function abilityButtons(item, actor, button, message = null) {
                 const stand = resolvedStand(actor);
                 if (!stand) return ui.notifications.warn("Overwhelm needs a linked stand: this character's stand link is missing or doesn't resolve. Relink the stand first.");
                 let gmRuling = false;
-                if (!tokenOf(stand)) {
+                // (round 22) merged (Worn Stand): measured from the user's space
+                if (!standSource(actor)) {
                     if (!game.user.isGM) return ui.notifications.warn("Overwhelm needs your stand's token on the scene (its burst is centred within 30 feet of the stand). Ask the GM.");
                     gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Overwhelm" }, content: "<p>The stand has no token on this scene, so the 30-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>" });
                     if (!gmRuling) return;
                 }
-                const point = await burstCentre("Click the burst's centre (within 30 ft of your stand)");
+                const point = await burstCentre(`Click the burst's centre (within 30 ft of ${wornMerged(typeUser(actor)) ? "you: your stand is merged" : "your stand"})`);
                 if (point) run("overwhelm", { ...A, point, gmRuling });
             }, 7);
             break;
@@ -2980,16 +3078,18 @@ async function resolveDialog(item, actor, parsed, message = null) {
         });
     } : undefined });
     if (!r) return;
+    // (round 22) the Act may have changed while the dialog was open
+    { const g = actGate(actor, item); if (g) return ui.notifications.warn(g); }
     const chosen = r.save === "none" ? null : parsed.checks[Number(r.save)];
     const traits = chosen?.incap ? ["incapacitation"] : [];
     // (12-19, Astra round 5) the first use is marked by the GM once the resolution completes (never on a cancel or an empty target list)
     // (12-19, Astra round 6) and the GM rechecks it before rolling: the combat the dialog was opened in, and whether it was the first use
     const firstUseMark = fu ? { ownerUuid: fu.owner.uuid, key: fu.key, combat: openCombat, first: !!fu.available, messageId: message?.id ?? null } : null;
-    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark, reachCheck); }
+    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark, reachCheck, message); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
 }
 // (12-19, button pass) reachCheck is passed in: it was read from resolveDialog's scope and threw for every generic Resolve
-async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = [], firstUseMark = null, reachCheck = null) {
+async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = [], firstUseMark = null, reachCheck = null, message = null) {
     console.debug(MODULE_ID, "resolve", r);
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
@@ -3005,7 +3105,7 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
     const results = strikeLike ? Object.fromEntries(T.map((t) => [t.id, r[`res_${t.id}`] || "hit"])) : null;
     const targets = (on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T).filter((t) => !results || results[t.id] !== "miss");
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
-    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark, area: on(r.area), reachCheck });
+    await run("resolveGeneric", { actorUuid: actor.uuid, messageId: message?.id ?? null, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark, area: on(r.area), reachCheck });
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
@@ -3015,9 +3115,10 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const lv = lvOf(user), radius = M.overwhelmRadius(lv);
     const scene = canvas.scene;
     // (12-19, Astra P5) measured from the stand's own token, never the user's; no token only with the GM's ruling
-    const src = tokenOf(stand);
-    if (!src && !gmRuling) return refuse("Overwhelm needs the stand's token on the scene.");
-    if (src && M.tokenDistance(point, sq(src)) > 30) return refuse("Overwhelm's burst must be centred within 30 feet of your stand.");
+    // (round 22) merged (Worn Stand): the stand acts from the user's space
+    const merged = wornMerged(user), src = merged ? tokenOf(user) : tokenOf(stand);
+    if (!src && !gmRuling) return refuse(merged ? "Overwhelm: your token isn't on the scene (your stand is merged with you)." : "Overwhelm needs the stand's token on the scene.");
+    if (src && M.tokenDistance(point, sq(src)) > 30) return refuse(`Overwhelm's burst must be centred within 30 feet of ${merged ? "you (your stand is merged)" : "your stand"}.`);
     // the stand's own primary Strike, with everything on it (runes, Power, item bonuses): PF2e's prepared strike formula
     const strike = stand.system?.actions?.find((a) => a.type === "strike") ?? null;
     let damage = null;
