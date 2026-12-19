@@ -159,3 +159,9 @@ Check each before sending a milestone. Each line has a test or a live check.
   - "Range doubles" scales targeting distances only. Pull or push distances and area sizes stay the same. Use one helper (`abilityFt`) from either sheet, and give a control without the feature.
   - After an awaited question, look up every token the action uses again, the actor's own included.
   - A card line that reports a change measures it before the change, not after.
+- Round 26 (Astra round 25):
+  - "Leaves the map" means off the map for everything until the creature returns: area selection, targeted ops, saves, displacement and turn-start or movement triggers. Use one predicate (`onMap`), not each op's own test of `hidden`. Ordinary hidden tokens still count. Test both kinds, then again after the return.
+  - Every distance a card reports uses the grid rule the move used (`feetFor` with alternating diagonals), not the larger axis. Test a diagonal and the straight controls.
+  - An action card gets its own controls when the feature's action lives on it, on both sheets. Suppress generic Resolve where Resolve can't do the action. Verify with real clicks on each sheet's card, not by calling the op directly.
+  - A user-and-stand feature resolves the linked pair first (`linkUser`, then the stand), from either sheet. That covers origins, ownership, caps and "you". Test each sheet with the tokens far apart, in both orders.
+  - Prompts state the limit the GM checks, through the same helper.
