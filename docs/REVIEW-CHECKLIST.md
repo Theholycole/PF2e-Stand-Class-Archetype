@@ -172,3 +172,11 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Every public announcement (launch, mark lists, hit titles) splits by visibility. A hidden creature's name goes on the GM-only card. Check it in the Player's rendered chat for each trigger path (movement, turn start).
   - A string with `${...}` uses backticks. Assert the rendered number in the actual notice.
   - Never pass a shared options object to `update`/`create`: Foundry writes the operation, including `parent`, back into it. Build a fresh object for each call.
+- Round 28 (Astra resolve-watch and round 27):
+  - When the generic reader gets an action's outcomes wrong (prerequisite conditions applied, durations swapped, choices missing), give the action its own op and button. Don't keep patching the parser. Test the written degrees on both sheets with real button clicks.
+  - Every paid action pays from its card (`payOrRefuse` with the card's id, so a manual Spend counts) and gives the point back on a save with no result. A refusal before the roll costs nothing.
+  - A timed increase records the value before it and the condition item it raised. Expiry restores that value on that item; a removed or replaced condition is left alone.
+  - Prerequisites ("up to two frightened creatures within 30 ft") are checked before payment, and the refusal says which creature failed which check.
+  - A non-condition result (sealed in a paper, a mouth that can't speak, "you choose its first action") gets an explicit mechanism or reminder, plus a manual control where automation can't finish it (out of combat).
+  - An effect with nobody left to resolve on posts no roll. Public feedback is the same whether nobody was left or only hidden creatures were hit.
+  - A result about a creature that is hidden now (even if it was visible when aimed) is GM-only, including owner whispers.
