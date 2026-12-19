@@ -53,3 +53,9 @@ Check each before sending a milestone. Each line has a test or a live check.
   - One-per-combat uses are claimed before the roll, inside a queue per user and ability, and given back if the resolution throws. Test two requests together and one after the other.
   - A free card keeps its free receipt on the message, so it can't be charged after the combat; new cards outside a combat cost normally.
   - Open every screenshot before handing it off (chat cards need the chat sidebar expanded and the card scrolled into view).
+- Round 8 (Astra round 7):
+  - Recheck every precondition after each await that can take time (a flag write): the combat and the surviving targets are checked again right before resolving, and only those targets are resolved.
+  - A requested save without a result is not a failure: stop before any damage or condition (all saves are rolled first) and give a claimed use back. Keep degree 0 as a real result.
+  - A receipt that matters for payment has a second copy (on the user); payment and the label read either, and losing both is told to the GM.
+  - Posting a summary is not part of the action: a failed post never undoes or repeats a completed roll; warn and post it later.
+  - Test interruptions: make each write or post throw, or change the scene while it's pending.
