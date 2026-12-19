@@ -190,3 +190,9 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A timer inherits ownership, baseline or expiry only while it still tracks the live condition item (`liveCond`). Test this sequence: the condition is removed, a fresh one is gained, then a second use. The new item must be tracked and restored.
   - Give every duration a single rule that feeds both the result line and the card's tail. Check both sides of the level, both in and out of combat.
   - Generated action cards must print every later-level line that changes that action (targets, damage, duration), at its level. Read the rendered card next to its buttons: the button and the text must say the same thing.
+- Round 31 (Astra round 30):
+  - A change to card text is a change to automation. When a generated card gains text, re-run the parser on it at the low levels: later lines must stay visible but give no save, damage, condition or default (`reachedLines` reads both list lines and paragraph headings).
+  - An action with distinct uses (Teleport Object) gets one control per use, each with its own save, damage and conditions, and never a mixed Resolve.
+  - A condition the rules give as a verb ("immobilizes") is still a condition: link it and check its degrees and duration.
+  - An action whose own control pays (the daily rewind) stores no card cost. Both sheets route to that control, the user pays once, and the cost follows the level.
+  - Test expectations come from the printed rules (a table of level → save, dice and conditions), never from the generator's own rule.
