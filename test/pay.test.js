@@ -203,3 +203,56 @@ test("Pull Across: a result card that fails to post keeps the rolled use spent, 
     assert.deepEqual(t.rolls, [true, false]);
     assert.equal(t.receipts.length, 2);
 });
+
+// (12-19, Astra round 8) result cards: one consumer, one card per completed resolution; a failed card is told to its own requester
+// once, never blocks the cards after it, and is posted once when posting works again, without another roll
+test("result cards: two resolutions together give exactly one card each", async () => {
+    const t = pullSetup();
+    await Promise.all(["One", "Two"].map((title) => t.send({ ...t.args("m1"), title, firstUseMark: null })));
+    assert.equal(t.rolls.length, 2);
+    assert.deepEqual(t.receipts.map((r) => r.content.match(/One|Two/)?.[0]).sort(), ["One", "Two"]);
+});
+
+test("result cards: Alpha's post fails; Beta and Gamma (other players) post; Alpha's requester alone is told; Alpha posts once later", async () => {
+    const t = pullSetup();
+    const post = ChatMessage.create, told = [];
+    game.socket.emit = (_, d) => told.push(`${d.to}:${d.text.split(":")[0]}`);
+    let alphaFails = true;
+    ChatMessage.create = async (d) => { if (alphaFails && d.content.includes("Alpha")) throw new Error("Alpha failed"); return post(d); };
+    for (const title of ["Alpha", "Beta", "Gamma"]) await t.send({ ...t.args("m1"), title, from: title, firstUseMark: null });
+    assert.equal(t.rolls.length, 3);
+    assert.deepEqual(t.receipts.map((r) => r.content.match(/Alpha|Beta|Gamma/)?.[0]), ["Beta", "Gamma"]);
+    assert.deepEqual(told, ["Alpha:Alpha"]);
+    alphaFails = false;
+    assert.equal(await A.retryResultCards(), true);
+    assert.equal(await A.retryResultCards(), true);
+    assert.deepEqual(t.receipts.map((r) => r.content.match(/Alpha|Beta|Gamma/)?.[0]), ["Beta", "Gamma", "Alpha"], "Alpha once");
+    assert.equal(t.rolls.length, 3, "no roll again");
+    ChatMessage.create = post;
+});
+
+test("first use: a give-back that can't be written is reported as such, never as 'still available'", async () => {
+    const t = pullSetup();
+    const write = t.user.setFlag;
+    let n = 0;
+    t.user.setFlag = async (...a) => { if (++n >= 2) throw new Error("restore failed"); await write(...a); t.canvas.scene.tokens.clear(); };
+    await t.send(t.args("m1"));
+    assert.deepEqual(t.rolls, []);
+    assert.equal(t.flags["firstUse.pull-across"]?.messageId, "m1", "the record is still claimed");
+    assert.ok(t.notices.some((x) => /couldn't be given back/.test(x)));
+    assert.ok(!t.notices.some((x) => /still available/.test(x)));
+});
+
+test("direct saves: a missing result is null (never a failure); every direct rollSave caller stops on null before applying anything", async () => {
+    const t = pullSetup();
+    const target = t.canvas.scene.tokens.get("diego").actor;
+    target.saves.will.roll = async () => null;
+    assert.equal(await A.rollSave(target, "will", 23), null);
+    target.saves.will.roll = async () => ({ degreeOfSuccess: 0 });
+    assert.equal(await A.rollSave(target, "will", 23), 0, "a real critical failure");
+    assert.equal(await A.rollSave({ saves: {} }, "will", 23), null);
+    const src = (await import("node:fs")).readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8").split("\n");
+    const calls = src.map((l, i) => [l, i]).filter(([l]) => /await rollSave\(/.test(l));
+    assert.equal(calls.length, 5, "Bomb Touch, Pain Link, Redirect Misfortune, Erasure, Gravity Flip");
+    for (const [l, i] of calls) assert.match(src[i + 1], /d === null/, `line ${i + 1}: ${l.trim()}`);
+});

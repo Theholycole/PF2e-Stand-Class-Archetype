@@ -120,8 +120,12 @@ async function removeCondition(actor, slug) {
 
 /** Roll a creature's save against a DC. Returns the degree of success (0 critical failure … 3 critical success). */
 export async function rollSave(actor, save, dc, opts = {}) {
-    return (await rollSaveResult(actor, save, dc, opts)) ?? 1;
+    // (12-19, Astra round 8) no fallback: null when no save was rolled, so no caller treats a missing result as a failure
+    return rollSaveResult(actor, save, dc, opts);
 }
+/** (12-19, Astra round 8) whether a creature has the save at all (checked before a price is paid) */
+const hasSave = (actor, save) => !!actor?.saves?.[save];
+const noSave = (name, save, label) => `${label}: ${name} has no ${save} save result, so nothing was applied.`;
 /** (12-19, Astra round 7) the same, but null when no save was rolled (no such statistic, no roll): the resolver never treats that as a failure */
 export async function rollSaveResult(actor, save, dc, { mod = 0, label = "Stand", traits = [], origin = null } = {}) {
     const stat = actor?.saves?.[save];
@@ -629,8 +633,10 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
     if (creature) {
         const t = toks(targetIds)[0];
         if (!t) return ui.notifications.warn("Target the creature your stand touched.");
+        if (!hasSave(t.actor, "fortitude")) return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch"));
         if (lv < 13 && !(await spendPoint(actor, 1, messageId))) return;
         const d = await rollSave(t.actor, "fortitude", standDC(actor), { label: "Bomb Touch" });
+        if (d === null) return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch"));
         if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"]);
         // (12-17 book) Detonate Creature rolls its own dice: half on a successful arming save, full on a failure, double on a critical failure
         const mult = d === 2 ? 0.5 : d === 0 ? 2 : 1;
@@ -835,8 +841,10 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     const t = toks(targetIds).find((x) => hosts.includes(x)) ?? hosts[0];
     if (!t) return ui.notifications.warn("You have no Pain Link host on this scene.");
     if (!c) return ui.notifications.warn("Pick a condition to move.");
+    if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Pain Link"));
     if (!(await spendPoint(actor, 1, messageId))) return;
     const d = await rollSave(t.actor, "will", standDC(actor), { label: "Pain Link" });
+    if (d === null) return ui.notifications.warn(noSave(t.name, "Will", "Pain Link"));
     const lines = [`${esc(t.name)}: ${DEGREE[d]}`];
     if (d <= 1) { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} moves from ${esc(actor.name)} to ${esc(t.name)}.`); }
     else lines.push("Negated: you keep it.");
@@ -867,10 +875,12 @@ OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, message
 OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), t = toks(targetIds)[0];
     if (!t) return ui.notifications.warn("Target the creature to redirect to.");
+    if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune"));
     const cost = await useFree(actor, "redirect-misfortune");
     if (!cost.ok) return;
     await markRound(actor, "redirect-misfortune");
     const d = await rollSave(t.actor, "will", standDC(actor), { label: "Redirect Misfortune" });
+    if (d === null) return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune"));
     const lines = [`${esc(t.name)}: ${DEGREE[d]} (${cost.text})`];
     // (12-17 book) a success still takes half its share (no conditions); a critical success negates
     if (d <= 2) {
@@ -1248,6 +1258,7 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
         if (M.tokenDistance(sq(toward), sq(t)) > reach) { lines.push(`${esc(t.name)}: farther than ${reach} ft.`); continue; }
         const willing = mode === "ally" && lv >= 9 && isAlly(t, actor);
         const d = willing ? 0 : await rollSave(t.actor, "fortitude", standDC(actor), { label: "Erasure" });
+        if (d === null) { lines.push(`${esc(t.name)}: no Fortitude save result, not pulled`); continue; }
         if (!willing && d >= 2) { lines.push(`${esc(t.name)}: ${DEGREE[d]}, not pulled`); continue; }
         const dest = M.pullDestination(sq(toward), sq(t), reach);
         await displace(scene, [{ id: t.id, ...dest }]);
@@ -1263,6 +1274,7 @@ OPS.push = async ({ actorUuid }) => {
     const lines = [], moves = [];
     for (const t of near) {
         const d = await rollSave(t.actor, "fortitude", standDC(actor), { label: "Gravity Flip" });
+        if (d === null) { lines.push(`${esc(t.name)}: no Fortitude save result, not moved`); continue; }
         if (d >= 2) { lines.push(`${esc(t.name)}: ${DEGREE[d]}`); continue; }
         const dest = M.pushDestination(sq(me), sq(t), dist);
         moves.push({ id: t.id, ...dest });
@@ -2170,22 +2182,32 @@ async function keepFreeReceipt(owner, messageId, from) {
     if (failed.length === 2) notice(from, `The free first use was resolved, but its card's free receipt couldn't be saved (${failed[0].reason?.message}). Don't charge that card.`);
     else if (failed.length) console.warn(MODULE_ID, "free receipt: one copy couldn't be saved", failed[0].reason);
 }
-/* (12-19, Astra round 7) A result card that fails to post never undoes a completed resolution: it is retried, and if it still fails
- * the GM gets its lines and it's tried again with the next card. */
+/* (12-19, Astra rounds 7-8) Result cards are posted by one consumer at a time, in order. A card that fails to post never undoes its
+ * resolution: its requester (and the GM) get its lines once, and it is retried, once each time, whenever another card is posted
+ * (or retryResultCards() is called); it never holds back the cards after it. */
 const PENDING_CARDS = [];
-async function postResult(actor, title, lines, from) {
-    PENDING_CARDS.push({ actor, title, lines });
-    while (PENDING_CARDS.length) {
-        const c = PENDING_CARDS[0];
-        try { await card(c.actor, c.title, c.lines); PENDING_CARDS.shift(); }
-        catch (e) {
-            console.error(MODULE_ID, "result card", e);
-            notice(from, `${c.title} was applied, but its result card couldn't be posted (it will be posted with the next result): ${c.lines.map((l) => String(l).replace(/<[^>]+>/g, "")).join("; ")}`);
-            return null;
+let CARD_CHAIN = Promise.resolve();
+function drainCards(entry = null) {
+    if (entry) PENDING_CARDS.push(entry);
+    const run = CARD_CHAIN.then(async () => {
+        for (const c of [...PENDING_CARDS]) {
+            try {
+                await card(c.actor, c.title, c.lines);
+                c.posted = true;
+                PENDING_CARDS.splice(PENDING_CARDS.indexOf(c), 1);
+            } catch (e) {
+                console.error(MODULE_ID, "result card", e);
+                if (!c.warned) { c.warned = true; notice(c.from, `${c.title} was applied, but its result card couldn't be posted (it will be tried again with the next result): ${c.lines.map((l) => String(l).replace(/<[^>]+>/g, "")).join("; ")}`); }
+            }
         }
-    }
-    return true;
+        return entry ? entry.posted === true : PENDING_CARDS.length === 0;
+    });
+    CARD_CHAIN = run.catch(() => {});
+    return run;
 }
+const postResult = (actor, title, lines, from) => drainCards({ actor, title, lines, from, posted: false, warned: false });
+export const retryResultCards = () => drainCards();
+export const pendingResultCards = () => PENDING_CARDS.map((c) => c.title);
 const liveTargets = (ids) => toks(ids).filter((t) => t.actor);
 OPS.resolveGeneric = async (args) => {
     const { targetIds, title, firstUseMark: mark = null, from = null } = args;
@@ -2202,19 +2224,26 @@ OPS.resolveGeneric = async (args) => {
             if (stale) { notice(from, `${title}: ${stale}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`); return null; }
             const first = mark.first !== false && !!mark.combat;
             if (first) await owner.setFlag(MODULE_ID, path, { combat: mark.combat, messageId: mark.messageId ?? null });
-            const giveBack = async () => { if (first) await owner.setFlag(MODULE_ID, path, before).catch(() => {}); };
+            // (12-19, Astra round 8) a give-back is confirmed by reading the record again; a failed one is reported, never announced as done
+            const giveBack = async () => {
+                if (!first) return true;
+                const same = () => JSON.stringify(owner.getFlag(MODULE_ID, path) ?? null) === JSON.stringify(before);
+                for (let i = 0; i < 2; i++) { try { await owner.setFlag(MODULE_ID, path, before); if (same()) return true; } catch (e) { console.error(MODULE_ID, "first use give-back", e); } }
+                notice(from, `${title}: the free first use couldn't be given back: ${owner.name}'s record still says it was used in this combat. GM: the next Pull Across from ${owner.name} should still be the free one (incapacitation, no Stand Point); clear the record with ${owner.name}.unsetFlag("${MODULE_ID}", "${path}").`);
+                return false;
+            };
             // (12-19, Astra round 7) recheck right before resolving: the claim's write takes time, and the combat or targets can change in it
             const again = firstUseStale(mark, first ? before : owner?.getFlag(MODULE_ID, path) ?? null, game.combat?.id ?? null);
             const live = liveTargets(targetIds);
             if (again || !live.length) {
-                await giveBack();
+                const back = await giveBack();
                 if (again) notice(from, `${title}: ${again}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`);
-                else gone(first ? "; the free first use is still available" : "");
+                else gone(first && back ? "; the free first use is still available" : "");
                 return null;
             }
             let res;
             try { res = await resolveGenericNow({ ...args, targetIds: live.map((t) => t.id) }); }
-            catch (e) { await giveBack(); throw e; }
+            catch (e) { const back = await giveBack(); if (e instanceof SaveIncomplete) e.restored = back; throw e; }
             // the rolls are made: the use stays spent whatever happens to the receipts and the result card
             if (first && mark.messageId) await keepFreeReceipt(owner, mark.messageId, from);
             return res;
@@ -2222,7 +2251,7 @@ OPS.resolveGeneric = async (args) => {
         return await finish(done);
     } catch (e) {
         // the GM was already warned by resolve(); the player who asked hears it too
-        if (e instanceof SaveIncomplete) { notice(from, `${e.message}${mark && mark.first !== false ? " The free first use is still available." : ""}`, { gm: false }); return null; }
+        if (e instanceof SaveIncomplete) { notice(from, `${e.message}${mark && mark.first !== false && e.restored !== false ? " The free first use is still available." : ""}`, { gm: false }); return null; }
         throw e;
     }
 };
