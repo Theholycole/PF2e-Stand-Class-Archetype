@@ -319,7 +319,7 @@ test("first use correction: GM card with a button that clears that claim only; t
     let n = 0;
     t.user.setFlag = async (...a) => { if (++n > 1) throw new Error("write failed"); await write(...a); t.canvas.scene.tokens.clear(); };
     await t.send(t.args("m1"));
-    assert.ok(t.notices.some((x) => /fromUuidSync\("Actor\.user"\)/.test(x)), "an executable command with the UUID");
+    assert.ok(t.notices.some((x) => /Restore the free first use/.test(x)) && !t.notices.some((x) => /unsetFlag/.test(x)), "no unguarded command");
     assert.ok(told.some((x) => /Ask the GM to restore it/.test(x)));
     const gmCard = t.receipts.find((r) => /still marked used/.test(r.content));
     assert.ok(gmCard, "a GM card");
@@ -330,7 +330,34 @@ test("first use correction: GM card with a button that clears that claim only; t
     t.flags["firstUse.pull-across"] = { combat: "c1", messageId: "m9" };
     await A.autoFromSocket({ op: "clearFirstUse", args: action.args });
     assert.equal(t.flags["firstUse.pull-across"].messageId, "m9");
-    t.flags["firstUse.pull-across"] = { combat: "c1", messageId: "m1" };
+    t.flags["firstUse.pull-across"] = { combat: "c1", messageId: "m1", attempt: "a later attempt on the same card" };
+    await A.autoFromSocket({ op: "clearFirstUse", args: action.args });
+    assert.ok(t.flags["firstUse.pull-across"], "a later claim on the same card isn't cleared");
+    t.flags["firstUse.pull-across"] = { combat: "c1", messageId: "m1", attempt: action.args.attempt };
     assert.equal(await A.autoFromSocket({ op: "clearFirstUse", args: action.args }), true);
     assert.equal(t.flags["firstUse.pull-across"], undefined);
+});
+
+// (12-19, Astra round 10, optional hardening) refunds reverse only this attempt, inside the payment queue
+test("refunds: a payment made elsewhere during the save, or just before, is never undone; a rejected roll and a failed refund keep a paid retry", async () => {
+    for (const mode of ["other card during redirect", "manual spend before bomb", "roll throws", "refund fails"]) {
+        const t = directSetup(), target = t.canvas.scene.tokens.get("diego").actor;
+        const pay = (id) => A.payAsGM({ actorUuid: t.user.uuid, messageId: id, cost: 1 });
+        t.messages.get("m2").item = t.msg.item;
+        if (mode === "other card during redirect") { target.saves.will.roll = async () => { await pay("m2"); return null; }; await t.send("redirect"); assert.equal(t.user.system.resources.focus.value, 1, mode); assert.equal(t.messages.get("m2").flags.spent, 1, mode); }
+        if (mode === "manual spend before bomb") { await Promise.all([pay("m1"), t.send("bombArm")]); assert.equal(t.user.system.resources.focus.value, 1, mode); assert.equal(t.msg.flags.spent, 1, mode); assert.equal(t.msg.flags.used, undefined, mode); }
+        if (mode === "roll throws") { target.saves.fortitude.roll = async () => { throw new Error("roll interrupted"); }; await t.send("bombArm"); assert.equal(t.user.system.resources.focus.value, 2, mode); assert.deepEqual(t.msg.flags, {}, mode); }
+        if (mode === "refund fails") {
+            const update = t.user.update.bind(t.user);
+            t.user.update = async (u) => { if (u["system.resources.focus.value"] === 2) throw new Error("refund interrupted"); return update(u); };
+            await t.send("bombArm");
+            assert.equal(t.user.system.resources.focus.value, 1, mode);
+            assert.equal(t.msg.flags.spent, 1, "the card stays paid");
+            assert.equal(t.msg.flags.used, undefined, "its use is reopened: a retry costs nothing");
+            assert.ok(t.notices.some((x) => /stays paid/.test(x)), mode);
+            t.setResult({ degreeOfSuccess: 3 }); t.user.update = update;
+            await t.send("bombArm");
+            assert.equal(t.user.system.resources.focus.value, 1, "no second debit");
+        }
+    }
 });

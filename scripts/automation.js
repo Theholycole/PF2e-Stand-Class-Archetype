@@ -120,38 +120,68 @@ async function removeCondition(actor, slug) {
 
 /** Roll a creature's save against a DC. Returns the degree of success (0 critical failure … 3 critical success). */
 export async function rollSave(actor, save, dc, opts = {}) {
-    // (12-19, Astra round 8) no fallback: null when no save was rolled, so no caller treats a missing result as a failure
-    return rollSaveResult(actor, save, dc, opts);
+    // (12-19, Astra rounds 8, 10) no fallback: null when no save was rolled (or the roll threw), so no caller treats a missing result
+    // as a failure and every caller stops before its effects
+    try { return await rollSaveResult(actor, save, dc, opts); }
+    catch (e) { console.error(MODULE_ID, `${opts.label ?? "Stand"} save`, e); return null; }
 }
 /** (12-19, Astra round 8) whether a creature has the save at all (checked before a price is paid) */
 const hasSave = (actor, save) => !!actor?.saves?.[save];
+const msgFrom = (messageId) => { const m = messageId ? game.messages.get(messageId) : null; return m?.author?.id ?? m?.user?.id ?? null; };
 const noSave = (name, save, label) => `${label}: ${name} has no ${save} save result, so nothing was applied.`;
-/* (12-19, Astra round 9) A price taken for a save that then gave no result is given back: the card's payment (unless the card had
- * already been paid by hand, in which case only its use is reopened, so a retry costs nothing more), a direct point, and per-combat
- * counters. Snapshot before paying, restore on a null save. */
-const pointPool = (actor) => { const u = actor?.type !== "character" ? userActor(actor) : null; return u?.system?.resources?.focus ? u : actor; };
-function paidSnapshot(actor, messageId = null, combatKeys = []) {
-    const msg = messageId ? game.messages.get(messageId) : null;
-    const pool = pointPool(actor);
-    return { messageId, spent: msg?.getFlag(MODULE_ID, "spent") ?? null, used: msg?.getFlag(MODULE_ID, "used") ?? null,
-        pool, focus: pool?.system?.resources?.focus?.value ?? null,
-        combat: game.combat ?? null, counters: Object.fromEntries(combatKeys.map((k) => [k, game.combat?.getFlag(MODULE_ID, k) ?? null])) };
-}
-async function restorePaid(snap) {
-    const msg = snap.messageId ? game.messages.get(snap.messageId) : null;
-    const nowSpent = msg?.getFlag(MODULE_ID, "spent") ?? null;
-    const focus = snap.pool?.system?.resources?.focus?.value;
-    // what this attempt took: the card's new payment, or a direct point
-    const refund = msg ? (!snap.spent && nowSpent ? nowSpent : 0) : snap.focus !== null && focus !== undefined && focus < snap.focus ? snap.focus - focus : 0;
-    if (msg) {
-        const u = {};
-        if (!snap.spent && nowSpent) u[`flags.${MODULE_ID}.-=spent`] = null;
-        if (snap.used) u[`flags.${MODULE_ID}.used`] = snap.used; else if (msg.getFlag(MODULE_ID, "used")) u[`flags.${MODULE_ID}.-=used`] = null;
-        if (Object.keys(u).length) await msg.update(u);
+/* (12-19, Astra rounds 9-10) A price taken for a save that then gave no result is given back, and only this attempt's part of it:
+ * payments return a receipt from inside the GM's payment queue (what this call debited, whether it set the card's payment, the card's
+ * earlier "used"), and the give-back runs in the same queue, so a payment made by anyone else in between is never touched. If the
+ * point can't be given back, the card stays paid and only its use is reopened (a retry costs nothing), and the GM and the requester
+ * are told. */
+async function spendReceipt(actor, n = 1, messageId = null) {
+    if (!isGM()) return { ok: await spendPoint(actor, n, messageId), unknown: true };
+    if (messageId) {
+        const r = await payAsGM({ actorUuid: actor.uuid, messageId, cost: n, use: true, receipt: true });
+        if (r.text) ui.notifications.warn(r.text);
+        return r;
     }
-    if (refund && snap.pool) await snap.pool.update({ "system.resources.focus.value": focus + refund });
-    if (snap.combat && Object.keys(snap.counters).length) await snap.combat.update(Object.fromEntries(Object.entries(snap.counters).map(([k, v]) => [flagKey(k), v])), QUIET);
-    return refund;
+    const run = PAY_CHAIN.then(async () => {
+        const pool = pointPool(actor), focus = pool?.system?.resources?.focus;
+        if (!focus || focus.value < n) { ui.notifications.warn(`${pool?.name ?? actor.name} doesn't have ${n} Stand Point${n > 1 ? "s" : ""}.`); return { ok: false }; }
+        await pool.update({ "system.resources.focus.value": focus.value - n });
+        return { ok: true, debited: n, pool };
+    });
+    PAY_CHAIN = run.catch(() => {});
+    return run;
+}
+const pointPool = (actor) => { const u = actor?.type !== "character" ? userActor(actor) : null; return u?.system?.resources?.focus ? u : actor; };
+function refundAttempt(rec, { label, from = null } = {}) {
+    const run = PAY_CHAIN.then(async () => {
+        if (!rec?.ok || rec.unknown) return 0;
+        const msg = rec.messageId ? game.messages.get(rec.messageId) : null;
+        let back = 0, failed = false;
+        if (rec.debited && rec.pool) {
+            const before = rec.pool.system?.resources?.focus?.value;
+            try { await rec.pool.update({ "system.resources.focus.value": before + rec.debited }); } catch (e) { console.error(MODULE_ID, "refund", e); }
+            if (rec.pool.system?.resources?.focus?.value === before + rec.debited) back = rec.debited; else failed = true;
+        }
+        if (msg) {
+            const u = {};
+            if (!rec.prevUsed && msg.getFlag(MODULE_ID, "used")) u[`flags.${MODULE_ID}.-=used`] = null;
+            // the card's payment goes only with its point, and only if this attempt made it
+            if (back && rec.attempt && msg.getFlag(MODULE_ID, "spentBy") === rec.attempt) Object.assign(u, { [`flags.${MODULE_ID}.-=spent`]: null, [`flags.${MODULE_ID}.-=spentBy`]: null });
+            try { if (Object.keys(u).length) await msg.update(u); } catch (e) { console.error(MODULE_ID, "refund card", e); }
+            if (!rec.prevUsed && msg.getFlag(MODULE_ID, "used")) failed = true;
+        }
+        if (failed) notice(from, `${label}: the save gave no result, but ${back ? "its card" : `the Stand Point`} couldn't be ${back ? "reopened" : "given back"}. ${msg && !msg.getFlag(MODULE_ID, "used") ? "The card stays paid: Resolve it again at no cost." : "GM: give the point back by hand (or reopen the card)."}`);
+        return back;
+    });
+    PAY_CHAIN = run.catch(() => {});
+    return run;
+}
+async function uncount(c) {
+    if (!c?.combat?.started) return;
+    if ((c.combat.getFlag(MODULE_ID, c.path) ?? 0) === c.now) await c.combat.update({ [flagKey(c.path)]: c.was || null }, QUIET);
+}
+async function unmarkRound(actor, key, round, was) {
+    const c = game.combat, path = `round.${actor.id}.${key}`;
+    if (c?.started && c.getFlag(MODULE_ID, path) === round) await c.update({ [flagKey(path)]: was ?? null }, QUIET);
 }
 const giveBackText = (refund, what = "Stand Point") => (refund ? ` ${refund} ${what}${refund > 1 ? "s" : ""} given back.` : "");
 /** (12-19, Astra round 7) the same, but null when no save was rolled (no such statistic, no roll): the resolver never treats that as a failure */
@@ -258,7 +288,7 @@ export function payAsGM(args) {
     PAY_CHAIN = run.catch(() => {});
     return run;
 }
-async function payNow({ actorUuid, messageId, cost, use = false }) {
+async function payNow({ actorUuid, messageId, cost, use = false, receipt = false }) {
     const message = game.messages.get(messageId);
     if (!message) return { ok: false, text: "That card is gone." };
     // a paid use (an automation button) happens once per card; the plain Spend button only pays (cost-math.js payDecision)
@@ -268,14 +298,17 @@ async function payNow({ actorUuid, messageId, cost, use = false }) {
     const before = pool?.system?.resources?.focus?.value;
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
-    if (fu?.free || freeReceipt(message, actorFrom(actorUuid))) return use ? { ok: true, free: true } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
+    if (fu?.free || freeReceipt(message, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
-    if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
+    // (12-19, Astra round 10) a receipt of this call's own changes, for refundAttempt
+    const prevUsed = !!message.getFlag(MODULE_ID, "used"), attempt = `pay${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    const rec = (extra) => (receipt ? { messageId, prevUsed, pool, ...extra } : extra);
+    if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return rec({ ok: true, already: true }); }
     try {
-        await message.update({ [`flags.${MODULE_ID}.spent`]: cost, ...(use ? { [`flags.${MODULE_ID}.used`]: true } : {}) });
+        await message.update({ [`flags.${MODULE_ID}.spent`]: cost, [`flags.${MODULE_ID}.spentBy`]: attempt, ...(use ? { [`flags.${MODULE_ID}.used`]: true } : {}) });
         try { await pool.update({ "system.resources.focus.value": before - cost }); }
-        catch (e) { await message.update({ [`flags.${MODULE_ID}.-=spent`]: null, [`flags.${MODULE_ID}.-=used`]: null }).catch(() => {}); throw e; }
+        catch (e) { await message.update({ [`flags.${MODULE_ID}.-=spent`]: null, [`flags.${MODULE_ID}.-=spentBy`]: null, [`flags.${MODULE_ID}.-=used`]: null }).catch(() => {}); throw e; }
     } catch (e) {
         console.error(MODULE_ID, "payCard", e);
         return { ok: false, text: "Spending failed; nothing was taken. Check F12." };
@@ -285,9 +318,9 @@ async function payNow({ actorUuid, messageId, cost, use = false }) {
         await ChatMessage.create({ speaker: message.speaker, content: `<p>${esc(pool.name)} spends ${cost} Stand Point${cost > 1 ? "s" : ""} (${before - cost} left).</p>` });
     } catch (e) {
         console.error(MODULE_ID, "payCard receipt", e);
-        return { ok: true, text: `${pool.name} spent ${cost} Stand Point${cost > 1 ? "s" : ""} (${before - cost} left), but the chat receipt couldn't be posted.` };
+        return rec({ ok: true, debited: cost, attempt, text: `${pool.name} spent ${cost} Stand Point${cost > 1 ? "s" : ""} (${before - cost} left), but the chat receipt couldn't be posted.` });
     }
-    return { ok: true };
+    return rec({ ok: true, debited: cost, attempt });
 }
 
 /** Per-combat free uses (Time Skip, Redirect Misfortune, Accelerate, Rage Field): free while any are left, then a surge. */
@@ -299,12 +332,15 @@ async function useFree(actor, key, { surge = true, messageId = null } = {}) {
     const limit = M.COMBAT_LIMIT[key]?.(lvOf(actor));
     if (combat?.started && limit !== undefined && used >= limit) return { ok: false, text: "already used this combat" };
     const count = async () => { if (combat?.started) await combat.update({ [flagKey(`free.${actor.id}.${key}`)]: used + 1 }, QUIET); };
-    if (used < free) { await count(); return { ok: true, text: `free (${free - used - 1} free left this combat)` }; }
+    // (12-19, Astra round 10) what this use changed, for a give-back: the counter it raised and the point it paid
+    const counted = { combat, path: `free.${actor.id}.${key}`, was: used, now: used + 1 };
+    if (used < free) { await count(); return { ok: true, counted, text: `free (${free - used - 1} free left this combat)` }; }
     if (!surge) return { ok: false, text: "already used this combat" };
     // (12-17 book) a use counts only once it's paid for
-    if (!(await spendPoint(actor, 1, messageId))) return { ok: false, text: "no Stand Points" };
+    const pay = await spendReceipt(actor, 1, messageId);
+    if (!pay.ok) return { ok: false, text: "no Stand Points" };
     await count();
-    return { ok: true, text: "1 Stand Point spent" };
+    return { ok: true, counted, pay, text: "1 Stand Point spent" };
 }
 
 /**
@@ -662,10 +698,10 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
         const t = toks(targetIds)[0];
         if (!t) return ui.notifications.warn("Target the creature your stand touched.");
         if (!hasSave(t.actor, "fortitude")) return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch"));
-        const snap = paidSnapshot(actor, messageId);
-        if (lv < 13 && !(await spendPoint(actor, 1, messageId))) return;
+        const pay = lv < 13 ? await spendReceipt(actor, 1, messageId) : null;
+        if (pay && !pay.ok) return;
         const d = await rollSave(t.actor, "fortitude", standDC(actor), { label: "Bomb Touch" });
-        if (d === null) { const back = await restorePaid(snap); return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
+        if (d === null) { const back = await refundAttempt(pay, { label: "Bomb Touch", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
         if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"]);
         // (12-17 book) Detonate Creature rolls its own dice: half on a successful arming save, full on a failure, double on a critical failure
         const mult = d === 2 ? 0.5 : d === 0 ? 2 : 1;
@@ -871,10 +907,10 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     if (!t) return ui.notifications.warn("You have no Pain Link host on this scene.");
     if (!c) return ui.notifications.warn("Pick a condition to move.");
     if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Pain Link"));
-    const snap = paidSnapshot(actor, messageId);
-    if (!(await spendPoint(actor, 1, messageId))) return;
+    const pay = await spendReceipt(actor, 1, messageId);
+    if (!pay.ok) return;
     const d = await rollSave(t.actor, "will", standDC(actor), { label: "Pain Link" });
-    if (d === null) { const back = await restorePaid(snap); return ui.notifications.warn(noSave(t.name, "Will", "Pain Link") + giveBackText(back)); }
+    if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.name, "Will", "Pain Link") + giveBackText(back)); }
     const lines = [`${esc(t.name)}: ${DEGREE[d]}`];
     if (d <= 1) { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} moves from ${esc(actor.name)} to ${esc(t.name)}.`); }
     else lines.push("Negated: you keep it.");
@@ -906,12 +942,15 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), t = toks(targetIds)[0];
     if (!t) return ui.notifications.warn("Target the creature to redirect to.");
     if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune"));
-    const snap = paidSnapshot(actor, null, [`free.${actor.id}.redirect-misfortune`, `round.${actor.id}.redirect-misfortune`]);
+    const roundWas = game.combat?.getFlag(MODULE_ID, `round.${actor.id}.redirect-misfortune`) ?? null;
     const cost = await useFree(actor, "redirect-misfortune");
     if (!cost.ok) return;
     await markRound(actor, "redirect-misfortune");
     const d = await rollSave(t.actor, "will", standDC(actor), { label: "Redirect Misfortune" });
-    if (d === null) { const back = await restorePaid(snap); return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune") + " Its use this round was given back." + giveBackText(back)); }
+    if (d === null) {
+        const back = await refundAttempt(cost.pay, { label: "Redirect Misfortune" });
+        await uncount(cost.counted); await unmarkRound(actor, "redirect-misfortune", game.combat?.round, roundWas);
+        return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune") + " Its use this round was given back." + giveBackText(back)); }
     const lines = [`${esc(t.name)}: ${DEGREE[d]} (${cost.text})`];
     // (12-17 book) a success still takes half its share (no conditions); a critical success negates
     if (d <= 2) {
@@ -2244,25 +2283,25 @@ const liveTargets = (ids) => toks(ids).filter((t) => t.actor);
  * claim (and nothing newer), plus a console command with the actor's UUID in case the card can't be posted; the player is told to ask
  * the GM. */
 async function firstUseCorrection(owner, mark, title, from) {
-    const claim = { combat: mark.combat, messageId: mark.messageId ?? null };
-    const cmd = `fromUuidSync("${owner.uuid}").unsetFlag("${MODULE_ID}", "firstUse.${mark.key}")`;
-    ui.notifications?.warn?.(`${title}: ${owner.name}'s free first use couldn't be given back. Use "Restore the free first use" on the GM card, or run ${cmd}.`);
+    const claim = { combat: mark.combat, messageId: mark.messageId ?? null, attempt: mark.attempt ?? null };
+    ui.notifications?.warn?.(`${title}: ${owner.name}'s free first use couldn't be given back. Use "Restore the free first use" on the GM card (whispered to GMs).`);
     if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text: `${title}: nothing was rolled, but the free first use couldn't be given back. Ask the GM to restore it.` });
     try {
         await card(null, `${owner.name}: free first use still marked used`, [`${title} rolled nothing, but the record couldn't be restored. The next Pull Across from ${owner.name} should be the free one (incapacitation, no Stand Point).`],
             { whisperGM: true, actions: [{ label: "Restore the free first use", op: "clearFirstUse", who: "gm", args: { ownerUuid: owner.uuid, key: mark.key, ...claim } }] });
     } catch (e) { console.error(MODULE_ID, "first use correction card", e); }
 }
-OPS.clearFirstUse = async ({ ownerUuid, key, combat, messageId = null }) => {
+OPS.clearFirstUse = (args) => firstUseQueue(`${args.ownerUuid}:${args.key}`, () => clearFirstUseNow(args));
+async function clearFirstUseNow({ ownerUuid, key, combat, messageId = null, attempt = null }) {
     const owner = actorFrom(ownerUuid), path = `firstUse.${key}`;
     const rec = owner?.getFlag(MODULE_ID, path);
     if (!owner || !rec) return ui.notifications.info("That free first use is already available.");
-    if (rec.combat !== combat || (rec.messageId ?? null) !== messageId) return ui.notifications.warn(`${owner.name}'s free first use has been used since; nothing was cleared.`);
+    if (rec.combat !== combat || (rec.messageId ?? null) !== messageId || (rec.attempt ?? null) !== attempt) return ui.notifications.warn(`${owner.name}'s free first use has been used since; nothing was cleared.`);
     await owner.unsetFlag(MODULE_ID, path);
     if (JSON.stringify(owner.getFlag(MODULE_ID, path) ?? null) !== "null") return ui.notifications.error(`Couldn't clear ${owner.name}'s free first use. Try again or check F12.`);
     ui.notifications.info(`${owner.name}'s free first use is available again.`);
     return true;
-};
+}
 OPS.resolveGeneric = async (args) => {
     const { targetIds, title, firstUseMark: mark = null, from = null } = args;
     // (12-19, Astra round 6) only targets still on the scene, with an actor; none left: nothing is rolled, posted or used up
@@ -2277,7 +2316,8 @@ OPS.resolveGeneric = async (args) => {
             const stale = firstUseStale(mark, before, game.combat?.id ?? null);
             if (stale) { notice(from, `${title}: ${stale}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`); return null; }
             const first = mark.first !== false && !!mark.combat;
-            if (first) await owner.setFlag(MODULE_ID, path, { combat: mark.combat, messageId: mark.messageId ?? null });
+            // (12-19, Astra round 10) each claim carries its own attempt id, so a correction can only ever clear the claim it was made for
+            if (first) { mark.attempt = `fu${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`; await owner.setFlag(MODULE_ID, path, { combat: mark.combat, messageId: mark.messageId ?? null, attempt: mark.attempt }); }
             // (12-19, Astra round 8) a give-back is confirmed by reading the record again; a failed one is reported, never announced as done
             const giveBack = async () => {
                 if (!first) return true;
