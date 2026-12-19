@@ -348,6 +348,8 @@ async function payNow({ actorUuid, messageId, cost, use = false, receipt = false
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
     if (waivedCost(message.item, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "No Stand Point to spend: arming a creature bomb is free from 13th level." };
+    // (round 32) a card whose ability has a per-combat free use still unspent (Erased Moment from 9th): a manual Spend takes nothing
+    if (!use && combatFreeLeft(message.item, actorFrom(actorUuid)) > 0) return { ok: false, text: "This combat's free use isn't spent yet: use the card's own button (no Stand Point to spend)." };
     if (fu?.free || freeReceipt(message, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
@@ -374,6 +376,14 @@ async function payNow({ actorUuid, messageId, cost, use = false, receipt = false
 }
 
 /** Per-combat free uses (Time Skip, Redirect Misfortune, Accelerate, Rage Field): free while any are left, then a surge. */
+/** (round 32) free uses left this combat for an action card that pays through the per-combat count (the user's, from either sheet) */
+const COMBAT_FREE_CARDS = { "time-skip-erased-moment": "erased-moment" };
+function combatFreeLeft(item, actor) {
+    const key = COMBAT_FREE_CARDS[item?.system?.slug], combat = game.combat;
+    if (!key || !combat?.started || !actor) return 0;
+    const user = linkUser(actor) ?? actor;
+    return (M.FREE_USES[key]?.(lvOf(user)) ?? 0) - (combat.getFlag(MODULE_ID, `free.${user.id}.${key}`) ?? 0);
+}
 async function useFree(actor, key, { surge = true, messageId = null } = {}) {
     const combat = game.combat;
     const free = M.FREE_USES[key]?.(lvOf(actor)) ?? 0;
@@ -1949,6 +1959,8 @@ OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     const r = await useFree(actor, key, { surge: key !== "accelerate-quicken", messageId });
     if (!r.ok) return refuse(`${label}: ${r.text}.`);
     const lines = [r.text];
+    // (round 32) the card that took the free use stays free: a later Spend on it takes nothing
+    if (r.ok && !r.pay && messageId && game.combat?.started) await keepFreeReceipt(firstUseOwner(actor) ?? actor, messageId, actor);
     if (key === "accelerate-quicken") {
         const stand = standActor(actor);
         if (stand) await putEffect(stand, "Effect: Accelerated", { flags: { origin: actor.uuid } });

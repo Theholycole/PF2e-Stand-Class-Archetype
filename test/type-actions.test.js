@@ -1117,3 +1117,20 @@ test("round 32: a hidden user's self-teleport card is GM-only; a visible user's 
         assert.equal(!!m.whisper?.length, hidden, `hidden ${hidden}`);
     }
 });
+test("round 32: a manual Spend on the Erased Moment card takes nothing while the combat's free use is unspent, or on the card that took it; a paid use still pays once", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.r.st.level = 9;
+    const store = {};
+    game.combat.getFlag = (m, k) => store[k];
+    game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) store[k.replace(/^flags\.[^.]+\./, "")] = v; };
+    game.combat.started = true;
+    x.msg.item = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/time-skip-erased-moment.json", import.meta.url), "utf8"));
+    x.r.u.system.resources.focus.value = 2;
+    let pay = await A.payAsGM({ actorUuid: x.r.u.uuid, messageId: x.msg.id, cost: 1 });
+    assert.equal(pay.ok, false); assert.equal(x.r.u.system.resources.focus.value, 2, "free use unspent: Spend refused");
+    pay = await A.payAsGM({ actorUuid: x.r.st.uuid, messageId: x.msg.id, cost: 1 });
+    assert.equal(pay.ok, false); assert.equal(x.r.u.system.resources.focus.value, 2, "also from the stand's card");
+    await x.w.send("freeUse", { actorUuid: x.r.st.uuid, key: "erased-moment", label: "Erased Moment", messageId: x.msg.id });
+    assert.equal(x.r.u.system.resources.focus.value, 2, "the free use");
+    pay = await A.payAsGM({ actorUuid: x.r.u.uuid, messageId: x.msg.id, cost: 1 });
+    assert.equal(pay.ok, false); assert.equal(x.r.u.system.resources.focus.value, 2, "the card that took the free use stays free");
+});
