@@ -95,6 +95,9 @@ export function refreshUpdate(oldItem, source, moduleId, { level = null } = {}) 
         let at = level === null ? (oldItem.system?.actions?.value ?? system.actions.value) : (source.flags[moduleId].actionBase ?? system.actions.value);
         if (level !== null) for (const [lv, c] of steps) if (level >= lv) at = c;
         system.actions = { ...system.actions, value: at };
+        // (round 37) and its action icon (the character sheet shows the image)
+        const icon = String(source.img ?? "").match(/^(.*systems\/pf2e\/icons\/actions\/)(OneAction|TwoActions|ThreeActions)\.webp$/);
+        if (icon && ({ 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" })[at]) source = { ...source, img: `${icon[1]}${({ 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" })[at]}.webp` };
     }
     const next = { name: source.name, img: source.img, system, flags };
     const before = { name: oldItem.name, img: oldItem.img, system: oldItem.system, flags: oldItem.flags ?? {} };

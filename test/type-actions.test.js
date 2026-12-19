@@ -1560,13 +1560,17 @@ test("round 37: level-based action costs survive an item refresh (existing and l
     const a = refreshUpdate(legacy, heat, MOD, { level: 9 });
     assert.equal(a.system.actions.value, 1);
     assert.equal(actionUpdate({ ...a, id: "L" }, 9), null);
+    assert.match(a.img, /OneAction\.webp$/, "its icon too (the character sheet shows it)");
+    // a 1-action copy whose icon still says two: only the icon changes; once current, a second refresh changes nothing
     const b = refreshUpdate(current, heat, MOD, { level: 9 });
-    assert.equal(b, null, "an up-to-date 1-action copy at 9th isn't touched");
-    // a second refresh without reload changes nothing; the level unknown keeps the copy's own count
-    assert.equal(refreshUpdate({ ...current, ...a, system: a.system, flags: a.flags }, heat, MOD, { level: 9 }), null);
-    assert.equal(refreshUpdate(current, heat, MOD), null);
+    assert.deepEqual([b.system.actions.value, b.img.split("/").pop()], [1, "OneAction.webp"]);
+    const fixed = { ...current, img: b.img };
+    assert.equal(refreshUpdate(fixed, heat, MOD, { level: 9 }), null);
+    assert.equal(refreshUpdate({ ...legacy, ...a, system: a.system, flags: a.flags }, heat, MOD, { level: 9 }), null);
+    assert.equal(refreshUpdate(fixed, heat, MOD), null, "level unknown: the copy's own count and icon");
+    assert.deepEqual(actionUpdate({ id: "C", img: current.img, flags: heat.flags, system: { actions: { value: 1 } } }, 9), { _id: "C", "system.actions.value": 1, img: b.img });
     // level down to 8: 2 actions
-    assert.equal(refreshUpdate(current, heat, MOD, { level: 8 }).system.actions.value, 2);
+    assert.deepEqual((({ system, img }) => [system.actions.value, img.split("/").pop()])(refreshUpdate(fixed, heat, MOD, { level: 8 })), [2, "TwoActions.webp"]);
     // String Net: 2 actions to 16th, 1 from 17th, back to 2 at 16th
     const net = read("unravel-surge-string-net");
     assert.deepEqual([net.flags[MOD].actionBase, net.flags[MOD].actionSteps], [2, [[17, 1]]]);

@@ -11,8 +11,17 @@ export function holderLevel(actor) {
 /** The update a card needs at this holder's level, or null. */
 export function actionUpdate(item, level) {
     const want = actionsAt(item?.flags?.[MODULE_ID], level);
-    if (want === null || want === undefined || item?.system?.actions?.value === want) return null;
-    return { _id: item.id, "system.actions.value": want };
+    if (want === null || want === undefined) return null;
+    // (round 37, found live) the character sheet shows the item's image, PF2e's action icon for its count: it changes with the count
+    const img = actionImg(item?.img, want);
+    if (item?.system?.actions?.value === want && img === item?.img) return null;
+    return { _id: item.id ?? item._id, "system.actions.value": want, ...(img !== item?.img ? { img } : {}) };
+}
+const ICONS = { 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" };
+/** PF2e's default action icon for a count, when the item still uses a default action icon (a custom image is kept). */
+export function actionImg(img, count) {
+    const m = String(img ?? "").match(/^(.*systems\/pf2e\/icons\/actions\/)(OneAction|TwoActions|ThreeActions)\.webp$/);
+    return m && ICONS[count] ? `${m[1]}${ICONS[count]}.webp` : img;
 }
 export async function syncActionCosts(actor) {
     if (!actor?.items) return 0;
