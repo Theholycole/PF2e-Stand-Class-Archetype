@@ -91,3 +91,11 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Every generated action item of an ability gets that ability's dedicated buttons (and no generic resolver) — check the parent and each action card.
   - A paid one-shot card (release → GM button) is bound by an id: once done, refused on every path; cancel/invalid stays retryable.
   - "You choose" in the book means a real choice in the UI, with sensible defaults, and an honest report.
+- Round 16 (Astra round 15):
+  - Resources an ability tracks live on one owner (the user), whichever sheet (user or stand mirror) acts.
+  - Book limits shared across kinds (object and creature bombs) are counted together.
+  - A singular button acts on one chosen thing.
+  - A cost the book waives at a level: no Spend button, and the payment path refuses it.
+  - Player-facing previews and results never name GM-hidden tokens; whispered rolls still show their header, so anonymize it.
+  - Between a preview and the roll, recheck coverage; changes stop the roll and keep the action retryable.
+  - Visibility claims need a real Player account check.
