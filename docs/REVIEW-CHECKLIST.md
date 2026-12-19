@@ -30,3 +30,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Body-part abilities list every part the level allows (Cube the Arms from 9th) and the Surge's eyes/ears/throat (two from 17th), with the Price shown first.
   - Reminders stay short; higher-level tiers go in "later" (an "At higher levels" disclosure). An ability with its own roll buttons has no second inline roll in its text.
   - The stand-ownership prompt waits after an ownership change and re-reads at the click.
+- Round 4 (Astra round 3):
+  - Two-part choices stay distinct: different defaults, a change moves the other picker, submit refuses duplicates (check all pairs; one picker below the level).
+  - Incapacitation from the item's own cost line becomes an item trait and a traits:incapacitation on its saves; resolver saves pass the user as origin so PF2e adjusts a higher-level saver once. Check equal and higher level on both the resolver and the inline check.
+  - A stand pair counts only when both UUIDs resolve and point at each other, from either sheet.
+  - Picker text names each choice's own effect; speed text only beside Legs.
+  - Inline handlers in dialog HTML are stripped: wire listeners in promptForm's render callback.
+  - Repeat player-account checks for resolver abilities (Cube a Part).
