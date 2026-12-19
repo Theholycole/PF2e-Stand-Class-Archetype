@@ -146,3 +146,31 @@ test("button pass: resolveChosen receives reachCheck (a free name there threw fo
     assert.match(src, /async function resolveChosen\([^)]*reachCheck = null\)/);
     assert.match(src, /resolveChosen\(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark, reachCheck\)/);
 });
+
+test("round 18: one user-owned store for both sheets, Bulk cap enforced, dedicated deck handlers on each card", async () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /const storeOwner = \(actor\) => bombOwner\(actor\)/);
+    assert.match(src, /list = list\.filter\(\(e\) => bulkFits\(e\.bulk, lv\)\)/);
+    assert.match(src, /if \(!bulkFits\(card0\.bulk, lv\)\) return/);
+    // refusals come before the Card Burst payment, and the object leaves the deck before the roll
+    const flick = src.slice(src.indexOf("OPS.cardFlick"), src.indexOf("OPS.phaseRelease"));
+    assert.ok(flick.indexOf("nothing stored") < flick.indexOf("spendPoint("));
+    assert.ok(flick.indexOf("deck.splice(index, 1)") < flick.indexOf("await resolve("));
+    assert.match(src, /case "card-storage-flick-a-card":\n\s+case "card-storage-card-burst": \{/);
+    assert.match(src, /"card-storage", "card-storage-flick-a-card", "card-storage-card-burst"\]/);
+    const { cardCap } = await import("../scripts/automation-math.js");
+    const fits = (b, lv) => (b === "L" ? 0.1 : Number(b)) <= cardCap(lv);
+    assert.deepEqual([1, 5, 9, 13, 17].map((lv) => ["L", "1", "2", "3", "4", "6", "12"].filter((b) => fits(b, lv)).at(-1)), ["1", "3", "4", "6", "12"]);
+    assert.deepEqual([1, 5, 9, 13].map((lv) => ["1", "2", "3", "4", "6", "12"].find((b) => !fits(b, lv))), ["2", "4", "6", "12"]);
+});
+
+test("round 18: hidden results split by visibility for Pain Link, Redirect Misfortune, Erasure and Gravity Flip; previewed burst counts compared", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /return splitCard\(actor, "Erasure: pull", lines, "Nobody was pulled\."\)/);
+    assert.match(src, /return splitCard\(actor, `Gravity Flip:/);
+    assert.match(src, /"Redirect Misfortune \(hidden, GM only\)", gmLines, \{ gmOnly: true \}/);
+    assert.match(src, /`\$\{title\} \(hidden, GM only\)`, \[`\$\{esc\(t\.name\)\}: \$\{DEGREE\[d\]\}`/);
+    assert.match(src, /hiddenScope\(\[t\], \(\) => applyParts\(t, \[\{ total: amount, type: "untyped" \}\]\)\)/);
+    assert.match(src, /seenCounts\[t\.id\] !== count\.get\(t\.id\)/);
+    assert.match(src, /seen: cover\.map\(\(t\) => t\.id\), seenCounts \}/);
+});

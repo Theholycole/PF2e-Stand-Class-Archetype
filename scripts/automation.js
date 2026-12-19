@@ -65,7 +65,7 @@ function isAlly(t, user) {
     return t.disposition === disp;
 }
 const isUserSide = (t, user) => t.actor && (t.actor.id === user.id || t.actor.id === standActor(user)?.id);
-const targetsNow = () => [...game.user.targets].map((t) => t.document);
+const targetsNow = () => [...(game.user?.targets ?? [])].map((t) => t.document);
 const names = (list) => list.map((t) => t.name).join(", ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const DamageRoll = () => CONFIG.Dice.rolls.find((r) => r.name === "DamageRoll");
@@ -266,6 +266,24 @@ async function card(actor, title, lines, { actions = [], whisperGM = false, gmOn
     else if (whisperGM) data.whisper = [...new Set([...ChatMessage.getWhisperRecipients("GM"), ...game.users.filter((u) => actor?.testUserPermission(u, "OWNER"))].map((u) => u.id))];
     return ChatMessage.create(data);
 }
+
+/** (12-19, Astra round 18) run fn with these GM-hidden tokens' messages (saves, damage taken) made GM-only. */
+async function hiddenScope(tokens, fn) {
+    const ids = tokens.filter((t) => t?.hidden && !HIDDEN_SPEAKERS.has(t.id)).map((t) => t.id);
+    ids.forEach((id) => HIDDEN_SPEAKERS.add(id));
+    try { return await fn(); } finally { ids.forEach((id) => HIDDEN_SPEAKERS.delete(id)); }
+}
+/** (12-19, Astra round 18) a result card split by visibility: rows about visible creatures on the public card, rows about GM-hidden
+ *  ones on a GM-only card. rows: [{ t, text }] or plain strings (public). */
+async function splitCard(actor, title, rows, empty = null) {
+    const pub = rows.filter((r) => typeof r === "string" || !r.t?.hidden).map((r) => (typeof r === "string" ? r : r.text));
+    const gm = rows.filter((r) => typeof r !== "string" && r.t?.hidden).map((r) => r.text);
+    if (gm.length) await card(actor, `${title} (hidden, GM only)`, gm, { gmOnly: true });
+    if (pub.length || !gm.length) return card(actor, title, pub.length ? pub : empty ? [empty] : []);
+    return card(actor, title, empty ? [empty] : []);
+}
+/** A name for messages players may see: GM-hidden tokens stay unnamed. */
+const shownName = (t, fallback = "the creature") => (t?.hidden ? fallback : t?.name);
 
 /** Stand Points: spend one (false and a warning if there are none). With a chat card's messageId, the card is paid once only
  *  (12-19, Astra S4): its "Spend" button and its automation buttons share one payment, recorded on the message by the GM. */
@@ -818,7 +836,7 @@ async function blastCards(actor, title, { hit, spared, byToken, extraNote = new 
     if (gm.length) await card(actor, `${title}: hidden creatures (GM only)`, gm, { gmOnly: true });
 }
 
-OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds = null, seen = null, creatureIds = null, from = null }) => {
+OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds = null, seen = null, seenCounts = null, creatureIds = null, from = null }) => {
     const actor = actorFrom(actorUuid), owner = bombOwner(actor), lv = lvOf(owner), b = M.bomb(lv), scene = canvas.scene;
     const formula = `(${b.dice}d6)[force]`;
     if (which === "touch") {
@@ -853,6 +871,8 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
         if (newcomers.length) return notice(from, `Detonate: ${names(newcomers)} moved into the blast after you looked. ${STOP} to choose.`);
         const gone = seen.map((id) => scene.tokens.get(id)).filter((t) => t && !t.hidden && !count.has(t.id));
         if (gone.length) return notice(from, `Detonate: ${names(gone)} left the blast after you looked. ${STOP}.`);
+        const shifted = seenCounts ? all.filter((t) => !t.hidden && seenCounts[t.id] !== undefined && seenCounts[t.id] !== count.get(t.id)) : [];
+        if (shifted.length) return notice(from, `Detonate: ${names(shifted)} moved within the blast after you looked. ${STOP}.`);
     }
     const visKey = (m) => [...m].filter(([id]) => !scene.tokens.get(id)?.hidden).map(([id, n]) => `${id}:${n}`).sort().join();
     const hiddenSpare = [];
@@ -926,11 +946,13 @@ async function pickDetonateSpares(actor, lv, allAtOnce) {
     const going = lv >= 17 && allAtOnce ? bombs : [bombs[0]];
     // (12-19, Astra round 15) a player sees only creatures the GM hasn't hidden; the GM decides for hidden ones, privately
     const cover = canvas.scene.tokens.filter((t) => t.actor && (game.user.isGM || !t.hidden) && going.some((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)));
-    if (!cover.length) return { spareIds: [], seen: [] };
+    if (!cover.length) return { spareIds: [], seen: [], seenCounts: {} };
+    // (12-19, Astra round 18) how many bursts cover each creature, as previewed: the GM compares before rolling
+    const seenCounts = Object.fromEntries(cover.map((t) => [t.id, going.filter((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)).length]));
     const rows = cover.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><input type="checkbox" name="spare-${t.id}" ${isAlly(t, owner) || isUserSide(t, owner) ? "checked" : ""}><span>spare</span></div>`).join("");
     const r = await promptForm("Detonate: the blast spares creatures you choose", `<p>The blast covers:</p>${rows}`);
     if (!r) return null;
-    return { spareIds: cover.filter((t) => r[`spare-${t.id}`]).map((t) => t.id), seen: cover.map((t) => t.id) };
+    return { spareIds: cover.filter((t) => r[`spare-${t.id}`]).map((t) => t.id), seen: cover.map((t) => t.id), seenCounts };
 }
 /** (12-19, Astra round 15) Detonate Creature: which armed creature goes off: the targeted one, the only one, or ask to target one. */
 async function pickArmedCreature(actor) {
@@ -1117,11 +1139,17 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     const pay = await spendReceipt(actor, 1, messageId);
     if (!pay.ok) return;
     const d = await rollSave(t.actor, "will", standDC(actor), { quiet: !!t.hidden, label: "Pain Link" });
-    if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.name, "Will", "Pain Link") + giveBackText(back)); }
-    const lines = [`${esc(t.name)}: ${DEGREE[d]}`];
-    if (d <= 1) { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} moves from ${esc(actor.name)} to ${esc(t.name)}.`); }
-    else lines.push("Negated: you keep it.");
-    return card(actor, "Pain Link: a condition passes down the link (surge)", lines);
+    if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(shownName(t, "the host"), "Will", "Pain Link") + giveBackText(back)); }
+    // (12-19, Astra round 18) a GM-hidden host: the GM gets its name and degree; players read what happened to their condition
+    const moved = d <= 1;
+    if (moved) await hiddenScope([t], async () => { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); });
+    const what = `${c.slug}${c.value > 1 ? ` ${c.value}` : ""}`;
+    const title = "Pain Link: a condition passes down the link (surge)";
+    if (t.hidden) {
+        await card(actor, `${title} (hidden, GM only)`, [`${esc(t.name)}: ${DEGREE[d]}`, moved ? `${what} moves from ${esc(actor.name)} to ${esc(t.name)}.` : "Negated."], { gmOnly: true });
+        return card(actor, title, [moved ? `${what} moves from ${esc(actor.name)} down the link.` : "Negated: you keep it."]);
+    }
+    return card(actor, title, [`${esc(t.name)}: ${DEGREE[d]}`, moved ? `${what} moves from ${esc(actor.name)} to ${esc(t.name)}.` : "Negated: you keep it."]);
 };
 /** Share Wounds, Share Conditions (5th surge) and Deep Share (17th), as the 12-17 book has them. */
 OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, messageId }) => {
@@ -1157,19 +1185,23 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
     if (d === null) {
         const back = await refundAttempt(cost.pay, { label: "Redirect Misfortune" });
         await uncount(cost.counted); await unmarkRound(actor, "redirect-misfortune", game.combat?.round, roundWas);
-        return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune") + " Its use this round was given back." + giveBackText(back)); }
-    const lines = [`${esc(t.name)}: ${DEGREE[d]} (${cost.text})`];
+        return ui.notifications.warn(noSave(shownName(t), "Will", "Redirect Misfortune") + " Its use this round was given back." + giveBackText(back)); }
+    // (12-19, Astra round 18) a GM-hidden target: names and its degree on a GM-only card; its damage message GM-only too
+    const nm = (x) => esc(x === t ? (t.hidden ? "the creature" : t.name) : x.name);
+    const lines = [`${nm(t)}: ${t.hidden ? "resolved by the GM" : DEGREE[d]} (${cost.text})`], gmLines = [`${esc(t.name)}: ${DEGREE[d]}`];
     // (12-17 book) a success still takes half its share (no conditions); a critical success negates
     if (d <= 2) {
         const share = Math.floor((loss * 3) / 4);
         const amount = d <= 1 && lv >= 5 ? loss : d === 2 ? Math.floor(share / 2) : share;
         const hp = actor.system.attributes.hp;
         await actor.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + amount) }, QUIET);
-        const dealt = await applyParts(t, [{ total: amount, type: "untyped" }]);
-        lines.push(`${amount} redirected: ${esc(actor.name)} gets it back, ${esc(t.name)} takes ${dealt}.`);
+        const dealt = await hiddenScope([t], () => applyParts(t, [{ total: amount, type: "untyped" }]));
+        lines.push(t.hidden ? `${amount} redirected: ${esc(actor.name)} gets it back.` : `${amount} redirected: ${esc(actor.name)} gets it back, ${esc(t.name)} takes ${dealt}.`);
+        gmLines.push(`${esc(t.name)} takes ${dealt}.`);
         const c = lv >= 9 && d <= 1 ? (conditions ?? [])[0] : null;
-        if (c?.slug) { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} goes with it.`); }
-    } else lines.push("Negated: you keep the damage.");
+        if (c?.slug) { await hiddenScope([t], async () => { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); }); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} goes with it.`); }
+    } else lines.push(t.hidden ? "You keep the damage." : "Negated: you keep the damage.");
+    if (t.hidden) await card(actor, "Redirect Misfortune (hidden, GM only)", gmLines, { gmOnly: true });
     return card(actor, "Redirect Misfortune", lines);
 };
 
@@ -1278,23 +1310,53 @@ OPS.reunion = async ({ actorUuid, targetIds }) => {
 };
 
 /* Card Storage, Phase Store, Paper Seal: what's stored, kept as flags on the user. */
+/* (12-19, Astra round 18) Card Storage's deck, Phase Store's blows and Paper Seal's papers belong to the user: the stand's mirror
+   cards edit, pick and use the same list. The deck's Bulk is checked against the storage cap here and again on use. */
+const storeOwner = (actor) => bombOwner(actor);
+const STORE_MAX = { deck: () => 4, phase: (lv) => (lv >= 17 ? 2 : 1), seals: () => 6 };
+const bulkValue = (b) => (b === "L" ? 0.1 : Number(b));
+const bulkFits = (b, lv) => Number.isFinite(bulkValue(b)) && bulkValue(b) <= M.cardCap(lv);
 OPS.store = async ({ actorUuid, key, entries }) => {
-    const actor = actorFrom(actorUuid);
-    await actor.setFlag(MODULE_ID, key, entries);
+    const owner = storeOwner(actorFrom(actorUuid)), lv = lvOf(owner);
+    if (!STORE_MAX[key]) return;
+    let list = (entries ?? []).slice(0, STORE_MAX[key](lv));
+    if (key === "deck") {
+        const over = list.filter((e) => !bulkFits(e.bulk, lv));
+        if (over.length) ui.notifications.warn(`Card Storage: ${esc(over.map((e) => e.name).join(", "))} is over your ${M.cardCap(lv)}-Bulk cap and wasn't stored.`);
+        list = list.filter((e) => bulkFits(e.bulk, lv));
+    }
+    await owner.setFlag(MODULE_ID, key, list);
 };
-OPS.cardFlick = async ({ actorUuid, targetIds, index, surge, messageId }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor), deck = actor.getFlag(MODULE_ID, "deck") ?? [];
-    const card0 = deck[index], t = toks(targetIds)[0];
-    if (!card0 || !t) return ui.notifications.warn("Pick a stored object and target a creature.");
+/** The entry picked on a client, found again on the GM: same index and contents, else the first matching one, else null. */
+function storedEntry(list, index, entry) {
+    const same = (e) => e && entry && Object.keys(entry).every((k) => String(e[k] ?? "") === String(entry[k] ?? ""));
+    if (!entry) return list[index] ? index : -1;
+    if (same(list[index])) return index;
+    return list.findIndex(same);
+}
+OPS.cardFlick = async ({ actorUuid, targetIds, index, entry, surge, messageId }) => {
+    const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), deck = owner.getFlag(MODULE_ID, "deck") ?? [];
+    const t = toks(targetIds)[0];
+    if (!t) return ui.notifications.warn("Target the creature first.");
+    if (surge && lv < 9) return ui.notifications.warn("Card Burst comes at 9th level.");
+    // (12-19, Astra round 18) the picked object must still be in the deck and within the cap; refusals come before any payment
+    index = storedEntry(deck, index, entry);
+    const card0 = deck[index];
+    if (!card0) return ui.notifications.warn(deck.length ? "That object is no longer in the deck (pick again)." : "Card Storage: nothing stored.");
+    if (!bulkFits(card0.bulk, lv)) return ui.notifications.warn(`Card Storage: ${esc(card0.name)} is over your ${M.cardCap(lv)}-Bulk cap.`);
     if (surge && !(await spendPoint(actor, 1, messageId))) return;
-    const formula = surge ? `(${M.dice.S(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
-    const { lines } = await resolve({ actor, tokens: [t], title: "Card Storage", damage: formula, save: "reflex" });
+    // take it out before rolling, so a second click can't use it again
     deck.splice(index, 1);
-    await actor.setFlag(MODULE_ID, "deck", deck);
-    return card(actor, `A card bursts open at ${t.name}: ${esc(card0.name)}`, [...lines, "The object lands next to the target."]);
+    await owner.setFlag(MODULE_ID, "deck", deck);
+    const formula = surge ? `(${M.dice.S(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
+    const { lines } = await resolve({ actor, tokens: [t], title: surge ? "Card Burst" : "Card Storage", damage: formula, save: "reflex" });
+    const title = `A card bursts open at ${t.name}: ${esc(card0.name)}${surge ? " (Card Burst)" : ""}`;
+    if (t.hidden) { await card(actor, `${title} (GM only)`, lines, { gmOnly: true }); return card(actor, `A card bursts open: ${esc(card0.name)}`, ["The GM resolves it.", "The object lands next to the target."]); }
+    return card(actor, title, [...lines, "The object lands next to the target."]);
 };
-OPS.phaseRelease = async ({ actorUuid, targetIds, index }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor), list = actor.getFlag(MODULE_ID, "phase") ?? [];
+OPS.phaseRelease = async ({ actorUuid, targetIds, index, entry }) => {
+    const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), list = owner.getFlag(MODULE_ID, "phase") ?? [];
+    index = storedEntry(list, index, entry);
     const blow = list[index], t = toks(targetIds)[0];
     if (!blow || !t) return ui.notifications.warn("Pick a stored blow and target the creature that touched it.");
     // (12-17 book) a stored Strike adds 6 at 5th, 10 at 13th, 12 at 17th; the surge blow is 5d6+8 … 12d6+18 bludgeoning
@@ -1302,11 +1364,12 @@ OPS.phaseRelease = async ({ actorUuid, targetIds, index }) => {
     const formula = blow.surge ? `(${M.phaseSurge(lv)})[bludgeoning]` : `(${blow.dice}${flat ? `+${flat}` : ""})[${blow.type || "bludgeoning"}]`;
     const { lines } = await resolve({ actor, tokens: [t], title: "Phase Store", damage: formula, save: "reflex", outcome: (d) => (d === 0 && lv >= 5 ? { conditions: [["off-guard", 1], ...(lv >= 17 ? [["immobilized", 1]] : [])], timers: [["off-guard", "end-user"]], notes: ["thrown off its footing: off-guard until the end of your next turn (comes off by itself)"] } : {}) });
     list.splice(index, 1);
-    await actor.setFlag(MODULE_ID, "phase", list);
+    await owner.setFlag(MODULE_ID, "phase", list);
     return card(actor, `A stored blow lands on ${t.name}`, lines);
 };
-OPS.unfold = async ({ actorUuid, targetIds, index, focused }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor), list = actor.getFlag(MODULE_ID, "seals") ?? [];
+OPS.unfold = async ({ actorUuid, targetIds, index, entry, focused }) => {
+    const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), list = owner.getFlag(MODULE_ID, "seals") ?? [];
+    index = storedEntry(list, index, entry);
     const seal = list[index], tokens = toks(targetIds);
     if (!seal || !tokens.length) return ui.notifications.warn("Pick a sealed paper and target the creature (from 5th, every creature in the 10-ft burst).");
     const type = seal.type || "fire";
@@ -1320,7 +1383,7 @@ OPS.unfold = async ({ actorUuid, targetIds, index, focused }) => {
     });
     for (const t of hit) if (degrees.get(t) === 0) await applyParts(t, [{ persistent: true, formula: "1d6", type }]);
     list.splice(index, 1);
-    await actor.setFlag(MODULE_ID, "seals", list);
+    await owner.setFlag(MODULE_ID, "seals", list);
     return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines);
 };
 
@@ -1543,16 +1606,16 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     const toward = standT ?? userT;
     const lines = [];
     for (const t of toks(targetIds)) {
-        if (M.tokenDistance(sq(toward), sq(t)) > reach) { lines.push(`${esc(t.name)}: farther than ${reach} ft.`); continue; }
+        if (M.tokenDistance(sq(toward), sq(t)) > reach) { lines.push({ t, text: `${esc(t.name)}: farther than ${reach} ft.` }); continue; }
         const willing = mode === "ally" && lv >= 9 && isAlly(t, actor);
         const d = willing ? 0 : await rollSave(t.actor, "fortitude", standDC(actor), { quiet: !!t.hidden, label: "Erasure" });
-        if (d === null) { lines.push(`${esc(t.name)}: no Fortitude save result, not pulled`); continue; }
-        if (!willing && d >= 2) { lines.push(`${esc(t.name)}: ${DEGREE[d]}, not pulled`); continue; }
+        if (d === null) { lines.push({ t, text: `${esc(t.name)}: no Fortitude save result, not pulled` }); continue; }
+        if (!willing && d >= 2) { lines.push({ t, text: `${esc(t.name)}: ${DEGREE[d]}, not pulled` }); continue; }
         const dest = M.pullDestination(sq(toward), sq(t), reach);
         await displace(scene, [{ id: t.id, ...dest }]);
-        lines.push(`${esc(t.name)}: ${willing ? "willing ally, no save" : DEGREE[d]}; pulled ${Math.max(Math.abs(dest.x - sq(t).x), Math.abs(dest.y - sq(t).y)) * 5} ft toward the stand (off-guard until the start of your next turn if it crossed erased space)`);
+        lines.push({ t, text: `${esc(t.name)}: ${willing ? "willing ally, no save" : DEGREE[d]}; pulled ${Math.max(Math.abs(dest.x - sq(t).x), Math.abs(dest.y - sq(t).y)) * 5} ft toward the stand (off-guard until the start of your next turn if it crossed erased space)` });
     }
-    return card(actor, "Erasure: pull", lines);
+    return splitCard(actor, "Erasure: pull", lines, "Nobody was pulled.");
 };
 OPS.push = async ({ actorUuid }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), scene = canvas.scene, me = tokenOf(actor);
@@ -1562,15 +1625,15 @@ OPS.push = async ({ actorUuid }) => {
     const lines = [], moves = [];
     for (const t of near) {
         const d = await rollSave(t.actor, "fortitude", standDC(actor), { quiet: !!t.hidden, label: "Gravity Flip" });
-        if (d === null) { lines.push(`${esc(t.name)}: no Fortitude save result, not moved`); continue; }
-        if (d >= 2) { lines.push(`${esc(t.name)}: ${DEGREE[d]}`); continue; }
+        if (d === null) { lines.push({ t, text: `${esc(t.name)}: no Fortitude save result, not moved` }); continue; }
+        if (d >= 2) { lines.push({ t, text: `${esc(t.name)}: ${DEGREE[d]}` }); continue; }
         const dest = M.pushDestination(sq(me), sq(t), dist);
         moves.push({ id: t.id, ...dest });
-        if (d === 0 && lv >= 9) await addCondition(t.actor, "prone", 1);
-        lines.push(`${esc(t.name)}: ${DEGREE[d]}, pushed ${dist} ft away${d === 0 && lv >= 9 ? ", prone" : ""}`);
+        if (d === 0 && lv >= 9) await hiddenScope([t], () => addCondition(t.actor, "prone", 1));
+        lines.push({ t, text: `${esc(t.name)}: ${DEGREE[d]}, pushed ${dist} ft away${d === 0 && lv >= 9 ? ", prone" : ""}` });
     }
     await displace(scene, moves);
-    return card(actor, `Gravity Flip: everything within ${radius} ft falls away from ${actor.name}`, lines.length ? lines : ["Nobody was in range."]);
+    return splitCard(actor, `Gravity Flip: everything within ${radius} ft falls away from ${actor.name}`, lines, "Nobody was in range.");
 };
 
 /* ---------- group 5: zones ---------- */
@@ -2111,7 +2174,7 @@ async function pickSize(title, sizes, extra = "") {
 
 /** Store dialogs (Card Storage's deck, Phase Store's blows, Paper Seal's papers). */
 async function editStore(actor, key, { label, max, fields }) {
-    const list = actor.getFlag(MODULE_ID, key) ?? [];
+    const list = storeOwner(actor).getFlag(MODULE_ID, key) ?? [];
     const rows = Array.from({ length: max }, (_, i) => `<div class="form-group"><label>${i + 1}</label>${fields.map((f) => f.options ? `<select name="${f.name}${i}">${f.options.map((o) => `<option value="${o}" ${list[i]?.[f.name] == o ? "selected" : ""}>${o}</option>`).join("")}</select>` : `<input type="text" name="${f.name}${i}" placeholder="${f.placeholder ?? ""}" value="${esc(list[i]?.[f.name] ?? "")}">`).join("")}</div>`).join("");
     const r = await promptForm(label, `<p>Leave a row's name empty to free it.</p>${rows}`);
     if (!r) return;
@@ -2120,10 +2183,12 @@ async function editStore(actor, key, { label, max, fields }) {
     run("store", { actorUuid: actor.uuid, key, entries: out });
 }
 async function pickStored(actor, key, label, show) {
-    const list = actor.getFlag(MODULE_ID, key) ?? [];
+    const list = storeOwner(actor).getFlag(MODULE_ID, key) ?? [];
     if (!list.length) { ui.notifications.warn(`${label}: nothing stored.`); return null; }
     const r = await promptForm(label, `<div class="form-group"><select name="i">${list.map((e, i) => `<option value="${i}">${esc(show(e))}</option>`).join("")}</select></div>`);
-    return r ? Number(r.i) : null;
+    if (!r) return null;
+    const i = Number(r.i);
+    return { index: i, entry: list[i] };
 }
 
 /** Buttons for a Stand Ability's chat card. */
@@ -2181,7 +2246,7 @@ export function abilityButtons(item, actor, button, message = null) {
         case "bomb-touch-detonate-creature":
         case "bomb-touch-surge-seeking-bomb": {
             const all = slug === "bomb-touch", is = (s) => all || slug === s;
-            const detonate = async (allAtOnce) => { const spare = await pickDetonateSpares(actor, lv, allAtOnce); if (spare) run("bombDetonate", { ...A, which: "object", all: allAtOnce, spareIds: spare.spareIds, seen: spare.seen }); };
+            const detonate = async (allAtOnce) => { const spare = await pickDetonateSpares(actor, lv, allAtOnce); if (spare) run("bombDetonate", { ...A, which: "object", all: allAtOnce, spareIds: spare.spareIds, seen: spare.seen, seenCounts: spare.seenCounts }); };
             if (all) add("Arm a bomb (click its square)", async () => { const r = await pickSize("Bomb burst", M.bomb(lv).bursts); if (!r) return; const p = await pickPoint("Click the armed object's square", { square: true }); if (p) run("bombArm", { ...A, point: p, burst: r.size }); });
             if (is("bomb-touch-detonate")) { add("Detonate", () => detonate(false)); add("Detonate every bomb at once", () => detonate(true), 17); }
             if (is("bomb-touch-killer-queens-touch")) add("Touch: detonate target (after a hit)", () => run("bombDetonate", { ...A, which: "touch", touchIds: T() }));
@@ -2225,23 +2290,25 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Duplicate-body sticker (surge)", () => run("sticker", { ...A, targetIds: T(), part: "body", surge: true }), 5);
             add("Reunion now (targeted)", () => run("reunion", { ...A, targetIds: T() }));
             break;
-        // (12-19, button pass) the Store or Draw action's own card keeps the deck too (it had no button)
-        case "card-storage-store-or-draw":
-            add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${M.cardCap(lv)} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: ["L", "1", "2", "3", "4", "6", "12"] }] }));
-            break;
+        // (12-19, button pass; Astra round 18) the parent card and each action's own card share these handlers, on both sheets
         case "card-storage":
-            add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${M.cardCap(lv)} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: ["L", "1", "2", "3", "4", "6", "12"] }] }));
-            add("Flick a card at target", async () => { const i = await pickStored(actor, "deck", "Which card?", (e) => `${e.name} (Bulk ${e.bulk}: ${M.cardDamage(e.bulk)})`); if (i !== null) run("cardFlick", { ...A, targetIds: T(), index: i }); });
-            add("Card Burst at target (surge)", async () => { const i = await pickStored(actor, "deck", "Which card?", (e) => e.name); if (i !== null) run("cardFlick", { ...A, targetIds: T(), index: i, surge: true }); }, 9);
+        case "card-storage-store-or-draw":
+        case "card-storage-flick-a-card":
+        case "card-storage-card-burst": {
+            const cap = M.cardCap(lv), bulks = ["L", "1", "2", "3", "4", "6", "12"].filter((b) => bulkFits(b, lv));
+            if (["card-storage", "card-storage-store-or-draw"].includes(slug)) add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${cap} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: bulks }] }));
+            if (["card-storage", "card-storage-flick-a-card"].includes(slug)) add("Flick a card at target", async () => { const p = await pickStored(actor, "deck", "Which card?", (e) => `${e.name} (Bulk ${e.bulk}: ${M.cardDamage(e.bulk)})`); if (p) run("cardFlick", { ...A, targetIds: T(), ...p }); });
+            if (["card-storage", "card-storage-card-burst"].includes(slug)) add("Card Burst at target (surge)", async () => { const p = await pickStored(actor, "deck", "Which card?", (e) => e.name); if (p) run("cardFlick", { ...A, targetIds: T(), ...p, surge: true }); }, 9);
             break;
+        }
         case "phase-store":
             add("Stored blows", () => editStore(actor, "phase", { label: "Phase Store", max: lv >= 17 ? 2 : 1, fields: [{ name: "where", placeholder: "object or surface" }, { name: "dice", placeholder: "weapon dice, e.g. 2d8" }, { name: "type", options: ["bludgeoning", "piercing", "slashing", "force"] }] }));
-            add("Release on target", async () => { const i = await pickStored(actor, "phase", "Which blow?", (e) => `${e.where}: ${e.dice} ${e.type}`); if (i !== null) run("phaseRelease", { ...A, targetIds: T(), index: i }); });
+            add("Release on target", async () => { const p = await pickStored(actor, "phase", "Which blow?", (e) => `${e.where}: ${e.dice} ${e.type}`); if (p) run("phaseRelease", { ...A, targetIds: T(), ...p }); });
             break;
         case "paper-seal":
             add("Sealed papers", () => editStore(actor, "seals", { label: "Paper Seal", max: 6, fields: [{ name: "name", placeholder: "what's sealed" }, { name: "type", options: ["fire", "cold", "bludgeoning", "piercing", "slashing", "acid", "electricity", "sonic", "poison"] }] }));
-            add("Unfold at target(s)", async () => { const i = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (i !== null) run("unfold", { ...A, targetIds: T(), index: i }); });
-            add("Focused Unfold at one target", async () => { const i = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (i !== null) run("unfold", { ...A, targetIds: T(), index: i, focused: true }); }, 9);
+            add("Unfold at target(s)", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p }); });
+            add("Focused Unfold at one target", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p, focused: true }); }, 9);
             break;
         case "time-skip":
             add("Skip (1 Stand Point, once per combat)", () => run("freeUse", { ...A, key: "time-skip", label: "Time Skip" }));
@@ -2328,7 +2395,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
