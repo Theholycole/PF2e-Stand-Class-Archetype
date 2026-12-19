@@ -227,3 +227,19 @@ test("Reassemble at 7 gives off-guard on a failure as well as a critical failure
     assert.deepEqual(at9.find((o) => o.slug === "clumsy").degrees.sort(), [0, 1]);
     assert.equal(at9.find((o) => o.slug === "clumsy").id, "i3OJZU2nk64Df3xm");
 });
+
+test("(Astra P4) Accelerated Strike: off-guard against it is a prerequisite; the critical hit's conditions replace the hit's", async () => {
+    const M = await import("../scripts/automation-math.js");
+    const fs = await import("node:fs");
+    const read = (s) => JSON.parse(fs.readFileSync(new URL(`../packs/_source/stand-abilities/${s}.json`, import.meta.url))).system.description.value;
+    const o = M.conditionOutcomes(read("accelerate-accelerated-strike"), 7).filter((x) => x.kind === "apply").map((x) => [x.slug, x.value, x.degrees]);
+    assert.deepEqual(o, [["off-guard", 1, ["hit"]], ["slowed", 1, ["hit"]], ["stunned", 1, ["crit"]], ["slowed", 2, ["crit"]]]);
+    // Snap Shut keeps its critical-only immobilized
+    assert.deepEqual(M.conditionOutcomes(read("web-control-snap-shut"), 7).filter((x) => x.slug === "immobilized").map((x) => x.degrees), [[0]]);
+});
+test("(Astra P4) Cube a Part: one part, Fortitude degrees (value 1 on failure, 2 on critical failure)", async () => {
+    const M = await import("../scripts/automation-math.js");
+    assert.deepEqual(M.cubeOutcomes("hands").map((o) => [o.slug, o.value, o.degrees]), [["clumsy", 1, [1]], ["clumsy", 2, [0]]]);
+    assert.deepEqual(M.cubeOutcomes("head").map((o) => [o.slug, o.value, o.degrees]), [["stupefied", 1, [1]], ["stupefied", 2, [0]]]);
+    assert.deepEqual(M.cubeOutcomes("legs").map((o) => [o.slug, o.degrees]), [["prone", [1, 0]]]);
+});

@@ -479,13 +479,22 @@ export function conditionOutcomes(html, level = 20) {
         const clause = before.slice(sentStart);
         const after = src.slice(m.index + m[0].length).replace(/<[^>]+>/g, " ");
         const rest = after.slice(0, Math.max(0, after.search(/\.(\s|$)/)) || 120);
-        const kind = MENTION.test(clause) ? "mention" : "apply";
+        // (12-19, Astra P4) "the target is off-guard against it": a condition of this Strike only, a prerequisite, never applied after
+        const kind = MENTION.test(clause) || /^\s*against (?:it|this|that)\b/i.test(after) ? "mention" : "apply";
         const deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
         const timer = DURATIONS.find(([re]) => re.test(rest))?.[1] ?? null;
         const prev = out.find((o) => o.slug === slug && o.value === value && o.kind === kind);
-        if (prev) { for (const d of deg ?? []) if (!prev.degrees.includes(d)) prev.degrees.push(d); prev.timer ??= timer; continue; }
-        out.push({ id: m[1], slug, value, kind, degrees: deg ? [...deg] : [], timer });
+        const instead = !!deg && deg.length === 1 && deg[0] === "crit" && /\binstead\b/i.test(lead);
+        if (prev) { for (const d of deg ?? []) if (!prev.degrees.includes(d)) prev.degrees.push(d); prev.timer ??= timer; prev.instead ||= instead; continue; }
+        out.push({ id: m[1], slug, value, kind, degrees: deg ? [...deg] : [], timer, instead });
     }
+    // (12-19, Astra P4) "On a critical hit, it's instead …" / "On a critical failure, instead …": the ordinary result's conditions
+    // don't also apply on that degree
+    for (const top of ["crit"]) {
+        if (!out.some((o) => o.instead && o.degrees.length === 1 && o.degrees[0] === top)) continue;
+        for (const o of out) if (!o.instead && o.degrees.length > 1 && o.degrees.includes(top)) o.degrees = o.degrees.filter((d) => d !== top);
+    }
+    for (const o of out) delete o.instead;
     // a "critical failure" entry is the worse result: a condition listed only for failure also applies on a critical failure,
     // unless the critical failure lists the same condition at another value (frightened 1 / frightened 2)
     for (const o of out) if (o.degrees.includes(1) && out.some((x) => x !== o && x.slug === o.slug && x.degrees.includes(0) && !x.degrees.includes(1))) o.degrees = o.degrees.filter((d) => d !== 0);
@@ -493,6 +502,17 @@ export function conditionOutcomes(html, level = 20) {
 }
 
 /** (12-19) Colony Overwhelm's burst: 10 ft, 15 ft from 13th (Swarm Tide). */
+/** (12-19, Astra P4) Disassemble's Cube a Part: one part, chosen per use. Fortitude failure gives value 1, critical failure value 2;
+ * legs also fall prone (the Speed penalty, –10 or –20 feet, is noted for the GM). */
+export const CUBE_PARTS = { legs: { slug: "prone", id: "j91X7x0XSomq8d60", valued: false, speed: true }, hands: { slug: "clumsy", id: "i3OJZU2nk64Df3xm", valued: true }, head: { slug: "stupefied", id: "e1XGnhKNSQIm5IXg", valued: true } };
+export function cubeOutcomes(part) {
+    const p = CUBE_PARTS[part];
+    if (!p) return [];
+    return p.valued
+        ? [{ id: p.id, slug: p.slug, value: 1, kind: "apply", degrees: [1], timer: "minute" }, { id: p.id, slug: p.slug, value: 2, kind: "apply", degrees: [0], timer: "minute" }]
+        : [{ id: p.id, slug: p.slug, value: 1, kind: "apply", degrees: [1, 0], timer: null }];
+}
+
 export const overwhelmRadius = (level) => (level >= 13 ? 15 : 10);
 
 /** (12-19) PF2e's labelled strike formula ("{2d6 + 3 bludgeoning, 1d6 fire}", "2d6 + 3 bludgeoning") as a DamageRoll formula
