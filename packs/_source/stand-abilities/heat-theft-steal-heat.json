@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Heat Theft"
+      "grantedBy": "Heat Theft",
+      "reminder": {
+        "ability": "Heat Theft",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xJhZhPKLvl5GJ7Lg",
+        "price": "your stand steers a swarm of tiny heat-eating flyers, and it obeys only while you watch it. Every target must be in your line of sight. If you're frightened 2 or more, confused or stunned, every flyer freezes in place until the start of your next turn and none of this ability works.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

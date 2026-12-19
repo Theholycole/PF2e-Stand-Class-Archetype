@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Slow Shot",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Slow Shot",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Cvx3sfAeuf6JXBtn",
+        "price": "only ammunition you shoot from a mundane bow, crossbow or sling you wield, and slowed shots fly only in a straight line. Friendly fire: a hanging shot hits the first creature to step in, ally or foe.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

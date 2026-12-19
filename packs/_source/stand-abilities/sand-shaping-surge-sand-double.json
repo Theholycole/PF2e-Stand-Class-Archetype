@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Sand Shaping",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Sand Shaping",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Dlvhode9GqFc40o0",
+        "price": "it can only shape loose sand, dust or dry soil within 30 ft of your stand, and its shapes are crude: they can't do fine work such as picking a lock or writing.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

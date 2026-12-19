@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Meteor Call"
+      "grantedBy": "Meteor Call",
+      "reminder": {
+        "ability": "Meteor Call",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iGdJ71i0hHFsagr4",
+        "price": "it takes time to arrive, and longer indoors; it can't reach underground. Friendly fire: an ally who steps under the falling meteor is hit.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

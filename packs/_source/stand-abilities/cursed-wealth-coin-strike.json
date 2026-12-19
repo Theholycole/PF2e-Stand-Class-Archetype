@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Cursed Wealth"
+      "grantedBy": "Cursed Wealth",
+      "reminder": {
+        "ability": "Cursed Wealth",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UNFEr36AeLvvJcA9",
+        "price": "the coin must stay on the target; a creature that spends an Interact action to throw it away ends the curse.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

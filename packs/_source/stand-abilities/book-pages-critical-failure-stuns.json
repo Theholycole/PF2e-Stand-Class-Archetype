@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Book Pages"
+      "grantedBy": "Book Pages",
+      "reminder": {
+        "ability": "Book Pages",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UGU2evrNMJ5qlCFE",
+        "price": "the target must see your stand or your drawing of it. Taking in the image has the concentrate trait for the target, so a creature that can't use concentrate actions (such as one that's raging) is immune, as is one with its eyes closed or one that's blinded. Torn-out pages return to their owner if you're knocked out. Your stand counts as you for everything you write.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

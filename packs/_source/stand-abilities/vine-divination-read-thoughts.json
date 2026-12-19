@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Vine Divination",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Vine Divination",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eq1dm5nW0kbXCZDm",
+        "price": "each spirit picture ruins its medium, and a creature far stronger than you can blur the picture or turn it back on you.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

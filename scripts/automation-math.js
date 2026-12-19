@@ -509,3 +509,28 @@ export function strikeFormula(label) {
     }
     return parts.length === 1 ? parts[0] : `{${parts.join(",")}}`;
 }
+
+/** (12-19, Astra/crew review: the child roll stopped at 2d6) Restore's Mend Wound dice: 1d6, 2d6 at 9th, 4d6 at 13th, 5d6 at 17th. */
+export const mendDice = (level) => (level >= 17 ? 5 : level >= 13 ? 4 : level >= 9 ? 2 : 1);
+/** Restore's ranged Surge: 1d4, +1d4 at 2nd and every 4 levels after (6d4 at 18th). */
+export const restoreSurgeDice = (level) => 1 + [2, 6, 10, 14, 18].filter((l) => level >= l).length;
+/** Close Repair: the current Mend Wound roll plus 1d4. */
+export const closeRepairFormula = (level) => `{(${mendDice(level)}d6)[healing],(1d4)[healing]}`;
+/** Extra outcomes Reassemble gets from Restore's passives (Reassemble Leaves Off-Guard at 5th, Crate trap at 9th). */
+export function reassembleExtras(level) {
+    const out = [];
+    if (level >= 5) out.push({ slug: "off-guard", value: 1, kind: "apply", degrees: [1, 0], timer: "start-user", from: "Reassemble Leaves Off-Guard" });
+    if (level >= 9) out.push({ slug: "clumsy", value: 1, kind: "apply", degrees: [1, 0], timer: "start-user", from: "Crate trap" });
+    return out;
+}
+const COND_ID = { "off-guard": "AJh5ex99aV6VTggg", clumsy: "i3OJZU2nk64Df3xm" };
+/** Add extra outcomes to parsed ones: a condition already applied gets the extra degrees (never a second copy); a new one is added. */
+export function mergeOutcomes(outs, extras) {
+    const out = outs.map((o) => ({ ...o, degrees: [...o.degrees] }));
+    for (const e of extras) {
+        const same = out.find((o) => o.kind === "apply" && o.slug === e.slug);
+        if (same) { for (const d of e.degrees) if (!same.degrees.includes(d)) same.degrees.push(d); same.value = Math.max(same.value ?? 1, e.value); same.timer ??= e.timer; }
+        else out.push({ id: COND_ID[e.slug], ...e, degrees: [...e.degrees] });
+    }
+    return out;
+}

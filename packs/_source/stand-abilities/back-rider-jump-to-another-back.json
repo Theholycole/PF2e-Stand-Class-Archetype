@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Back Rider"
+      "grantedBy": "Back Rider",
+      "reminder": {
+        "ability": "Back Rider",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH",
+        "price": "your stand must touch the target's back.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Restore"
+      "grantedBy": "Restore",
+      "reminder": {
+        "ability": "Restore",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX",
+        "price": "Restore can’t heal you or your stand.",
+        "text": "Use a broken object and a creature your Stand touches. From 5th level, a failed save also leaves the creature off-guard for 1 round. From 9th level, failure or critical failure also imposes clumsy 1 for 1 round.",
+        "related": []
+      }
     }
   },
   "ownership": {

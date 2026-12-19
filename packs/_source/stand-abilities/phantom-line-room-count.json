@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Phantom Line"
+      "grantedBy": "Phantom Line",
+      "reminder": {
+        "ability": "Phantom Line",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7JGf973GfU8lngjs",
+        "price": "you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

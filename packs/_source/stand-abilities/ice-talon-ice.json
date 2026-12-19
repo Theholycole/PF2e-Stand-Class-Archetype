@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Ice"
+      "grantedBy": "Ice",
+      "reminder": {
+        "ability": "Ice",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IKiHGdxMRTTyY08u",
+        "price": "it needs moisture in the air (not in deserts or dry places).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,19 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Restore"
+      "grantedBy": "Restore",
+      "reminder": {
+        "ability": "Restore",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX",
+        "price": "Restore can’t heal you or your stand.",
+        "text": "During the next minute, you may use Fly Home once with this piece.",
+        "related": [
+          {
+            "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.fie05l64F6S9rbzL",
+            "name": "Restore: Fly Home"
+          }
+        ]
+      }
     }
   },
   "ownership": {

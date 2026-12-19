@@ -88,6 +88,7 @@ const TOKEN = { "one-action": ["action", 1], "two-actions": ["action", 2], "thre
 // (0.5.28, Cole 12-12 "The passives on a stand ability should show in the action tab of the character sheet") "**Name** (passive)" pieces get
 // a card too: a passive action item, granted at its step's level like the actions (stand-passives.js lists them on the Actions tab).
 const ACTION_RE = /\*\*([^*]+?)\*\* (?:\[(one-action|two-actions|three-actions|reaction|free-action)\]|\((passive)\))/g;
+const CONTINUES = new Set(["Close Repair"]);
 const ord = (n) => (n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`);
 function enrichAction(md, ability = null) {
     const keep = [];
@@ -144,7 +145,8 @@ function parsePublished() {
                 // sentence, as in Scatter's "until you **Re-form**")
                 const rest = text.slice(h.index + h[0].length);
                 let end = -1;
-                for (const b of rest.matchAll(/\*\*[^*]+?\*\*/g)) if (/[.:;)]\s*$/.test(rest.slice(0, b.index))) { end = b.index; break; }
+                // (12-19, Astra/crew review) a bold label that is part of the action's own options stays on its card (Surge's Close Repair)
+                for (const b of rest.matchAll(/\*\*([^*]+?)\*\*/g)) if (/[.:;)]\s*$/.test(rest.slice(0, b.index)) && !CONTINUES.has(b[1].replace(/[.:]\s*$/, ""))) { end = b.index; break; }
                 const seg = end < 0 ? text.slice(h.index) : text.slice(h.index, h.index + h[0].length + end);
                 const entry = { name: h[1].trim(), token: h[2] ?? h[3], level, text: seg.trim() };
                 if (end < 0 && !tail) tail = entry;  // the first action that runs to the end of the line takes the indented lines after it

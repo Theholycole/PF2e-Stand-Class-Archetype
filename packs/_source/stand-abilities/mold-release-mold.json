@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Mold"
+      "grantedBy": "Mold",
+      "reminder": {
+        "ability": "Mold",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Y0TAQfOu6MukDLBs",
+        "price": "it only triggers on creatures that move downward.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

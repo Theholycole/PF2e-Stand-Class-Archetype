@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Air Shots"
+      "grantedBy": "Air Shots",
+      "reminder": {
+        "ability": "Air Shots",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T41MttX61X258bxw",
+        "price": "it needs sunlight (except the air cushion). Friendly fire: a waiting bubble hits whoever walks into it.",
+        "text": "Air Cushion works without sunlight.",
+        "related": []
+      }
     }
   },
   "ownership": {

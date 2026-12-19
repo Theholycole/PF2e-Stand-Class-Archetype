@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): heal a creature within 30 feet for @Damage[(1+1*min(1,max(0,@actor.level - 1))+1*min(1,max(0,@actor.level - 5))+1*min(1,max(0,@actor.level - 9))+1*min(1,max(0,@actor.level - 13))+1*min(1,max(0,@actor.level - 17)))d4[healing]] Hit Points (+1d4 at 2nd level and every 4 levels after, to 6d4 at 18th). Restore's healing can't target you or your stand.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX]{Restore}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): heal a creature within 30 feet for @Damage[(1+1*min(1,max(0,@actor.level - 1))+1*min(1,max(0,@actor.level - 5))+1*min(1,max(0,@actor.level - 9))+1*min(1,max(0,@actor.level - 13))+1*min(1,max(0,@actor.level - 17)))d4[healing]] Hit Points (+1d4 at 2nd level and every 4 levels after, to 6d4 at 18th). Restore's healing can't target you or your stand. <strong>Close Repair.</strong> If you choose just one creature your stand touches, you can instead roll your current Mend Wound healing plus 1d4 Hit Points. If the creature started this activity at 0 HP, it can also immediately Stand without spending an action or reaction if conscious and able. Close Repair takes two actions and leaves Mend Wound available.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -42,7 +42,19 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Restore",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Restore",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX",
+        "price": "Restore can’t heal you or your stand.",
+        "text": "Choose another creature. Restore cannot heal you or your Stand. Choose ranged healing or Close Repair before rolling. Close Repair heals one creature your Stand touches for your current Mend Wound roll + 1d4. If it started at 0 HP and is now conscious and able, it can Stand immediately for free. You keep Mend Wound. From 9th level, you may also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1. From 13th level, the ranged option can heal up to two creatures at the same cost.",
+        "related": [
+          {
+            "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.d7huayTxkDHgt4Ct",
+            "name": "Restore: Mend Wound"
+          }
+        ]
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Sound Marks"
+      "grantedBy": "Sound Marks",
+      "reminder": {
+        "ability": "Sound Marks",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.DQUTh6D4RXobQR0U",
+        "price": "a mark on a surface catches whoever touches it, ally or foe.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

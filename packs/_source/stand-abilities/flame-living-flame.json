@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Flame"
+      "grantedBy": "Flame",
+      "reminder": {
+        "ability": "Flame",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.nGzaH9P1bZJWcnVs",
+        "price": "full power needs the target in your stand's line of sight within 30 ft of your stand. All of your Flame's ranges and areas are measured from your stand, not from you.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

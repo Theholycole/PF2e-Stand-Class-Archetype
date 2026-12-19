@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Life-Giving"
+      "grantedBy": "Life-Giving",
+      "reminder": {
+        "ability": "Life-Giving",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NOdW2MSsXH8z5fVj",
+        "price": "Give Life needs an unattended object. Commanding the animal costs an action.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

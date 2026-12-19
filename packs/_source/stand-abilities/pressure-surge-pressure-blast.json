@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Pressure",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Pressure",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NxkKLSP2YzVYWlvN",
+        "price": "it only works through openings or wounds. An opening is a gap in a barrier (a door, window, vent, grate, chimney, or crack in a wall, floor or ceiling), and the area must be on the far side of it; a creature's mouth or nose doesn't count. A wound is a creature your stand damaged this round. Through a Wound and the pressure fists work anywhere.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

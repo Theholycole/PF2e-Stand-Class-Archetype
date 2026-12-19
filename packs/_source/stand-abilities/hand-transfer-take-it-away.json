@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Hand Transfer",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Hand Transfer",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.VPEL603Y8Ft7mioB",
+        "price": "touch only, and only from your left hand to your right.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

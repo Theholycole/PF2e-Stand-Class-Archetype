@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Invisibility",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Invisibility",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IpnvntDBnudKgFq2",
+        "price": "only you, your stand and objects you touch, except as described under Isolation and Shared Invisibility. You can't attack and stay invisible (until Invisible Stand at 9th level).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

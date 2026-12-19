@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Mimic Puppet"
+      "grantedBy": "Mimic Puppet",
+      "reminder": {
+        "ability": "Mimic Puppet",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UerXZStkGNXwW8Cr",
+        "price": "your stand is the copy of one creature at a time. That creature mirrors it only while face to face: it can see your stand, it's within 30 ft, and your stand is in front of it.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Ghost Objects",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Ghost Objects",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1FLt8fHOV653YUkf",
+        "price": "only objects that were destroyed or lost.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

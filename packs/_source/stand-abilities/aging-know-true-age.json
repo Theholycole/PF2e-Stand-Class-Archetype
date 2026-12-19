@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Aging"
+      "grantedBy": "Aging",
+      "reminder": {
+        "ability": "Aging",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.WgSMgUsxFRbjdrWW",
+        "price": "weaker against cold creatures, and it stops on anyone who chills themselves. A cold creature (one with the cold trait, immunity to cold, or a body that isn't warm: cold-blooded animals, most undead, constructs) gets a +2 circumstance bonus to saves against Aging and takes half its damage. A creature chills itself by being in ice, snow or cold water, by taking cold damage, or by spending 1 action (Interact) to cool itself with ice or cold water it holds. While chilled (until the start of its next turn, or as long as it stays in the cold source), Aging has no effect on it. Severe cold or worse (GM Core pg. 95, 12°F or colder) chills every creature in it.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

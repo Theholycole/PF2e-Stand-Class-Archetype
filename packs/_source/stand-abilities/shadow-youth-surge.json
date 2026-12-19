@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Shadow Youth",
-      "pointCost": 2
+      "pointCost": 2,
+      "reminder": {
+        "ability": "Shadow Youth",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc",
+        "price": "only a creature standing in your shadow (you need light unless you use Roaming Shadow at 17th level), and if you're knocked out, every regression ends at once (Briefly Younger's included).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Lightning",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Lightning",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rRVXzZbJSi1RzyBM",
+        "price": "it only travels through wires, metal or water. Friendly fire: the current runs through everyone touching it.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

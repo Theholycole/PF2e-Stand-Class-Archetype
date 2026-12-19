@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Lightning"
+      "grantedBy": "Lightning",
+      "reminder": {
+        "ability": "Lightning",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rRVXzZbJSi1RzyBM",
+        "price": "it only travels through wires, metal or water. Friendly fire: the current runs through everyone touching it.",
+        "text": "The route must follow wires, metal or water.",
+        "related": []
+      }
     }
   },
   "ownership": {

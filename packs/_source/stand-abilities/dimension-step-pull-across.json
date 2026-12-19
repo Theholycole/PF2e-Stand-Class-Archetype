@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Dimension Step",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Dimension Step",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF",
+        "price": "you must be sandwiched: pressed between two objects, such as a door and its frame, or under a flag. You carry a flag (light Bulk). Raise the Flag (1 action; Interact): raise it overhead. While it's raised, you count as sandwiched (but not for the 17th-level reaction, which needs a real pair of objects).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

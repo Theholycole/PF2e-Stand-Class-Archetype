@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "False Sun",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "False Sun",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.AMqMcBLtwOtuEvCE",
+        "price": "in a fight, the sun's heat and rays harm only your foes, and solid cover blocks the rays.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

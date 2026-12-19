@@ -7,6 +7,11 @@ import { standEffects } from "../content/effects.mjs";
 import { standUserClass } from "../content/class.mjs";
 import { standItems } from "../content/items.mjs";
 import { pointCost } from "../scripts/cost-math.js";
+import { uuidFor } from "./lib/items.mjs";
+// (12-19, Astra/crew review "Stand actions in isolation") the parent's Price and a short point-of-use reminder for each child card.
+// Display only: stored in a flag and shown on the sheet, in chat and on trigger prompts; never written into the description,
+// so cost, roll, condition and trigger parsing read exactly what they read before.
+const REMINDERS = JSON.parse(fs.readFileSync(new URL("../content/reminders.json", import.meta.url), "utf8"));
 
 const root = new URL("../packs/_source/", import.meta.url).pathname;
 const packs = {
@@ -27,6 +32,18 @@ for (const [pack, items] of Object.entries(packs)) {
         if (item.type === "action") {
             const { cost } = pointCost(item.system.description?.value, { name: item.name });
             if (cost) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost } };
+        }
+        const owner = item.flags?.["pf2e-stand-class-archetype"]?.grantedBy ?? item.flags?.grantedBy;
+        const fam = pack === "stand-abilities" && owner ? REMINDERS[owner] : null;
+        if (fam) {
+            const card = fam.cards[item.system.slug];
+            if (!card) throw new Error(`reminders.json has no card ${item.system.slug} under ${owner}`);
+            const related = (card.related ?? []).map((slug) => {
+                if (!fam.cards[slug]) throw new Error(`reminders.json: ${item.system.slug} relates to unknown ${slug}`);
+                return { uuid: uuidFor(pack, slug), name: items.find((i) => i.system.slug === slug)?.name ?? slug };
+            });
+            const M = "pf2e-stand-class-archetype";
+            item.flags = { ...(item.flags ?? {}), [M]: { ...(item.flags?.[M] ?? {}), reminder: { ability: owner, abilityUuid: uuidFor(pack, owner.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")), price: fam.price, text: card.reminder ?? "", related } } };
         }
         fs.writeFileSync(`${root}${pack}/${item.system.slug}.json`, JSON.stringify(item, null, 2) + "\n");
     }

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Slide",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Slide",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.NbSEDXVkTIzNZGLX",
+        "price": "only markings and shallow wounds, moved by touch.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

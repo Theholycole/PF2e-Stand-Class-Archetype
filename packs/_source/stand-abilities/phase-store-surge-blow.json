@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Phase Store",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Phase Store",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.jLskEwjAQKXpTEap",
+        "price": "the stand has to dive into an object first, and the blow only lands when someone touches it. Friendly fire: a stored blow hits whoever touches it first, ally or foe.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

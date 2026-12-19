@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Disassemble"
+      "grantedBy": "Disassemble",
+      "reminder": {
+        "ability": "Disassemble",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz",
+        "price": "it needs a target to have touched you or your stand.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

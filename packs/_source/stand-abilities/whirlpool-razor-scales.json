@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Whirlpool"
+      "grantedBy": "Whirlpool",
+      "reminder": {
+        "ability": "Whirlpool",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.LQX9W4ubnueDixrn",
+        "price": "away from water your power fades. Everything except the razor scales and the barnacle needs a body of water at least 10 ft across (a pond, river, sea, flooded hold or cistern) within 30 ft of your stand. Friendly fire: the whirlpool drags and cuts allies in the water too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Gravel Body"
+      "grantedBy": "Gravel Body",
+      "reminder": {
+        "ability": "Gravel Body",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kcmsuVTPj0mc5rFa",
+        "price": "while scattered you and your stand can't Strike, speak or Interact, and a closed container or sudden barrier can trap your gravel.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Gravity Flip"
+      "grantedBy": "Gravity Flip",
+      "reminder": {
+        "ability": "Gravity Flip",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.fJ05XVRQan9rF4kI",
+        "price": "gravity points away from you, so it pushes allies near you too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

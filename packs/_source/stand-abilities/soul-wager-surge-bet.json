@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Soul Wager",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Soul Wager",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.t3PFSUn3wxPaHXGi",
+        "price": "the target must agree to the bet.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Calamity",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Calamity",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.TDUnJchKVYpEvPkT",
+        "price": "automatic accidents require pursuit as described below. Bad Omen lets you choose a creature in range directly. Friendly fire: until 13th level, misfortune strikes allies who come toward you too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Nutrient Drain"
+      "grantedBy": "Nutrient Drain",
+      "reminder": {
+        "ability": "Nutrient Drain",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg",
+        "price": "touch only, and while your stand is split it follows the scent mindlessly, so a creature can lure it away with its own worn clothes or a trail.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

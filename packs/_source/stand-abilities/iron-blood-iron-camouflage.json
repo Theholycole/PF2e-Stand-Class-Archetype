@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Iron Blood"
+      "grantedBy": "Iron Blood",
+      "reminder": {
+        "ability": "Iron Blood",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lUz5qholo2aoKNxy",
+        "price": "fails on creatures without blood (constructs, most undead).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

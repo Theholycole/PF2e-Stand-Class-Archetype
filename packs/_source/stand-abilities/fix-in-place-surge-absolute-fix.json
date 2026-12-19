@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Fix in Place",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Fix in Place",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5",
+        "price": "touch only. While something is fixed, your stand's hand is stuck to it. Your stand can fix only one thing at a time, can't Catch, and must stay within reach of it or the fix ends. It can still Strike with its other hand, and you let go with Release Fix.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

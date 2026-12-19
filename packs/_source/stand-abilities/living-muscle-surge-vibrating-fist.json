@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Living Muscle",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Living Muscle",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xDrI7cIgaGsKUBYL",
+        "price": "your muscles grip and shake only what touches your skin, so everything is touch range. An integrated stand works through your body; any other stand works through its own body instead.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

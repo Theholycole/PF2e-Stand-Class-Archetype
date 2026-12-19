@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Pocket Room"
+      "grantedBy": "Pocket Room",
+      "reminder": {
+        "ability": "Pocket Room",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Igw4gmdNXX79uinP",
+        "price": "you need a small object to hold the room, and it can be stolen. Binding a room takes 10 minutes, so in combat you can only use a room bound beforehand. If the object is broken or something is pried from it, everyone inside is thrown out beside it.",
+        "text": "Bind the Room takes 10 minutes. In combat you need the object you bound beforehand. Breaking it or prying something from it ejects everyone beside it.",
+        "related": []
+      }
     }
   },
   "ownership": {

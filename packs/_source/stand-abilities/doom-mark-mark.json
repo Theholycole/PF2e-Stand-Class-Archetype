@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Doom Mark"
+      "grantedBy": "Doom Mark",
+      "reminder": {
+        "ability": "Doom Mark",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.QwPRENmt31YbRV2V",
+        "price": "only one mark at a time (two at 13th), and it fades if you mark another.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -1810,10 +1810,28 @@ export function abilityButtons(item, actor, button) {
         case "ice-armor":
             add("Freeze the air (surge)", () => run("freezeAir", A), 5);
             break;
+        // (12-19, Astra/crew review) Restore's Surge: two exclusive rolls for the same 2 actions and 1 Stand Point. The card's own
+        // "Spend 1 Stand Point" button pays (once per card); these only roll, so paying never happens twice.
+        case "restore-surge": {
+            const heal = async (formula, label, max) => {
+                const T = targetsNow();
+                const user = actor.type === "character" ? actor : userActor(actor), stand = user ? standActor(user) : actor;
+                if (T.some((t) => t.actor && [user?.id, stand?.id, actor.id].includes(t.actor.id))) return ui.notifications.warn("Restore can't heal you or your stand.");
+                if (T.length > max) return ui.notifications.warn(`${label}: at most ${max} target${max > 1 ? "s" : ""}.`);
+                const roll = await rollDamage(formula);
+                await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Restore: ${label}${T.length ? ` on ${esc(names(T))}` : ""} (choose one roll per Surge)` });
+            };
+            add(`Ranged heal, 30 ft (${M.restoreSurgeDice(lv)}d4)${lv >= 13 ? ", up to 2 creatures" : ""}`, () => heal(`{(${M.restoreSurgeDice(lv)}d4)[healing]}`, "Surge", lv >= 13 ? 2 : 1));
+            add(`Close Repair, touch (${M.mendDice(lv)}d6+1d4; keeps Mend Wound)`, () => heal(M.closeRepairFormula(lv), "Close Repair", 1));
+            break;
+        }
+        case "restore-reassembling-strike":
+            add("Hit: resolve Reassemble (Reflex, no extra actions)", () => resolveDialog(item, actor, { checks: [], damage: [] }));
+            break;
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["overwhelm-burst", "restore-surge"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button("Resolve on targets…", () => resolveDialog(item, actor, parsed)));
     return out;
 }
@@ -1848,7 +1866,15 @@ async function resolveDialog(item, actor, parsed) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
     const lv = lvOf(actor);
-    const outs = M.conditionOutcomes(item.system.description?.value, lv);
+    // (12-19, Astra/crew review) Restore's Reassemble and Reassembling Strike: Reassemble's own outcomes plus its passives
+    // (off-guard on a failure from 5th, clumsy 1 from 9th). The Strike resolves Reassemble on a hit with no extra actions.
+    let outs;
+    if (["restore-reassemble", "restore-reassembling-strike"].includes(item.system.slug)) {
+        const src = item.system.slug === "restore-reassemble" ? item : (actor.items.find((i) => i.system.slug === "restore-reassemble") ?? userActor(actor)?.items.find((i) => i.system.slug === "restore-reassemble"));
+        const html = src?.system.description?.value ?? item.system.description?.value;
+        if (src !== item) parsed = M.parseAbility(html, lv);
+        outs = M.mergeOutcomes(M.conditionOutcomes(html, lv), M.reassembleExtras(lv));
+    } else outs = M.conditionOutcomes(item.system.description?.value, lv);
     const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
     const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.level ? ` (${c.level}th line)` : ""}`, i === parsed.checks.length - 1));

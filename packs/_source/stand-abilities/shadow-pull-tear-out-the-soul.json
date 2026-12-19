@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Shadow Pull",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Shadow Pull",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.M3TleqbPNq3AA7Qs",
+        "price": "your stand lives in shadows. It can move and act only inside a shadow (dim light, darkness, or the shadow a creature or object casts), and every Shadow Pull action must start from one. While it's in bright light outside a shadow, it's enfeebled 2 and can't use Shadow Pull until it Strides back into a shadow.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

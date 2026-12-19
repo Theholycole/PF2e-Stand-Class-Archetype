@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Erasure"
+      "grantedBy": "Erasure",
+      "reminder": {
+        "ability": "Erasure",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Sz8d4eOTJP0geDvh",
+        "price": "the right hand only, by swipe range.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

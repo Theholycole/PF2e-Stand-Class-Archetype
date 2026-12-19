@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Speed Eater"
+      "grantedBy": "Speed Eater",
+      "reminder": {
+        "ability": "Speed Eater",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Jhmkbxg80Q1WIYaC",
+        "price": "you hunt whatever moves, ally or foe, and you can't let a mover pass. Friendly fire: an ally who moves within 60 ft of you is hunted too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

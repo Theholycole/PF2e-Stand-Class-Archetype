@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Face Blindness"
+      "grantedBy": "Face Blindness",
+      "reminder": {
+        "ability": "Face Blindness",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kkWZhB6uhqlHo7rF",
+        "price": "it only affects a creature that touches your paper.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

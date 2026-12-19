@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Memory Discs"
+      "grantedBy": "Memory Discs",
+      "reminder": {
+        "ability": "Memory Discs",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5",
+        "price": "Tear Out a Disc requires touch. To erase an action, choose one the creature has used this fight.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

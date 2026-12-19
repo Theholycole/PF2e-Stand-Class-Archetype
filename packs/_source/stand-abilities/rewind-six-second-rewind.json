@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Rewind",
-      "pointCost": 2
+      "pointCost": 2,
+      "reminder": {
+        "ability": "Rewind",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eXtgjtOcgBs21Yr3",
+        "price": "you must hold a watch or clock in one hand and turn it back (Interact as part of the reaction). All your watch reactions share one recovery time. After any attempt, even if the Interact is disrupted, wait until the start of the third round after this one before using another. For example, after an attempt in round 1, the watch is ready in round 4.",
+        "text": "Hold and turn a watch or clock. All watch reactions share recovery, even on a disrupted attempt. Try in round 1 and all are ready again at the start of round 4.",
+        "related": []
+      }
     }
   },
   "ownership": {

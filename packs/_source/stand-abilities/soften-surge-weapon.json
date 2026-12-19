@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Soften",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Soften",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6dkxbw6Iig5hqSzU",
+        "price": "touch only; softened things become rubber, and that can include your footing. Friendly fire: the softened floor slows everyone on it, and its sinking hits your allies too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

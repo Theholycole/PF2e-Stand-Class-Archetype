@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Spin",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Spin",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.27fE7q5R0MxlRw1q",
+        "price": "limited ammo: your fingernails or steel balls regrow at 10 per day.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

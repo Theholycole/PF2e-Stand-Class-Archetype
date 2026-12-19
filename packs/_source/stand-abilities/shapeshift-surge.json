@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Shapeshift",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Shapeshift",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.9n3Eh8nM4B9CF19x",
+        "price": "you turn into objects or a person (Deception as for a disguise), and you can't attack in object form.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

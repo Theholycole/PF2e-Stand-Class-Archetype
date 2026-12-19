@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "House Rules"
+      "grantedBy": "House Rules",
+      "reminder": {
+        "ability": "House Rules",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.81ka0s3QE48JiUVF",
+        "price": "the rule must be said aloud or made obvious, and it binds you too. If you break your own rule, you take its mental damage (no save) and are stupefied 1 for 1 round.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

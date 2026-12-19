@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Disguise"
+      "grantedBy": "Disguise",
+      "reminder": {
+        "ability": "Disguise",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.U7Abv974T0ITuhNC",
+        "price": "only faces; voice and body stay yours. Friendly fire: allies in the surge's burst are fooled too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

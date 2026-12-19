@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Inflate"
+      "grantedBy": "Inflate",
+      "reminder": {
+        "ability": "Inflate",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe",
+        "price": "touch only, and balloons are fragile.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

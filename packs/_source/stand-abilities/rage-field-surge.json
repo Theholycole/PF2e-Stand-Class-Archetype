@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Rage Field",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Rage Field",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ChdmfOQMzAj1fX5W",
+        "price": "it can make allies fight each other too. Allies in the field also take the –1 to Will saves.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

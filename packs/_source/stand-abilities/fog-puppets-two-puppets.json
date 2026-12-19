@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Fog Puppets"
+      "grantedBy": "Fog Puppets",
+      "reminder": {
+        "ability": "Fog Puppets",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zI6zBv9zi8lUpdFR",
+        "price": "it affects only creatures with an open wound. Friendly fire: the fog's penalty also hits wounded allies in it, you and your stand included.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

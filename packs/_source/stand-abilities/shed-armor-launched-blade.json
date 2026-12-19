@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Shed Armor"
+      "grantedBy": "Shed Armor",
+      "reminder": {
+        "ability": "Shed Armor",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qzxFMsg2HoZv3K4N",
+        "price": "your stand sees only what you see (if you're blinded, it's blinded too), and shedding its armor leaves it exposed. Friendly fire: the thrust hits every creature in the line.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

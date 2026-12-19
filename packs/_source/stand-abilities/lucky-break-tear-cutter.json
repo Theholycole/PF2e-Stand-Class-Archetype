@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Lucky Break"
+      "grantedBy": "Lucky Break",
+      "reminder": {
+        "ability": "Lucky Break",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.p1eeCJiTNmDkUcrz",
+        "price": "your stand's Strikes deal no damage; its luck arrives in strange ways and can't be aimed precisely.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

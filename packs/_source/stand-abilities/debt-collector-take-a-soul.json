@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Debt Collector",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Debt Collector",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RVbqtEZUM3jymdf3",
+        "price": "only on a creature that lost a wager or owes you.",
+        "text": "Choose a debtor within 30 feet. A lost Soul Wager, taking your money, agreeing to a debt, cheating you on a bet or debt, or damaging you or your Stand this fight qualifies.",
+        "related": []
+      }
     }
   },
   "ownership": {

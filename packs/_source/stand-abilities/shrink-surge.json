@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Shrink",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Shrink",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Za3JHYpElx9v9823",
+        "price": "Shrinking through a Strike requires a hit. Shrinking Pinch instead costs an action and reaches only 30 feet.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Mirror World"
+      "grantedBy": "Mirror World",
+      "reminder": {
+        "ability": "Mirror World",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RWPsJvERW1170ftb",
+        "price": "you need a mirror or reflective surface.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

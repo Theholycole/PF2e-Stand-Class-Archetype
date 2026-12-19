@@ -97,6 +97,8 @@ export function evalRoll(roll, level) {
  * up to the damage type; `steps`: [level, dice] rows. */
 const VIRUS = [[1, "1d6"], [5, "1d6+2"], [9, "2d6+2"], [13, "2d6+4"], [17, "3d6+4"]];
 const OVERRIDES = {
+    // (12-19, Astra/crew review) Mend Wound: 2d6 at 9th, then Bigger Mends 4d6 at 13th and 5d6 at 17th (the 13th step's own line)
+    Restore: [{ re: /\b1d6( Hit Points)(?= \(2d6 at 9th level; see 13th\))/g, steps: [[1, "1d6"], [9, "2d6"], [13, "4d6"], [17, "5d6"]] }],
     Virus: [
         { re: /\b1d6( persistent poison| poison)(?= damage)/g, steps: VIRUS },
         { re: /\b1d6( immediate poison)(?= damage)/g, steps: [[1, "1d6"], [5, "12d6+2"], [9, "14d6+2"], [13, "16d6+4"], [17, "18d6+4"]] },

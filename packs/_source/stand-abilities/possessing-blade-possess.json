@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Possessing Blade",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Possessing Blade",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.axhOi7iRBQ14csYX",
+        "price": "the blade's power works only in a hand that grips it, and its possession ends at once if the hilt breaks or the host lets go.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Bomb Touch",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Bomb Touch",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.L6y6jRcFeT2jQaAn",
+        "price": "the seeking bomb may chase an ally.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

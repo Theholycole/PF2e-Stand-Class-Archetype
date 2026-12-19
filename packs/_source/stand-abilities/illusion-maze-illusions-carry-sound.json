@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Illusion Maze"
+      "grantedBy": "Illusion Maze",
+      "reminder": {
+        "ability": "Illusion Maze",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Qm1SBLiKWKez6w3a",
+        "price": "the illusion breaks if a creature touches the walls to test them.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

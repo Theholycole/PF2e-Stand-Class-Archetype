@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Card Storage",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Card Storage",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.stHLp7SFSYMi3zJY",
+        "price": "you need your deck, and it can be taken.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Living Vehicle",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Living Vehicle",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7p88VaI65KIaC37K",
+        "price": "your stand does nothing without a vehicle to possess (except hurl a small rolling object), and its fire takes two steps: the oil first, then the spark. Friendly fire: the vehicle runs down anyone in its path, and its oil and sparks burn allies too.",
+        "text": "Possess Vehicle takes 1 minute. Touch a qualifying vehicle of your level or lower, Huge or smaller. Oil and sparks can burn allies.",
+        "related": []
+      }
     }
   },
   "ownership": {

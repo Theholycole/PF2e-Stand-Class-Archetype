@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Ice Armor",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Ice Armor",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.63d5JledJYYBzh6d",
+        "price": "the wearer can't swim while wearing it. In extreme heat, the ice can't form, and ice armor you already have melts away. Friendly fire: the cold doesn't spare allies beside you. Allies in your Freeze the Air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

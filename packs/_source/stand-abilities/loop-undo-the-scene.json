@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Loop",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Loop",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4lYZvlauy1LGriVI",
+        "price": "it only works through a willing ally who keeps your secret, and only one bomb between rests. Friendly fire: Rewind the Round drags allies back too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

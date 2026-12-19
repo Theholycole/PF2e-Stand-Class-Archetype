@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Unravel"
+      "grantedBy": "Unravel",
+      "reminder": {
+        "ability": "Unravel",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.rHdDkfX8UY5SFqXh",
+        "price": "your body becomes the string, so damage to the string is damage to you. Friendly fire: the String Net catches every creature in the burst, allies included.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

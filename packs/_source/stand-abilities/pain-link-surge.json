@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Pain Link",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Pain Link",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.HZMOSTBc6bevKqBf",
+        "price": "after Link’s initial damage, you must take damage to trigger a transfer. You still take the full amount.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

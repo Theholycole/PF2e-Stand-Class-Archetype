@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Meteor Call",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Meteor Call",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.iGdJ71i0hHFsagr4",
+        "price": "it takes time to arrive, and longer indoors; it can't reach underground. Friendly fire: an ally who steps under the falling meteor is hit.",
+        "text": "This surge lands immediately. Check for allies in the burst. Meteors cannot reach underground.",
+        "related": []
+      }
     }
   },
   "ownership": {

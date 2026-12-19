@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Living Graffiti"
+      "grantedBy": "Living Graffiti",
+      "reminder": {
+        "ability": "Living Graffiti",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Gy8VAQ61eFMjtRyh",
+        "price": "water washes your paint away. A patch touched by rain, a splash (a gallon or more, create water or the like) or deep water is gone, and you can't paint in rain or underwater.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

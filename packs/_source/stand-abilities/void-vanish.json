@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Void"
+      "grantedBy": "Void",
+      "reminder": {
+        "ability": "Void",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.I1OojHmjtiRPXzFu",
+        "price": "your stand carries the void. While your stand is the void, it can't see or hear (it's blinded and deafened), and it moves only in straight lines. Friendly fire: your stand can't see where the void goes, so any ally in its path takes the damage and effects too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

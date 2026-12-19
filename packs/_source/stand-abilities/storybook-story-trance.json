@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Storybook",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Storybook",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0",
+        "price": "the target must know the story and share a language with you.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

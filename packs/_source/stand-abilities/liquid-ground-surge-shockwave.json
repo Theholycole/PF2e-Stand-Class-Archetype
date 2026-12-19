@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Liquid Ground",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Liquid Ground",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.RUB0mm3IBKAp1XcI",
+        "price": "you or your stand must keep touching the ground you liquefy. The moment contact breaks, the whole area hardens again, and anything in it is held fast in the stone (immobilized until it Escapes against your stand DC). While under the ground, you can't see. Friendly fire: when contact breaks, allies in the liquid ground are trapped too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

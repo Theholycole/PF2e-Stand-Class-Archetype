@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Redirect Misfortune"
+      "grantedBy": "Redirect Misfortune",
+      "reminder": {
+        "ability": "Redirect Misfortune",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g4P8gEcUduPulDuV",
+        "price": "Redirect and Cast Off require a shaft of light. Open sunlight counts. Redirect transfers harm to another creature. Bad Luck Sheds works even in darkness.",
+        "text": "You need a shaft of light. Open sunlight counts.",
+        "related": []
+      }
     }
   },
   "ownership": {

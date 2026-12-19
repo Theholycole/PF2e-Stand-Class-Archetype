@@ -41,7 +41,19 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Restore"
+      "grantedBy": "Restore",
+      "reminder": {
+        "ability": "Restore",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX",
+        "price": "Restore can’t heal you or your stand.",
+        "text": "Use the piece from Homing Repair once during its 1-minute tracking window.",
+        "related": [
+          {
+            "uuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GAj6GXpQuIEEocrh",
+            "name": "Restore: Homing Repair"
+          }
+        ]
+      }
     }
   },
   "ownership": {

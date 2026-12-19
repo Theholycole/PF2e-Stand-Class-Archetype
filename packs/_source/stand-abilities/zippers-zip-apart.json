@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Zippers",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Zippers",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dK1nm06EFwIHxcB2",
+        "price": "Zip Open needs a surface no more than 5 feet thick, or 20 feet from 13th level.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

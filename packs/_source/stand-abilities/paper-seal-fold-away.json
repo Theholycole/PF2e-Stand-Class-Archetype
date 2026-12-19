@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Paper Seal",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Paper Seal",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.AJ0SlfFTsBl7Rs08",
+        "price": "sealing a creature requires frightened 1 or more, except for Seal a Willing Creature from 13th level.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

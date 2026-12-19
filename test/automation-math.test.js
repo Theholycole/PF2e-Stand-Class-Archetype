@@ -204,3 +204,26 @@ test("PF2e's labelled strike formula becomes a damage formula", async () => {
     assert.equal(strikeFormula("{2d6 + 3 bludgeoning, 1d6 fire, 1d4 persistent fire}"), "{(2d6+3)[bludgeoning],(1d6)[fire],(1d4)[persistent,fire]}");
     assert.equal(strikeFormula("bludgeoning"), null);
 });
+
+test("Restore numbers: Mend Wound 1/2/4/5d6, Surge d4s, Close Repair, Reassemble's passives by level", async () => {
+    const M = await import("../scripts/automation-math.js");
+    assert.deepEqual([1, 8, 9, 12, 13, 16, 17, 20].map(M.mendDice), [1, 1, 2, 2, 4, 4, 5, 5]);
+    assert.deepEqual([1, 2, 5, 6, 7, 18].map(M.restoreSurgeDice), [1, 2, 2, 3, 3, 6]);
+    assert.equal(M.closeRepairFormula(7), "{(1d6)[healing],(1d4)[healing]}");
+    assert.deepEqual(M.reassembleExtras(4), []);
+    assert.deepEqual(M.reassembleExtras(7).map((o) => [o.slug, o.degrees]), [["off-guard", [1, 0]]]);
+    assert.deepEqual(M.reassembleExtras(9).map((o) => o.slug), ["off-guard", "clumsy"]);
+});
+
+test("Reassemble at 7 gives off-guard on a failure as well as a critical failure; at 9 clumsy 1 on both; no duplicate rows", async () => {
+    const M = await import("../scripts/automation-math.js");
+    const fs = await import("node:fs");
+    const html = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/restore-reassemble.json", import.meta.url))).system.description.value;
+    const at7 = M.mergeOutcomes(M.conditionOutcomes(html, 7), M.reassembleExtras(7)).filter((o) => o.kind === "apply");
+    const og = at7.filter((o) => o.slug === "off-guard");
+    assert.equal(og.length, 1);
+    assert.deepEqual([...og[0].degrees].sort(), [0, 1]);
+    const at9 = M.mergeOutcomes(M.conditionOutcomes(html, 9), M.reassembleExtras(9)).filter((o) => o.kind === "apply");
+    assert.deepEqual(at9.find((o) => o.slug === "clumsy").degrees.sort(), [0, 1]);
+    assert.equal(at9.find((o) => o.slug === "clumsy").id, "i3OJZU2nk64Df3xm");
+});

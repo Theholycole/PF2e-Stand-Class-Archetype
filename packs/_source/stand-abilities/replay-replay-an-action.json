@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Replay",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Replay",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CemFkDR31lqVSCE0",
+        "price": "it only replays the past, and while it does, your stand can't fight.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

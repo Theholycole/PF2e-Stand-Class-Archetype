@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Sand Skin",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Sand Skin",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy",
+        "price": "your skin takes 8 rounds (about 45 seconds) to harden before any of this works, and lasts 10 minutes once hard; your illusions break on touch and feel like sand.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

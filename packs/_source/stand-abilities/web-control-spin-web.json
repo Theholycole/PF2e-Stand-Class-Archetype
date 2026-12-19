@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Web Control"
+      "grantedBy": "Web Control",
+      "reminder": {
+        "ability": "Web Control",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6De33Q3OJetyAn76",
+        "price": "existing webs. Your stand spreads webs but can't make them. You carry stored web for one square, restocked between fights. The area of a web spell, and a square hit by a glue bomb (unless the throw critically misses), count as existing webs. A creature hit by a glue bomb counts as standing in a web for the bomb's minute. Friendly fire: the web slows allies who cross it.",
+        "text": "Place the burst within 30 feet of both your Stand and an existing web. A web spell or a square hit by a glue bomb can supply the web. You choose who takes damage.",
+        "related": []
+      }
     }
   },
   "ownership": {

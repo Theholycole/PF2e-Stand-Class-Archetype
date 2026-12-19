@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Gap Crush",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Gap Crush",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8",
+        "price": "your stand can only attack from a gap between two objects, and it's defenseless on open surfaces. A square with a creature, object or wall on two opposite sides, straight across or diagonally, is a gap.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

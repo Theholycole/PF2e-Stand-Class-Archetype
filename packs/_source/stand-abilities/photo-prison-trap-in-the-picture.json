@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Photo Prison",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Photo Prison",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.2YxKVbT5GdvdXRsJ",
+        "price": "you need a photo or drawing of the target.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

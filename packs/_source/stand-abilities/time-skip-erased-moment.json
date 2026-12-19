@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Time Skip",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Time Skip",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.F3huEigTP2C2g84B",
+        "price": "You and your stand share one Skip per encounter. Spend 1 Stand Point. After a Skip, you can’t attack or take reactions until your next turn.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

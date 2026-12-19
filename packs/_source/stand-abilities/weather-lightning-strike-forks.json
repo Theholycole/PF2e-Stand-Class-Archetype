@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Weather"
+      "grantedBy": "Weather",
+      "reminder": {
+        "ability": "Weather",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.HgimuAlK0ROh0v3r",
+        "price": "it needs open sky for anything beyond fog and clouds wrapped around a creature, except Oxygen Overdose, which needs an enclosed space. Friendly fire: Oxygen Overdose poisons everyone in the burst, allies too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

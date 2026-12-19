@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Prophecy"
+      "grantedBy": "Prophecy",
+      "reminder": {
+        "ability": "Prophecy",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Xs3t2V67g13gH8s5",
+        "price": "the prophecy is vague, and it always comes true.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

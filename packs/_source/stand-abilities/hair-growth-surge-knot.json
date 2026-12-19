@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Hair Growth",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Hair Growth",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.V0LJCuTNB4G6SGcV",
+        "price": "hair sprouts only from a creature or from things it touched in the last hour, and all of it falls out once the creature is more than 250 ft from your stand.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

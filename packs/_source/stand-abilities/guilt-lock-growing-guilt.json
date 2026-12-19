@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Guilt Lock"
+      "grantedBy": "Guilt Lock",
+      "reminder": {
+        "ability": "Guilt Lock",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qNEPB6CSQ0iKZHE9",
+        "price": "the target must have harmed you or an ally.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

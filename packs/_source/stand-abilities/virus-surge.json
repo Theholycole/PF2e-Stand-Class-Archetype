@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Virus",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Virus",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.z4akCZ8QJjgFYDo2",
+        "price": "the virus hits allies and you too. Only your surge's aimed capsules (9th) can spare them, and the virus those capsules leave behind still can't.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

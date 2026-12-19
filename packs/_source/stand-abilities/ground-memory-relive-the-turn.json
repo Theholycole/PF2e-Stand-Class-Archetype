@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Ground Memory",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Ground Memory",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.ph0rJOGwobUjJHqZ",
+        "price": "only what really happened on this ground, and nothing in a memory can be changed. Your stand must keep digging: each effect lasts only while you Sustain (1 action, concentrate) it, and it ends at once if your stand is moved, grabbed or knocked prone, or if you're stunned.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

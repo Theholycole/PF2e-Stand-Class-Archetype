@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Restore"
+      "grantedBy": "Restore",
+      "reminder": {
+        "ability": "Restore",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX",
+        "price": "Restore can’t heal you or your stand.",
+        "text": "Choose another creature. Restore cannot heal you or your Stand. Touch the intact body of a creature that died since your last turn.",
+        "related": []
+      }
     }
   },
   "ownership": {

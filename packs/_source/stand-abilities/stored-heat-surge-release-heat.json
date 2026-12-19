@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Stored Heat",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Stored Heat",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU",
+        "price": "touch only, and stored heat burns whoever touches the heated spot first, friend or foe: the first creature, ally or foe (other than you and your stand), to make a melee Strike against a creature carrying your heated spot takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and the spot is spent.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

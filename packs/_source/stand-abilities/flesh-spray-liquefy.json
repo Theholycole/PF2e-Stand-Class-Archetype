@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Flesh Spray"
+      "grantedBy": "Flesh Spray",
+      "reminder": {
+        "ability": "Flesh Spray",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.zfD0FMOLd08z2cwm",
+        "price": "the spray runs on flesh: mending costs your own Hit Points, or flesh your stand absorbs by touching a creature, and damage to a detached hand is dealt to you.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

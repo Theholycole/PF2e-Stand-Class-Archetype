@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Duplicate"
+      "grantedBy": "Duplicate",
+      "reminder": {
+        "ability": "Duplicate",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0",
+        "price": "the reunion. Every creature carrying one of your stickers, ally or enemy, takes the reunion damage when its copy flies back and fuses with its original with great force. Stickers go on by touch, except Sticker an Ally.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

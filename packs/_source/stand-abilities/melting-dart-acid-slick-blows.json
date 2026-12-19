@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Melting Dart"
+      "grantedBy": "Melting Dart",
+      "reminder": {
+        "ability": "Melting Dart",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CptACnR4QoYDjgcW",
+        "price": "your stand must stay still to fire (it can't move in a turn it fires a dart).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

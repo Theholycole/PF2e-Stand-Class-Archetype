@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Accelerate"
+      "grantedBy": "Accelerate",
+      "reminder": {
+        "ability": "Accelerate",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7aavzAg1739sYYmH",
+        "price": "your Haste Surge and Slow the World speed up everyone else's world but yours and your stand's, so allies in them are hit too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

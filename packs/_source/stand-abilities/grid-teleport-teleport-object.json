@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Grid Teleport"
+      "grantedBy": "Grid Teleport",
+      "reminder": {
+        "ability": "Grid Teleport",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.W7Vng42YFYCO1qTA",
+        "price": "only inside your grid.",
+        "text": "Only effects inside the grid qualify. Draw a Grid takes 1 minute for a 6×6 grid of 5-foot squares. In combat, Quick Grid creates a 3×3 grid for 1 minute.",
+        "related": []
+      }
     }
   },
   "ownership": {

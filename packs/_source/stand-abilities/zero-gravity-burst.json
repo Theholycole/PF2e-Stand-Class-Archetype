@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Zero Gravity"
+      "grantedBy": "Zero Gravity",
+      "reminder": {
+        "ability": "Zero Gravity",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.f5Z0d9xjucKnqYPa",
+        "price": "it starts with spit, so your stand (or you) must spit on the target within 15 ft. The vacuum it makes spares you and your allies. Friendly fire: weightlessness spreads to allies who grab the target, and a bursting object hits every creature in a 10-ft burst centered on it, allies included.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

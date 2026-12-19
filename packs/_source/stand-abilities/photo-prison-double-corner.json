@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Photo Prison"
+      "grantedBy": "Photo Prison",
+      "reminder": {
+        "ability": "Photo Prison",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.2YxKVbT5GdvdXRsJ",
+        "price": "you need a photo or drawing of the target.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

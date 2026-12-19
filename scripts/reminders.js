@@ -3,6 +3,7 @@
 // a stand manifesting) and, when one of a character's Stand reactions or free actions could trigger, whispers its owners a
 // short card: the action, its trigger, what just happened and a button that posts the action. Reminders never spend
 // anything or roll anything; the player decides. Which events each action listens for is in scripts/reminder-math.js.
+import { contextLines } from "./context-math.js";
 import { tokenDistance } from "./automation-math.js";
 import { TRIGGER_FALLBACK, firstMatch, rulesFor, standPointCost, triggerText, whyLine } from "./reminder-math.js";
 
@@ -101,7 +102,7 @@ async function remind(holder, entry, ev, names, key) {
     // nothing left to spend: no reminder
     const freq = sys.frequency;
     if (freq && Number.isFinite(freq.value) && freq.value <= 0) return;
-    const cost = standPointCost(sys.description?.value);
+    const cost = item.getFlag?.(MODULE_ID, "pointCost") ?? standPointCost(sys.description?.value);
     const focus = holder.system?.resources?.focus;
     if (cost && focus && focus.value < cost) return;
 
@@ -112,7 +113,10 @@ async function remind(holder, entry, ev, names, key) {
     const extras = [cost ? `costs ${cost} Stand Point${cost > 1 ? "s" : ""}` : "", freq?.max && !["turn", "round"].includes(freq.per) ? `${freq.value ?? freq.max}/${freq.max} left` : ""].filter(Boolean).join(", ");
     const content = `<div class="stand-reminder"><p><b>${kind} available: ${esc(item.name)}</b>${extras ? ` <i>(${esc(extras)})</i>` : ""}</p>`
         + (trig ? `<p><b>Trigger</b> ${esc(trig)}</p>` : "")
-        + `<p>${esc(whyLine(ev, names))}</p></div>`;
+        + `<p>${esc(whyLine(ev, names))}</p>`
+        // (12-19) the point-of-use reminder and the parent's Price, before the player spends the reaction
+        + contextLines(item.getFlag?.(MODULE_ID, "reminder")).map((l) => `<p><i>${esc(l)}</i></p>`).join("")
+        + `</div>`;
     await ChatMessage.create({
         content,
         whisper,

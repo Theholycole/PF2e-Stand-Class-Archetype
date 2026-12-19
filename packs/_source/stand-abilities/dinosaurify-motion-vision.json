@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Dinosaurify"
+      "grantedBy": "Dinosaurify",
+      "reminder": {
+        "ability": "Dinosaurify",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau",
+        "price": "it needs a wound from your stand first.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

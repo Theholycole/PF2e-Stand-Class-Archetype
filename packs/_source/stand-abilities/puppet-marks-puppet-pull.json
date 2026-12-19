@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Puppet Marks",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Puppet Marks",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.aiR7SREaujbbIAxN",
+        "price": "a mark must be placed on the limb first.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Lie Curse",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Lie Curse",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.J6UP6tppLqo4ZxR5",
+        "price": "your stand must touch the target's tongue (an open mouth, a bite).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

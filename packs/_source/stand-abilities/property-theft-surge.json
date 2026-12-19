@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Property Theft",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Property Theft",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IvLL0Gjk0GA1UFne",
+        "price": "a slow bubble that must touch the target. Friendly fire: an ally in the bubble's line catches it first.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

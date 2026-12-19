@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Parasite",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Parasite",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY",
+        "price": "it needs a touch to the target's blood (an open wound).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

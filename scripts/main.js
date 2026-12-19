@@ -11,6 +11,7 @@ import { repairAll as repairGrants } from "./grant-repair.js";
 import { registerStandDC, syncStandDC } from "./stand-dc.js";
 import { registerStandLink, standPointPool } from "./stand-link.js";
 import { registerStandPairs } from "./stand-pairs.js";
+import { registerActionContext } from "./action-context.js";
 import { reciprocal } from "./stand-pairs-math.js";
 import { pointCost } from "./cost-math.js";
 import { registerStandRunes, syncStandRunes } from "./stand-runes.js";
@@ -29,6 +30,7 @@ registerStandDC();
 // (0.5.28) open the linked sheet, link by drag and drop, the user's Stand Points on the stand's sheet (scripts/stand-link.js)
 registerStandLink({ linkStand, standOf, userOf, setOutOfSight });
 registerStandPairs({ standOf, userOf });
+Hooks.once("setup", registerActionContext);  // (12-19, after PF2e sets its Item class) Stand Ability child context boxes (scripts/action-context.js)
 // (0.5.28) the stand picks up its user's runes (scripts/stand-runes.js)
 registerStandRunes();
 registerEffectLock();

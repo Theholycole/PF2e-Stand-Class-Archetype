@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Body Rain",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Body Rain",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xt5Rw3fpVCFa6JMU",
+        "price": "your rain forms only within 10 ft of your body, falls from your head toward your feet, and loses its power the moment it lands in open water. Friendly fire: the broken floor slows allies too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

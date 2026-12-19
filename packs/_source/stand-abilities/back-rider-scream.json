@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Back Rider",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Back Rider",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qbL8qEnx97auFfBH",
+        "price": "your stand must touch the target's back.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

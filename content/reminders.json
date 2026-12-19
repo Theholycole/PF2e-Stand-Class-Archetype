@@ -1,0 +1,2703 @@
+{
+ "_source": "output/module-review/context/context.json sha256 3fb85283fd7a1839 (Astra/crew review 12-19)",
+ "Time Skip": {
+  "price": "You and your stand share one Skip per encounter. Spend 1 Stand Point. After a Skip, you can’t attack or take reactions until your next turn.",
+  "cards": {
+   "time-skip-skip": {
+    "id": "ybPOKKF0h9ExX0Th"
+   },
+   "time-skip-erased-moment": {
+    "id": "80Wh48zWOzOW09Bm"
+   },
+   "time-skip-foreseen-failure": {
+    "id": "mS855b5HlL350ps9"
+   }
+  }
+ },
+ "Time Stop": {
+  "price": "limited charges; Strikes and thrown objects you make in stopped time only land when time resumes, and you can stop time only once on any given turn. Stop Time and Surge Stop are free actions on your turn. Stop in Time requires its trigger and your reaction. All three share the turn limit.",
+  "cards": {
+   "time-stop-stop-time": {
+    "reminder": "All three ways of stopping time share one use per turn. Strikes and thrown objects land when time resumes. Your pool has 1 charge, or 2 from 13th level. A 10-minute rest or Refocus restores all charges.",
+    "id": "0WKcBnclcWI3MGG2"
+   },
+   "time-stop-stop-in-time": {
+    "reminder": "All three ways of stopping time share one use per turn. Strikes and thrown objects land when time resumes. Your pool has 1 charge, or 2 from 13th level. A 10-minute rest or Refocus restores all charges.",
+    "id": "Ew4yWf8oKEbUZtnY"
+   },
+   "time-stop-initiative-edge": {
+    "id": "Udj3JgOUur2972Bq"
+   },
+   "time-stop-surge-stop": {
+    "reminder": "Spend 1 Stand Point instead of a charge. This still shares the one-stop-per-turn limit with Stop Time and Stop in Time. Strikes and throws land when time resumes.",
+    "id": "gmsXUyW4GvJOLVCI"
+   },
+   "time-stop-blows-land-at-once": {
+    "id": "BD0FT9C858rocKDo"
+   },
+   "time-stop-stolen-glance": {
+    "id": "RoDfl4tr5Lh0HudF"
+   }
+  }
+ },
+ "Rewind": {
+  "price": "you must hold a watch or clock in one hand and turn it back (Interact as part of the reaction). All your watch reactions share one recovery time. After any attempt, even if the Interact is disrupted, wait until the start of the third round after this one before using another. For example, after an attempt in round 1, the watch is ready in round 4.",
+  "cards": {
+   "rewind-rewind": {
+    "reminder": "Hold and turn a watch or clock. All watch reactions share recovery, even on a disrupted attempt. Try in round 1 and all are ready again at the start of round 4.",
+    "id": "c5qix6IMi2G3hiFX"
+   },
+   "rewind-heartbeat": {
+    "reminder": "Hold and turn a watch or clock. All watch reactions share recovery, even on a disrupted attempt. Try in round 1 and all are ready again at the start of round 4.",
+    "id": "u0jFyv0YPTxUhl0G"
+   },
+   "rewind-undo-action": {
+    "reminder": "Hold and turn a watch or clock. All watch reactions share recovery, even on a disrupted attempt. Try in round 1 and all are ready again at the start of round 4.",
+    "id": "z6iTOO91iKNPSVSy"
+   },
+   "rewind-six-second-rewind": {
+    "reminder": "Hold and turn a watch or clock. All watch reactions share recovery, even on a disrupted attempt. Try in round 1 and all are ready again at the start of round 4.",
+    "id": "XRnLAFrjEVzZsKbt"
+   }
+  }
+ },
+ "Accelerate": {
+  "price": "your Haste Surge and Slow the World speed up everyone else's world but yours and your stand's, so allies in them are hit too.",
+  "cards": {
+   "accelerate-quicken-stand": {
+    "id": "7EsPTWpobVQdvA4P"
+   },
+   "accelerate-accelerated-first-strike": {
+    "id": "J8Lhx0fkV0mOiLmx"
+   },
+   "accelerate-haste-surge": {
+    "reminder": "Allies in the area are affected too. You and your Stand are exempt.",
+    "id": "R1JCr9AizfRX2u7S"
+   },
+   "accelerate-accelerated-strike": {
+    "id": "6YLF47sJHrkHKZIG"
+   },
+   "accelerate-slow-the-world": {
+    "reminder": "Allies in the area are affected too. You and your Stand are exempt.",
+    "id": "lyXNUGUymmhRWkvC"
+   }
+  }
+ },
+ "Loop": {
+  "price": "it only works through a willing ally who keeps your secret, and only one bomb between rests. Friendly fire: Rewind the Round drags allies back too.",
+  "cards": {
+   "loop-plant-a-bomb": {
+    "id": "9IsdZ7sBkPlXfA5d"
+   },
+   "loop-rewind-the-round": {
+    "id": "RJl1soE0iokSWPHC"
+   },
+   "loop-bomb-host-reroll": {
+    "id": "bgQo58ioBJStetbf"
+   },
+   "loop-undo-the-scene": {
+    "id": "Y6lfUVRXYSkQ1BnJ"
+   },
+   "loop-damage-comes-around-again": {
+    "id": "JmgAgHBD4nZ2MVvv"
+   }
+  }
+ },
+ "Slow Shot": {
+  "price": "only ammunition you shoot from a mundane bow, crossbow or sling you wield, and slowed shots fly only in a straight line. Friendly fire: a hanging shot hits the first creature to step in, ally or foe.",
+  "cards": {
+   "slow-shot-slowed-shot": {
+    "id": "j7ePuEGgQ47nCQWx"
+   },
+   "slow-shot-out-of-combat": {
+    "id": "lhUpY34uRGXqT9bN"
+   },
+   "slow-shot-covering-shot": {
+    "id": "MFCyTKSKIMw1amDs"
+   },
+   "slow-shot-volley": {
+    "id": "DAj6zJACrMrK6kxr"
+   },
+   "slow-shot-hanging-guard": {
+    "id": "VeZxYRVOy2ULGhed"
+   }
+  }
+ },
+ "Zippers": {
+  "price": "Zip Open needs a surface no more than 5 feet thick, or 20 feet from 13th level.",
+  "cards": {
+   "zippers-zip-open": {
+    "id": "hxC1v8GMGgGF2FPz"
+   },
+   "zippers-hide-a-light-item": {
+    "id": "uAfiyNfnfzrFvVhX"
+   },
+   "zippers-unzipping-hits": {
+    "id": "pp7t18l5NKc4HZ55"
+   },
+   "zippers-zip-along": {
+    "id": "iUwd5KFg6lRJTa6S"
+   },
+   "zippers-zip-apart": {
+    "id": "PkgZNfk6iUth7ccR"
+   },
+   "zippers-unzipped-arm": {
+    "id": "dxWNj9voUIUE2Zl8"
+   },
+   "zippers-zippered-bodies": {
+    "id": "ALilGgAGJLQTSH8J"
+   },
+   "zippers-zip-inside": {
+    "id": "ss2MGiiFfyHat8s3"
+   },
+   "zippers-unzip-body": {
+    "id": "5GP54KHY1eH68NZx"
+   }
+  }
+ },
+ "Erasure": {
+  "price": "the right hand only, by swipe range.",
+  "cards": {
+   "erasure-swipe": {
+    "id": "vXxn4gcUGHG41MZH"
+   },
+   "erasure-erasing-swipe": {
+    "id": "EmkMPjnwT7bNUWFr"
+   },
+   "erasure-erasing-strike": {
+    "id": "iCxNrRVYmcKfu0C9"
+   },
+   "erasure-erase-projectile": {
+    "id": "DkDugENDn77N5pO8"
+   }
+  }
+ },
+ "Void": {
+  "price": "your stand carries the void. While your stand is the void, it can't see or hear (it's blinded and deafened), and it moves only in straight lines. Friendly fire: your stand can't see where the void goes, so any ally in its path takes the damage and effects too.",
+  "cards": {
+   "void-become-the-void": {
+    "id": "cH5mshpMBUSuNifY"
+   },
+   "void-void-pass": {
+    "id": "CeGbKhbMzGRadVcq"
+   },
+   "void-vanish": {
+    "id": "mgQKiymgnX5oiay3"
+   },
+   "void-leave-the-void": {
+    "id": "Crvs4DAGktRSHgmB"
+   },
+   "void-void-charged-strikes": {
+    "id": "JOks4DBeBf0bFEt2"
+   },
+   "void-surge-pass": {
+    "id": "3UlsSYGL4mi3Jbvc"
+   },
+   "void-slip-between": {
+    "id": "HSuPT44QWjlISskW"
+   },
+   "void-peek": {
+    "id": "O0dRSYG2IPse3Xbv"
+   },
+   "void-move-in-the-void": {
+    "id": "znTSoG0O3HxuUu1g"
+   },
+   "void-longer-passes": {
+    "id": "6olwtGRtp382mtLb"
+   }
+  }
+ },
+ "Dimension Step": {
+  "price": "you must be sandwiched: pressed between two objects, such as a door and its frame, or under a flag. You carry a flag (light Bulk). Raise the Flag (1 action; Interact): raise it overhead. While it's raised, you count as sandwiched (but not for the 17th-level reaction, which needs a real pair of objects).",
+  "cards": {
+   "dimension-step-dimension-step": {
+    "id": "qUoHCyvhMPgXAkv0"
+   },
+   "dimension-step-step-through": {
+    "id": "eXikPXFwltSnz0tU"
+   },
+   "dimension-step-overlapped-worlds": {
+    "id": "qNUM7ivocv7fp5yQ"
+   },
+   "dimension-step-pull-across": {
+    "id": "MzsH3nQNuZpJrucC"
+   },
+   "dimension-step-parallel-copy": {
+    "id": "2GPAgdrmCNFBs9R1"
+   },
+   "dimension-step-halfway-step": {
+    "reminder": "You must be between two real objects. Raising your flag alone cannot trigger this reaction.",
+    "id": "1owl5WxQ8mRuN8kn"
+   }
+  }
+ },
+ "Phase Store": {
+  "price": "the stand has to dive into an object first, and the blow only lands when someone touches it. Friendly fire: a stored blow hits whoever touches it first, ally or foe.",
+  "cards": {
+   "phase-store-store-a-blow": {
+    "id": "bF9RlmDfofrMz5g2"
+   },
+   "phase-store-surge-blow": {
+    "id": "AhPb7GWdsrkRs7Op"
+   },
+   "phase-store-thrown-off-footing": {
+    "id": "3UqodqkHorf69nyM"
+   },
+   "phase-store-dive-in": {
+    "id": "IBwLmsIlJpXvQ5dJ"
+   },
+   "phase-store-immobilizing-shape": {
+    "id": "Mq5aQwtJ33Zf5rUp"
+   }
+  }
+ },
+ "Reflection Travel": {
+  "price": "you need a reflective surface, such as a mirror, water or polished metal.",
+  "cards": {
+   "reflection-travel-make-a-reflection": {
+    "id": "VFyQpYY9KzR3pB81"
+   },
+   "reflection-travel-eye-strike": {
+    "id": "gNZkf6OoyWuO7p2P"
+   },
+   "reflection-travel-mirror-chain": {
+    "id": "BIswDxw3jZjhp1ea"
+   }
+  }
+ },
+ "Photo Prison": {
+  "price": "you need a photo or drawing of the target.",
+  "cards": {
+   "photo-prison-pin-the-moment": {
+    "id": "vdyMTbUV1Oj3LXec"
+   },
+   "photo-prison-tear-a-corner": {
+    "id": "mlhUYGkLVxV4Ia4V"
+   },
+   "photo-prison-tear-the-picture": {
+    "id": "WOa6d1m1PPSXy4dZ"
+   },
+   "photo-prison-trap-in-the-picture": {
+    "id": "odxQmK0H2ujFp014"
+   },
+   "photo-prison-seal-a-place": {
+    "id": "Sf702QFWKZyoMayw"
+   },
+   "photo-prison-trap-two": {
+    "id": "pJx1WgOf290dYXWS"
+   },
+   "photo-prison-double-corner": {
+    "id": "fAYHwPCMgeHARPRg"
+   }
+  }
+ },
+ "Invisibility": {
+  "price": "only you, your stand and objects you touch, except as described under Isolation and Shared Invisibility. You can't attack and stay invisible (until Invisible Stand at 9th level).",
+  "cards": {
+   "invisibility-vanish": {
+    "id": "0nEuxlOfxsx5E18n"
+   },
+   "invisibility-invisible-stand": {
+    "id": "BAH6kwsTmaqdAtjz"
+   },
+   "invisibility-unseen-advantage": {
+    "id": "8RXBmlKi7cixF4Yx"
+   },
+   "invisibility-vanish-an-object": {
+    "id": "BO6LH6QpiDPnk5sY"
+   },
+   "invisibility-sneak-attack": {
+    "id": "V75PbLtvJHpmAfki"
+   },
+   "invisibility-isolation": {
+    "id": "vyiV18mgGWskGO8Y"
+   },
+   "invisibility-shared-invisibility": {
+    "id": "RTwInv0Ya15lqXPD"
+   },
+   "invisibility-larger-objects": {
+    "id": "15cLYSgo5x4wfHoz"
+   },
+   "invisibility-no-tracks": {
+    "id": "qch3JC5hZbbuIrVU"
+   }
+  }
+ },
+ "Pocket Room": {
+  "price": "you need a small object to hold the room, and it can be stolen. Binding a room takes 10 minutes, so in combat you can only use a room bound beforehand. If the object is broken or something is pried from it, everyone inside is thrown out beside it.",
+  "cards": {
+   "pocket-room-shove-inside": {
+    "reminder": "Bind the Room takes 10 minutes. In combat you need the object you bound beforehand. Breaking it or prying something from it ejects everyone beside it.",
+    "id": "6xGfjZC6Y1JCipec"
+   },
+   "pocket-room-view-from-inside": {
+    "reminder": "Bind the Room takes 10 minutes. In combat you need the object you bound beforehand. Breaking it or prying something from it ejects everyone beside it.",
+    "id": "bU1XQzTvoaeAQ5Pg"
+   },
+   "pocket-room-partial-pull": {
+    "reminder": "Bind the Room takes 10 minutes. In combat you need the object you bound beforehand. Breaking it or prying something from it ejects everyone beside it.",
+    "id": "oLUzswZNVgOXjaCv"
+   },
+   "pocket-room-double-shove": {
+    "reminder": "Bind the Room takes 10 minutes. In combat you need the object you bound beforehand. Breaking it or prying something from it ejects everyone beside it.",
+    "id": "BTu0A936QYeIxsz1"
+   }
+  }
+ },
+ "Ghost Objects": {
+  "price": "only objects that were destroyed or lost.",
+  "cards": {
+   "ghost-objects-summon-ghost-object": {
+    "id": "INUQ6H2WEZpX23Fy"
+   },
+   "ghost-objects-ghost-walls": {
+    "id": "85gz48RP4kD1sBRG"
+   }
+  }
+ },
+ "Folded Distance": {
+  "price": "only inside your zone.",
+  "cards": {
+   "folded-distance-quick-zone": {
+    "reminder": "Only inside your zone. Mark a Zone takes 1 minute for a 20-foot burst. In combat, Quick Zone creates a 10-foot emanation for 1 minute.",
+    "id": "PPAImqzuCbPO7XDS"
+   },
+   "folded-distance-fold-to-a-creature": {
+    "reminder": "Only inside your zone. Mark a Zone takes 1 minute for a 20-foot burst. In combat, Quick Zone creates a 10-foot emanation for 1 minute.",
+    "id": "oNtUMqCl0K05DtXT"
+   },
+   "folded-distance-fold-shut": {
+    "reminder": "Only inside your zone. Mark a Zone takes 1 minute for a 20-foot burst. In combat, Quick Zone creates a 10-foot emanation for 1 minute.",
+    "id": "QwU57zOjfAmtp8bk"
+   },
+   "folded-distance-shrink-to-fit": {
+    "reminder": "Only inside your zone. Mark a Zone takes 1 minute for a 20-foot burst. In combat, Quick Zone creates a 10-foot emanation for 1 minute.",
+    "id": "PoNs0Hm04O8E2xQ3"
+   },
+   "folded-distance-draw-in": {
+    "reminder": "Only inside your zone. Mark a Zone takes 1 minute for a 20-foot burst. In combat, Quick Zone creates a 10-foot emanation for 1 minute.",
+    "id": "6aFB7td44KHzJzgC"
+   }
+  }
+ },
+ "Grid Teleport": {
+  "price": "only inside your grid.",
+  "cards": {
+   "grid-teleport-quick-grid": {
+    "reminder": "Only effects inside the grid qualify. Draw a Grid takes 1 minute for a 6×6 grid of 5-foot squares. In combat, Quick Grid creates a 3×3 grid for 1 minute.",
+    "id": "Jt4cr1JrgxVjOtmb"
+   },
+   "grid-teleport-teleport-object": {
+    "reminder": "Only effects inside the grid qualify. Draw a Grid takes 1 minute for a 6×6 grid of 5-foot squares. In combat, Quick Grid creates a 3×3 grid for 1 minute.",
+    "id": "lvSmRl0hE7wwbsgt"
+   },
+   "grid-teleport-drop-it-on-them": {
+    "reminder": "Only effects inside the grid qualify. Draw a Grid takes 1 minute for a 6×6 grid of 5-foot squares. In combat, Quick Grid creates a 3×3 grid for 1 minute.",
+    "id": "W5kEpqpBME3s8Ylc"
+   },
+   "grid-teleport-redirect-shot": {
+    "reminder": "Only effects inside the grid qualify. Draw a Grid takes 1 minute for a 6×6 grid of 5-foot squares. In combat, Quick Grid creates a 3×3 grid for 1 minute.",
+    "id": "YVo53j4Q0mbSdebD"
+   }
+  }
+ },
+ "Card Storage": {
+  "price": "you need your deck, and it can be taken.",
+  "cards": {
+   "card-storage-store-or-draw": {
+    "id": "lb4OcUDI3ElDk4ap"
+   },
+   "card-storage-flick-a-card": {
+    "id": "oz3Tyc4v6vF2zDwB"
+   },
+   "card-storage-store-a-willing-creature": {
+    "id": "rY3c9Fp0YGTS01Sh"
+   },
+   "card-storage-card-trap": {
+    "id": "nde4QLeTA2Ghvepf"
+   },
+   "card-storage-press-a-card": {
+    "id": "B6qqD9VNNXstH6yM"
+   },
+   "card-storage-partial-storage": {
+    "id": "xt5JWKSQSEaZ1JKX"
+   },
+   "card-storage-card-burst": {
+    "id": "w8ru5MM4FqmV7J28"
+   }
+  }
+ },
+ "Hand Transfer": {
+  "price": "touch only, and only from your left hand to your right.",
+  "cards": {
+   "hand-transfer-transfer": {
+    "id": "0EoGpO0x00tt9IgJ"
+   },
+   "hand-transfer-take-a-scrap": {
+    "id": "OS2OVhJvEbVYPjlA"
+   },
+   "hand-transfer-disarming-scrap": {
+    "id": "0yhDPCjGjUYt2yYr"
+   },
+   "hand-transfer-tear-a-piece": {
+    "id": "csDtltM1YktCdIB2"
+   },
+   "hand-transfer-reforming-bonds": {
+    "id": "Zi7o508ltJIpAzi2"
+   },
+   "hand-transfer-take-it-away": {
+    "id": "K5ef07ApHkNQfgwj"
+   }
+  }
+ },
+ "Gap Crush": {
+  "price": "your stand can only attack from a gap between two objects, and it's defenseless on open surfaces. A square with a creature, object or wall on two opposite sides, straight across or diagonally, is a gap.",
+  "cards": {
+   "gap-crush-squeeze": {
+    "id": "NisRD0pSFJFX1qXa"
+   },
+   "gap-crush-lurking-hands": {
+    "id": "1NQkous4TiMS8ECF"
+   },
+   "gap-crush-hands-from-the-gap": {
+    "id": "byg586Vzudfv3sTG"
+   },
+   "gap-crush-crush": {
+    "id": "AlRaqc0xOEyZzwTq"
+   },
+   "gap-crush-temporary-hit-points": {
+    "id": "iAj2kdXzVtca38Zm"
+   }
+  }
+ },
+ "Shadow Pull": {
+  "price": "your stand lives in shadows. It can move and act only inside a shadow (dim light, darkness, or the shadow a creature or object casts), and every Shadow Pull action must start from one. While it's in bright light outside a shadow, it's enfeebled 2 and can't use Shadow Pull until it Strides back into a shadow.",
+  "cards": {
+   "shadow-pull-soul-pull": {
+    "id": "t8xxLkdHKavWPmNF"
+   },
+   "shadow-pull-carry-in-mouth": {
+    "id": "HYeM3AAN51rLB9Nc"
+   },
+   "shadow-pull-soul-dragging-bite": {
+    "id": "1pXpnIRo1iLDLNZN"
+   },
+   "shadow-pull-tear-out-the-soul": {
+    "id": "Mn6p7zIFABcRPopT"
+   },
+   "shadow-pull-shadows-feed-your-stand": {
+    "id": "0ePqi1eJ0JqkHSFC"
+   },
+   "shadow-pull-pull-damage": {
+    "id": "Nb2FL5lpKN0DTkon"
+   },
+   "shadow-pull-longer-jumps": {
+    "id": "7KA4ov7FjSr8dDAI"
+   },
+   "shadow-pull-longer-unconsciousness": {
+    "id": "l44lOBQHhQ0K5Q7L"
+   }
+  }
+ },
+ "Phantom Line": {
+  "price": "you must hold the rod (or your bound stand's vessel) in your hands. If you let go, the line and hook vanish and anything hooked is freed.",
+  "cards": {
+   "phantom-line-cast-the-hook": {
+    "id": "FpvvPTX8VhzVCIL9"
+   },
+   "phantom-line-reel": {
+    "id": "wVYcr98Hy17z4TqU"
+   },
+   "phantom-line-the-line-feels-life": {
+    "id": "itG7F1mIP5kFbrPF"
+   },
+   "phantom-line-cut-from-inside": {
+    "id": "sHNGswUQTdELysRW"
+   },
+   "phantom-line-damage-runs-down-the-line": {
+    "id": "AmM6TgzEKXa2cD3x"
+   },
+   "phantom-line-room-count": {
+    "id": "n3z7Vz53JHr2mHfO"
+   },
+   "phantom-line-longer-line": {
+    "id": "5QLCxLidQa1745iL"
+   },
+   "phantom-line-two-hooks": {
+    "id": "f20iWy33VP3rfOCp"
+   }
+  }
+ },
+ "Restore": {
+  "price": "Restore can’t heal you or your stand.",
+  "cards": {
+   "restore-repair": {
+    "id": "ZtDstwzpjoiHzkkU"
+   },
+   "restore-mend-wound": {
+    "reminder": "Choose another creature. Restore cannot heal you or your Stand. Your Stand must touch the target. Once per turn. At levels 1, 9, 13 and 17 heal 1d6, 2d6, 4d6 and 5d6 respectively. From 9th level, you may also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1.",
+    "id": "d7huayTxkDHgt4Ct"
+   },
+   "restore-surge": {
+    "reminder": "Choose another creature. Restore cannot heal you or your Stand. Choose ranged healing or Close Repair before rolling. Close Repair heals one creature your Stand touches for your current Mend Wound roll + 1d4. If it started at 0 HP and is now conscious and able, it can Stand immediately for free. You keep Mend Wound. From 9th level, you may also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1. From 13th level, the ranged option can heal up to two creatures at the same cost.",
+    "related": [
+     "restore-mend-wound"
+    ],
+    "id": "KAmdpJ9i5R9W1p9C"
+   },
+   "restore-reassemble": {
+    "reminder": "Use a broken object and a creature your Stand touches. From 5th level, a failed save also leaves the creature off-guard for 1 round. From 9th level, failure or critical failure also imposes clumsy 1 for 1 round.",
+    "id": "i94UozD0HylDAqfj"
+   },
+   "restore-reassembling-strike": {
+    "reminder": "On a hit, resolve Reassemble as part of this Strike. The target rolls Reflex against your Stand DC. Do not pay two more actions. Apply Reassemble’s current upgrades too.",
+    "related": [
+     "restore-reassemble"
+    ],
+    "id": "X916xyHpDH3ntr01"
+   },
+   "restore-restored-pieces-return": {
+    "id": "X5j2k1ruRCVQ0As5"
+   },
+   "restore-homing-repair": {
+    "reminder": "During the next minute, you may use Fly Home once with this piece.",
+    "related": [
+     "restore-fly-home"
+    ],
+    "id": "GAj6GXpQuIEEocrh"
+   },
+   "restore-fly-home": {
+    "reminder": "Use the piece from Homing Repair once during its 1-minute tracking window.",
+    "related": [
+     "restore-homing-repair"
+    ],
+    "id": "fie05l64F6S9rbzL"
+   },
+   "restore-ride-the-reassembly": {
+    "reminder": "You can ride too. Restore’s healing restriction does not prevent this movement.",
+    "id": "B59uWevzb04gTbfC"
+   },
+   "restore-reassemble-leaves-off-guard": {
+    "id": "FCYV9Hqy8rArU4jT"
+   },
+   "restore-crate-trap": {
+    "id": "BvPRGB1R5A5S81UQ"
+   },
+   "restore-bring-back": {
+    "reminder": "Choose another creature. Restore cannot heal you or your Stand. Touch the intact body of a creature that died since your last turn.",
+    "id": "P4xlbZ2JAenzEjZ5"
+   }
+  }
+ },
+ "Life-Giving": {
+  "price": "Give Life needs an unattended object. Commanding the animal costs an action.",
+  "cards": {
+   "life-giving-give-life": {
+    "id": "jpaIJ3Jd9SgXFnNz"
+   },
+   "life-giving-critical-hits-stupefy": {
+    "id": "RU4nrixGC87C9Fbr"
+   },
+   "life-giving-surge": {
+    "id": "mG9GskKmIGbOu1dw"
+   },
+   "life-giving-quick-graft": {
+    "id": "lnlvdd2U49Gs275N"
+   },
+   "life-giving-animals-return-damage": {
+    "id": "Ad1aY1eZY9QHJaGE"
+   },
+   "life-giving-surge-overload": {
+    "id": "mbTQ3I2Gy12FT5Yl"
+   }
+  }
+ },
+ "Property Theft": {
+  "price": "a slow bubble that must touch the target. Friendly fire: an ally in the bubble's line catches it first.",
+  "cards": {
+   "property-theft-bubble": {
+    "id": "dWnIr2spX6TWPmf0"
+   },
+   "property-theft-stolen-sounds-keep": {
+    "id": "PA5FDViqrzytUW2b"
+   },
+   "property-theft-pop-bubble": {
+    "id": "zQfs2xF32xIFpyRL"
+   },
+   "property-theft-surge": {
+    "id": "MDd3XlCWXYw3wSxc"
+   },
+   "property-theft-keep-stolen-sounds": {
+    "id": "6drzPgqtOLIQIAQL"
+   }
+  }
+ },
+ "Duplicate": {
+  "price": "the reunion. Every creature carrying one of your stickers, ally or enemy, takes the reunion damage when its copy flies back and fuses with its original with great force. Stickers go on by touch, except Sticker an Ally.",
+  "cards": {
+   "duplicate-copy-object": {
+    "id": "Id2RwR5xTUW84y9V"
+   },
+   "duplicate-stickers-on-creatures": {
+    "id": "51ys5sf3PcICUrpr"
+   },
+   "duplicate-sticker-strike": {
+    "id": "eXBZ5Xk5vAeZgyjB"
+   },
+   "duplicate-sticker-an-ally": {
+    "id": "Ci9AQhLmrBCkMPKG"
+   },
+   "duplicate-limb-sticker": {
+    "id": "5bVTQ8JwxA4IeQw5"
+   },
+   "duplicate-reunion": {
+    "id": "yLKmoRhM6rodz1yh"
+   },
+   "duplicate-peel": {
+    "id": "3u6c9rL4xS5h7iCO"
+   },
+   "duplicate-surge": {
+    "id": "H2VyTKF1BQTR3I7J"
+   },
+   "duplicate-stronger-reunion": {
+    "id": "Lq3FVM8OGQjSE7cX"
+   },
+   "duplicate-snap-back-knocks-prone": {
+    "id": "p8H4RvvHfx6LgciJ"
+   }
+  }
+ },
+ "Unravel": {
+  "price": "your body becomes the string, so damage to the string is damage to you. Friendly fire: the String Net catches every creature in the burst, allies included.",
+  "cards": {
+   "unravel-string-trap": {
+    "id": "XZUpyDYiFg5vmvQN"
+   },
+   "unravel-lash": {
+    "id": "Scj9oS2JkGUHBPbH"
+   },
+   "unravel-binding-strike": {
+    "id": "tgsKtJuSVTWTfF2g"
+   },
+   "unravel-hear-through-your-string": {
+    "id": "shDcYNcKl3Qsj37d"
+   },
+   "unravel-surge-string-net": {
+    "id": "NMoePUwJF3R4IYAF"
+   },
+   "unravel-swing": {
+    "id": "3vnXCUSqbiiPc7xI"
+   },
+   "unravel-sew-wounds": {
+    "id": "xvZfGALMhsz5LoAw"
+   }
+  }
+ },
+ "Fix in Place": {
+  "price": "touch only. While something is fixed, your stand's hand is stuck to it. Your stand can fix only one thing at a time, can't Catch, and must stay within reach of it or the fix ends. It can still Strike with its other hand, and you let go with Release Fix.",
+  "cards": {
+   "fix-in-place-fix": {
+    "id": "7WqWxgHIbPjHJZpc"
+   },
+   "fix-in-place-release-fix": {
+    "id": "CL0jQvC80zUnYzI5"
+   },
+   "fix-in-place-fixing-strike": {
+    "id": "It9uRNiI5kTXgO0J"
+   },
+   "fix-in-place-stored-momentum": {
+    "id": "XCPPiOzQ1EMXFsee"
+   },
+   "fix-in-place-launch": {
+    "id": "bOo4BE7mWApl9n7m"
+   },
+   "fix-in-place-loaded-launch": {
+    "id": "SzsFCmm4iFQ3q0a5"
+   },
+   "fix-in-place-catch": {
+    "id": "92kWM6mKsMXnGe43"
+   },
+   "fix-in-place-surge-absolute-fix": {
+    "id": "fE75uBvtIcxF58vN"
+   },
+   "fix-in-place-fix-yourself": {
+    "id": "2GQDVm8ac31hV0tO"
+   }
+  }
+ },
+ "Wish Golems": {
+  "price": "the golem takes the shape of what the target wishes for, and you don't choose it.",
+  "cards": {
+   "wish-golems-shape-golem": {
+    "id": "Z6qwvGwv7eIAkyQN"
+   },
+   "wish-golems-surge": {
+    "id": "2w6yiEluTuGx0qgi"
+   },
+   "wish-golems-golems-of-known-people": {
+    "id": "bTz2Bm1SWs2Gy7fS"
+   }
+  }
+ },
+ "Disguise": {
+  "price": "only faces; voice and body stay yours. Friendly fire: allies in the surge's burst are fooled too.",
+  "cards": {
+   "disguise-change-face": {
+    "id": "6HmHtKFKfVC392FI"
+   },
+   "disguise-trusted-face": {
+    "id": "xqQxC993zVEmqzSX"
+   },
+   "disguise-masked-strike": {
+    "id": "PdsxiabFRZ6cchQg"
+   },
+   "disguise-crits-frighten": {
+    "id": "QVfsuPjdksfjWyl2"
+   },
+   "disguise-surge": {
+    "id": "7I13SAy4P5Mr6DM9"
+   },
+   "disguise-critical-failure-stupefies": {
+    "id": "iK3i2G206ouLaQFj"
+   },
+   "disguise-shifting-face": {
+    "id": "tOTZZQbmhbbiSqGl"
+   }
+  }
+ },
+ "Shapeshift": {
+  "price": "you turn into objects or a person (Deception as for a disguise), and you can't attack in object form.",
+  "cards": {
+   "shapeshift-object-form": {
+    "id": "kodNal0HX3IEIPvi"
+   },
+   "shapeshift-living-tool": {
+    "id": "4R0k1wlBIZo4wFlF"
+   },
+   "shapeshift-lunge": {
+    "id": "9ybN1I06LbD5YdM3"
+   },
+   "shapeshift-surge": {
+    "id": "pI3AQiyVPZnakJFU"
+   },
+   "shapeshift-person-form": {
+    "id": "6syrfvw4kqVa48YX"
+   },
+   "shapeshift-cart-form": {
+    "id": "dtJw3WtSwTcokWfA"
+   }
+  }
+ },
+ "Soften": {
+  "price": "touch only; softened things become rubber, and that can include your footing. Friendly fire: the softened floor slows everyone on it, and its sinking hits your allies too.",
+  "cards": {
+   "soften-soften-object": {
+    "id": "pvrVj0FC5a4l6AiQ"
+   },
+   "soften-soften-armor": {
+    "id": "cdt0Uc5ZA0IX83JG"
+   },
+   "soften-softening-strike": {
+    "id": "42uBPCcb8004RghF"
+   },
+   "soften-safety-net": {
+    "id": "nlp5J2NwteiN3NOM"
+   },
+   "soften-sinking-ground": {
+    "id": "NHfWYuyorzYzUscW"
+   },
+   "soften-surge-weapon": {
+    "id": "K7eCKS4PbNpZVKVv"
+   },
+   "soften-surge-armor": {
+    "id": "Nrw6i5zC4q8PZA2E"
+   },
+   "soften-softened-objects-unbreakable": {
+    "id": "mkFKSHQc6x1YfRw6"
+   },
+   "soften-soften-yourself": {
+    "id": "51kUxyqdz41zw5aM"
+   },
+   "soften-soft-defense": {
+    "id": "TQasqWtdf0DrgM6J"
+   },
+   "soften-surge-weapon-and-armor": {
+    "id": "OWqz1VcZKEfIAeYi"
+   },
+   "soften-soften-area": {
+    "id": "lK80Q1xvqEB8nKWt"
+   },
+   "soften-soften-body": {
+    "id": "36ySV10PL4r0fwi5"
+   }
+  }
+ },
+ "Disassemble": {
+  "price": "it needs a target to have touched you or your stand.",
+  "cards": {
+   "disassemble-break-into-blocks": {
+    "id": "diCk13t82ZqODA64"
+   },
+   "disassemble-cube-a-part": {
+    "id": "jYCtJ5XXGLG1ewAE"
+   },
+   "disassemble-repair-ally": {
+    "id": "4CXxwx30mBNIYm36"
+   },
+   "disassemble-surge": {
+    "id": "th0mMtjwouUSYluy"
+   },
+   "disassemble-surge-cage": {
+    "id": "pX8eNOwp0GY12iN9"
+   },
+   "disassemble-turn-the-willing-to-objects": {
+    "id": "lARAuH176sacqo25"
+   }
+  }
+ },
+ "Invisible Dead": {
+  "price": "you need corpses nearby, and the zombies are weak.",
+  "cards": {
+   "invisible-dead-raise-zombie": {
+    "id": "SFq8JGLPf8G6js10"
+   },
+   "invisible-dead-remembered-dead": {
+    "id": "8VpOl0iPb7NGR0OO"
+   },
+   "invisible-dead-rise": {
+    "id": "37ChARFTHRPsEeZv"
+   },
+   "invisible-dead-sense-your-dead": {
+    "id": "6ep0IfHTnP2Fhubh"
+   },
+   "invisible-dead-dead-hands": {
+    "id": "hCYidQ7RX66r8LHH"
+   },
+   "invisible-dead-surge": {
+    "id": "GFe3eH7odI8jU4Uv"
+   }
+  }
+ },
+ "Flesh Spray": {
+  "price": "the spray runs on flesh: mending costs your own Hit Points, or flesh your stand absorbs by touching a creature, and damage to a detached hand is dealt to you.",
+  "cards": {
+   "flesh-spray-spray": {
+    "id": "GQCfmveQ3cVf2n89"
+   },
+   "flesh-spray-surge-seal": {
+    "id": "xrkgKl81NcR4Roap"
+   },
+   "flesh-spray-liquefy": {
+    "id": "NCU80JET4K2ZgpRR"
+   },
+   "flesh-spray-detach-a-hand": {
+    "id": "iecFzD32rpo9RB0H"
+   },
+   "flesh-spray-expel-and-cure": {
+    "id": "clAvVepPGbDrdE8g"
+   },
+   "flesh-spray-surge-drug": {
+    "id": "0Cl9BDQUFK9nTI8o"
+   },
+   "flesh-spray-surge-manipulate-body": {
+    "id": "Y0BGUdfa7P31O1AR"
+   },
+   "flesh-spray-seal-breathing": {
+    "id": "1UNn68oDzYEJKVoM"
+   },
+   "flesh-spray-severed-hand": {
+    "id": "BM5MNEaARfjglWQO"
+   }
+  }
+ },
+ "Slide": {
+  "price": "only markings and shallow wounds, moved by touch.",
+  "cards": {
+   "slide-slide-marking": {
+    "id": "z1U99827bmaiUIrf"
+   },
+   "slide-slide-wound": {
+    "id": "dCLmeKnCnc5OdwYh"
+   },
+   "slide-sliding-strike": {
+    "id": "Ao3PESCbvqMXl5ay"
+   },
+   "slide-slide-bleed": {
+    "id": "15rqFPoCAD3ChV1J"
+   },
+   "slide-surge": {
+    "id": "QMwrmMA9ResdclZ7"
+   },
+   "slide-temporary-suture": {
+    "id": "oJ7n5W1VAF4M4tyd"
+   },
+   "slide-slide-features": {
+    "id": "Ap2oSCe7F5zPbqVu"
+   }
+  }
+ },
+ "Inflate": {
+  "price": "touch only, and balloons are fragile.",
+  "cards": {
+   "inflate-inflate": {
+    "id": "qGsY7SOtK0TocJhx"
+   },
+   "inflate-puffing-strike": {
+    "id": "VnLJqVoBnfH2SQPw"
+   },
+   "inflate-burst": {
+    "id": "r4UqTSI87nc8aIHl"
+   },
+   "inflate-inflate-and-pop": {
+    "id": "uaVRriqhUwb8r09R"
+   },
+   "inflate-surge-balloon-shield": {
+    "id": "yyGUYzQxeAl8RJ5b"
+   },
+   "inflate-lasting-clumsy": {
+    "id": "LDlZo5nl2mLnxrSX"
+   },
+   "inflate-inflate-weapon": {
+    "id": "Vu5rjEXsElCrWrjJ"
+   },
+   "inflate-float-an-ally": {
+    "id": "GSUfvqq42V985B3G"
+   }
+  }
+ },
+ "Sand Shaping": {
+  "price": "it can only shape loose sand, dust or dry soil within 30 ft of your stand, and its shapes are crude: they can't do fine work such as picking a lock or writing.",
+  "cards": {
+   "sand-shaping-thicken-sand": {
+    "id": "1qWEAisNAW4DDtvg"
+   },
+   "sand-shaping-sand-spray": {
+    "id": "1WpmKMIIa8SHvOJm"
+   },
+   "sand-shaping-pack-sand": {
+    "id": "KGF84JUvBvZIcOdt"
+   },
+   "sand-shaping-surge-scatter": {
+    "id": "p35sI4hS4DRHmLv8"
+   },
+   "sand-shaping-surge-sand-blades": {
+    "id": "rvWfW6tucsy8dVmy"
+   },
+   "sand-shaping-sand-dome": {
+    "id": "uiv9GP5a47HJADFT"
+   },
+   "sand-shaping-surge-sand-double": {
+    "id": "jrb1a6bxtUY46jck"
+   },
+   "sand-shaping-glider": {
+    "id": "YSHNKc2tpnqhfXQH"
+   }
+  }
+ },
+ "Living Vehicle": {
+  "price": "your stand does nothing without a vehicle to possess (except hurl a small rolling object), and its fire takes two steps: the oil first, then the spark. Friendly fire: the vehicle runs down anyone in its path, and its oil and sparks burn allies too.",
+  "cards": {
+   "living-vehicle-oil-spray": {
+    "reminder": "Possess Vehicle takes 1 minute. Touch a qualifying vehicle of your level or lower, Huge or smaller. Oil and sparks can burn allies.",
+    "id": "t9DU7z8DokrA0h1D"
+   },
+   "living-vehicle-surge-sparks": {
+    "reminder": "Possess Vehicle takes 1 minute. Touch a qualifying vehicle of your level or lower, Huge or smaller. Oil and sparks can burn allies.",
+    "id": "tBrewBiaKu8OpGuH"
+   },
+   "living-vehicle-hurled-wheel": {
+    "reminder": "You can hurl a small rolling object even without a possessed vehicle.",
+    "id": "VaDCH36Dv2jS1SdD"
+   },
+   "living-vehicle-vehicle-destroyed": {
+    "id": "GDkMc0WkdAG8J8pi"
+   },
+   "living-vehicle-sense-your-vehicles": {
+    "id": "9zlLTnH4j2eivwBw"
+   },
+   "living-vehicle-reshape": {
+    "reminder": "Possess Vehicle takes 1 minute. Touch a qualifying vehicle of your level or lower, Huge or smaller. Oil and sparks can burn allies.",
+    "id": "5vP66lrT1FVp65xb"
+   },
+   "living-vehicle-surge-fanged-vehicle": {
+    "reminder": "Possess Vehicle takes 1 minute. Touch a qualifying vehicle of your level or lower, Huge or smaller. Oil and sparks can burn allies.",
+    "id": "lPdR8ZMxJzbeBE77"
+   }
+  }
+ },
+ "Liquid Ground": {
+  "price": "you or your stand must keep touching the ground you liquefy. The moment contact breaks, the whole area hardens again, and anything in it is held fast in the stone (immobilized until it Escapes against your stand DC). While under the ground, you can't see. Friendly fire: when contact breaks, allies in the liquid ground are trapped too.",
+  "cards": {
+   "liquid-ground-liquefy": {
+    "id": "Q3WfMB7rParFxvd3"
+   },
+   "liquid-ground-rebound-punch": {
+    "id": "Net94MsA6NVMTGUA"
+   },
+   "liquid-ground-surge-spikes": {
+    "id": "VJ8zNJSBSCj7nKdz"
+   },
+   "liquid-ground-surge-shockwave": {
+    "id": "qh25CEu86xOGCSa0"
+   },
+   "liquid-ground-hardened-lump": {
+    "id": "L2rtMpaomcNyjgez"
+   }
+  }
+ },
+ "Gravel Body": {
+  "price": "while scattered you and your stand can't Strike, speak or Interact, and a closed container or sudden barrier can trap your gravel.",
+  "cards": {
+   "gravel-body-scatter": {
+    "id": "uvX4HYTMnwuOQZiU"
+   },
+   "gravel-body-re-form": {
+    "id": "Yy4PXJ6BaCini8mE"
+   },
+   "gravel-body-gravel-breath": {
+    "id": "674bP2BNuulzpEzX"
+   },
+   "gravel-body-temporary-hit-points": {
+    "id": "6ehd2SRsRV3KhokQ"
+   },
+   "gravel-body-surge-gravel-burst": {
+    "id": "mpecF05yPuEuiLnf"
+   },
+   "gravel-body-load-the-gravel": {
+    "id": "wMq4wr6hokWlbmGG"
+   },
+   "gravel-body-surge-fuse": {
+    "id": "IBvtcCguK1sNiqR5"
+   },
+   "gravel-body-surge-control": {
+    "id": "2FhcxWMWTEdt0lJE"
+   }
+  }
+ },
+ "Hair Growth": {
+  "price": "hair sprouts only from a creature or from things it touched in the last hour, and all of it falls out once the creature is more than 250 ft from your stand.",
+  "cards": {
+   "hair-growth-bind-with-hair": {
+    "id": "cVhopXp8vQ0Qt530"
+   },
+   "hair-growth-hair-rope": {
+    "id": "MyL9DYkxRrl2Ag7f"
+   },
+   "hair-growth-surge-burning-rope": {
+    "id": "hLqHJBNTkmezec0M"
+   },
+   "hair-growth-hair-lock": {
+    "id": "GNxjrK73JIixZXVp"
+   },
+   "hair-growth-surge-knot": {
+    "id": "O5WEc1bLfOnfb7pc"
+   }
+  }
+ },
+ "Living Muscle": {
+  "price": "your muscles grip and shake only what touches your skin, so everything is touch range. An integrated stand works through your body; any other stand works through its own body instead.",
+  "cards": {
+   "living-muscle-clamp": {
+    "id": "rOp6KBavClsxIwjh"
+   },
+   "living-muscle-surge-vibrating-fist": {
+    "id": "uHRu4KZBFu27BJoj"
+   },
+   "living-muscle-temporary-hit-points": {
+    "id": "lvWcqLOLqc0sJPpa"
+   },
+   "living-muscle-cut-loose": {
+    "id": "pwgRIDwH4ZaF0R40"
+   },
+   "living-muscle-convulse": {
+    "id": "3Y7Sh0TFOUCEll6L"
+   },
+   "living-muscle-brace": {
+    "id": "EmILi3rp8s0QJrZ5"
+   }
+  }
+ },
+ "Sand Skin": {
+  "price": "your skin takes 8 rounds (about 45 seconds) to harden before any of this works, and lasts 10 minutes once hard; your illusions break on touch and feel like sand.",
+  "cards": {
+   "sand-skin-dress-object": {
+    "id": "Xbd5vHlNKYR7kzwQ"
+   },
+   "sand-skin-temporary-hit-points": {
+    "id": "bXv5bMQa0P1fONBx"
+   },
+   "sand-skin-camouflage-arm": {
+    "id": "jKxVFRnYVJW1M5kH"
+   },
+   "sand-skin-surge-camouflage": {
+    "id": "Owu5F5PUU00emrec"
+   },
+   "sand-skin-surge-skin-prison": {
+    "id": "WaLkkmDLN4ec7u3d"
+   },
+   "sand-skin-crumble": {
+    "id": "deUp7mH21Npt5Q5v"
+   },
+   "sand-skin-lasting-disguised-objects": {
+    "id": "psM19ikBRdVjiA5L"
+   },
+   "sand-skin-grit-eye": {
+    "id": "dnQZAWCHT7XtJK0z"
+   },
+   "sand-skin-recall-eye": {
+    "id": "q7o5K3bValI4R42T"
+   }
+  }
+ },
+ "Living Graffiti": {
+  "price": "water washes your paint away. A patch touched by rain, a splash (a gallon or more, create water or the like) or deep water is gone, and you can't paint in rain or underwater.",
+  "cards": {
+   "living-graffiti-paint-goop": {
+    "id": "CJjAjRFqhavyTmmQ"
+   },
+   "living-graffiti-surge-electric-goop": {
+    "id": "LorGl0qz5N24c4qG"
+   },
+   "living-graffiti-surge-electric-stroke": {
+    "id": "PqEcoLm6u1VoRcCK"
+   },
+   "living-graffiti-painted-doorway": {
+    "id": "tAANyoLxrjc8OD3e"
+   }
+  }
+ },
+ "Speed Eater": {
+  "price": "you hunt whatever moves, ally or foe, and you can't let a mover pass. Friendly fire: an ally who moves within 60 ft of you is hunted too.",
+  "cards": {
+   "speed-eater-the-hunt": {
+    "id": "FAu0u0Csdeh5Wbfy"
+   },
+   "speed-eater-surge-feeding-frenzy": {
+    "id": "Kh0kfC2ZKOm32k7m"
+   },
+   "speed-eater-strikes-on-movers": {
+    "id": "jwleKeaeKqiRHuHd"
+   },
+   "speed-eater-frenzy-temporary-hit-points": {
+    "id": "EG7tfaOs7m7zyUpy"
+   }
+  }
+ },
+ "Bomb Touch": {
+  "price": "the seeking bomb may chase an ally.",
+  "cards": {
+   "bomb-touch-detonate": {
+    "id": "TBFFxNtnKQbQ379l"
+   },
+   "bomb-touch-killer-queens-touch": {
+    "id": "1AJNsD4tSjrFLnom"
+   },
+   "bomb-touch-surge-creature-bomb": {
+    "id": "RA97dwuuLchurG3A"
+   },
+   "bomb-touch-detonate-creature": {
+    "id": "l1LdWWzrpKycw8K4"
+   },
+   "bomb-touch-bigger-bursts": {
+    "id": "aCa2fx19xaAaE7gG"
+   },
+   "bomb-touch-surge-seeking-bomb": {
+    "id": "lWqTwjoNv1uAasky"
+   },
+   "bomb-touch-hidden-bomb": {
+    "id": "QmC7m7NEyYtYcj93"
+   }
+  }
+ },
+ "Flame": {
+  "price": "full power needs the target in your stand's line of sight within 30 ft of your stand. All of your Flame's ranges and areas are measured from your stand, not from you.",
+  "cards": {
+   "flame-fire-ankh": {
+    "reminder": "Measure from your Stand. Full power requires line of sight and a target within 30 feet of it.",
+    "id": "lWsg7XtNDpb7z5n3"
+   },
+   "flame-surge-fire-cone-or-cross-fire-hurricane": {
+    "reminder": "Measure from your Stand. Full power requires line of sight and a target within 30 feet of it.",
+    "id": "vPccCxSc9LNzAklE"
+   },
+   "flame-living-flame": {
+    "id": "PKs12wI4vNw4RtqJ"
+   },
+   "flame-twin-ankhs": {
+    "id": "PNyGWnnl2msssnBB"
+   }
+  }
+ },
+ "Lightning": {
+  "price": "it only travels through wires, metal or water. Friendly fire: the current runs through everyone touching it.",
+  "cards": {
+   "lightning-static-jolt": {
+    "id": "ViOEimj5qR3VQtba"
+   },
+   "lightning-absorb": {
+    "id": "P4nd82S5HsoRtzGw"
+   },
+   "lightning-surge-discharge": {
+    "reminder": "The target must touch connected metal or water. Check who else is touching the conductor before discharging.",
+    "id": "iB0kYL2jk6vdlXkO"
+   },
+   "lightning-carry-a-light-item": {
+    "reminder": "The route must follow wires, metal or water.",
+    "id": "hEh174UyX6sDLRE7"
+   },
+   "lightning-into-the-current": {
+    "reminder": "Only a Strike hitting your Stand qualifies. You need a carried battery or a power source within 5 feet. Apply resistance first.",
+    "id": "rhocWX7BCU467TWt"
+   },
+   "lightning-drain-power": {
+    "id": "kbyVSHOJ3LJTDAeF"
+   },
+   "lightning-drain-to-heal": {
+    "id": "9pPbchTmcM1sw7aU"
+   },
+   "lightning-surge-conductor-line": {
+    "id": "o7I581ve5tkmgdGg"
+   },
+   "lightning-surge-drag-into-the-current": {
+    "id": "pwGKHoh20Nc3DWLt"
+   }
+  }
+ },
+ "Weather": {
+  "price": "it needs open sky for anything beyond fog and clouds wrapped around a creature, except Oxygen Overdose, which needs an enclosed space. Friendly fire: Oxygen Overdose poisons everyone in the burst, allies too.",
+  "cards": {
+   "weather-fog": {
+    "id": "UtWNPJsBXmfeo9us"
+   },
+   "weather-calm-wind": {
+    "id": "MWVY6vdPPo3sljQ1"
+   },
+   "weather-hail": {
+    "reminder": "You need open sky.",
+    "id": "GTaTUcfeRhto6ljx"
+   },
+   "weather-air-cushion": {
+    "id": "vkRfPNrCGTBqkIQm"
+   },
+   "weather-atmospheric-layers": {
+    "id": "cjGb5bG3E6Vs6GLg"
+   },
+   "weather-surge-lightning-strike": {
+    "reminder": "You need open sky.",
+    "id": "7L7EUBuwPaTV8IBQ"
+   },
+   "weather-cloud-suit": {
+    "id": "dW1HBEoWHI5Tj4Pl"
+   },
+   "weather-oxygen-overdose": {
+    "reminder": "Use in an enclosed space. Every creature in the burst is exposed, including allies.",
+    "id": "ICTwlI6uroDNJ0Py"
+   },
+   "weather-heavy-weather": {
+    "id": "l2KUXtgQuTHbMqhB"
+   },
+   "weather-lightning-strike-forks": {
+    "id": "s3FSzQUhIlAFrsjM"
+   }
+  }
+ },
+ "Spin": {
+  "price": "limited ammo: your fingernails or steel balls regrow at 10 per day.",
+  "cards": {
+   "spin-nail-shot": {
+    "id": "5nBEwlItK3uNMDD3"
+   },
+   "spin-surge-regrow": {
+    "id": "y1A9uZxP37V6pS3T"
+   },
+   "spin-surge-golden-spin-shot": {
+    "id": "vKX7EBbuXyGs1oYW"
+   },
+   "spin-surge-nail-slip": {
+    "id": "Az93hHuwjO4dEdoV"
+   },
+   "spin-surge-infinite-spin": {
+    "id": "V9JouWBdc9w3Oa2e"
+   }
+  }
+ },
+ "Gravity Flip": {
+  "price": "gravity points away from you, so it pushes allies near you too.",
+  "cards": {
+   "gravity-flip-push": {
+    "id": "wm4tGOrlKX4lTIrB"
+   },
+   "gravity-flip-flip": {
+    "id": "aaHQ9xUg3Wy5vCR6"
+   },
+   "gravity-flip-surge-inside-out": {
+    "id": "EScrWtkzPyqG4AW4"
+   },
+   "gravity-flip-object-inside-out": {
+    "id": "taQ2fMQ3lL76mRpJ"
+   },
+   "gravity-flip-wall-walking": {
+    "id": "4uQwPUdUn7rq2kdK"
+   },
+   "gravity-flip-stronger-stun": {
+    "id": "dUGnrvlz533bBxnL"
+   },
+   "gravity-flip-surge-reverse-gravity": {
+    "id": "iOkPopYM6mRwC8bl"
+   }
+  }
+ },
+ "Magnetism": {
+  "price": "your trap magnetizes a creature only once it touches the trap.",
+  "cards": {
+   "magnetism-magnetize": {
+    "id": "dxEUQKdyhQ22EAeV"
+   },
+   "magnetism-surge-metal-storm": {
+    "id": "0ogfTlOhMdh8g1wo"
+   }
+  }
+ },
+ "Ice": {
+  "price": "it needs moisture in the air (not in deserts or dry places).",
+  "cards": {
+   "ice-ice-shard": {
+    "reminder": "You need moisture in the air. This does not work in dry places.",
+    "id": "of0m5iIHWl7QQvGO"
+   },
+   "ice-talon-ice": {
+    "id": "JDgBlExfIBpokYhN"
+   },
+   "ice-surge-wall-of-ice": {
+    "reminder": "You need moisture in the air. This does not work in dry places.",
+    "id": "On1Dw5KYCykYecPi"
+   },
+   "ice-surge-ice-spears": {
+    "reminder": "You need moisture in the air. This does not work in dry places.",
+    "id": "Ey9eUNivJtmecB7h"
+   },
+   "ice-freeze": {
+    "reminder": "You need moisture in the air. This does not work in dry places.",
+    "id": "T39cXwxPXLM07Tyj"
+   }
+  }
+ },
+ "Ice Armor": {
+  "price": "the wearer can't swim while wearing it. In extreme heat, the ice can't form, and ice armor you already have melts away. Friendly fire: the cold doesn't spare allies beside you. Allies in your Freeze the Air (and you and your stand, if you're in it) are affected only on a critical failure, and absolute cold slows allies beside you (you and your stand are spared from it).",
+  "cards": {
+   "ice-armor-surge-freeze-the-air": {
+    "id": "3qXps0lwquA0i8ud"
+   },
+   "ice-armor-you-always-skate": {
+    "id": "uXqAnHy41jpCnoTw"
+   },
+   "ice-armor-freeze-liquid": {
+    "id": "fqviYPqWaFy7B7oI"
+   },
+   "ice-armor-shatter-projectile": {
+    "id": "MVY64NRmGrEVo4pr"
+   },
+   "ice-armor-lasting-chill": {
+    "id": "BmoX4ezOzwDhGPU6"
+   },
+   "ice-armor-absolute-cold": {
+    "id": "ooQa12wEZQpYH0dN"
+   }
+  }
+ },
+ "Air Shots": {
+  "price": "it needs sunlight (except the air cushion). Friendly fire: a waiting bubble hits whoever walks into it.",
+  "cards": {
+   "air-shots-air-cushion": {
+    "reminder": "Air Cushion works without sunlight.",
+    "id": "G2umLSI49U8q0ws5"
+   },
+   "air-shots-air-bubbles": {
+    "reminder": "You need sunlight. A waiting bubble can also hit an ally.",
+    "id": "MxuOD9rLVHx12Zlg"
+   },
+   "air-shots-stand-bubble": {
+    "reminder": "You need sunlight. A waiting bubble can also hit an ally.",
+    "id": "x00ovHGsd2RMfIXE"
+   },
+   "air-shots-surge-bubble-volley": {
+    "reminder": "You need sunlight. A waiting bubble can also hit an ally.",
+    "id": "pt2llMYjiTp54zht"
+   },
+   "air-shots-surge-bubble-wall": {
+    "reminder": "You need sunlight. A waiting bubble can also hit an ally.",
+    "id": "iYmg4K1YRwRDiXfm"
+   },
+   "air-shots-bubble-cuffs": {
+    "reminder": "You need sunlight. A waiting bubble can also hit an ally.",
+    "id": "UFsCFNPUMAMsi0QI"
+   },
+   "air-shots-bubble-shield": {
+    "reminder": "You need sunlight. A waiting bubble can also hit an ally.",
+    "id": "NLPhvq2760YNKT14"
+   }
+  }
+ },
+ "Meteor Call": {
+  "price": "it takes time to arrive, and longer indoors; it can't reach underground. Friendly fire: an ally who steps under the falling meteor is hit.",
+  "cards": {
+   "meteor-call-call-meteorite": {
+    "reminder": "Meteors take longer indoors and cannot reach underground. Check for allies under the impact.",
+    "id": "2sAdIPQJ2LoP9ryX"
+   },
+   "meteor-call-meteor-aura": {
+    "id": "av2PnXNT2Tl4oPqp"
+   },
+   "meteor-call-meteor-heat": {
+    "id": "eLqXQ3d0AHZHZ1oC"
+   },
+   "meteor-call-surge-meteor-strike": {
+    "reminder": "This surge lands immediately. Check for allies in the burst. Meteors cannot reach underground.",
+    "id": "bJ709cvp0uE8nELp"
+   }
+  }
+ },
+ "Pressure": {
+  "price": "it only works through openings or wounds. An opening is a gap in a barrier (a door, window, vent, grate, chimney, or crack in a wall, floor or ceiling), and the area must be on the far side of it; a creature's mouth or nose doesn't count. A wound is a creature your stand damaged this round. Through a Wound and the pressure fists work anywhere.",
+  "cards": {
+   "pressure-air-pressure": {
+    "id": "2lIKKaOAiv5U4itI"
+   },
+   "pressure-through-a-wound": {
+    "id": "0epb0V84b3GrCFu1"
+   },
+   "pressure-pressure-fists": {
+    "id": "zxFTXMoB4zfXt6Nw"
+   },
+   "pressure-surge-pressure-blast": {
+    "id": "wqN8PQyqQ6PR87Lb"
+   },
+   "pressure-decompression-sickness": {
+    "id": "R4lcskOFS3B77zQX"
+   },
+   "pressure-seal-a-door": {
+    "id": "FKKDw7CGh0moLceI"
+   }
+  }
+ },
+ "Shed Armor": {
+  "price": "your stand sees only what you see (if you're blinded, it's blinded too), and shedding its armor leaves it exposed. Friendly fire: the thrust hits every creature in the line.",
+  "cards": {
+   "shed-armor-shed-or-don-armor": {
+    "id": "F23qcOCxqvWWtUcf"
+   },
+   "shed-armor-launched-blade": {
+    "id": "CP1tMk5kEq5Fyr56"
+   },
+   "shed-armor-surge-full-launch": {
+    "id": "aRCOAl1hG5jrYwZm"
+   },
+   "shed-armor-thrust": {
+    "id": "WUjFZO2c5x71i4e0"
+   },
+   "shed-armor-afterimages": {
+    "id": "KI0eYUSaXC2SHPJO"
+   },
+   "shed-armor-slice-apart": {
+    "id": "MuWfKjdjjn5Fq0h5"
+   },
+   "shed-armor-vacuum-cut": {
+    "id": "FwqhcnYKpgKh3yU3"
+   },
+   "shed-armor-afterimage-flanking": {
+    "id": "cq28eWmRW3GBXZ7P"
+   }
+  }
+ },
+ "Whirlpool": {
+  "price": "away from water your power fades. Everything except the razor scales and the barnacle needs a body of water at least 10 ft across (a pond, river, sea, flooded hold or cistern) within 30 ft of your stand. Friendly fire: the whirlpool drags and cuts allies in the water too.",
+  "cards": {
+   "whirlpool-razor-scales": {
+    "id": "RAy5HS8AHdd1GI7d"
+   },
+   "whirlpool-surge-whirlpool": {
+    "reminder": "A body of water at least 10 feet across must be within 30 feet of your Stand. The whirlpool can catch allies too.",
+    "id": "lMKUfXlHLJrOwhrN"
+   },
+   "whirlpool-tug": {
+    "reminder": "A body of water at least 10 feet across must be within 30 feet of your Stand. The whirlpool can catch allies too.",
+    "id": "9ETNelzqJczQ3VQx"
+   },
+   "whirlpool-antlion-pit": {
+    "id": "MPK3MgZdiaGkjNrr"
+   }
+  }
+ },
+ "False Sun": {
+  "price": "in a fight, the sun's heat and rays harm only your foes, and solid cover blocks the rays.",
+  "cards": {
+   "false-sun-rise-as-the-sun": {
+    "id": "uaQS3py2ovuq73oc"
+   },
+   "false-sun-sustain": {
+    "id": "FeJIo0mQYKV6vhX2"
+   },
+   "false-sun-surge-sun-rays": {
+    "id": "F0sVShMrrJCBrGvu"
+   },
+   "false-sun-sun-ray": {
+    "id": "orMtZEY1vsy6zkdh"
+   },
+   "false-sun-out-of-reach": {
+    "id": "limpUeNhBBKU5vw0"
+   }
+  }
+ },
+ "Zero Gravity": {
+  "price": "it starts with spit, so your stand (or you) must spit on the target within 15 ft. The vacuum it makes spares you and your allies. Friendly fire: weightlessness spreads to allies who grab the target, and a bursting object hits every creature in a 10-ft burst centered on it, allies included.",
+  "cards": {
+   "zero-gravity-spit": {
+    "id": "fMqBTGZlnFSc57du"
+   },
+   "zero-gravity-weightless-self": {
+    "id": "PdKGwJCNVunEs8a5"
+   },
+   "zero-gravity-surge-vacuum": {
+    "id": "OKlBQx7yy9mZLYzl"
+   },
+   "zero-gravity-toggle-weight": {
+    "id": "A320dDFdiiqL7IfU"
+   },
+   "zero-gravity-burst": {
+    "id": "FCxpy36Fh9NrixQI"
+   },
+   "zero-gravity-wider-vacuum": {
+    "id": "v3xW5qP6ZzDbY17Y"
+   }
+  }
+ },
+ "Still Rain": {
+  "price": "it works only in falling rain, or in falling water as heavy as rain, such as a waterfall's spray. Rain-worn Body and Renewing Drops describe what you retain in dry weather. A local shower enables rain actions inside it. Interception requires continuous rain across the whole battlefield, whether natural or magical.",
+  "cards": {
+   "still-rain-rain-worn-body": {
+    "id": "JObF1FC0MG4II7XJ"
+   },
+   "still-rain-renewing-drops": {
+    "id": "FBJLyOM5qFumVA3O"
+   },
+   "still-rain-hold-the-rain": {
+    "id": "8f6zrWTRXgUHWoD6"
+   },
+   "still-rain-rain-blades": {
+    "id": "SW6rYID0dvva4PDO"
+   },
+   "still-rain-rain-passes-through": {
+    "id": "3UApyalnUDwWE4qO"
+   },
+   "still-rain-plug-wounds": {
+    "id": "w0OHEEH7ux28TcMn"
+   },
+   "still-rain-catch-the-shot": {
+    "id": "AoQTzoSOzDk5z1Hb"
+   },
+   "still-rain-surge-rainprint": {
+    "id": "7x3Be4Y42Rwo8ZYP"
+   },
+   "still-rain-rain-hand": {
+    "id": "2H2ae3x2b7A4IyEq"
+   },
+   "still-rain-merge-with-the-rain": {
+    "id": "g6uFsMgvfaomiL1b"
+   },
+   "still-rain-end-merge": {
+    "id": "8qSA8yuuncHxR7hC"
+   }
+  }
+ },
+ "Stored Heat": {
+  "price": "touch only, and stored heat burns whoever touches the heated spot first, friend or foe: the first creature, ally or foe (other than you and your stand), to make a melee Strike against a creature carrying your heated spot takes 1d6 fire damage (2d6 at 5th level, 3d6 at 9th, 4d6 at 13th and 5d6 at 17th), basic Reflex save, and the spot is spent.",
+  "cards": {
+   "stored-heat-store-heat": {
+    "id": "zvU5IQmdeAcX4sNr"
+   },
+   "stored-heat-heated-strike": {
+    "id": "wa57erheLMDZ2Ikm"
+   },
+   "stored-heat-one-spot-at-a-time": {
+    "id": "VQxcWrhkNMU8rVrm"
+   },
+   "stored-heat-heat-trap": {
+    "id": "KcyFvvelIlumFu3X"
+   },
+   "stored-heat-surge-release-heat": {
+    "id": "DB9M4tKSlWsebVLf"
+   },
+   "stored-heat-heat-object": {
+    "id": "iZAqQOhGonwbXHeq"
+   },
+   "stored-heat-surge-rising-heat": {
+    "id": "Miwmv4Cm6BXMHOGw"
+   },
+   "stored-heat-surge-boil-the-blood": {
+    "id": "oIuAJhzyeKyKAwos"
+   }
+  }
+ },
+ "Vector Arrows": {
+  "price": "an arrow works only where your stand places it by touch, and it can be knocked loose or turned back against you.",
+  "cards": {
+   "vector-arrows-throw": {
+    "id": "JYPDRxVb8do865xE"
+   },
+   "vector-arrows-push": {
+    "id": "cZ9ntiXgC66lqM2N"
+   },
+   "vector-arrows-lift": {
+    "id": "Ftt3ZC2cmZTUDfrZ"
+   },
+   "vector-arrows-surge-debris-cluster": {
+    "id": "EHcN1QTZoWQlGF0U"
+   },
+   "vector-arrows-expel": {
+    "id": "TCSWVLJoetFc0mGs"
+   },
+   "vector-arrows-surge-opposing-arrow": {
+    "id": "1aG4OmiZWwhg8xaI"
+   },
+   "vector-arrows-stack-arrows": {
+    "id": "AYENFm1pkbPWy21q"
+   },
+   "vector-arrows-surge-three-arrows": {
+    "id": "6OMZRxdOnPgLkd4F"
+   }
+  }
+ },
+ "Body Rain": {
+  "price": "your rain forms only within 10 ft of your body, falls from your head toward your feet, and loses its power the moment it lands in open water. Friendly fire: the broken floor slows allies too.",
+  "cards": {
+   "body-rain-heavy-rain": {
+    "id": "73m0EVR5Cm0PLyhB"
+   },
+   "body-rain-guided-drop": {
+    "id": "8dLVguc2k0LAPYTB"
+   },
+   "body-rain-pinning-drop": {
+    "id": "47JmCHW09WtWkW9K"
+   },
+   "body-rain-surge-downpour": {
+    "id": "Z7lrJ0P0AEBsPa5L"
+   },
+   "body-rain-rain-curtain": {
+    "id": "kOE9AirBNRXglKHK"
+   },
+   "body-rain-splash-drop": {
+    "id": "hhNWreqf9n0ulhgX"
+   },
+   "body-rain-broken-floor": {
+    "id": "7HGGXN3AJZagA822"
+   }
+  }
+ },
+ "Shrink": {
+  "price": "Shrinking through a Strike requires a hit. Shrinking Pinch instead costs an action and reaches only 30 feet.",
+  "cards": {
+   "shrink-shrinking-pinch": {
+    "id": "SLcvkbVl12MR8crM"
+   },
+   "shrink-surge": {
+    "id": "3uaGePFTbb8Gpi2z"
+   },
+   "shrink-shrink-an-object": {
+    "id": "jRdNmG3yJBFRWZY0"
+   },
+   "shrink-regrow": {
+    "id": "E06N65hL4iZ3sg33"
+   }
+  }
+ },
+ "Aging": {
+  "price": "weaker against cold creatures, and it stops on anyone who chills themselves. A cold creature (one with the cold trait, immunity to cold, or a body that isn't warm: cold-blooded animals, most undead, constructs) gets a +2 circumstance bonus to saves against Aging and takes half its damage. A creature chills itself by being in ice, snow or cold water, by taking cold damage, or by spending 1 action (Interact) to cool itself with ice or cold water it holds. While chilled (until the start of its next turn, or as long as it stays in the cold source), Aging has no effect on it. Severe cold or worse (GM Core pg. 95, 12°F or colder) chills every creature in it.",
+  "cards": {
+   "aging-aging-gas": {
+    "id": "9JRqPMWIqLH5aw3O"
+   },
+   "aging-withering-grip": {
+    "id": "TRy5xt7uGFSIMI3w"
+   },
+   "aging-age-yourself": {
+    "id": "ZXMYtyYplVhVIPsY"
+   },
+   "aging-surge": {
+    "id": "J0Xmm3jV4xZBNUqs"
+   },
+   "aging-know-true-age": {
+    "id": "khS4BnMpvZrqEGRY"
+   }
+  }
+ },
+ "Virus": {
+  "price": "the virus hits allies and you too. Only your surge's aimed capsules (9th) can spare them, and the virus those capsules leave behind still can't.",
+  "cards": {
+   "virus-capsule-burst": {
+    "id": "XReSefcyiZfySQR5"
+   },
+   "virus-lingering-virus": {
+    "id": "Ayj5bTfdYjyvGvRO"
+   },
+   "virus-capsule-fist": {
+    "id": "gkgFIj3m3pWrsRNo"
+   },
+   "virus-spot-disease-or-poison": {
+    "id": "0D8LC2SLeQ67VkHO"
+   },
+   "virus-surge": {
+    "id": "484QEi0flyGBA1vJ"
+   },
+   "virus-kill-the-virus": {
+    "id": "W7xFEawK7FquqKuw"
+   }
+  }
+ },
+ "Iron Blood": {
+  "price": "fails on creatures without blood (constructs, most undead).",
+  "cards": {
+   "iron-blood-iron-razors": {
+    "reminder": "The target must have blood. Check constructs and undead before rolling.",
+    "id": "DFcoL4igP6yu1gFE"
+   },
+   "iron-blood-iron-loss": {
+    "reminder": "The target must have blood. Check constructs and undead before rolling.",
+    "id": "N53DopsxhkWsdDZx"
+   },
+   "iron-blood-temporary-hit-points": {
+    "id": "FccSlNu7LPg8OJCl"
+   },
+   "iron-blood-surge": {
+    "id": "R3J9Zf3zSgpm2WfL"
+   },
+   "iron-blood-forge-iron": {
+    "id": "JLvaTBNlxNM5QR11"
+   },
+   "iron-blood-iron-camouflage": {
+    "id": "hZXbkZpCM76XZDFC"
+   },
+   "iron-blood-clumsy-on-a-failure": {
+    "id": "hK7c74c6BA4slF32"
+   }
+  }
+ },
+ "Mold": {
+  "price": "it only triggers on creatures that move downward.",
+  "cards": {
+   "mold-release-mold": {
+    "id": "Z7QLUAEcLo97QJ5L"
+   },
+   "mold-surge": {
+    "id": "sNAMsPQhbVEZqTNm"
+   },
+   "mold-rotten-footing-trips": {
+    "id": "6EsWd4lG4dZjY7a6"
+   },
+   "mold-surge-detached-hand": {
+    "id": "ube4sm8gJnjWZ0fT"
+   }
+  }
+ },
+ "Rage Field": {
+  "price": "it can make allies fight each other too. Allies in the field also take the –1 to Will saves.",
+  "cards": {
+   "rage-field-spread-water": {
+    "id": "Bc6RI0ssvLl3Tv8w"
+   },
+   "rage-field-goad": {
+    "id": "9BM2MHouxakE25sD"
+   },
+   "rage-field-surge": {
+    "id": "0zsGhz1oovd4ePOH"
+   },
+   "rage-field-the-rage-you-stir-steels-you": {
+    "id": "QwYoQnpZRuvxHIyB"
+   }
+  }
+ },
+ "Devouring Flesh": {
+  "price": "the slime eats anything that touches it, so allies keep their distance: while the slime armor is on, your allies can't end their turn adjacent to you.",
+  "cards": {
+   "devouring-flesh-slime-armor": {
+    "id": "M8AS7db15Hr4eybv"
+   },
+   "devouring-flesh-slime-lash": {
+    "id": "o61OFJrg6g6FFVRq"
+   },
+   "devouring-flesh-slime-heals-you": {
+    "id": "igbm2lGTpqK2oIgs"
+   },
+   "devouring-flesh-who-the-slime-coats": {
+    "id": "2DxuXyTH45LRySVK"
+   },
+   "devouring-flesh-surge": {
+    "id": "o1C7MqGkzy2tOZg7"
+   }
+  }
+ },
+ "Parasite": {
+  "price": "it needs a touch to the target's blood (an open wound).",
+  "cards": {
+   "parasite-plant-parasite": {
+    "id": "i7urE7YZPKajXoVP"
+   },
+   "parasite-surge": {
+    "id": "MJGRkAm27hwmJkbX"
+   },
+   "parasite-hear-and-speak-through-it": {
+    "id": "kt7afuuHKiSg7FK1"
+   },
+   "parasite-surge-take-control": {
+    "id": "4pZLszqnTJOgssM6"
+   }
+  }
+ },
+ "Pain Link": {
+  "price": "after Link’s initial damage, you must take damage to trigger a transfer. You still take the full amount.",
+  "cards": {
+   "pain-link-link": {
+    "id": "vV4HeJ3a36y7XiYl"
+   },
+   "pain-link-surge": {
+    "id": "LZ3Y3IQueEWUVFS2"
+   },
+   "pain-link-surge-pain-flare": {
+    "id": "YKiHveYLXvZvlugl"
+   }
+  }
+ },
+ "Internal Attack": {
+  "price": "the target must drink or breathe your stand's water or vapor.",
+  "cards": {
+   "internal-attack-enter": {
+    "id": "AO7Rzzvr0oYxOtkv"
+   },
+   "internal-attack-recall": {
+    "id": "m1YLwRpijsA9NmiH"
+   },
+   "internal-attack-bottled-stand": {
+    "id": "UDPUtF8Zi67OJIPF"
+   },
+   "internal-attack-break-free": {
+    "id": "PSUTOAIXbzc0nGUF"
+   },
+   "internal-attack-surge": {
+    "id": "dfcOVWQPCDOLrAE4"
+   },
+   "internal-attack-threat-from-inside": {
+    "id": "CM6RnOltM7wmFQNo"
+   },
+   "internal-attack-speak-through-it": {
+    "id": "GU03PnqriwHvYPVU"
+   },
+   "internal-attack-lash-out": {
+    "id": "X4TMdIi5qJGVM2OQ"
+   }
+  }
+ },
+ "Melting Dart": {
+  "price": "your stand must stay still to fire (it can't move in a turn it fires a dart).",
+  "cards": {
+   "melting-dart-dart": {
+    "reminder": "Your Stand cannot move on a turn it fires. An Automatic Stand can move, but each Dart must follow its program. Measure from the Stand. Range is 30 feet, or 60 feet from 9th level with one bank off a hard surface to a visible target. Persistent acid rises to 2d6 at 9th level and 3d6 at 17th. At 13th it gives –2 status to AC while it lasts. At 17th Darts ignore acid resistance.",
+    "id": "YgBoFWP5ghBTg6P5"
+   },
+   "melting-dart-acid-slick-blows": {
+    "id": "pijY7CjkCXt67Izd"
+   },
+   "melting-dart-surge": {
+    "reminder": "Your Stand cannot move on a turn it fires. An Automatic Stand can move, but each Dart must follow its program. Measure from the Stand. Range is 30 feet, or 60 feet from 9th level with one bank off a hard surface to a visible target. Persistent acid rises to 2d6 at 9th level and 3d6 at 17th. At 13th it gives –2 status to AC while it lasts. At 17th Darts ignore acid resistance.",
+    "related": [
+     "melting-dart-dart"
+    ],
+    "id": "RmH6lmtdmF0yO1DG"
+   }
+  }
+ },
+ "Dinosaurify": {
+  "price": "it needs a wound from your stand first.",
+  "cards": {
+   "dinosaurify-raptor-form": {
+    "id": "iSwvLYkNFC4qff6G"
+   },
+   "dinosaurify-change-back": {
+    "id": "kbb2E3h3HN1VGjZ5"
+   },
+   "dinosaurify-leaping-charge": {
+    "id": "Gg3ecAFmWPiCwEtd"
+   },
+   "dinosaurify-tearing-strikes": {
+    "id": "6R4fCgFORNaS5SvG"
+   },
+   "dinosaurify-form-limits": {
+    "id": "9InzUmEPQvWZ84vr"
+   },
+   "dinosaurify-motion-vision": {
+    "id": "MRGbzTSLteha2Gdt"
+   },
+   "dinosaurify-surge": {
+    "id": "8Sme7o6XLYIEloq2"
+   },
+   "dinosaurify-raptor-minion": {
+    "id": "xwnYQPdK3EDOXg8O"
+   },
+   "dinosaurify-command": {
+    "id": "T4Gpd2PUNHoSF2RT"
+   },
+   "dinosaurify-command-the-dinosaur": {
+    "id": "mrkYzCJpTgoz2Vct"
+   }
+  }
+ },
+ "Shadow Youth": {
+  "price": "only a creature standing in your shadow (you need light unless you use Roaming Shadow at 17th level), and if you're knocked out, every regression ends at once (Briefly Younger's included).",
+  "cards": {
+   "shadow-youth-shadow-strike": {
+    "id": "rKv4y4i6nuciMiFj"
+   },
+   "shadow-youth-drag-the-shadow": {
+    "id": "qjxOm5NdKlkcASka"
+   },
+   "shadow-youth-briefly-younger": {
+    "id": "zGLrbt3tfQDnkjFN"
+   },
+   "shadow-youth-surge": {
+    "id": "bqU57lrtDBadTf4Z"
+   },
+   "shadow-youth-no-light-needed": {
+    "id": "duk7KGCa0dwnPxQ7"
+   }
+  }
+ },
+ "Nutrient Drain": {
+  "price": "touch only, and while your stand is split it follows the scent mindlessly, so a creature can lure it away with its own worn clothes or a trail.",
+  "cards": {
+   "nutrient-drain-drink": {
+    "id": "xgW8fdJ69O4wC605"
+   },
+   "nutrient-drain-draining-strike": {
+    "id": "pP2cJgMiBh45LIVw"
+   },
+   "nutrient-drain-surge": {
+    "id": "vtFotnLnj60bIGFY"
+   },
+   "nutrient-drain-split": {
+    "id": "ttyOJ2MQt1eYByFV"
+   },
+   "nutrient-drain-scent-jump": {
+    "id": "Iu3A7nTC2UkY5GaX"
+   }
+  }
+ },
+ "Heat Theft": {
+  "price": "your stand steers a swarm of tiny heat-eating flyers, and it obeys only while you watch it. Every target must be in your line of sight. If you're frightened 2 or more, confused or stunned, every flyer freezes in place until the start of your next turn and none of this ability works.",
+  "cards": {
+   "heat-theft-steal-heat": {
+    "id": "1jmkZaWMfoxY7qFd"
+   },
+   "heat-theft-surge": {
+    "id": "25ytuUgUd5ZJkYdb"
+   },
+   "heat-theft-numb-nerves": {
+    "id": "h7W0N4K6Es8UbKl0"
+   },
+   "heat-theft-brain-stem": {
+    "id": "tKGsQLzUgiSs0sXe"
+   }
+  }
+ },
+ "Sound Marks": {
+  "price": "a mark on a surface catches whoever touches it, ally or foe.",
+  "cards": {
+   "sound-marks-place-a-mark": {
+    "id": "fJ5BgeiWFiH8m5cP"
+   },
+   "sound-marks-two-floor-marks": {
+    "id": "075vEUlZgmc7SBqa"
+   },
+   "sound-marks-big-boom": {
+    "id": "udUIVta7oDgmXIJQ"
+   },
+   "sound-marks-marks-deafen": {
+    "id": "VWYwFAs7uVXIY1Fg"
+   },
+   "sound-marks-out-of-combat": {
+    "id": "Wx5c2L9MS2bKCibL"
+   },
+   "sound-marks-wider-blast": {
+    "id": "4TKXeBeb6J7rzKuu"
+   }
+  }
+ },
+ "Memory Discs": {
+  "price": "Tear Out a Disc requires touch. To erase an action, choose one the creature has used this fight.",
+  "cards": {
+   "memory-discs-tear-out-a-disc": {
+    "id": "eCoI6y7CoUssfJRB"
+   },
+   "memory-discs-skill-disc": {
+    "id": "f9xOAmTpNxQFoakG"
+   },
+   "memory-discs-read-a-disc": {
+    "id": "dY4DJMOXuDmW0rwL"
+   },
+   "memory-discs-command-disc": {
+    "id": "0U7hfAbW2Qk5WaSw"
+   },
+   "memory-discs-out-of-combat": {
+    "id": "cufssfbTyT4Wgalw"
+   },
+   "memory-discs-dream-disc": {
+    "id": "XSkQ5Y5W2yuRolTz"
+   },
+   "memory-discs-spell-disc": {
+    "id": "W1ZzyH30i4h1CoQm"
+   },
+   "memory-discs-soul-disc": {
+    "id": "XIo4Zce4qCPPqdO1"
+   }
+  }
+ },
+ "Book Pages": {
+  "price": "the target must see your stand or your drawing of it. Taking in the image has the concentrate trait for the target, so a creature that can't use concentrate actions (such as one that's raging) is immune, as is one with its eyes closed or one that's blinded. Torn-out pages return to their owner if you're knocked out. Your stand counts as you for everything you write.",
+  "cards": {
+   "book-pages-open-the-book": {
+    "id": "cSfTrP1pj3CjcjQx"
+   },
+   "book-pages-out-of-combat": {
+    "id": "HU3hf08CKUkae6L7"
+   },
+   "book-pages-write-in-the-book": {
+    "id": "HTbVlPe2u1sPb4m4"
+   },
+   "book-pages-tear-out-a-page": {
+    "id": "mJCK1TmKD2n8LaCZ"
+   },
+   "book-pages-write-an-order": {
+    "id": "MxLvdaqfQFGxkMj7"
+   },
+   "book-pages-rewrite-pages": {
+    "id": "MFuIYOJwnlcsWpnG"
+   },
+   "book-pages-critical-failure-stuns": {
+    "id": "YO4OQsFKDaiyFIeQ"
+   }
+  }
+ },
+ "Replay": {
+  "price": "it only replays the past, and while it does, your stand can't fight.",
+  "cards": {
+   "replay-replay-a-creature": {
+    "id": "1ZglKvSbRewMKxha"
+   },
+   "replay-take-a-replayed-form": {
+    "id": "pEPfPFLC29IsZ2uU"
+   },
+   "replay-replay-an-action": {
+    "id": "Lwo6D3oWmhpSQZjH"
+   },
+   "replay-repeat-a-task": {
+    "id": "jpy9xqUsHKmijKS1"
+   }
+  }
+ },
+ "Mirror World": {
+  "price": "you need a mirror or reflective surface.",
+  "cards": {
+   "mirror-world-enter-the-mirror": {
+    "id": "5amoyT1k65jDbirq"
+   },
+   "mirror-world-reach-out": {
+    "id": "pmynfDncKCe0oQ8j"
+   },
+   "mirror-world-unseen-in-the-glass": {
+    "id": "CRLe5N5dufxKsDJS"
+   },
+   "mirror-world-glass-guard": {
+    "id": "2PWT4j2QcNGTM3AK"
+   },
+   "mirror-world-pull-through": {
+    "id": "HFVvSEo9M1ChD1fQ"
+   },
+   "mirror-world-bring-allies-in": {
+    "id": "3Fh3PTJiupgTYX5i"
+   },
+   "mirror-world-trapped-in-the-glass": {
+    "id": "ehgq7zWVPKMr7Lxc"
+   }
+  }
+ },
+ "Fog Puppets": {
+  "price": "it affects only creatures with an open wound. Friendly fire: the fog's penalty also hits wounded allies in it, you and your stand included.",
+  "cards": {
+   "fog-puppets-fog": {
+    "id": "IhEVjA9sNU05rXzl"
+   },
+   "fog-puppets-puppet-strings": {
+    "id": "xnItb6Z4HfB1V64l"
+   },
+   "fog-puppets-cutting-thread": {
+    "id": "lkAWVzPoP8l610yX"
+   },
+   "fog-puppets-two-puppets": {
+    "id": "t5Y8yBd9m7e3yc0y"
+   },
+   "fog-puppets-corpse-puppets": {
+    "id": "vyCwGSTXVTh35Eta"
+   }
+  }
+ },
+ "Illusion Maze": {
+  "price": "the illusion breaks if a creature touches the walls to test them.",
+  "cards": {
+   "illusion-maze-corridor": {
+    "id": "3is1m7WewlAw4aOW"
+   },
+   "illusion-maze-fold": {
+    "id": "hWTyCrIpRgOEVkEf"
+   },
+   "illusion-maze-lost-in-the-maze": {
+    "id": "trF8x19Zbe2GOM29"
+   },
+   "illusion-maze-illusions-carry-sound": {
+    "id": "Ow2Q6vOe3dU2SLD5"
+   }
+  }
+ },
+ "Guilt Lock": {
+  "price": "the target must have harmed you or an ally.",
+  "cards": {
+   "guilt-lock-lock": {
+    "reminder": "The target must have harmed you or an ally.",
+    "id": "63vg79jtht02AViV"
+   },
+   "guilt-lock-out-of-combat": {
+    "id": "Eyj1i6yj5xkjr1F7"
+   },
+   "guilt-lock-tighten-the-lock": {
+    "id": "CaE0rpSSYbu3XJVi"
+   },
+   "guilt-lock-hear-the-lies": {
+    "id": "Ovm6WHnYKUmiA5Kx"
+   },
+   "guilt-lock-growing-guilt": {
+    "id": "Yc0OkALJdyJ39Ybx"
+   },
+   "guilt-lock-offer-mercy": {
+    "id": "HFPMm3glUVXfQFJf"
+   }
+  }
+ },
+ "Mimic Puppet": {
+  "price": "your stand is the copy of one creature at a time. That creature mirrors it only while face to face: it can see your stand, it's within 30 ft, and your stand is in front of it.",
+  "cards": {
+   "mimic-puppet-copy": {
+    "id": "9L8cqpUWQ8zhD2JJ"
+   },
+   "mimic-puppet-forced-synchronization": {
+    "id": "1fC67gzzjeAm3QM8"
+   },
+   "mimic-puppet-synchronize": {
+    "id": "lIKdos9qDOagh3Jc"
+   },
+   "mimic-puppet-impersonate-the-copy": {
+    "id": "qjD9LDngnvmjoV4a"
+   }
+  }
+ },
+ "Paper Seal": {
+  "price": "sealing a creature requires frightened 1 or more, except for Seal a Willing Creature from 13th level.",
+  "cards": {
+   "paper-seal-seal": {
+    "reminder": "The target needs frightened 1 or higher. From 13th level, check the willing-creature exception.",
+    "id": "tHZDQw9vZCEp1Q3C"
+   },
+   "paper-seal-unfold": {
+    "id": "g57b6avAP6vRQLz4"
+   },
+   "paper-seal-unfold-gently": {
+    "id": "4OLKJxn1Wj5N2lCo"
+   },
+   "paper-seal-fold-away": {
+    "id": "taymJ32KJikb2wHa"
+   },
+   "paper-seal-fold-yourself": {
+    "id": "s9Mqk690tbJ3u7E1"
+   },
+   "paper-seal-unfold-yourself": {
+    "id": "OXEtlWdzHCbdObfD"
+   },
+   "paper-seal-paper-capacity": {
+    "id": "ApssWngJ67tN409M"
+   },
+   "paper-seal-out-of-combat": {
+    "id": "qPNKPQRedND28KjU"
+   }
+  }
+ },
+ "Back Rider": {
+  "price": "your stand must touch the target's back.",
+  "cards": {
+   "back-rider-leap-on": {
+    "id": "xrB5wdrVhzWI5S3S"
+   },
+   "back-rider-scream": {
+    "id": "iXEkY6xrWSB5MGYo"
+   },
+   "back-rider-frightening-leap": {
+    "id": "qD2rC3pE54WaUyw4"
+   },
+   "back-rider-borrowed-voice": {
+    "id": "xRKY5oqMYO89FV6V"
+   },
+   "back-rider-topple": {
+    "id": "FQHaqXWncR6QfynC"
+   },
+   "back-rider-jump-to-another-back": {
+    "id": "anEqPxO0tG33Zj0d"
+   }
+  }
+ },
+ "Lie Curse": {
+  "price": "your stand must touch the target's tongue (an open mouth, a bite).",
+  "cards": {
+   "lie-curse-curse": {
+    "id": "L7uVs2w48iPVqgje"
+   },
+   "lie-curse-tongue-lock": {
+    "id": "pyDaIRGlWtfJtJSg"
+   },
+   "lie-curse-let-one-truth-out": {
+    "id": "gp8BZz4vZR24fg28"
+   },
+   "lie-curse-puppet-nod": {
+    "id": "ZrK3aMca2ZhfC3jY"
+   },
+   "lie-curse-two-targets": {
+    "id": "k30lDtrnFJEY91bg"
+   }
+  }
+ },
+ "Storybook": {
+  "price": "the target must know the story and share a language with you.",
+  "cards": {
+   "storybook-pull-a-character": {
+    "reminder": "The target must know the story and share a language with you.",
+    "id": "Drk3ZjmXAkV6gReE"
+   },
+   "storybook-living-performance": {
+    "id": "wKg3JFgLg3vhecjU"
+   },
+   "storybook-command": {
+    "id": "wrBf6369doqLCJ3F"
+   },
+   "storybook-how-characters-fight": {
+    "id": "oiF67vaHjdJVMEGW"
+   },
+   "storybook-story-trance": {
+    "id": "HWPtRPUfbqKZzXs2"
+   },
+   "storybook-tough-characters": {
+    "id": "GeprUM3gR1s6Dtrb"
+   }
+  }
+ },
+ "Scent Tracking": {
+  "price": "you need an item the target touched. In a fight, it's enough that you or your stand has touched or hit the creature.",
+  "cards": {
+   "scent-tracking-pounce": {
+    "id": "1tpjpEftj6Ob6pCF"
+   },
+   "scent-tracking-through-any-gap": {
+    "id": "TrecEtYE0NSgEuPq"
+   },
+   "scent-tracking-waiting-trap": {
+    "id": "JcLKXk1HWteHKDdR"
+   },
+   "scent-tracking-backtrack": {
+    "id": "RLjN0Fv8YjGdFEBU"
+   }
+  }
+ },
+ "Face Blindness": {
+  "price": "it only affects a creature that touches your paper.",
+  "cards": {
+   "face-blindness-gift": {
+    "id": "ankoFdP9K2Vabxwc"
+   },
+   "face-blindness-slap": {
+    "id": "b15HfMilVRZ0tgnY"
+   },
+   "face-blindness-faceless": {
+    "id": "WIHc7tLOOhVSW9aI"
+   },
+   "face-blindness-strangers-face": {
+    "id": "MKcWVTwar8Yfvgq7"
+   }
+  }
+ },
+ "Puppet Marks": {
+  "price": "a mark must be placed on the limb first.",
+  "cards": {
+   "puppet-marks-wrench": {
+    "id": "VSDKOhEZr9CzjHLM"
+   },
+   "puppet-marks-grab-and-wrench": {
+    "id": "SO3ivWbtPwYlmy55"
+   },
+   "puppet-marks-out-of-combat": {
+    "id": "zy01L2ytHzMcZfQJ"
+   },
+   "puppet-marks-touch-mark": {
+    "id": "RvQXu9QSb5dCtdih"
+   },
+   "puppet-marks-puppet-pull": {
+    "id": "UFvrtN9TDglxS02w"
+   },
+   "puppet-marks-four-marked-limbs": {
+    "id": "bo4bxuaIBBpzhsbD"
+   }
+  }
+ },
+ "Web Control": {
+  "price": "existing webs. Your stand spreads webs but can't make them. You carry stored web for one square, restocked between fights. The area of a web spell, and a square hit by a glue bomb (unless the throw critically misses), count as existing webs. A creature hit by a glue bomb counts as standing in a web for the bomb's minute. Friendly fire: the web slows allies who cross it.",
+  "cards": {
+   "web-control-silk-fists": {
+    "reminder": "A creature hit by a glue bomb counts as standing in a web for the bomb’s minute.",
+    "id": "WlY1208l70sgp729"
+   },
+   "web-control-set-stored-web": {
+    "reminder": "No web nearby? Start with the single stored square. It replenishes between fights.",
+    "id": "nscpUhTiFNvY69Wt"
+   },
+   "web-control-spread": {
+    "reminder": "You need an existing web. If there is none, use Set Stored Web first. Allies crossing webs slow down too.",
+    "related": [
+     "web-control-set-stored-web"
+    ],
+    "id": "TIO61l3t1xf0egJU"
+   },
+   "web-control-web-travel": {
+    "reminder": "Measure the destination from you. An integrated Stand cannot use this movement.",
+    "id": "vjh6Ch814BQjW9oM"
+   },
+   "web-control-spin-web": {
+    "reminder": "Place the burst within 30 feet of both your Stand and an existing web. A web spell or a square hit by a glue bomb can supply the web. You choose who takes damage.",
+    "id": "2zWiVMWMGjNBKtWg"
+   },
+   "web-control-snap-shut": {
+    "reminder": "Place the burst within 30 feet of both your Stand and an existing web. A web spell or a square hit by a glue bomb can supply the web. You choose who takes damage.",
+    "related": [
+     "web-control-spin-web"
+    ],
+    "id": "u6Wzin5C6lLrbSOz"
+   },
+   "web-control-move-limbs": {
+    "id": "LdfMqCsxYglOoAnF"
+   },
+   "web-control-snapping-disarm": {
+    "id": "FTvzMs0DPPHF88Hy"
+   },
+   "web-control-jerk-limbs": {
+    "id": "SyQY720ehKdQajwg"
+   },
+   "web-control-block-speech": {
+    "id": "J4SyAsUfhxoLH1Ao"
+   },
+   "web-control-silencing-snap": {
+    "id": "Px08PvUnvzoy4gs6"
+   },
+   "web-control-web-the-fallen": {
+    "id": "LZWW4WpqUSbwNKTV"
+   },
+   "web-control-corpse-puppet": {
+    "id": "G7hC5NKKqvygQSpG"
+   },
+   "web-control-command-puppet": {
+    "reminder": "Your stored Corpse Puppet Strides at Speed 25. It cannot attack.",
+    "related": [
+     "web-control-corpse-puppet"
+    ],
+    "id": "qJt1QKPJKkL4aMJA"
+   }
+  }
+ },
+ "Vine Divination": {
+  "price": "each spirit picture ruins its medium, and a creature far stronger than you can blur the picture or turn it back on you.",
+  "cards": {
+   "vine-divination-vine-lash": {
+    "id": "YJ2wjiWFocxLz0Hj"
+   },
+   "vine-divination-read-thoughts": {
+    "id": "XdmJnkRqR7ycjGin"
+   },
+   "vine-divination-draw-a-memory": {
+    "id": "JW2wZPgjgla9EcSC"
+   },
+   "vine-divination-steady": {
+    "id": "GgiwcpD31yr954b6"
+   },
+   "vine-divination-vine-wrap": {
+    "id": "79MjXaN6Wnfmv1ZM"
+   }
+  }
+ },
+ "Possessing Blade": {
+  "price": "the blade's power works only in a hand that grips it, and its possession ends at once if the hilt breaks or the host lets go.",
+  "cards": {
+   "possessing-blade-blade-grows-sharper": {
+    "id": "Wq0dNMZNFXW5QLdF"
+   },
+   "possessing-blade-possess": {
+    "id": "5UqUNRuZe9hhTApj"
+   },
+   "possessing-blade-blade-snare": {
+    "id": "GlMoiAa5q6bxpAqP"
+   },
+   "possessing-blade-the-blade-remembers": {
+    "id": "1jqjf2gijBKOvJjT"
+   },
+   "possessing-blade-blade-memory": {
+    "id": "58AzmOCGCw06HEWy"
+   },
+   "possessing-blade-speaking-blade": {
+    "id": "4FSw2zTTStu4owv7"
+   },
+   "possessing-blade-the-blade-remembers-its-wielders": {
+    "id": "HO6TX0dhdFxKlVym"
+   },
+   "possessing-blade-broken-blade": {
+    "id": "T6GS3mR73vkDQ1mA"
+   }
+  }
+ },
+ "Ground Memory": {
+  "price": "only what really happened on this ground, and nothing in a memory can be changed. Your stand must keep digging: each effect lasts only while you Sustain (1 action, concentrate) it, and it ends at once if your stand is moved, grabbed or knocked prone, or if you're stunned.",
+  "cards": {
+   "ground-memory-dig-up-a-blow": {
+    "id": "xbXIU2u63Kr50ZEu"
+   },
+   "ground-memory-relive-the-turn": {
+    "id": "Bffe4PDyQ36ku1nT"
+   },
+   "ground-memory-stray-pieces-strike": {
+    "id": "ey5ytzij6uwcUBHD"
+   },
+   "ground-memory-two-trapped-creatures": {
+    "id": "d3s2KcYqLVF4Sj88"
+   },
+   "ground-memory-remembered-disaster": {
+    "id": "zTA6Hu3Uoy3U3dEp"
+   }
+  }
+ },
+ "House Rules": {
+  "price": "the rule must be said aloud or made obvious, and it binds you too. If you break your own rule, you take its mental damage (no save) and are stupefied 1 for 1 round.",
+  "cards": {
+   "house-rules-state-a-rule": {
+    "id": "0fxzS6UINHtJTFTH"
+   },
+   "house-rules-surge-new-rule": {
+    "id": "rcZTatgZKYckrYAJ"
+   },
+   "house-rules-surge-double-penalty": {
+    "id": "bY1Qltxj5pFD8AFS"
+   }
+  }
+ },
+ "Calamity": {
+  "price": "automatic accidents require pursuit as described below. Bad Omen lets you choose a creature in range directly. Friendly fire: until 13th level, misfortune strikes allies who come toward you too.",
+  "cards": {
+   "calamity-minor-accident": {
+    "id": "WW96K4B7YUG6TuON"
+   },
+   "calamity-bad-omen": {
+    "reminder": "Choose a creature in range directly. This use does not require pursuit.",
+    "id": "Q90ZXCE2Xm7YYJMG"
+   },
+   "calamity-elderly-disguise": {
+    "id": "cSOIvCH6XBw4Lqir"
+   },
+   "calamity-major-accident": {
+    "id": "AmWpSvvMGzwnCvVN"
+   }
+  }
+ },
+ "Redirect Misfortune": {
+  "price": "Redirect and Cast Off require a shaft of light. Open sunlight counts. Redirect transfers harm to another creature. Bad Luck Sheds works even in darkness.",
+  "cards": {
+   "redirect-misfortune-redirect": {
+    "reminder": "You need a shaft of light. Open sunlight counts.",
+    "id": "gOiF87mAJPdvv7wW"
+   },
+   "redirect-misfortune-cast-off": {
+    "reminder": "You need a shaft of light. Open sunlight counts.",
+    "id": "PmlumLT06RgfROTM"
+   },
+   "redirect-misfortune-bad-luck-sheds": {
+    "reminder": "This works even in darkness.",
+    "id": "iF1y2LSvWfTrYtT8"
+   },
+   "redirect-misfortune-good-fortune-drifts": {
+    "id": "dQakapLE22tra1fE"
+   }
+  }
+ },
+ "Doom Mark": {
+  "price": "only one mark at a time (two at 13th), and it fades if you mark another.",
+  "cards": {
+   "doom-mark-mark": {
+    "id": "rmRR6gvms8hU5wn9"
+   },
+   "doom-mark-sure-mark": {
+    "id": "81cK5PpQCHAh2zp6"
+   }
+  }
+ },
+ "Prophecy": {
+  "price": "the prophecy is vague, and it always comes true.",
+  "cards": {
+   "prophecy-glimpse": {
+    "id": "WYAfAeZpQwii2GNd"
+   },
+   "prophecy-foreseen-reroll": {
+    "id": "VKpXJ1O0J6BxAQUj"
+   },
+   "prophecy-foreseen-for-all": {
+    "id": "hbdPN6DnSGe6AP5D"
+   }
+  }
+ },
+ "Soul Wager": {
+  "price": "the target must agree to the bet.",
+  "cards": {
+   "soul-wager-challenge": {
+    "id": "F77Mwd9dwuEhER9R"
+   },
+   "soul-wager-temporary-hit-points": {
+    "id": "WYDS6grB2aW6CQbx"
+   },
+   "soul-wager-surge-bet": {
+    "id": "tQQymLUVVQpL3wqm"
+   },
+   "soul-wager-spot-lies-about-terms": {
+    "id": "p1aA3nxs1Uk2cEFs"
+   },
+   "soul-wager-out-of-combat": {
+    "id": "f1aT8VzvqWflUA6K"
+   }
+  }
+ },
+ "Shared Fate": {
+  "price": "you take the damage too.",
+  "cards": {
+   "shared-fate-share-pain": {
+    "id": "TW9K4eKtbZqfM97b"
+   },
+   "shared-fate-share-wounds": {
+    "id": "EqfYGikIstlsykj2"
+   },
+   "shared-fate-share-conditions": {
+    "id": "cRoQ7NcZU3Ku2O6w"
+   },
+   "shared-fate-shared-damage-links": {
+    "id": "zcVDy74DtwHVFuXE"
+   },
+   "shared-fate-twice-daily-half-damage": {
+    "id": "tsaUZwLrT8bWGHP1"
+   },
+   "shared-fate-deep-share": {
+    "id": "6MZ0FCRAlcUmNM3W"
+   }
+  }
+ },
+ "Debt Collector": {
+  "price": "only on a creature that lost a wager or owes you.",
+  "cards": {
+   "debt-collector-demand-payment": {
+    "reminder": "A caught cheater owes you immediately. From 5th level, also learn what valuables the debtor carries and where it keeps more.",
+    "id": "vXu457chGfDT41nn"
+   },
+   "debt-collector-catch-cheaters": {
+    "id": "8jPHcANh9LgwUCFq"
+   },
+   "debt-collector-take-a-debt": {
+    "reminder": "Choose a debtor within 30 feet. A lost Soul Wager, taking your money, agreeing to a debt, cheating you on a bet or debt, or damaging you or your Stand this fight qualifies.",
+    "related": [
+     "debt-collector-demand-payment"
+    ],
+    "id": "QxwMqIafdtUJNYzK"
+   },
+   "debt-collector-learn-the-valuables": {
+    "id": "92b6Hb8YMipBcTdH"
+   },
+   "debt-collector-ledger": {
+    "id": "AdRMx7DT7az6Ljat"
+   },
+   "debt-collector-frightening-collection": {
+    "id": "mJUh4DBQMFsMenk4"
+   },
+   "debt-collector-take-a-soul": {
+    "reminder": "Choose a debtor within 30 feet. A lost Soul Wager, taking your money, agreeing to a debt, cheating you on a bet or debt, or damaging you or your Stand this fight qualifies.",
+    "id": "hy4MWQ5QiwCQKtcF"
+   }
+  }
+ },
+ "Fortune Directions": {
+  "price": "the luck is natural and neutral: anyone standing in a lucky or unlucky square gets its effect, and any creature can read the squares itself with 2 actions (concentrate).",
+  "cards": {
+   "fortune-directions-read-the-luck": {
+    "id": "dwPrf9PvU8wxajRW"
+   },
+   "fortune-directions-lucky-reroll": {
+    "id": "8DHSV3aTmabED6N5"
+   },
+   "fortune-directions-lucky-extra-die": {
+    "id": "Otld7kp4GvHT6RC8"
+   },
+   "fortune-directions-glancing-luck": {
+    "id": "OBaTlZj9K1bXHPXv"
+   }
+  }
+ },
+ "Lucky Break": {
+  "price": "your stand's Strikes deal no damage; its luck arrives in strange ways and can't be aimed precisely.",
+  "cards": {
+   "lucky-break-glancing-blow": {
+    "id": "sLSfhov8iYZ6vW2x"
+   },
+   "lucky-break-tear-cutter": {
+    "id": "ocIlA6QMg7Ww4GdD"
+   },
+   "lucky-break-give-luck": {
+    "id": "x7Y42G7T38B1Qq24"
+   },
+   "lucky-break-it-just-works-out": {
+    "id": "hfCCiS1h4d1IddNY"
+   },
+   "lucky-break-lost-and-found": {
+    "id": "d1qn2dgbx5aVnKQ6"
+   },
+   "lucky-break-bad-luck-trips": {
+    "id": "d0veYurB4ynThs5a"
+   },
+   "lucky-break-once-a-day-miracle": {
+    "id": "tlDg2u034lyegoV9"
+   }
+  }
+ },
+ "Cursed Wealth": {
+  "price": "the coin must stay on the target; a creature that spends an Interact action to throw it away ends the curse.",
+  "cards": {
+   "cursed-wealth-slip-a-coin": {
+    "id": "Sxu102v3i7PyaLHp"
+   },
+   "cursed-wealth-coin-strike": {
+    "id": "Uv3sFXfLJxlts0cZ"
+   },
+   "cursed-wealth-crushing-wealth": {
+    "id": "ACLp4f6V6kczOgm7"
+   }
+  }
+ }
+}

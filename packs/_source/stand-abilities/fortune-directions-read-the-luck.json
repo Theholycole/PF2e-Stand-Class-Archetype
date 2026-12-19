@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Fortune Directions"
+      "grantedBy": "Fortune Directions",
+      "reminder": {
+        "ability": "Fortune Directions",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.dGPFz2mgs5MbptqE",
+        "price": "the luck is natural and neutral: anyone standing in a lucky or unlucky square gets its effect, and any creature can read the squares itself with 2 actions (concentrate).",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

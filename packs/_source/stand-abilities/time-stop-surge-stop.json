@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Time Stop",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Time Stop",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.T0ZW67UtEa2wxASb",
+        "price": "limited charges; Strikes and thrown objects you make in stopped time only land when time resumes, and you can stop time only once on any given turn. Stop Time and Surge Stop are free actions on your turn. Stop in Time requires its trigger and your reaction. All three share the turn limit.",
+        "text": "Spend 1 Stand Point instead of a charge. This still shares the one-stop-per-turn limit with Stop Time and Stop in Time. Strikes and throws land when time resumes.",
+        "related": []
+      }
     }
   },
   "ownership": {

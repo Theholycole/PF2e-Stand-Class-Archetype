@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Reflection Travel"
+      "grantedBy": "Reflection Travel",
+      "reminder": {
+        "ability": "Reflection Travel",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5OtQ4WMm6gaa8tZc",
+        "price": "you need a reflective surface, such as a mirror, water or polished metal.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

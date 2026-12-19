@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Internal Attack"
+      "grantedBy": "Internal Attack",
+      "reminder": {
+        "ability": "Internal Attack",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.g73o7JbkkqdTZARK",
+        "price": "the target must drink or breathe your stand's water or vapor.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

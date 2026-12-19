@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Folded Distance"
+      "grantedBy": "Folded Distance",
+      "reminder": {
+        "ability": "Folded Distance",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kxMZZpZd1Wuq0SrQ",
+        "price": "only inside your zone.",
+        "text": "Only inside your zone. Mark a Zone takes 1 minute for a 20-foot burst. In combat, Quick Zone creates a 10-foot emanation for 1 minute.",
+        "related": []
+      }
     }
   },
   "ownership": {

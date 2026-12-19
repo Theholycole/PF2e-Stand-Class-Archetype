@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Vector Arrows"
+      "grantedBy": "Vector Arrows",
+      "reminder": {
+        "ability": "Vector Arrows",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.UZ9l0neM3ej3BMKa",
+        "price": "an arrow works only where your stand places it by touch, and it can be knocked loose or turned back against you.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

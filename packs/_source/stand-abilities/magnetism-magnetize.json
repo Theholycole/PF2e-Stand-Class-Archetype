@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Magnetism"
+      "grantedBy": "Magnetism",
+      "reminder": {
+        "ability": "Magnetism",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3y7QGKFJMroWtzbF",
+        "price": "your trap magnetizes a creature only once it touches the trap.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

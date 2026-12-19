@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Devouring Flesh",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Devouring Flesh",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.GJChfa011lJSQA1E",
+        "price": "the slime eats anything that touches it, so allies keep their distance: while the slime armor is on, your allies can't end their turn adjacent to you.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

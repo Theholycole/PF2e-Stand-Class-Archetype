@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Still Rain"
+      "grantedBy": "Still Rain",
+      "reminder": {
+        "ability": "Still Rain",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh",
+        "price": "it works only in falling rain, or in falling water as heavy as rain, such as a waterfall's spray. Rain-worn Body and Renewing Drops describe what you retain in dry weather. A local shower enables rain actions inside it. Interception requires continuous rain across the whole battlefield, whether natural or magical.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Melting Dart"
+      "grantedBy": "Melting Dart",
+      "reminder": {
+        "ability": "Melting Dart",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CptACnR4QoYDjgcW",
+        "price": "your stand must stay still to fire (it can't move in a turn it fires a dart).",
+        "text": "Your Stand cannot move on a turn it fires. An Automatic Stand can move, but each Dart must follow its program. Measure from the Stand. Range is 30 feet, or 60 feet from 9th level with one bank off a hard surface to a visible target. Persistent acid rises to 2d6 at 9th level and 3d6 at 17th. At 13th it gives –2 status to AC while it lasts. At 17th Darts ignore acid resistance.",
+        "related": []
+      }
     }
   },
   "ownership": {

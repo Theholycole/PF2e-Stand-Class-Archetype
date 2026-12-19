@@ -42,7 +42,14 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Shared Fate",
-      "pointCost": 1
+      "pointCost": 1,
+      "reminder": {
+        "ability": "Shared Fate",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yW8g2pUWHGtZw5Ml",
+        "price": "you take the damage too.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {

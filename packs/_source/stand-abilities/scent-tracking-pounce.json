@@ -41,7 +41,14 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Scent Tracking"
+      "grantedBy": "Scent Tracking",
+      "reminder": {
+        "ability": "Scent Tracking",
+        "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.yuFrAHG6wko9mKCB",
+        "price": "you need an item the target touched. In a fight, it's enough that you or your stand has touched or hit the creature.",
+        "text": "",
+        "related": []
+      }
     }
   },
   "ownership": {
