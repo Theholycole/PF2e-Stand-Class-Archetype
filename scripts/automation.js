@@ -19,7 +19,9 @@ const SOCKET = `module.${MODULE_ID}`;
 const EFFECTS = `${MODULE_ID}.stand-effects`;
 const isGM = () => game.user === game.users.activeGM;
 const flagKey = (k) => `flags.${MODULE_ID}.${k}`;
-const QUIET = { [MODULE_ID]: { quiet: true } };
+// (round 27) a fresh options object per call: Foundry writes the operation back into the object it is given (parent, etc.), so a shared
+// constant used once on a token carried that token's scene into every later Combat update ("Combat is not a valid embedded Document")
+const quietOpts = () => ({ [MODULE_ID]: { quiet: true } });
 
 /* ==================================================================== */
 /* Helpers                                                              */
@@ -192,11 +194,11 @@ function refundAttempt(rec, { label, from = null } = {}) {
 }
 async function uncount(c) {
     if (!c?.combat?.started) return;
-    if ((c.combat.getFlag(MODULE_ID, c.path) ?? 0) === c.now) await c.combat.update({ [flagKey(c.path)]: c.was || null }, QUIET);
+    if ((c.combat.getFlag(MODULE_ID, c.path) ?? 0) === c.now) await c.combat.update({ [flagKey(c.path)]: c.was || null }, quietOpts());
 }
 async function unmarkRound(actor, key, round, was) {
     const c = game.combat, path = `round.${actor.id}.${key}`;
-    if (c?.started && c.getFlag(MODULE_ID, path) === round) await c.update({ [flagKey(path)]: was ?? null }, QUIET);
+    if (c?.started && c.getFlag(MODULE_ID, path) === round) await c.update({ [flagKey(path)]: was ?? null }, quietOpts());
 }
 const giveBackText = (refund, what = "Stand Point") => (refund ? ` ${refund} ${what}${refund > 1 ? "s" : ""} given back.` : "");
 /** (12-19, Astra round 7) the same, but null when no save was rolled (no such statistic, no roll): the resolver never treats that as a failure */
@@ -379,7 +381,7 @@ async function useFree(actor, key, { surge = true, messageId = null } = {}) {
     // (12-17 book) uses capped per combat even when paid (Time Skip: one Skip per encounter)
     const limit = M.COMBAT_LIMIT[key]?.(lvOf(actor));
     if (combat?.started && limit !== undefined && used >= limit) return { ok: false, text: "already used this combat" };
-    const count = async () => { if (combat?.started) await combat.update({ [flagKey(`free.${actor.id}.${key}`)]: used + 1 }, QUIET); };
+    const count = async () => { if (combat?.started) await combat.update({ [flagKey(`free.${actor.id}.${key}`)]: used + 1 }, quietOpts()); };
     // (12-19, Astra round 10) what this use changed, for a give-back: the counter it raised and the point it paid
     const counted = { combat, path: `free.${actor.id}.${key}`, was: used, now: used + 1 };
     if (used < free) { await count(); return { ok: true, counted, text: `free (${free - used - 1} free left this combat)` }; }
@@ -410,10 +412,10 @@ async function addTimer(t, slug, value, kind, user) {
     // (12-17 book) "start-own" set at the start of the creature's own turn must outlast that turn's start
     if (kind === "start-own") return addTimerEntry(combat, list, { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who: null, skip: 0, until: null });
     const entry = { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who, skip, until: kind === "minute" ? game.time.worldTime + 60 : null };
-    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === t.id && x.slug === slug)), entry] }, QUIET);
+    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === t.id && x.slug === slug)), entry] }, quietOpts());
 }
 async function addTimerEntry(combat, list, entry) {
-    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === entry.tokenId && x.slug === entry.slug)), entry] }, QUIET);
+    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === entry.tokenId && x.slug === entry.slug)), entry] }, quietOpts());
 }
 /** Take a timed condition off (not if it has since gone higher than the value the timer put on). */
 async function endTimer(scene, x) {
@@ -437,7 +439,7 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
         if (!scene.tokens.get(x.tokenId)) done = true;
         if (done) { await endTimer(scene, x); changed = true; } else keep.push(x);
     }
-    if (changed) await combat.update({ [flagKey("timers")]: keep }, QUIET);
+    if (changed) await combat.update({ [flagKey("timers")]: keep }, quietOpts());
 }
 
 /* ==================================================================== */
@@ -601,7 +603,7 @@ async function addPending(entry) {
     const combat = game.combat;
     if (!combat?.started) { ui.notifications.warn("Delayed effects need a running combat."); return false; }
     const list = combat.getFlag(MODULE_ID, "pending") ?? [];
-    await combat.update({ [flagKey("pending")]: [...list, { id: foundry.utils.randomID(), ...entry }] }, QUIET);
+    await combat.update({ [flagKey("pending")]: [...list, { id: foundry.utils.randomID(), ...entry }] }, quietOpts());
     return true;
 }
 
@@ -708,7 +710,7 @@ OPS.meteor = async ({ actorUuid, point, size, openSky, indoors, follow, surge, w
     const combat = game.combat;
     const list = combat.getFlag(MODULE_ID, "pending");
     list.at(-1).region = region?.id ?? null;
-    await combat.update({ [flagKey("pending")]: list }, QUIET);
+    await combat.update({ [flagKey("pending")]: list }, quietOpts());
     await card(actor, `${actor.name} calls a meteor`, [`It lands at the start of ${indoors ? "your turn after next (indoors)" : "your next turn"}${follow ? ", following the marked creature" : ""}.`]);
 };
 
@@ -1193,7 +1195,7 @@ async function onUserDamaged(actor, loss, { stand = false } = {}) {
 }
 async function markRound(actor, key) {
     const combat = game.combat;
-    if (combat?.started) await combat.update({ [flagKey(`round.${actor.id}.${key}`)]: combat.round }, QUIET);
+    if (combat?.started) await combat.update({ [flagKey(`round.${actor.id}.${key}`)]: combat.round }, quietOpts());
 }
 
 OPS.sharedFate = async ({ actorUuid, amount, loss, targetIds, halfBack }) => {
@@ -1209,7 +1211,7 @@ OPS.sharedFate = async ({ actorUuid, amount, loss, targetIds, halfBack }) => {
     const { lines } = await resolve({ actor, tokens: list, title: "Shared Fate", damage: `(${amount})[force]`, save: "will", outcome: (d) => (lv >= 5 && d <= 2 ? { notes: ["linked for 1 minute at any distance"] } : {}) });
     if (halfBack && loss) {
         const back = Math.floor(loss / 2), hp = actor.system.attributes.hp;
-        await actor.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + back) }, QUIET);
+        await actor.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + back) }, quietOpts());
         lines.push(`${esc(actor.name)} takes only half: ${back} Hit Points back (${M.sharedFateHalves(lv) - (actor.getFlag(MODULE_ID, "sharedFateHalves") ?? 0)} use${M.sharedFateHalves(lv) > 1 ? "s" : ""} left today).`);
     }
     return card(actor, `Shared Fate: ${actor.name} shares the hurt`, lines);
@@ -1288,7 +1290,7 @@ OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, message
     };
     const { lines } = await resolve({ actor, tokens: list, title: surge ? "Share Conditions" : deep ? "Deep Share" : "Share Wounds", damage: `(${n})[force]`, save: "will", outcome });
     const temp = M.woundTempHP(lv);
-    if ((hp.temp ?? 0) < temp) await actor.update({ "system.attributes.hp.temp": temp }, QUIET);
+    if ((hp.temp ?? 0) < temp) await actor.update({ "system.attributes.hp.temp": temp }, quietOpts());
     lines.push(`Missing ${hp.max - hp.value} HP, cap rolled ${capRoll.total}: ${n} force. ${esc(actor.name)} gains ${temp} temporary HP (1 minute).`);
     return card(actor, `${actor.name} shares their wounds${surge ? " and conditions (surge)" : ""}`, lines);
 };
@@ -1313,7 +1315,7 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
         const share = Math.floor((loss * 3) / 4);
         const amount = d <= 1 && lv >= 5 ? loss : d === 2 ? Math.floor(share / 2) : share;
         const hp = actor.system.attributes.hp;
-        await actor.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + amount) }, QUIET);
+        await actor.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + amount) }, quietOpts());
         const dealt = await hiddenScope([t], () => applyParts(t, [{ total: amount, type: "untyped" }]));
         lines.push(t.hidden ? `${amount} redirected: ${esc(actor.name)} gets it back.` : `${amount} redirected: ${esc(actor.name)} gets it back, ${esc(t.name)} takes ${dealt}.`);
         gmLines.push(`${esc(t.name)} takes ${dealt}.`);
@@ -1703,7 +1705,7 @@ async function vesselGuardNow({ actorUuid }) {
     const hpPart = Math.min(back, hit.loss - (hit.tempLoss ?? 0)), tempPart = back - hpPart;
     if (rk) await user.setFlag(MODULE_ID, "vesselGuardRound", rk);
     await user.setFlag(MODULE_ID, "lastHit", { ...hit, guarded: true });
-    await user.update({ "system.attributes.hp.value": hp.value + hpPart, "system.attributes.hp.temp": (hp.temp ?? 0) + tempPart }, QUIET);
+    await user.update({ "system.attributes.hp.value": hp.value + hpPart, "system.attributes.hp.temp": (hp.temp ?? 0) + tempPart }, quietOpts());
     return card(user, `Vessel Guard: ${esc(v.name)} takes the blow (reaction)`, [`The hit's damage is reduced by the vessel's Hardness ${lv}: ${back} back${tempPart ? ` (${tempPart} of it temporary Hit Points)` : ""}; the hit dealt ${hit.loss}.`]);
 }
 
@@ -1820,7 +1822,7 @@ async function splitHostDamage(host, loss, tempLoss = 0) {
     const hostTakes = Math.floor(loss / 2), riderTakes = loss - hostTakes;
     // the rider's half goes back to the pools the hit took from (Hit Points first, then temporary Hit Points)
     const hp = host.system.attributes.hp, hpBack = Math.min(riderTakes, loss - tempLoss), tempBack = riderTakes - hpBack;
-    await host.update({ "system.attributes.hp.value": hp.value + hpBack, "system.attributes.hp.temp": (hp.temp ?? 0) + tempBack }, QUIET);
+    await host.update({ "system.attributes.hp.value": hp.value + hpBack, "system.attributes.hp.temp": (hp.temp ?? 0) + tempBack }, quietOpts());
     const rh = rider.system.attributes.hp, fromTemp = Math.min(rh.temp ?? 0, riderTakes);
     await rider.update({ "system.attributes.hp.temp": (rh.temp ?? 0) - fromTemp, "system.attributes.hp.value": Math.max(0, rh.value - (riderTakes - fromTemp)) });
     const t = tokenOf(host);
@@ -2182,7 +2184,7 @@ OPS.zone = async ({ actorUuid, slug, point, size, intense }) => {
     const region = await drawArea({ label: spec.label, point, radius: spec.radius, user: actor, follow: spec.shape === "emanation" ? src.id : null });
     // (12-17 book) the size chosen keeps until the zone ends; Aging at 17th can be intensified
     const z = { id: foundry.utils.randomID(), owner: actorUuid, slug, point: point ?? null, follow: spec.shape === "emanation" ? src.id : null, until: game.time.worldTime + 60, region: region?.id ?? null, size: spec.radius, intense: !!intense && slug === "aging" && lv >= 17 };
-    await combat.update({ [flagKey("zones")]: [...zones, z] }, QUIET);
+    await combat.update({ [flagKey("zones")]: [...zones, z] }, quietOpts());
     const lines = [`${spec.shape === "emanation" ? `${spec.radius}-ft emanation around ${src.name}` : `${spec.radius}-ft burst`} for 1 minute${spec.sustain ? " (keep concentrating on it)" : ""}${z.intense ? ", intensified" : ""}.`];
     if (spec.when === "start") lines.push(`${spec.who === "enemies" ? "Enemies" : "Non-allies"} that start their turn in it get a ${spec.save} save card.`);
     if (spec.when === "end") lines.push(`Enemies that end their turn in it get a ${spec.save} save card.`);
@@ -2195,7 +2197,7 @@ OPS.endZone = async ({ actorUuid, slug }) => {
     const combat = game.combat;
     const zones = combat?.getFlag(MODULE_ID, "zones") ?? [];
     for (const z of zones.filter((x) => x.owner === actorUuid && (!slug || x.slug === slug))) if (z.region) await canvas.scene.regions.get(z.region)?.delete();
-    await combat?.update({ [flagKey("zones")]: zones.filter((x) => !(x.owner === actorUuid && (!slug || x.slug === slug))) }, QUIET);
+    await combat?.update({ [flagKey("zones")]: zones.filter((x) => !(x.owner === actorUuid && (!slug || x.slug === slug))) }, quietOpts());
     if (slug === "fog-puppets" || !slug) await refreshFog(combat);
 };
 
@@ -2588,7 +2590,7 @@ async function turnChange(combat, prevId, prevRound) {
         const ends = combat.getFlag(MODULE_ID, `untilEnd.${pt.id}`);
         if (ends?.length) {
             for (const slug of ends) { const c = pt.actor.itemTypes.condition.find((x) => x.slug === slug); if (c && (c.value ?? 1) <= 1) await c.delete(); }
-            await combat.update({ [`flags.${MODULE_ID}.untilEnd.-=${pt.id}`]: null }, QUIET);
+            await combat.update({ [`flags.${MODULE_ID}.untilEnd.-=${pt.id}`]: null }, quietOpts());
         }
         await runTimers(combat, scene, { ended: prev });
         await possessionTurnEnd(pt);
@@ -2630,7 +2632,7 @@ async function turnChange(combat, prevId, prevRound) {
             if (p.turns > 1) { keep.push({ ...p, turns: p.turns - 1 }); continue; }
             await landPending(p, combat);
         }
-        if (keep.length !== pending.length || keep.some((p, i) => p.turns !== pending[i]?.turns)) await combat.update({ [flagKey("pending")]: keep }, QUIET);
+        if (keep.length !== pending.length || keep.some((p, i) => p.turns !== pending[i]?.turns)) await combat.update({ [flagKey("pending")]: keep }, quietOpts());
         for (const z of combat.getFlag(MODULE_ID, "zones") ?? []) {
             const owner = actorFrom(z.owner), lv = lvOf(owner);
             if (!zoneHas(z, ct, lv)) continue;
@@ -2645,7 +2647,7 @@ async function turnChange(combat, prevId, prevRound) {
     const zones = combat.getFlag(MODULE_ID, "zones") ?? [];
     const live = zones.filter((z) => z.until > now);
     for (const z of zones.filter((x) => !live.includes(x))) if (z.region) await scene.regions.get(z.region)?.delete();
-    if (live.length !== zones.length) await combat.update({ [flagKey("zones")]: live }, QUIET);
+    if (live.length !== zones.length) await combat.update({ [flagKey("zones")]: live }, quietOpts());
     const expired = scene.tokens.filter((t) => (t.getFlag(MODULE_ID, "until") ?? Infinity) <= now);
     if (expired.length) await scene.deleteEmbeddedDocuments("Token", expired.map((t) => t.id));
     for (const t of scene.tokens) {
@@ -3528,7 +3530,7 @@ export async function scatter(actor) {
     const at = t ? { x: sq(t).x, y: sq(t).y } : null;
     await actor.setFlag(MODULE_ID, "undyingRemnant", { until: game.time.worldTime + DAY, scattered: { at, ready: !game.combat?.started } });
     await makeEffect(actor, "Effect: Scattered (Undying Remnant)", {}, "<p>Off the map. You reform at the start of your next turn within 30 feet of where you scattered.</p>");
-    if (t) await t.update({ hidden: true }, QUIET);
+    if (t) await t.update({ hidden: true }, quietOpts());
     const lines = [`${esc(actor.name)} would drop to 0 Hit Points and scatters instead (once per day).`, `At the start of its next turn it reforms within 30 feet with ${undyingHp(actor)} Hit Points.`];
     return card(actor, `${actor.name} scatters (Undying Remnant)`, lines, { actions: [REFORM(actor)] });
 }
@@ -3549,7 +3551,7 @@ OPS.reform = async ({ actorUuid, point }) => {
     if (at && M.tokenDistance({ x: at.x, y: at.y, w: s.w, h: s.h }, { x: point.x, y: point.y, w: s.w, h: s.h }) > 30) return refuse("Undying Remnant: that square is more than 30 feet from where you scattered.");
     const g = canvas.scene.grid.size;
     await placeAt(t, point.x * g, point.y * g, t.elevation ?? 0);
-    await t.update({ hidden: false }, QUIET);
+    await t.update({ hidden: false }, quietOpts());
     const hp = undyingHp(actor);
     await actor.update({ "system.attributes.hp.value": hp });
     await effectOn(actor, "Effect: Scattered (Undying Remnant)")?.delete();

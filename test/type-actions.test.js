@@ -660,3 +660,15 @@ test("round 27: the Player's missing-stand Overwhelm warning shows the number (3
         assert.doesNotMatch(w.notices.at(-1), /\$\{/);
     }
 });
+test("round 27: update options are fresh per call (Foundry writes parent into them): a scatter's token update can't break the next Combat update", async () => {
+    const { w, r, s, flags } = delayedWorld();
+    const seen = [];
+    for (const t of s.tokens) t.update = async function (data, op) { Object.assign(this, data); if (op) op.parent = s; };
+    const up = game.combat.update;
+    game.combat.update = async (u, op) => { seen.push(op); if (op?.parent) throw new Error("Combat is not a valid embedded Document within the Scene Document"); return up(u, op); };
+    const rem = s.tokens.find((t) => t.id === "Remnant");
+    await A.scatter(rem.actor);
+    await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Secret"] });
+    assert.equal(flags.pending?.length, 1);
+    assert.ok(seen.length && seen.every((o) => !o?.parent));
+});
