@@ -141,3 +141,7 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A condition the module adds records its own share and its end. On removal or expiry, take off only that share. Test with the same condition already present from another source, before and after the end.
   - A reaction's trigger is checked from the event's source where it is known, such as the item PF2e's applyDamage receives. Unknown sources and unverifiable requirements go to a GM confirmation. A refusal leaves the reaction unclaimed.
   - Hit Points lost to a condition's rule, such as drained's LoseHitPoints, aren't damage: no splits, triggers or links.
+- Round 23 (Astra round 22):
+  - Every dialog a card opens carries that card's messageId through to the op it sends, store editors included. Grep for `run(` calls without one. The client rechecks the gate before sending, and the GM gate refuses without writing.
+  - A share the module adds to a condition is tied to that condition's id and capped at its current value. Deleting the condition retires the share, and a later condition of the same slug is never touched. Test clear-then-reapply before the expiry, for both voluntary exit and ejection.
+  - "On your side" means the same known PF2e alliance. A token's disposition, even a matching one, proves nothing. Unknown or opposing alliances go to the GM.
