@@ -93,7 +93,7 @@ const TYPES = [
         seventh: ["Overwhelm", "The stand fills a 10-foot burst within 30 feet of it and its Strike hits everyone there, allies included (basic Reflex instead of an attack roll). It counts as one attack for the multiple attack penalty you and your stand share, but the penalty doesn't apply to the save."],
         thirteenth: ["Swarm Tide", "Overwhelm's burst grows to 15 feet."],
         // (12-19, Cole: "Overwhelm ... no action costs apparent"; the working sim plays it as 2 actions, classes.js 866–872; Astra's ruling)
-        actions: [["overwhelm", 7]],
+        actions: [["overwhelm-burst", 7]],
     },
     {
         name: "Bound Stand",
@@ -298,8 +298,9 @@ const ACTIONS = {
         frequency: { max: 1, per: "day" },
         description: enrichBlockNoDice("**Frequency** once per day\n\n**Trigger** You or an ally within 30 feet of the stand is hit by a Strike, or your own Strike misses.\n\nThe stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. If it was your Strike that missed, the stand nudges the shot instead: reroll it at a –2 penalty, keeping the new result."),
     }),
-    overwhelm: action(P, {
+    "overwhelm-burst": action(P, {
         name: "Overwhelm",
+        slug: "overwhelm-burst",  // (the 7th-level feature keeps the slug "overwhelm" and its id)
         actions: 2,
         category: "offensive",
         traits: ["stand"],

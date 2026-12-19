@@ -1791,7 +1791,7 @@ export function abilityButtons(item, actor, button) {
             break;
         // (12-19) Colony Overwhelm: 2 actions, a 10-ft burst (15 ft from 13th) within 30 ft of the stand, allies included, the stand's
         // Strike damage with a basic Reflex save; one attack toward the shared multiple attack penalty, which the save ignores
-        case "overwhelm":
+        case "overwhelm-burst":
             add(`Overwhelm (${lv >= 13 ? 15 : 10}-ft burst, allies included)`, async () => {
                 const point = await burstCentre("Click the burst's centre (within 30 ft of your stand)");
                 if (point) run("overwhelm", { ...A, point });

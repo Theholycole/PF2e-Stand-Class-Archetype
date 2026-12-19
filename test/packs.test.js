@@ -78,3 +78,19 @@ test("the stand body is an ability an NPC stand can hold", () => {
     assert.equal(body.type, "action");
     assert.equal(body.system.actionType.value, "passive");
 });
+
+// (12-19) a new item must never take an existing item's slug: ids come from slugs, so the old item's id would move to the new one
+// and characters' copies would be refreshed into the wrong item (Overwhelm's action briefly took the feature's id). Every id
+// released in 0.6.0 keeps its pack, type and slug.
+import { test as t2 } from "node:test";
+import assert2 from "node:assert/strict";
+import fs2 from "node:fs";
+t2("every id released in 0.6.0 stays with the same item", () => {
+    const keep = JSON.parse(fs2.readFileSync(new URL("./fixtures/ids-0.6.0.json", import.meta.url)));
+    const now = {};
+    for (const pack of ["stand-features", "stand-abilities", "stand-feats", "stand-effects", "stand-items"]) {
+        const dir = new URL(`../packs/_source/${pack}/`, import.meta.url);
+        for (const f of fs2.readdirSync(dir)) { const d = JSON.parse(fs2.readFileSync(new URL(f, dir))); now[d._id] = [pack, d.type, d.system.slug]; }
+    }
+    for (const [id, was] of Object.entries(keep)) assert2.deepEqual(now[id], was, `${id} (${was.join(" ")})`);
+});
