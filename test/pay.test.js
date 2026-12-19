@@ -56,3 +56,35 @@ test("a failed receipt after the debit reports the payment (ok, with a warning),
     const again = await A.payAsGM({ actorUuid: "Actor.user", messageId: "m1", cost: 1, use: true });
     assert.equal(again.ok, false, "the paid use is done");
 });
+
+// (12-19, Astra round 5) Pull Across: the first use each combat costs nothing; its card stays free after it's resolved; the next use
+// costs one, once; the parent, the action and the stand's mirror share one first use; a new combat has its own
+test("Pull Across: free first use (refused Spend, free paid-use), stays free once resolved, next card pays once, new combat resets", async () => {
+    const { user, messages, receipts } = setup({ focus: 2 });
+    const flags = {};
+    user.getFlag = (m, k) => (k === "stand" ? "Actor.stand" : k.split(".").reduce((o, p) => o?.[p], flags));
+    user.setFlag = async (m, k, v) => { const [a, b] = k.split("."); (flags[a] ??= {})[b] = v; };
+    const html = "<p>On a failure, it stays there until the end of your next turn. Your first Pull Across each combat costs no Stand Point and has the incapacitation trait (first use: …), but on a failure it's stunned 1 instead.</p>";
+    const pull = { system: { slug: "dimension-step-pull-across", description: { value: html } } };
+    for (const m of messages.values()) m.item = pull;
+    game.combat = { id: "c1" };
+    const spend1 = await A.payAsGM({ actorUuid: "Actor.stand", messageId: "m1", cost: 1 });
+    assert.equal(spend1.ok, false);
+    assert.match(spend1.text, /free first use/);
+    assert.deepEqual(await A.payAsGM({ actorUuid: "Actor.user", messageId: "m1", cost: 1, use: true }), { ok: true, free: true });
+    assert.equal(user.system.resources.focus.value, 2);
+    // resolved from the stand's mirror card m1: the record is the user's
+    assert.equal(await A.markFirstUseDone({ ownerUuid: "Actor.user", key: "pull-across", combat: "c1", messageId: "m1" }), true);
+    assert.equal(await A.markFirstUseDone({ ownerUuid: "Actor.user", key: "pull-across", combat: "c1", messageId: "m2" }), false, "only once per combat");
+    assert.equal(A.firstUseOf(pull, user, "m1").free, true, "the resolved card stays free");
+    assert.equal(A.firstUseOf({ system: { description: { value: html } } }, { type: "npc", getFlag: (m, k) => (k === "user" ? "Actor.user" : undefined) }, "m2").available, false, "the mirror sees the user's first use");
+    assert.equal((await A.payAsGM({ actorUuid: "Actor.user", messageId: "m1", cost: 1 })).ok, false, "the free card can't be charged later");
+    const r = await Promise.all([1, 2].map(() => A.payAsGM({ actorUuid: "Actor.stand", messageId: "m2", cost: 1 })));
+    assert.equal(r.filter((x) => x.ok && !x.already).length, 1);
+    assert.equal(user.system.resources.focus.value, 1);
+    assert.equal(receipts.length, 1);
+    game.combat = { id: "c2" };
+    assert.equal(A.firstUseOf(pull, user, "m2").available, true, "a new combat has its own first use");
+    delete game.combat;
+    assert.deepEqual([A.firstUseOf(pull, user, "m2").available, A.firstUseOf(pull, user, "m2").free], [false, false], "outside a combat");
+});

@@ -35,7 +35,7 @@ test("built items: a later step's incapacitation never reaches an earlier save; 
     const cut = item("fog-puppets-cutting-thread");
     assert.ok(!cut.traits.value.includes("incapacitation") && M.parseAbility(cut.description.value, 20).checks.every((c) => !c.incap), "Cutting Thread unadjusted");
     const pull = item("dimension-step-pull-across");
-    assert.ok(M.firstUseIncap(pull.description.value));
+    assert.equal(M.firstUseKey(pull.description.value), "pull-across");
     assert.deepEqual(M.parseAbility(pull.description.value, 20).checks.map((c) => c.incap), [false, true], "plain save plus the first-use save");
     assert.ok(!pull.traits.value.includes("incapacitation"));
 });

@@ -624,8 +624,45 @@ export function degreeSentences(html) {
 /** (12-19, Astra round 3 P4) the first Surge part that isn't this one (keeps the two 17th-level pickers apart) */
 export const otherPart = (part) => Object.keys(SURGE_PARTS).find((k) => k !== part);
 
-/** (12-19, Astra round 4) "Your first Pull Across each combat … has the incapacitation trait": incapacitation on the first use only */
-export const firstUseIncap = (html) => /\bfirst\b[^.]*\beach combat\b[^.]*\bincapacitation trait\b/i.test(String(html ?? "").replace(/<[^>]+>/g, " "));
 
 /** 1 → "1st", 2 → "2nd", 3 → "3rd", 11 → "11th" (the resolver's "(1st-level line)") */
 export const ordinal = (n) => { const t = n % 100; return `${n}${t >= 11 && t <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] ?? "th"}`; };
+
+/* (12-19, Astra round 5) "Your first <Ability> each combat … has the incapacitation trait" (Pull Across): one first-use decision for
+ * the save, the condition and the price, shared by every card that resolves the ability (the parent feature, the action, the stand's
+ * mirror), kept on the user per combat and marked only when a resolution completes. */
+const plain = (html) => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+/** "pull-across" from "Your first Pull Across each combat … incapacitation trait"; null for anything else */
+export function firstUseKey(html) {
+    const m = plain(html).match(/\b[Yy]our first ([A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*) each combat\b[^.]*\bincapacitation trait\b/);
+    return m ? m[1].toLowerCase().replace(/[^a-z0-9]+/g, "-") : null;
+}
+/** record: the user's { combat, messageId } for this ability. Outside a combat there is no first use (no free use, no incapacitation).
+ *  available: this combat's first use hasn't been resolved; free: this card is (or became) the free use */
+export function firstUseState(record, combatId, messageId = null) {
+    if (!combatId) return { available: false, free: false };
+    const available = record?.combat !== combatId;
+    return { available, free: available || (!!messageId && record?.messageId === messageId) };
+}
+/** Conditions written in the first-use sentence ("… it's stunned 1 instead (a critical failure works as written)") apply only on that
+ *  use's ordinary failure; on any other use they don't apply at all. Marks those outcomes { firstUse: true }. */
+export function markFirstUse(outs, html) {
+    const src = String(html ?? "");
+    const at = src.search(/\beach combat\b[^<]*\bincapacitation trait\b/);
+    if (at < 0) return outs;
+    const start = Math.max(src.lastIndexOf(". ", at), src.lastIndexOf("<p>", at), 0);
+    const endP = src.indexOf("</p>", at);
+    const sentence = src.slice(start, endP < 0 ? undefined : endP);
+    return outs.map((o) => (o.kind === "apply" && sentence.includes(o.id) ? { ...o, firstUse: true, degrees: [1] } : o));
+}
+/** the degrees an outcome applies on, for the chosen save: a first-use condition only with the first-use save, on a failure */
+export const degreesFor = (o, firstChosen) => (o.firstUse ? (firstChosen ? [1] : []) : o.degrees);
+/** What each degree does, for the chosen use (Stand content, Dimension Step 5th and 9th) */
+const FIRST_USE_RULES = {
+    "pull-across": (lv, first) => [
+        first ? "First use this combat (incapacitation, no Stand Point): on a failure, it's only half-pulled: stunned 1, not pulled across." : "On a failure, it's pulled into the parallel world and stays there until the end of your next turn.",
+        lv >= 9 ? "On a critical failure, it's pulled across and lost in the parallel world for 1 minute." : "On a critical failure, it's pulled into the parallel world and stays there until the end of your next turn.",
+        "Being pulled across is applied by hand.",
+    ],
+};
+export const firstUseRules = (key, lv, first) => FIRST_USE_RULES[key]?.(lv, first) ?? null;

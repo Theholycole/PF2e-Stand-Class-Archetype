@@ -227,6 +227,9 @@ async function payNow({ actorUuid, messageId, cost, use = false }) {
     const user = pool?.type !== "character" ? userActor(pool) : null;
     if (user?.system?.resources?.focus) pool = user;
     const before = pool?.system?.resources?.focus?.value;
+    // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
+    const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
+    if (fu?.free) return use ? { ok: true, free: true } : { ok: false, text: "This is the free first use this combat: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
     if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
@@ -373,6 +376,14 @@ OPS.payCard = async ({ actorUuid, messageId, cost, use, reqId, from }) => {
     if (reqId) game.socket.emit(SOCKET, { type: "payReply", reqId, to: from, ok: r.ok, text: r.text ?? "" });
     return r;
 };
+/** (12-19, Astra round 5) GM side: record a completed first use once per combat (a second resolution in the same combat changes nothing) */
+export async function markFirstUseDone({ ownerUuid, key, combat, messageId }) {
+    const owner = actorFrom(ownerUuid);
+    if (!owner || !key || !combat) return false;
+    if (owner.getFlag(MODULE_ID, `firstUse.${key}`)?.combat === combat) return false;
+    await owner.setFlag(MODULE_ID, `firstUse.${key}`, { combat, messageId: messageId ?? null });
+    return true;
+}
 /** Run an operation: here if this is the active GM, else on the GM's client. */
 export function run(op, args = {}) {
     if (isGM()) return OPS[op](args);
@@ -1936,7 +1947,7 @@ export function abilityButtons(item, actor, button, message = null) {
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
     const ownResolver = ["overwhelm-burst", "restore-surge"];  // (12-19) its own button already rolls the save and damage
-    if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button("Resolve on targets…", () => resolveDialog(item, actor, parsed)));
+    if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button("Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
 
@@ -1966,14 +1977,24 @@ const readable = (f) => { const parts = [...String(f).matchAll(/\(?([^()[\],{}]+
 /** (12-19, Astra review) The resolver: a save and damage from the reached lines, and every condition the text applies with the degrees
  *  it applies on (ticked from the text, editable), its value and its duration. Conditions the text only removes, prevents or
  *  mentions are listed as links and never applied. Allies can be skipped; immune creatures are never given a condition. */
-async function resolveDialog(item, actor, parsed) {
+/** (12-19, Astra round 5) whose first use it is: the user, for the user's own card and the stand's mirror alike */
+const firstUseOwner = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
+/** The first-use state of an ability card for its actor (Pull Across): { key, available, free } or null */
+export function firstUseOf(item, actor, messageId = null) {
+    const key = M.firstUseKey(item?.system?.description?.value);
+    if (!key) return null;
+    const owner = firstUseOwner(actor);
+    return { key, owner, ...M.firstUseState(owner?.getFlag(MODULE_ID, `firstUse.${key}`), game.combat?.id ?? null, messageId) };
+}
+async function resolveDialog(item, actor, parsed, message = null) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
     const lv = lvOf(actor);
     // (12-19, Astra round 4) incapacitation comes with the chosen save (its traits:incapacitation), the same data as the card's inline check.
-    // A first-use-only trait (Pull Across) defaults to the incapacitation save until it's been used in this combat.
-    const firstUse = M.firstUseIncap(item.system.description?.value);
-    const usedThisCombat = firstUse && !!game.combat && actor.getFlag(MODULE_ID, `incapUsed.${item.system.slug}`) === game.combat.id;
+    // (12-19, Astra round 5) a first use (Pull Across) is one decision for the save, the stun and the price: available until a resolution
+    // of the ability completes in this combat, for the user (parent card, action card and the stand's mirror share it)
+    const fu = firstUseOf(item, actor, message?.id);
+    const firstUse = !!fu, usedThisCombat = !!fu && !fu.available;
     // (12-19, Astra/crew review) Restore's Reassemble and Reassembling Strike: Reassemble's own outcomes plus its passives
     // (off-guard on a failure from 5th, clumsy 1 from 9th). The Strike resolves Reassemble on a hit with no extra actions.
     let outs, cubeNote = "", written = null;
@@ -2009,17 +2030,19 @@ async function resolveDialog(item, actor, parsed) {
         outs = M.surgeOutcomes(parts);
         cubeNote = M.surgeNotes(parts, lv).join(" ");
     } else outs = M.conditionOutcomes(item.system.description?.value, lv);
+    if (fu) outs = M.markFirstUse(outs, item.system.description?.value);
     const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
     const pickSave = firstUse ? parsed.checks.findIndex((c) => c.incap === !usedThisCombat) : -1;
-    const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.incap ? (firstUse ? ", incapacitation (first use this combat)" : ", incapacitation") : ""}${c.level ? ` (${M.ordinal(c.level)}-level line)` : ""}`, pickSave >= 0 ? i === pickSave : i === parsed.checks.length - 1));
+    const firstPicked = firstUse && !usedThisCombat;
+    const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.incap ? (firstUse ? `, incapacitation (first use this combat${usedThisCombat ? (game.combat ? ": already used" : ": in a combat only") : ""})` : ", incapacitation") : ""}${c.level ? ` (${M.ordinal(c.level)}-level line)` : ""}`, pickSave >= 0 ? i === pickSave : i === parsed.checks.length - 1));
     const dmg = parsed.damage.map((d, i) => { let f; try { f = readable(damageFormula(d.formula, actor)); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${M.ordinal(d.level)}-level line)` : ""}`, i === parsed.damage.length - 1); });
     const saveDegrees = [0, 1, 2, 3];
     // (12-19, Astra P4) a card with a save resolves by save degrees; "when your Strike hits" is its prerequisite, not its degrees
     const strikeLike = !parsed.checks.length && apply.some((o) => o.degrees.some((d) => d === "hit" || d === "crit"));
     const cols = strikeLike ? ["hit", "crit"] : saveDegrees;
     const rows = apply.map((o, i) => {
-        const deg = o.degrees.length ? o.degrees : strikeLike ? ["hit", "crit"] : [1, 0];
+        const deg = o.firstUse ? M.degreesFor(o, firstPicked) : o.degrees.length ? o.degrees : strikeLike ? ["hit", "crit"] : [1, 0];
         const val = VALUED.has(o.slug) ? `<input type="number" name="v${i}" value="${o.value}" min="1" max="4" style="width:3em">` : `<input type="hidden" name="v${i}" value="1">`;
         return `<tr><td style="font-weight:bold">${esc(o.slug)} ${val}</td>` +
             cols.map((d) => `<td style="text-align:center"><input type="checkbox" name="d${i}_${d}" ${deg.includes(d) ? "checked" : ""}></td>`).join("") + `</tr>` +
@@ -2032,21 +2055,31 @@ async function resolveDialog(item, actor, parsed) {
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
         ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th style="text-align:left">Applies on</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}</tr>${rows}</table>` : ""}
-        ${(() => { const said = written ?? M.degreeSentences(item.system.description?.value); return said.length ? `<p style="font-size:var(--font-size-12);margin:4px 0">As written (anything that isn't a condition is applied by hand):<br>${said.map(esc).join("<br>")}</p>` : ""; })()}
+        ${(() => { const said = written ?? (fu ? M.firstUseRules(fu.key, lv, firstPicked) : null) ?? M.degreeSentences(item.system.description?.value); return said.length ? `<p class="stand-written" style="font-size:var(--font-size-12);margin:4px 0">As written (anything that isn't a condition is applied by hand):<br>${said.map(esc).join("<br>")}</p>` : ""; })()}
         ${mention.length ? `<p style="font-size:var(--font-size-12)">Mentioned, not applied (removed, prevented or a requirement): ${mentionLinks}</p>` : ""}
         ${strikeLike ? `<p style="margin-bottom:0">Each target's result:</p>${T.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><select name="res_${t.id}">${opt("hit", "Hit", true)}${opt("crit", "Critical hit")}${opt("miss", "Miss")}</select></div>`).join("")}` : ""}
         ${cubeNote ? `<p style="font-size:var(--font-size-12)">${esc(cubeNote)}</p>` : ""}
         <div class="form-group"><label>Skip allies among the targets</label><input type="checkbox" name="skipAllies" ${choose ? "checked" : ""}></div>
         <p style="font-size:var(--font-size-11)">Cover and "the GM decides": target only who it really hits. Immune creatures don't get a condition.</p>`;
-    const r = await promptForm(`Resolve: ${item.name}`, html + (parsed.checks.some((c) => c.incap) ? `<p style="font-size:var(--font-size-11)"><strong>Incapacitation</strong> (saves marked so): a creature of higher level than ${esc((userActor(actor) ?? actor)?.name ?? "the user")} (level ${lvOf(userActor(actor) ?? actor)}) treats its save as one degree better; PF2e applies this on the roll.${firstUse ? ` Only the first use each combat has it${usedThisCombat ? " (already used in this combat)" : ""}.` : ""}</p>` : ""), { width: 520 });
+    const r = await promptForm(`Resolve: ${item.name}`, html + (parsed.checks.some((c) => c.incap) ? `<p style="font-size:var(--font-size-11)"><strong>Incapacitation</strong> (saves marked so): a creature of higher level than ${esc((userActor(actor) ?? actor)?.name ?? "the user")} (level ${lvOf(userActor(actor) ?? actor)}) treats its save as one degree better; PF2e applies this on the roll.${firstUse ? ` Only the first use each combat has it${usedThisCombat ? (game.combat ? " (already used in this combat)" : " (outside a combat there is no first use)") : ""}.` : ""}</p>` : ""), { width: 520, render: fu ? (el) => {
+        // (12-19, Astra round 5) the first-use condition and the written rules follow the chosen save
+        const sel = el.querySelector('select[name="save"]');
+        sel?.addEventListener("change", () => {
+            const first = !!parsed.checks[Number(sel.value)]?.incap;
+            apply.forEach((o, i) => { if (o.firstUse) for (const d of cols) { const box = el.querySelector(`input[name="d${i}_${d}"]`); if (box) box.checked = M.degreesFor(o, first).includes(d); } });
+            const p = el.querySelector(".stand-written"), rules = M.firstUseRules(fu.key, lv, first);
+            if (p && rules) p.innerHTML = `As written (anything that isn't a condition is applied by hand):<br>${rules.map(esc).join("<br>")}`;
+        });
+    } : undefined });
     if (!r) return;
     const chosen = r.save === "none" ? null : parsed.checks[Number(r.save)];
     const traits = chosen?.incap ? ["incapacitation"] : [];
-    if (firstUse && chosen?.incap && game.combat) await actor.setFlag(MODULE_ID, `incapUsed.${item.system.slug}`, game.combat.id).catch(() => {});
-    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits); }
+    // (12-19, Astra round 5) the first use is marked by the GM once the resolution completes (never on a cancel or an empty target list)
+    const firstUseMark = fu?.available && game.combat ? { ownerUuid: fu.owner.uuid, key: fu.key, combat: game.combat.id, messageId: message?.id ?? null } : null;
+    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
 }
-async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = []) {
+async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = [], firstUseMark = null) {
     console.debug(MODULE_ID, "resolve", r);
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
@@ -2059,7 +2092,7 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
     const results = strikeLike ? Object.fromEntries(T.map((t) => [t.id, r[`res_${t.id}`] || "hit"])) : null;
     const targets = (on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T).filter((t) => !results || results[t.id] !== "miss");
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
-    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits });
+    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark });
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
@@ -2086,7 +2119,7 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
         `Counts as one attack toward the multiple attack penalty you and your stand share (the save ignores it). ${M.mapGuide(n)}`,
         ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
 };
-OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer }) => {
+OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], firstUseMark = null, fail, crit, timer }) => {
     const actor = actorFrom(actorUuid);
     // (older clients send fail/crit/timer: failure list, critical-failure list, one timer)
     if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
@@ -2095,6 +2128,8 @@ OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, 
         outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);
+    // (12-19, Astra round 5) the resolution completed: this combat's first use is spent, and the card it came from stays the free one
+    if (firstUseMark) await markFirstUseDone(firstUseMark);
     return card(actor, `${title}: resolved on the targets`, [...lines, ...(lasting.length ? ["Timed conditions come off by themselves."] : [])]);
 };
 
