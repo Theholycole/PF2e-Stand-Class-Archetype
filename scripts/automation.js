@@ -358,7 +358,7 @@ async function payNow({ actorUuid, messageId, cost, use = false, receipt = false
     const before = pool?.system?.resources?.focus?.value;
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
-    if (waivedCost(message.item, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "No Stand Point to spend: arming a creature bomb is free from 13th level." };
+    if (waivedCost(message.item, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: `No Stand Point to spend. ${waivedCost(message.item, actorFrom(actorUuid))}.` };
     // (round 32) a card whose ability has a per-combat free use still unspent (Erased Moment from 9th): a manual Spend takes nothing
     if (!use && combatFreeLeft(message.item, actorFrom(actorUuid)) > 0) return { ok: false, text: "This combat's free use isn't spent yet: use the card's own button (no Stand Point to spend)." };
     if (fu?.free || freeReceipt(message, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
@@ -397,6 +397,8 @@ function combatFreeLeft(item, actor) {
 }
 async function useFree(actor, key, { surge = true, messageId = null } = {}) {
     const combat = game.combat;
+    // (Cole 12-19) outside combat, Skip and Erased Moment are free and not counted
+    if (OUT_OF_COMBAT_FREE_KEYS.has(key) && !combat?.started) return { ok: true, outside: true, text: "free outside combat (no Stand Point)" };
     const free = M.FREE_USES[key]?.(lvOf(actor)) ?? 0;
     const used = combat?.getFlag(MODULE_ID, `free.${actor.id}.${key}`) ?? 0;
     // (12-17 book) uses capped per combat even when paid (Time Skip: one Skip per encounter)
@@ -2177,12 +2179,13 @@ OPS.skip = async ({ actorUuid, targetIds = [], messageId }) => {
     const T = toks(targetIds);
     if (lv >= 9 && T.length > 1) return refuse("Skip: target only the creature whose attack or effect you skipped (or none).");
     // (round 36) once per combat, and its off-guard runs to the end of your next turn: it needs a running encounter (checked before paying)
-    if (!game.combat?.started) return refuse("Time Skip: Skip is once per combat; start the encounter (roll initiative) first. Nothing was spent.");
+    // (Cole 12-19) outside combat it's free and isn't counted; the off-guard (to the end of your next turn) needs turns, so only in combat
     const r = await useFree(actor, "time-skip", { surge: true, messageId });
     if (!r.ok) return refuse(`Time Skip: ${r.text}.`);
     const lines = [r.text, `${actor.name} or the stand Strides up to ${lv >= 13 ? "its Speed (and can carry one adjacent ally)" : "half its Speed"}; the attack or effect resolves against the old space and misses. Until your next turn you can't attack or take reactions.`];
-    const t = lv >= 9 ? T[0] : null;
-    if (t?.actor) {
+    const t = lv >= 9 && game.combat?.started ? T[0] : null;
+    if (lv >= 9 && !game.combat?.started) lines.push("Outside combat there are no turns: no off-guard is applied.");
+    else if (t?.actor) {
         // (round 35) off-guard to the stand's Strikes only: an effect on the stand that makes that creature off-guard against its Strikes
         // (PF2e's EphemeralEffect, matched by the creature's signature). No condition on the creature, so everyone else's attacks and any
         // off-guard it has from elsewhere are untouched; the effect (only it) ends after your next turn.
@@ -3308,10 +3311,10 @@ export function abilityButtons(item, actor, button, message = null) {
             break;
         // (round 32) the standalone Erased Moment card pays through the shared per-combat count (free first use from 9th)
         case "time-skip-skip":
-            add(`Skip (1 Stand Point, once per combat${lv >= 9 ? "; target the creature you skipped" : ""})`, () => run("skip", { ...A, targetIds: T() }));
+            add(`Skip (${game.combat?.started ? "1 Stand Point, once per combat" : "free outside combat"}${lv >= 9 && game.combat?.started ? "; target the creature you skipped" : ""})`, () => run("skip", { ...A, targetIds: T() }));
             break;
         case "time-skip-erased-moment":
-            add(`Erased Moment: pay${lv >= 9 ? " (first each combat free)" : " (1 Stand Point)"}`, () => run("freeUse", { ...A, key: "erased-moment", label: "Erased Moment" }));
+            add(`Erased Moment: pay${!game.combat?.started ? " (free outside combat)" : lv >= 9 ? " (first each combat free)" : " (1 Stand Point)"}`, () => run("freeUse", { ...A, key: "erased-moment", label: "Erased Moment" }));
             break;
         case "flesh-spray-surge-manipulate-body":
             add("Manipulate Body on target (1 Stand Point)", () => run("manipulateBody", { ...A, targetIds: T() }));
@@ -3347,10 +3350,10 @@ export function abilityButtons(item, actor, button, message = null) {
         // the creature you skipped, if targeted, is off-guard to your stand's Strikes), Erased Moment's payment, and links to the cards
         // with their own Resolve (Erased Moment's Strike, Foreseen Failure)
         case "time-skip":
-            add(`Skip (1 Stand Point, once per combat${lv >= 9 ? "; target the creature you skipped" : ""})`, () => run("skip", { ...A, targetIds: T() }));
+            add(`Skip (${game.combat?.started ? "1 Stand Point, once per combat" : "free outside combat"}${lv >= 9 && game.combat?.started ? "; target the creature you skipped" : ""})`, () => run("skip", { ...A, targetIds: T() }));
             actionCard("time-skip-erased-moment", "Erased Moment", 5); actionCard("time-skip-foreseen-failure", "Foreseen Failure", 13);
             // (round 33) the parent card's own payment is Skip's: Erased Moment pays from the pool, never with (or as) this card's receipt
-            add(`Erased-moment Strike${lv >= 9 ? " (first each combat free)" : ""}`, () => run("freeUse", { ...A, messageId: null, key: "erased-moment", label: "Erased-moment Strike" }), 5);
+            add(`Erased-moment Strike${!game.combat?.started ? " (free outside combat)" : lv >= 9 ? " (first each combat free)" : ""}`, () => run("freeUse", { ...A, messageId: null, key: "erased-moment", label: "Erased-moment Strike" }), 5);
             break;
         case "accelerate":
             add("Quicken the stand (once per combat)", () => run("freeUse", { ...A, key: "accelerate-quicken", label: "Accelerate" }));
@@ -3821,9 +3824,13 @@ export function firstUseStale(mark, record, combatId) {
 }
 /** (12-19, Astra round 7) the cards a user's first use made free: the message's own flag, and a copy on the user in case that write fails */
 /** (12-19, Astra round 15) a card whose Stand Point cost the book waives at the actor's level: the note to show, else null. */
+const OUT_OF_COMBAT_FREE = new Set(["time-skip", "time-skip-skip", "time-skip-erased-moment"]);
+const OUT_OF_COMBAT_FREE_KEYS = new Set(["time-skip", "erased-moment"]);
 export function waivedCost(item, actor) {
     const lv = lvOf(bombOwner(actor));
     if (item?.system?.slug === "bomb-touch-surge-creature-bomb" && lv >= 13) return "Free from 13th: arming a creature bomb costs no Stand Point (still 1 action)";
+    // (Cole 12-19 "Keep Erased Moment and Time Skip free outside combat") with no running encounter, Skip and Erased Moment cost nothing
+    if (OUT_OF_COMBAT_FREE.has(item?.system?.slug) && !game.combat?.started) return "Free outside combat: Time Skip's Skip and Erased Moment cost no Stand Point";
     return null;
 }
 export function freeReceipt(message, actor) {

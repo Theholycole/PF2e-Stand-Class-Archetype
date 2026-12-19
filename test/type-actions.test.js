@@ -1473,15 +1473,35 @@ test("round 35 (found live): an encounter deleted before the Skip timer runs out
     assert.equal(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false);
 });
 
-test("round 36: Skip before the encounter starts (or with none) is refused before paying: no point spent, no effect, no timer", async () => {
+test("Cole 12-19: Skip outside combat (encounter not started, or none) is free: no point spent, nothing counted, no off-guard effect or timer; in combat it still costs 1", async () => {
     for (const mode of ["unstarted", "none"]) {
         const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.r.u.system.resources.focus.value = 2;
         if (mode === "unstarted") game.combat.started = false; else game.combat = null;
-        const r = await x.w.send("skip", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
-        assert.match(r?.text ?? JSON.stringify(r), /start the encounter/);
-        assert.equal(x.r.u.system.resources.focus.value, 2, mode);
+        for (let i = 0; i < 2; i++) {
+            const r = await x.w.send("skip", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+            assert.doesNotMatch(r?.text ?? "", /refus|start the encounter/i, mode);
+        }
+        assert.equal(x.r.u.system.resources.focus.value, 2, mode + ": nothing spent, twice");
         assert.equal(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false, mode);
     }
+    const y = actionWorld({ frightened: false }); y.r.u.level = 9; y.r.u.system.resources.focus.value = 2;
+    await y.w.send("skip", { actorUuid: y.r.u.uuid, targetIds: [], messageId: "m1" });
+    assert.equal(y.r.u.system.resources.focus.value, 1, "in combat: 1 Stand Point");
+});
+test("Cole 12-19: Erased Moment outside combat is free at any level (button and the card's own Spend); in combat below 9th it costs 1", async () => {
+    for (const lv of [5, 9]) {
+        const x = actionWorld({ frightened: false }); x.r.u.level = lv; x.r.u.system.resources.focus.value = 2; game.combat = null;
+        await x.w.send("freeUse", { actorUuid: x.r.u.uuid, key: "erased-moment", label: "Erased Moment" });
+        await x.w.send("freeUse", { actorUuid: x.r.u.uuid, key: "erased-moment", label: "Erased Moment" });
+        assert.equal(x.r.u.system.resources.focus.value, 2, `level ${lv}: free outside combat`);
+    }
+    assert.match(A.waivedCost({ system: { slug: "time-skip-erased-moment" } }, null) ?? "", /Free outside combat/);
+    assert.match(A.waivedCost({ system: { slug: "time-skip-skip" } }, null) ?? "", /Free outside combat/);
+    assert.equal(A.waivedCost({ system: { slug: "time-skip-foreseen-failure" } }, null), null, "Foreseen Failure isn't part of it");
+    const y = actionWorld({ frightened: false }); y.r.u.level = 5; y.r.u.system.resources.focus.value = 2;
+    assert.equal(A.waivedCost({ system: { slug: "time-skip-erased-moment" } }, y.r.u), null, "in combat: not waived");
+    await y.w.send("freeUse", { actorUuid: y.r.u.uuid, key: "erased-moment", label: "Erased Moment" });
+    assert.equal(y.r.u.system.resources.focus.value, 1, "in combat below 9th: 1 Stand Point");
 });
 test("round 36: a stand with no alliance of its own is on its user's side for foe-only actions: a party Volley neither targets nor marks a party user's stand with a hostile token; set and neutral alliances keep theirs", async () => {
     const setup = (srcAlliance) => {
