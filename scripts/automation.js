@@ -83,6 +83,13 @@ const partsOf = (roll) => roll.instances.map((i) => ({ total: i.total, type: i.t
 const AREA_OPTIONS = ["area-damage", "area-effect"];
 async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield = null, area = false } = {}) {
     if (!t?.actor || mult <= 0) return 0;
+    // one instance per damage type: halving and IWR (weaknesses above all) apply to the total once, as for one PF2e damage roll
+    const merged = [];
+    for (const p of parts) {
+        const same = !p.persistent && merged.find((m) => !m.persistent && m.type === p.type);
+        if (same) same.total += p.total; else merged.push({ ...p });
+    }
+    parts = merged;
     const bits = [];
     let total = 0;
     for (const p of parts) {
@@ -404,7 +411,7 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
  * null (no save). basic: damage by degree. outcome(degree, t) → { conditions:[[slug, value]], increase:[[slug, by, max]], notes,
  * remove:[slug], mult } for extra rules. Returns the lines for the card.
  */
-async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false }) {
+async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null }) {
     const dc = standDC(actor);
     // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
     const degrees = new Map();
@@ -430,7 +437,9 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         if (o.mult !== undefined) mult = o.mult;
         if (perToken?.[t.id] !== undefined) mult *= perToken[t.id];
         const shield = resist?.[t.id] ? { left: resist[t.id] } : null;
-        const dealt = parts.length ? await applyParts(t, parts, mult, { persistent: o.persistent ?? (save ? degree <= 1 : true), shield, area }) : 0;
+        // (12-19, Astra round 13) a token's extra parts (overlapping bursts) join the one damage roll: one save multiplier, IWR once
+        const own = extra?.[t.id]?.length ? [...parts, ...extra[t.id]] : parts;
+        const dealt = own.length ? await applyParts(t, own, mult, { persistent: o.persistent ?? (save ? degree <= 1 : true), shield, area }) : 0;
         if (shield) {
             const used = resist[t.id] - shield.left;
             resist[t.id] = shield.left;
@@ -452,7 +461,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         if (o.notes?.length) bits.push(o.notes.join("; "));
         lines.push(`${esc(t.name)}: ${bits.join(" · ") || "no effect"}`);
     }
-    return { lines, roll, dc };
+    return { lines, roll, dc, degrees };
 }
 
 /* ==================================================================== */
@@ -751,19 +760,19 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
     const all = [...count.keys()].map((id) => scene.tokens.get(id));
     const spared = all.filter((t) => isAlly(t, actor) || isUserSide(t, actor));
     const hit = all.filter((t) => !spared.includes(t));
-    const { lines } = await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
-    if (spared.length) lines.push(`Spared (you choose): ${names(spared)}`);
-    // (12-17 book) a creature in several bursts: the damage once, +1d6 per extra burst, same save
+    // (12-17 book; 12-19 Astra round 13) a creature in several bursts takes the damage once plus 1d6 per extra burst: the extra dice
+    // join its one damage roll, so its save multiplier and IWR (area weakness) apply once
+    const extra = {}, extraNote = new Map();
     for (const t of hit) {
         const more = count.get(t.id) - 1;
         if (more <= 0) continue;
-        const l = lines.find((x) => x.startsWith(esc(t.name)));
-        if (!l || /critical success/.test(l)) continue;
         const r = await rollDamage(`(${more}d6)[force]`);
-        const mult = /critical failure/.test(l) ? 2 : /failure/.test(l) ? 1 : 0.5;
-        const dealt = await applyParts(t, partsOf(r), mult, { area: true });
-        lines.push(`${esc(t.name)}: ${more} extra burst${more > 1 ? "s" : ""}, +${dealt} force`);
+        extra[t.id] = partsOf(r);
+        extraNote.set(t.id, `${esc(t.name)}: in ${more + 1} bursts, +${more}d6 (${r.total}) in the same roll`);
     }
+    const { lines } = await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
+    lines.push(...extraNote.values());
+    if (spared.length) lines.push(`Spared (you choose): ${names(spared)}`);
     const left = bombs.filter((p) => !going.includes(p));
     await actor.setFlag(MODULE_ID, "bombs", left);
     const regions = actor.getFlag(MODULE_ID, "bombRegions") ?? [];
@@ -772,19 +781,42 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
     return card(actor, `${actor.name} detonates ${going.length > 1 ? "every bomb" : "a bomb"} (${going.map((p) => `${p.burst ?? 5}-ft`).join(", ")} burst)`, lines.length ? lines : ["Nobody was in the blast."]);
 };
 
-/* Bomb Touch's seeking bomb (13th surge): the GM says which creature is hottest; it explodes there. */
-OPS.seekingRelease = async ({ actorUuid, messageId }) => {
+/* Bomb Touch's seeking bomb (13th surge). (12-19, Astra round 13) The user picks the burst at release (Bigger Bursts); the GM, who knows
+   which creature is hottest, clicks where it explodes and sees who the burst covers; every creature in it takes the damage once, except
+   those the user spares, as with Detonate. The creature it chased is always hit (its Price: it may chase an ally). */
+OPS.seekingRelease = async ({ actorUuid, messageId, burst = 5 }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     if (lv < 13 || !(await spendPoint(actor, 1, messageId))) return;
-    await card(actor, `${actor.name} releases a seeking bomb`, [`A minion with 20-ft Speed runs to the hottest creature within 60 ft (the GM decides which; it may be an ally) and explodes in your bomb's burst: ${M.seekingBombDice(lv)}d6 force, basic Reflex.`, "GM: target that creature, then press the button."], {
-        whisperGM: true, actions: [{ label: "Explode on the targeted creature", op: "seekingBomb", args: { actorUuid }, who: "gm", targets: true }],
+    const size = M.bomb(lv).bursts.includes(Number(burst)) ? Number(burst) : 5;
+    await card(actor, `${actor.name} releases a seeking bomb (${size}-ft burst)`, [`A minion with 20-ft Speed runs to the hottest creature within 60 ft (the GM decides which; it may be an ally) and explodes in a ${size}-ft burst: ${M.seekingBombDice(lv)}d6 force, basic Reflex.`, "GM: target the creature it reaches, press the button and click the burst's centre (a grid point)."], {
+        whisperGM: true, actions: [{ label: "Explode: pick the burst's centre", op: "seekingBomb", args: { actorUuid, burst: size }, who: "gm", targets: true, pick: "seeking" }],
     });
 };
-OPS.seekingBomb = async ({ actorUuid, targetIds }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor), t = toks(targetIds)[0];
-    if (!t) return ui.notifications.warn("Target the hottest creature first.");
-    const { lines } = await resolve({ actor, tokens: [t], title: "Seeking bomb", damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
-    return card(actor, `The seeking bomb reaches ${t.name} and explodes`, lines);
+/** The creatures a seeking bomb's burst covers, and the ones the user's side spares by default. */
+function seekingCover(actor, point, burst, chasedId = null) {
+    const inside = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
+    return inside.map((t) => ({ t, spare: t.id !== chasedId && (isAlly(t, actor) || isUserSide(t, actor)) }));
+}
+async function pickSeeking(args) {
+    const actor = actorFrom(args.actorUuid), chased = targetsNow()[0] ?? null;
+    const point = await pickPoint(`Seeking bomb: click the ${args.burst}-ft burst's centre (a grid point)`);
+    if (!point) return null;
+    const cover = seekingCover(actor, point, args.burst, chased?.id);
+    if (!cover.length) { ui.notifications.warn("Nobody is in that burst; pick again."); return null; }
+    const rows = cover.map(({ t, spare }) => `<div class="form-group"><label>${esc(t.name)}${t.id === chased?.id ? " (chased)" : ""}</label><input type="checkbox" name="spare-${t.id}" ${spare ? "checked" : ""}><span>spare</span></div>`).join("");
+    const r = await promptForm("Seeking bomb burst", `<p>${args.burst}-ft burst covers:</p>${rows}<p style="font-size:var(--font-size-12)">The user chooses who the blast spares (allies are ticked).</p>`);
+    if (!r) return null;
+    return { point, spareIds: cover.filter(({ t }) => r[`spare-${t.id}`]).map(({ t }) => t.id) };
+}
+OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [] }) => {
+    const actor = actorFrom(actorUuid), lv = lvOf(actor);
+    if (!point) return ui.notifications.warn("Seeking bomb: click the burst's centre.");
+    const cover = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
+    const hit = cover.filter((t) => !spareIds.includes(t.id)), spared = cover.filter((t) => spareIds.includes(t.id));
+    if (!hit.length) return card(actor, "The seeking bomb explodes", ["Nobody was in the blast."]);
+    const { lines } = await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
+    if (spared.length) lines.push(`Spared (you choose): ${names(spared)}`);
+    return card(actor, `The seeking bomb explodes (${burst}-ft burst)`, lines);
 };
 
 /* Loop's bomb in a willing ally: goes off on the first enemy that Strikes or targets it. */
@@ -1110,11 +1142,11 @@ OPS.unfold = async ({ actorUuid, targetIds, index, focused }) => {
     const focus = !!focused && lv >= 9;
     const n = M.unfoldDice(lv, focus);
     const hit = lv >= 5 && !focus ? tokens : tokens.slice(0, 1);
-    const { lines } = await resolve({
-        actor, tokens: hit, title: focus ? "Paper Seal (focused)" : "Paper Seal", damage: `(${n}d6)[${type}]`, save: "reflex",
+    const { lines, degrees } = await resolve({
+        actor, tokens: hit, title: focus ? "Paper Seal (focused)" : "Paper Seal", damage: `(${n}d6)[${type}]`, save: "reflex", area: lv >= 5 && !focus,
         outcome: (d) => (d === 1 ? { conditions: [["frightened", 1]] } : d === 0 ? { conditions: [["frightened", 2]], notes: [`1d6 persistent ${type}`] } : {}),
     });
-    for (const t of hit) { const l = lines.find((x) => x.startsWith(esc(t.name))); if (/critical failure/.test(l ?? "")) await applyParts(t, [{ persistent: true, formula: "1d6", type }]); }
+    for (const t of hit) if (degrees.get(t) === 0) await applyParts(t, [{ persistent: true, formula: "1d6", type }]);
     list.splice(index, 1);
     await actor.setFlag(MODULE_ID, "seals", list);
     return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines);
@@ -1162,7 +1194,7 @@ OPS.freezeAir = async ({ actorUuid, messageId }) => {
     const inside = canvas.scene.tokens.filter((t) => t.actor && t.id !== w.id && M.inEmanation(sq(w), sq(t), f.radius));
     const friendly = new Set(inside.filter((t) => isAlly(t, actor) || isUserSide(t, actor)).map((t) => t.id));
     const { lines } = await resolve({
-        actor, tokens: inside, title: "Freeze the air", damage: `(${f.dice}d6)[cold]`, save: "fortitude",
+        actor, tokens: inside, title: "Freeze the air", area: true, damage: `(${f.dice}d6)[cold]`, save: "fortitude",
         outcome: (d, t) => {
             if (friendly.has(t.id) && d > 0) return { mult: 0, notes: ["an ally: only a critical failure"] };
             return d === 0 ? { conditions: [["slowed", 1]], timers: [["slowed", f.slowedFor === "minute" ? "minute" : "start-user"]], notes: [`slowed for 1 ${f.slowedFor}`] } : {};
@@ -1445,7 +1477,7 @@ OPS.zoneSave = async ({ zoneId, tokenId }) => {
     const ally = isAlly(t, actor) || isUserSide(t, actor);
     let o0;
     const { lines } = await resolve({
-        actor, tokens: [t], title: spec.label, save: spec.save, mod: spec.saveMod ?? 0, basic: true,
+        actor, tokens: [t], title: spec.label, save: spec.save, mod: spec.saveMod ?? 0, basic: true, area: true,
         damage: (() => { o0 = M.zoneOutcome(z.slug, lv, 1); const d = o0.damage; return d ? d.formula ? `(${d.formula})[${d.type}]` : d.persistent ? `(${d.dice}d${d.die})[persistent,${d.type}]` : `(${d.dice}d${d.die})[${d.type}]` : null; })(),
         outcome: (d) => {
             const o = M.zoneOutcome(z.slug, lv, d, { ally, intense: !!z.intense });
@@ -1835,7 +1867,11 @@ export function autoButtons(message, button) {
         if (!ok) continue;
         out.push(button(a.label, async () => {
             const extra = a.targets ? { targetIds: targetsNow().map((t) => t.id) } : {};
-            if (a.pick) {
+            if (a.pick === "seeking") {
+                const r = await pickSeeking(a.args);
+                if (!r) return;
+                Object.assign(extra, r);
+            } else if (a.pick) {
                 const conditions = await pickConditions(actorFrom(a.args.actorUuid), { multi: a.pick === "conditions" });
                 if (!conditions) return;
                 extra.conditions = conditions;
@@ -1972,7 +2008,7 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Touch: detonate target (after a hit)", () => run("bombDetonate", { ...A, which: "touch", touchIds: T() }));
             add("Arm targeted creature (surge)", () => run("bombArm", { ...A, creature: true, targetIds: T() }), 5);
             add("Detonate armed creature", () => run("bombDetonate", { ...A, which: "creature" }), 5);
-            add("Seeking bomb (surge)", () => run("seekingRelease", A), 13);
+            add("Seeking bomb (surge)", async () => { const r = await pickSize("Seeking bomb burst", M.bomb(lv).bursts); if (r) run("seekingRelease", { ...A, burst: r.size }); }, 13);
             break;
         case "loop":
             add("Plant the bomb in targeted ally", () => run("loopPlant", { ...A, targetIds: T() }));
@@ -2148,17 +2184,26 @@ export function firstUseOf(item, actor, messageId = null) {
     const owner = firstUseOwner(actor);
     return { key, owner, ...M.firstUseState(owner?.getFlag(MODULE_ID, `firstUse.${key}`), game.combat?.id ?? null, messageId) };
 }
+/** (12-19, Astra round 13) Distance in feet from the user's stand token to a creature, counting elevation (null without a stand token),
+ *  and the stand's reach (its Strikes' reach traits, 5 ft by default). */
+function standReachTo(user, target) {
+    const stand = resolvedStand(user), st = stand ? tokenOf(stand) : null, t = target?.document ?? target;
+    const reach = Math.max(5, ...(stand?.itemTypes?.melee ?? []).flatMap((m) => m.system.traits.value).map((tr) => Number(tr.match(/^reach-(\d+)$/)?.[1] ?? 0)));
+    if (!st || !t) return { stand, d: null, reach };
+    const h = M.tokenDistance(sq(st), sq(t)), v = Math.abs((st.elevation ?? 0) - (t.elevation ?? 0));
+    return { stand, d: v ? M.feetFor(Math.round(h / 5), Math.round(v / 5)) : h, reach };
+}
 async function resolveDialog(item, actor, parsed, message = null) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
-    // (12-19, Astra round 12) Brute Force: one creature in the stand's reach
-    let reachNote = "";
+    // (12-19, Astra rounds 12-13) Brute Force: one creature in the stand's reach, measured in 3D; the GM checks again before rolling
+    let reachNote = "", reachCheck = null;
     if (item.system.slug === "bizarre-trick") {
         if (T.length !== 1) return ui.notifications.warn("Brute Force: target exactly one creature in your stand's reach.");
-        const stand = resolvedStand(actor), st = stand ? tokenOf(stand) : null;
-        const reach = Math.max(5, ...(stand?.itemTypes?.melee ?? []).flatMap((m) => m.system.traits.value).map((tr) => Number(tr.match(/^reach-(\d+)$/)?.[1] ?? 0)));
-        if (st) { const d = M.tokenDistance(sq(st), sq(T[0].document ?? T[0])); if (d > reach) return ui.notifications.warn(`Brute Force: ${T[0].name} is ${d} feet from your stand (reach ${reach} feet).`); }
-        else reachNote = `<p style="font-size:var(--font-size-12)">Your stand's token isn't on the scene, so its reach couldn't be measured: the GM confirms ${esc(T[0].name)} is within it.</p>`;
+        const { stand, d, reach } = standReachTo(actor, T[0]);
+        if (d !== null && d > reach) return ui.notifications.warn(`Brute Force: ${T[0].name} is ${d} feet from your stand (reach ${reach} feet).`);
+        if (d === null) reachNote = `<p style="font-size:var(--font-size-12)">Your stand's token isn't on the scene, so its reach can't be measured: the GM is asked whether ${esc(T[0].name)} is within it before anything is rolled.</p>`;
+        reachCheck = { standUuid: stand?.uuid ?? null, userUuid: actor.uuid };
     }
     const lv = lvOf(actor);
     // (12-19, Astra round 4) incapacitation comes with the chosen save (its traits:incapacitation), the same data as the card's inline check.
@@ -2271,7 +2316,7 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
     const results = strikeLike ? Object.fromEntries(T.map((t) => [t.id, r[`res_${t.id}`] || "hit"])) : null;
     const targets = (on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T).filter((t) => !results || results[t.id] !== "miss");
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
-    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark, area: on(r.area) });
+    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark, area: on(r.area), reachCheck });
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
@@ -2391,6 +2436,17 @@ OPS.resolveGeneric = async (args) => {
     // (12-19, Astra round 6) only targets still on the scene, with an actor; none left: nothing is rolled, posted or used up
     const gone = (extra = "") => notice(from, `${title}: none of its targets is on the scene any more. Nothing was rolled${extra}.`);
     if (!liveTargets(targetIds).length) { gone(mark && mark.first !== false ? "; the free first use is still available" : ""); return null; }
+    // (12-19, Astra round 13) a one-creature-in-reach ability (Brute Force) is checked again here, where the roll happens
+    if (args.reachCheck) {
+        const live = liveTargets(targetIds);
+        if (live.length !== 1) { notice(from, `${title}: it takes exactly one creature in your stand's reach. Nothing was rolled.`); return null; }
+        const { d, reach } = standReachTo(actorFrom(args.reachCheck.userUuid), live[0]);
+        if (d !== null && d > reach) { notice(from, `${title}: ${live[0].name} is ${d} feet from the stand now (reach ${reach} feet). Nothing was rolled.`); return null; }
+        if (d === null) {
+            const ok = await foundry.applications.api.DialogV2.confirm({ window: { title }, content: `<p>The stand's token isn't on the scene. Is ${esc(live[0].name)} within the stand's reach (${reach} feet)?</p>`, rejectClose: false });
+            if (!ok) { notice(from, `${title}: the GM ruled ${live[0].name} out of the stand's reach. Nothing was rolled.`); return null; }
+        }
+    }
     const finish = async (done) => (done ? postResult(done.actor, done.title, done.lines, from) : null);
     try {
         if (!mark) return await finish(await resolveGenericNow(args));

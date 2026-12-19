@@ -58,3 +58,19 @@ test("isAreaText: bursts, cones, emanations and lines are area damage", async ()
     assert.equal(isAreaText("<p>a 15-foot cone</p>"), true);
     assert.equal(isAreaText("<p>One creature in your stand's reach takes damage</p>"), false);
 });
+
+test("round 13: area flags on Freeze the Air, unfocused Paper Seal, zones, seeking bomb; one roll for overlapping bursts; GM reach recheck", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /title: "Freeze the air", area: true/);
+    assert.match(src, /title: focus \? "Paper Seal \(focused\)" : "Paper Seal".*area: lv >= 5 && !focus/);
+    assert.match(src, /spec\.saveMod \?\? 0, basic: true, area: true/);
+    assert.match(src, /title: "Seeking bomb", area: true/);
+    // overlapping bursts: extra dice join the token's one roll; no second applyParts per extra burst
+    assert.match(src, /title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra,/);
+    assert.doesNotMatch(src, /extra burst\$\{more > 1/);
+    // Paper Seal's persistent damage reads the real degree, not a line by name
+    assert.match(src, /degrees\.get\(t\) === 0\) await applyParts/);
+    // Brute Force: the GM measures again (3D) or asks
+    assert.match(src, /if \(args\.reachCheck\)/);
+    assert.match(src, /DialogV2\.confirm\(\{ window: \{ title \}, content: `<p>The stand's token isn't on the scene/);
+});
