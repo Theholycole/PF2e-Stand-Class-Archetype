@@ -2243,7 +2243,14 @@ Hooks.on("preUpdateActor", (actor, changes, options) => {
     // (round 22) the source of damage PF2e is applying (recorded by the applyDamage wrapper on this client; travels with the update)
     const ctx = DMG_CTX.get(actor.uuid) ?? DMG_CTX.get(actor.id);
     if (ctx) options[`${MODULE_ID}-dmg`] = ctx;
+    // (round 22) Hit Points lost to a condition's rule (drained's LoseHitPoints) aren't damage: no split, no Vessel Guard trigger, no Pain Link
+    const onlyHp = Object.keys(foundry.utils.flattenObject(changes)).every((k) => k === "system.attributes.hp.value" || k === "_id");
+    if (!options.damageTaken && !ctx && onlyHp && (options.render === false || Date.now() - (RULE_HP.get(actor.uuid) ?? 0) < 3000)) options[`${MODULE_ID}-notDamage`] = true;
 });
+const RULE_HP = new Map();
+const losesHp = (doc) => (doc?._source?.system?.rules ?? doc?.system?.rules ?? []).some((r) => r?.key === "LoseHitPoints");
+Hooks.on("preCreateItem", (item) => { if (item.actor && losesHp(item)) RULE_HP.set(item.actor.uuid, Date.now()); });
+Hooks.on("preUpdateItem", (item) => { if (item.actor && losesHp(item)) RULE_HP.set(item.actor.uuid, Date.now()); });
 /* (round 22) Vessel Guard's trigger: was the damage from a Strike? PF2e's applyDamage knows the item it comes from. */
 const DMG_CTX = new Map();
 export function damageSource({ item = null, final = false } = {}) {
@@ -2270,6 +2277,7 @@ Hooks.on("updateActor", (actor, changes, options) => {
     if (before === undefined) return;
     const hp = actor.system.attributes?.hp;
     const loss = before - ((hp?.value ?? 0) + (hp?.temp ?? 0));
+    if (options[`${MODULE_ID}-notDamage`]) return;   // (round 22) a condition's Hit Point loss (drained) isn't damage
     // (12-19, round 21) Vessel Guard's trigger (the last hit a bound user took) and Possession's split (a host's damage)
     if (loss > 0 && actor.type === "character" && actor.itemTypes?.action?.some((i) => i.system.slug === "vessel-guard"))
         actor.setFlag(MODULE_ID, "lastHit", { loss, tempLoss: Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0)), round: roundKey(), at: Date.now(), guarded: false,

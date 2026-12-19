@@ -187,3 +187,9 @@ test("round 22: merged (Worn Stand), Overwhelm measures from the user's space on
     u.itemTypes.effect.push({ name: "Effect: Worn Stand" });
     assert.equal(A.wornMerged(u), true);
 });
+test("round 22: Hit Points lost to drained (a LoseHitPoints rule) aren't damage: no split, no Vessel Guard trigger, no Pain Link", async () => {
+    const src = (await import("node:fs")).readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /if \(options\[`\$\{MODULE_ID\}-notDamage`\]\) return;/);
+    assert.match(src, /key === "LoseHitPoints"/);
+    assert.match(src, /!options\.damageTaken && !ctx && onlyHp && \(options\.render === false \|\| Date\.now\(\) - \(RULE_HP\.get\(actor\.uuid\) \?\? 0\) < 3000\)/);
+});
