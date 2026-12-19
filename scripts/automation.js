@@ -425,6 +425,9 @@ async function addTimer(t, slug, value, kind, user, extra = {}) {
     const older = slug ? list.find((x) => sameTimer(x, { tokenId: t.id, slug }) && liveCond(x, cond?.id)) : null;
     extra = { prev: older?.prev ?? extra.prev ?? 0, condId: cond?.id ?? null, ...(({ prev, ...rest }) => rest)(extra) };
     const cur = combat.combatant?.actor;
+    // (round 34) "your next turn" is the user's: a timer set from the stand's card counts the user's turns (the stand isn't in the
+    // initiative), or it never ran out
+    user = linkUser(user) ?? user;
     const who = kind === "end-turn" ? combat.combatant?.id ?? null : user?.uuid ?? null;
     const skip = kind === "end-user" && cur && (cur.uuid === who || cur.id === standActor(user)?.id) ? 1 : 0;
     // (12-17 book) "start-own" set at the start of the creature's own turn must outlast that turn's start

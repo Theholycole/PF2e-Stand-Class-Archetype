@@ -1421,3 +1421,12 @@ test("round 34: the Time Skip parent and the Skip card offer named controls, no 
     const flags = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/time-skip-skip.json", import.meta.url), "utf8")).flags?.["pf2e-stand-class-archetype"] ?? {};
     assert.equal(flags.pointCost, undefined);
 });
+test("round 34: a timer set from the stand's card counts the user's turns: Ghost Walls' 2 rounds from the stand end after the user's second turn", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.foes[0].deg = 0;
+    await x.w.send("resolveGeneric", { actorUuid: x.r.st.uuid, title: "Ghost Walls", targetIds: ["f0"], save: "reflex", basic: false, damage: null, byDegree: fromCard("ghost-objects-ghost-walls", 9) });
+    assert.equal((x.timers.timers ?? [])[0]?.who, x.r.u.uuid);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.ok(x.cond(x.foes[0], "restrained"));
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.equal(x.cond(x.foes[0], "restrained"), undefined);
+});
