@@ -770,9 +770,10 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
         // (12-17 book) from 13th, arming a creature costs no Stand Point (still 1 action)
         const pay = lv < 13 ? await spendReceipt(actor, 1, messageId) : null;
         if (pay && !pay.ok) return;
-        const d = await rollSave(t.actor, "fortitude", standDC(owner), { label: "Bomb Touch" });
-        if (d === null) { const back = await refundAttempt(pay, { label: "Bomb Touch", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
-        if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"]);
+        const d = await rollSave(t.actor, "fortitude", standDC(owner), { quiet: !!t.hidden, label: "Bomb Touch" });
+        if (d === null) { const back = await refundAttempt(pay, { label: "Bomb Touch", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.hidden ? "the creature" : t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
+        // (12-19, Astra round 17) a GM-hidden creature: every outcome is GM-only (its save already posts nothing)
+        if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"], { gmOnly: !!t.hidden });
         // (12-17 book) Detonate Creature rolls its own dice: half on a successful arming save, full on a failure, double on a critical failure
         const mult = d === 2 ? 0.5 : d === 0 ? 2 : 1;
         const old = armedEffect(t.actor, owner);
@@ -813,7 +814,7 @@ async function blastCards(actor, title, { hit, spared, byToken, extraNote = new 
     const sv = spared.filter((t) => !t.hidden), sh = spared.filter((t) => t.hidden);
     if (sv.length) pub.push(hit.some((t) => !t.hidden) ? `Spared (you chose): ${names(sv)}` : `Everyone in the blast was spared (you chose): ${names(sv)}`);
     if (sh.length) gm.push(`Spared (hidden, GM chose): ${names(sh)}`);
-    await card(actor, title, pub.length ? pub : ["Nobody visible was in the blast."]);
+    await card(actor, title, pub.length ? pub : ["The blast hit no one."]);
     if (gm.length) await card(actor, `${title}: hidden creatures (GM only)`, gm, { gmOnly: true });
 }
 
@@ -841,30 +842,37 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
     if (!going.length && !creatures.length) return notice(from, "No bomb is armed.");
     // (12-19, Astra round 16) every check and choice first (the blast's coverage, a newcomer, the GM's hidden choices); only then
     // does anything roll, creatures and objects alike. A stop leaves every charge armed and every HP as it was.
-    const count = burstCover(going);
-    const all = [...count.keys()].map((id) => scene.tokens.get(id));
+    // (12-19, Astra round 17) the occupants and their overlap counts are read again after every dialog: a visible creature that came,
+    // left or changed how many bursts cover it stops the blast; a hidden newcomer goes back to the GM; the latest coverage is used
+    let count = burstCover(going);
+    const tokAt = (m) => [...m.keys()].map((id) => scene.tokens.get(id)).filter(Boolean);
+    let all = tokAt(count);
+    const STOP = "Nothing was rolled and every bomb is still armed; press Detonate again";
     if (seen && going.length) {
         const newcomers = all.filter((t) => !t.hidden && !seen.includes(t.id));
-        if (newcomers.length) return notice(from, `Detonate: ${names(newcomers)} moved into the blast after you looked. Nothing was rolled and every bomb is still armed; press Detonate again to choose.`);
+        if (newcomers.length) return notice(from, `Detonate: ${names(newcomers)} moved into the blast after you looked. ${STOP} to choose.`);
+        const gone = seen.map((id) => scene.tokens.get(id)).filter((t) => t && !t.hidden && !count.has(t.id));
+        if (gone.length) return notice(from, `Detonate: ${names(gone)} left the blast after you looked. ${STOP}.`);
     }
-    const unseenHidden = all.filter((t) => t.hidden && !(seen ?? []).includes(t.id));
-    const hiddenSpare = seen ? await gmSpareHidden(owner, unseenHidden, "Detonate") : [];
-    if (hiddenSpare === null) return notice(from, "Detonate: the GM cancelled. Nothing was rolled and every bomb is still armed.");
-    // the GM's dialog took time: look again before rolling
-    if (seen && going.length) {
-        const now = [...burstCover(going).keys()].map((id) => scene.tokens.get(id));
-        const changed = now.filter((t) => !all.includes(t));
-        const vis = changed.filter((t) => !t.hidden), hid = changed.filter((t) => t.hidden);
-        if (vis.length) return notice(from, `Detonate: ${names(vis)} came into the blast while it was being set up. Nothing was rolled and every bomb is still armed; press Detonate again.`);
-        // a hidden newcomer: the GM decides again, privately (the player hears nothing of it)
-        if (hid.length) {
-            const more = await gmSpareHidden(owner, hid, "Detonate");
-            if (more === null) return notice(from, "Detonate: the GM cancelled. Nothing was rolled and every bomb is still armed.");
-            hiddenSpare.push(...more);
-            all.push(...hid);
-            for (const [id, n] of burstCover(going)) if (!count.has(id)) count.set(id, n);
+    const visKey = (m) => [...m].filter(([id]) => !scene.tokens.get(id)?.hidden).map(([id, n]) => `${id}:${n}`).sort().join();
+    const hiddenSpare = [];
+    let ask = seen ? all.filter((t) => t.hidden && !seen.includes(t.id)) : [];
+    for (let round = 0; ask.length; round++) {
+        if (round >= 3) return notice(from, `Detonate: the blast kept changing while it was being set up. ${STOP}.`);
+        const more = await gmSpareHidden(owner, ask, "Detonate");
+        if (more === null) return notice(from, `Detonate: the GM cancelled. ${STOP}.`);
+        hiddenSpare.push(...more);
+        const asked = new Set([...count.keys()]);
+        const now = burstCover(going);
+        if (visKey(now) !== visKey(count)) {
+            const moved = [...new Set([...now.keys(), ...count.keys()])].map((id) => scene.tokens.get(id)).filter((t) => t && !t.hidden && now.get(t.id) !== count.get(t.id));
+            return notice(from, `Detonate: ${names(moved)} moved while the blast was being set up. ${STOP}.`);
         }
+        ask = tokAt(now).filter((t) => t.hidden && !asked.has(t.id) && !seen.includes(t.id));
+        count = now; all = tokAt(now);
     }
+    // a charge someone removed meanwhile doesn't go off
+    for (let i = creatures.length - 1; i >= 0; i--) if (!armedEffect(creatures[i].t?.actor, owner)) creatures.splice(i, 1);
     const cpub = [], cgm = [];
     for (const { t, e } of creatures) {
         const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
@@ -1108,7 +1116,7 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Pain Link"));
     const pay = await spendReceipt(actor, 1, messageId);
     if (!pay.ok) return;
-    const d = await rollSave(t.actor, "will", standDC(actor), { label: "Pain Link" });
+    const d = await rollSave(t.actor, "will", standDC(actor), { quiet: !!t.hidden, label: "Pain Link" });
     if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.name, "Will", "Pain Link") + giveBackText(back)); }
     const lines = [`${esc(t.name)}: ${DEGREE[d]}`];
     if (d <= 1) { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} moves from ${esc(actor.name)} to ${esc(t.name)}.`); }
@@ -1145,7 +1153,7 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
     const cost = await useFree(actor, "redirect-misfortune");
     if (!cost.ok) return;
     await markRound(actor, "redirect-misfortune");
-    const d = await rollSave(t.actor, "will", standDC(actor), { label: "Redirect Misfortune" });
+    const d = await rollSave(t.actor, "will", standDC(actor), { quiet: !!t.hidden, label: "Redirect Misfortune" });
     if (d === null) {
         const back = await refundAttempt(cost.pay, { label: "Redirect Misfortune" });
         await uncount(cost.counted); await unmarkRound(actor, "redirect-misfortune", game.combat?.round, roundWas);
@@ -1537,7 +1545,7 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     for (const t of toks(targetIds)) {
         if (M.tokenDistance(sq(toward), sq(t)) > reach) { lines.push(`${esc(t.name)}: farther than ${reach} ft.`); continue; }
         const willing = mode === "ally" && lv >= 9 && isAlly(t, actor);
-        const d = willing ? 0 : await rollSave(t.actor, "fortitude", standDC(actor), { label: "Erasure" });
+        const d = willing ? 0 : await rollSave(t.actor, "fortitude", standDC(actor), { quiet: !!t.hidden, label: "Erasure" });
         if (d === null) { lines.push(`${esc(t.name)}: no Fortitude save result, not pulled`); continue; }
         if (!willing && d >= 2) { lines.push(`${esc(t.name)}: ${DEGREE[d]}, not pulled`); continue; }
         const dest = M.pullDestination(sq(toward), sq(t), reach);
@@ -1553,7 +1561,7 @@ OPS.push = async ({ actorUuid }) => {
     const near = scene.tokens.filter((t) => t.actor && t.id !== me.id && M.inEmanation(sq(me), sq(t), radius));
     const lines = [], moves = [];
     for (const t of near) {
-        const d = await rollSave(t.actor, "fortitude", standDC(actor), { label: "Gravity Flip" });
+        const d = await rollSave(t.actor, "fortitude", standDC(actor), { quiet: !!t.hidden, label: "Gravity Flip" });
         if (d === null) { lines.push(`${esc(t.name)}: no Fortitude save result, not moved`); continue; }
         if (d >= 2) { lines.push(`${esc(t.name)}: ${DEGREE[d]}`); continue; }
         const dest = M.pushDestination(sq(me), sq(t), dist);
@@ -2217,6 +2225,10 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Duplicate-body sticker (surge)", () => run("sticker", { ...A, targetIds: T(), part: "body", surge: true }), 5);
             add("Reunion now (targeted)", () => run("reunion", { ...A, targetIds: T() }));
             break;
+        // (12-19, button pass) the Store or Draw action's own card keeps the deck too (it had no button)
+        case "card-storage-store-or-draw":
+            add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${M.cardCap(lv)} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: ["L", "1", "2", "3", "4", "6", "12"] }] }));
+            break;
         case "card-storage":
             add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${M.cardCap(lv)} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: ["L", "1", "2", "3", "4", "6", "12"] }] }));
             add("Flick a card at target", async () => { const i = await pickStored(actor, "deck", "Which card?", (e) => `${e.name} (Bulk ${e.bulk}: ${M.cardDamage(e.bulk)})`); if (i !== null) run("cardFlick", { ...A, targetIds: T(), index: i }); });
@@ -2469,10 +2481,11 @@ async function resolveDialog(item, actor, parsed, message = null) {
     // (12-19, Astra round 5) the first use is marked by the GM once the resolution completes (never on a cancel or an empty target list)
     // (12-19, Astra round 6) and the GM rechecks it before rolling: the combat the dialog was opened in, and whether it was the first use
     const firstUseMark = fu ? { ownerUuid: fu.owner.uuid, key: fu.key, combat: openCombat, first: !!fu.available, messageId: message?.id ?? null } : null;
-    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark); }
+    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark, reachCheck); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
 }
-async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = [], firstUseMark = null) {
+// (12-19, button pass) reachCheck is passed in: it was read from resolveDialog's scope and threw for every generic Resolve
+async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = [], firstUseMark = null, reachCheck = null) {
     console.debug(MODULE_ID, "resolve", r);
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
