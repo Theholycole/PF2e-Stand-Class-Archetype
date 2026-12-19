@@ -402,26 +402,37 @@ async function useFree(actor, key, { surge = true, messageId = null } = {}) {
  *   end-turn    until the end of the turn going on now
  *   minute      1 minute of game time
  */
-async function addTimer(t, slug, value, kind, user) {
+async function addTimer(t, slug, value, kind, user, extra = {}) {
     const combat = game.combat;
     if (!combat?.started || !t) return;
     const list = combat.getFlag(MODULE_ID, "timers") ?? [];
+    // (round 28) the value the creature had before this timed increase, and the condition item it raised: expiry puts that value back
+    // on that same item (a removed or replaced condition is left alone). An earlier timer on the same condition passes its value on.
+    const older = slug ? list.find((x) => x.tokenId === t.id && x.slug === slug) : null;
+    const cond = slug ? t.actor?.itemTypes?.condition?.find((c) => c.slug === slug) : null;
+    extra = { prev: older?.prev ?? extra.prev ?? 0, condId: cond?.id ?? null, ...(({ prev, ...rest }) => rest)(extra) };
     const cur = combat.combatant?.actor;
     const who = kind === "end-turn" ? combat.combatant?.id ?? null : user?.uuid ?? null;
     const skip = kind === "end-user" && cur && (cur.uuid === who || cur.id === standActor(user)?.id) ? 1 : 0;
     // (12-17 book) "start-own" set at the start of the creature's own turn must outlast that turn's start
-    if (kind === "start-own") return addTimerEntry(combat, list, { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who: null, skip: 0, until: null });
-    const entry = { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who, skip, until: kind === "minute" ? game.time.worldTime + 60 : null };
+    if (kind === "start-own") return addTimerEntry(combat, list, { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who: null, skip: 0, until: null, ...extra });
+    const entry = { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who, skip, until: kind === "minute" ? game.time.worldTime + 60 : null, ...extra };
     await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === t.id && x.slug === slug)), entry] }, quietOpts());
 }
 async function addTimerEntry(combat, list, entry) {
-    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === entry.tokenId && x.slug === entry.slug)), entry] }, quietOpts());
+    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === entry.tokenId && x.slug === entry.slug && x.slug)), entry] }, quietOpts());
 }
 /** Take a timed condition off (not if it has since gone higher than the value the timer put on). */
 async function endTimer(scene, x) {
-    const a = scene.tokens.get(x.tokenId)?.actor;
-    const c = a?.itemTypes.condition.find((y) => y.slug === x.slug);
-    if (c && (c.value ?? 1) <= (x.value ?? 1)) await c.delete();
+    const t = scene.tokens.get(x.tokenId), a = t?.actor;
+    // (round 28) a reminder (Manipulate Body's first action) or a fold ending (Fold Away), not a condition
+    if (x.note) return card(actorFrom(x.owner) ?? a, x.note.title, x.note.lines, x.note.gmOnly || t?.hidden ? { gmOnly: true } : { whisperGM: true });
+    if (x.unfold) return unfoldToken(scene, x.tokenId);
+    const c = x.condId ? a?.itemTypes.condition.find((y) => y.id === x.condId) : a?.itemTypes.condition.find((y) => y.slug === x.slug);
+    if (!c || (c.value ?? 1) > (x.value ?? 1)) return;   // replaced or removed (a new item), or raised since by something else
+    // (round 28) a temporary increase over an earlier value goes back to that value (clumsy 1 under Manipulate Body's clumsy 2)
+    if (x.prev > 0 && c.value !== null && c.value !== undefined) await c.update({ "system.value.value": x.prev });
+    else await c.delete();
 }
 async function runTimers(combat, scene, { ended = null, started = null, now = game.time.worldTime } = {}) {
     const list = combat.getFlag(MODULE_ID, "timers") ?? [];
@@ -433,7 +444,7 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
         if (ended && x.kind === "end-own" && x.tokenId === ended.token?.id) done = true;
         if (ended && x.kind === "end-user" && x.who === ended.actor?.uuid) { if (x.skip > 0) { keep.push({ ...x, skip: x.skip - 1 }); changed = true; continue; } done = true; }
         if (ended && x.kind === "end-turn" && x.who === ended.id) done = true;
-        if (started && x.kind === "start-user" && x.who === started.actor?.uuid) done = true;
+        if (started && x.kind === "start-user" && x.who === started.actor?.uuid) { if (x.skip > 0) { keep.push({ ...x, skip: x.skip - 1 }); changed = true; continue; } done = true; }
         if (started && x.kind === "start-own" && x.tokenId === started.token?.id) { if (x.skip > 0) { keep.push({ ...x, skip: x.skip - 1 }); changed = true; continue; } done = true; }
         if (x.kind === "minute" && x.until <= now) done = true;
         if (!scene.tokens.get(x.tokenId)) done = true;
@@ -460,6 +471,8 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         await card(actor, `${title}: off the map (GM only)`, [`${names(offMap)}: scattered (Undying Remnant), not affected.`], { gmOnly: true });
         tokens = tokens.filter((t) => !offMap.includes(t));
     }
+    // (round 28) nobody left to resolve on: no save, no damage roll (a public roll with no target would still say something happened)
+    if (!tokens.some((t) => t?.actor)) return { lines: [], roll: null, dc, degrees: new Map(), byToken: new Map(), gmRows: [] };
     // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
     const degrees = new Map(), byToken = new Map();
     const hiddenHere = tokens.filter((t) => t?.hidden && !HIDDEN_SPEAKERS.has(t.id)).map((t) => t.id);
@@ -511,7 +524,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         for (const [slug, by, max] of o.increase ?? []) await raiseCondition(t.actor, slug, by, max);
         for (const slug of o.remove ?? []) await removeCondition(t.actor, slug);
         for (const u of o.untilEnd ?? []) { const [slug, v] = Array.isArray(u) ? u : [u, 1]; await addTimer(t, slug, v, "end-own", actor); }
-        for (const [slug, kind] of o.timers ?? []) await addTimer(t, slug, (o.conditions ?? []).find((c) => c[0] === slug)?.[1] ?? 1, kind, actor);
+        for (const tm of o.timers ?? []) { const [slug, kind, opts = {}] = tm; await addTimer(t, slug, (o.conditions ?? []).find((c) => c[0] === slug)?.[1] ?? 1, kind, actor, { prev: pre.get(slug) ?? 0, ...opts }); }
         const bits = [];
         if (degree !== null) bits.push(DEGREE[degree]);
         if (parts.length) bits.push(dealt ? `${dealt} damage${mult === 2 ? " (double)" : mult === 0.5 ? " (half)" : ""}` : "no damage");
@@ -582,7 +595,8 @@ export async function autoFromSocket({ op, args }) {
 }
 /** (round 26) Undying Remnant: a scattered remnant has left the map until it reforms. Its (hidden) token is skipped by every area, save,
  *  move and trigger; an ordinary hidden token still counts. */
-const scatteredActor = (a) => !!a?.getFlag?.(MODULE_ID, "undyingRemnant")?.scattered;
+// (round 28) a creature folded into a paper (Fold Away's critical failure) is off the map the same way until it reappears
+const scatteredActor = (a) => !!a?.getFlag?.(MODULE_ID, "undyingRemnant")?.scattered || !!a?.getFlag?.(MODULE_ID, "folded");
 const onMap = (t) => !!t?.actor && !scatteredActor(t.actor);
 const toks = (ids, scene = canvas.scene) => (ids ?? []).map((id) => scene?.tokens.get(id)).filter((t) => t && !scatteredActor(t.actor));
 const actorFrom = (uuid) => (uuid ? fromUuidSync(uuid) : null);
@@ -723,10 +737,17 @@ async function landPending(entry, combat) {
         const msg = entry.messageId ? game.messages.get(entry.messageId) : null;
         const out = msg?.flags.pf2e?.context?.outcome ?? entry.outcome;
         if (t?.actor && inLine && ["success", "criticalSuccess"].includes(out)) { await addCondition(t.actor, "off-guard", 1); await addTimer(t, "off-guard", 1, "start-user", actor); }
-        return card(actor, `Slow Shot lands${t ? ` on ${t.name}` : ""}`, [
+        const rows = [
             t ? (inLine ? `${t.name} is still in the shot's line: the held result applies (${msg?.flags.pf2e?.context?.outcome ?? "see the held roll"}).` : `${t.name} moved out of the line: the shot misses.`) : "The target is gone.",
             "The target was off-guard to it and couldn't react; on a hit it's off-guard for 1 round (put on, and it comes off by itself). Roll damage from the held Strike's card.",
-        ], { whisperGM: true });
+        ];
+        // (round 28) a target that is GM-hidden now (hidden after the shot was held): its name and result go to the GM only; the owner is
+        // told the shot came down, nothing more
+        if (t0?.hidden) {
+            await card(actor, `Slow Shot lands on ${t0.name} (hidden, GM only)`, rows, { gmOnly: true });
+            return card(actor, "Slow Shot lands", ["The GM resolves where it came down."], { whisperGM: true });
+        }
+        return card(actor, `Slow Shot lands${t ? ` on ${t.name}` : ""}`, rows, { whisperGM: true });
     }
     if (entry.kind === "slow-volley") {
         const dice = M.volleyDice(lv, entry.split);
@@ -743,7 +764,8 @@ async function landPending(entry, combat) {
             return d <= 1 ? { conditions: [["off-guard", 1], ["slowed", 1]], timers: [["off-guard", "end-turn"], ["slowed", "start-user"]], notes: ["off-guard until the end of this turn, slowed 1 for 1 round (they come off by themselves)"] } : {};
         };
         const { lines } = await resolve({ actor, tokens, title: "Slow volley", damage: `(${dice}d6)[piercing]`, save: "reflex", perToken: half, outcome });
-        return card(actor, "Slow volley lands", lines);
+        // (round 28) the same public feedback whether nobody was left or only hidden creatures were hit
+        return card(actor, "Slow volley lands", lines.length ? lines : ["No visible targets were affected."]);
     }
     if (entry.kind === "meteor") {
         let point = entry.point;
@@ -2966,6 +2988,19 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Release on target", async () => { const p = await pickStored(actor, "phase", "Which blow?", showBlow); if (p) run("phaseRelease", { ...A, targetIds: T(), ...p }); });
             break;
         }
+        // (round 28) their own controls (the generic Resolve read them wrong and never charged)
+        case "flesh-spray-surge-manipulate-body":
+            add("Manipulate Body on target (1 Stand Point)", () => run("manipulateBody", { ...A, targetIds: T() }));
+            break;
+        case "flesh-spray-surge-seal":
+            add("Seal target's eyes or mouth (1 Stand Point)", async () => {
+                const r = await promptForm("Seal", `<div class="form-group"><label>Seal its</label><select name="part"><option value="eyes">Eyes (blinded)</option><option value="mouth">Mouth (it can't speak)</option></select></div><p style="font-size:var(--font-size-12)">Reflex: 1 round on a failure, 2 rounds on a critical failure.</p>`);
+                if (r) run("fleshSeal", { ...A, targetIds: T(), part: r.part });
+            });
+            break;
+        case "paper-seal-fold-away":
+            add("Fold Away up to 2 frightened targets (1 Stand Point)", () => run("foldAway", { ...A, targetIds: T() }));
+            break;
         case "paper-seal":
         case "paper-seal-seal":
         case "paper-seal-unfold":
@@ -3066,7 +3101,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -3269,6 +3304,94 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     return card(user, `Overwhelm (${radius}-ft burst)`, [...(lines.length ? lines : ["No creature in the burst."]),
         `Counts as one attack toward the multiple attack penalty you and your stand share (the save ignores it). ${M.mapGuide(n)}`,
         ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
+};
+/* (round 28, Astra resolve-watch) Manipulate Body, Seal and Fold Away: their own ops. The generic Resolve read their outcomes wrong
+ * and never charged. Each one pays from the card (a manual Spend on that card counts), and a save with no result gives the point back. */
+async function paidResolve(actor, messageId, label, fn) {
+    const pay = await payOrRefuse(actor, 1, messageId, label);
+    if (pay instanceof Refusal) return pay;
+    try { return await fn(); }
+    catch (e) {
+        if (!(e instanceof SaveIncomplete)) throw e;
+        const back = await refundAttempt(pay, { label, from: msgFrom(messageId) });
+        return refuse(`${e.message}${giveBackText(back)}`);
+    }
+}
+OPS.manipulateBody = async ({ actorUuid, targetIds, messageId }) => {
+    const actor = actorFrom(actorUuid), user = linkUser(actor) ?? actor;
+    const T = toks(targetIds);
+    if (T.length !== 1) return refuse("Manipulate Body: target exactly one creature.");
+    const t = T[0];
+    if (!hasSave(t.actor, "fortitude")) return refuse(noSave(shownName(t), "Fortitude", "Manipulate Body"));
+    return paidResolve(actor, messageId, "Manipulate Body", async () => {
+        const first = { title: `Manipulate Body: you choose ${t.name}'s first action this turn`, lines: [`${user.name} chooses the first action ${t.name} takes on this turn (critical failure on Manipulate Body).`] };
+        const { lines } = await resolve({ actor: user, tokens: [t], title: "Manipulate Body", save: "fortitude", traits: ["incapacitation"], outcome: (d) => {
+            if (d === 1) return { conditions: [["clumsy", 2]], timers: [["clumsy", "start-user"]], notes: ["clumsy 2 for 1 round"] };
+            if (d === 0) return { conditions: [["clumsy", 2]], timers: [["clumsy", "minute"], [null, "start-own", { note: first, owner: user.uuid }]], notes: ["clumsy 2 for 1 minute", "you choose its first action on its next turn (a reminder comes at the start of that turn)"] };
+            return {};
+        } });
+        return card(user, "Flesh Spray: Manipulate Body", lines.length ? lines : ["No visible targets were affected."]);
+    });
+};
+OPS.fleshSeal = async ({ actorUuid, targetIds, part, messageId }) => {
+    const actor = actorFrom(actorUuid), user = linkUser(actor) ?? actor;
+    const T = toks(targetIds);
+    if (T.length !== 1) return refuse("Seal: target exactly one creature.");
+    if (!["eyes", "mouth"].includes(part)) return refuse("Seal: choose its eyes or its mouth.");
+    const t = T[0];
+    if (!hasSave(t.actor, "reflex")) return refuse(noSave(shownName(t), "Reflex", "Seal"));
+    return paidResolve(actor, messageId, "Seal", async () => {
+        const { lines } = await resolve({ actor: user, tokens: [t], title: `Seal (${part})`, save: "reflex", outcome: (d) => {
+            if (d > 1) return {};
+            const rounds = d === 0 ? 2 : 1, span = `for ${rounds} round${rounds > 1 ? "s" : ""}`, skip = rounds - 1;
+            if (part === "eyes") return { conditions: [["blinded", 1]], timers: [["blinded", "start-user", { skip }]], notes: [`eyes sealed: blinded ${span}`] };
+            const ends = { title: `Seal: ${t.name}'s mouth opens again`, lines: [`${t.name} can speak again.`] };
+            return { timers: [[null, "start-user", { skip, note: ends, owner: user.uuid }]], notes: [`mouth sealed: it can't speak ${span} (a reminder comes when it ends)`] };
+        } });
+        return card(user, `Flesh Spray: Seal (${part})`, lines.length ? lines : ["No visible targets were affected."]);
+    });
+};
+OPS.foldAway = async ({ actorUuid, targetIds, messageId }) => {
+    const actor = actorFrom(actorUuid), user = linkUser(actor) ?? actor;
+    const T = toks(targetIds);
+    if (!T.length) return refuse("Fold Away: target up to two frightened creatures within range.");
+    if (T.length > 2) return refuse("Fold Away: at most two creatures.");
+    const src = sourceToken(user), range = abilityFt(actor, 30);
+    const notScared = T.filter((t) => !t.actor?.itemTypes?.condition?.some((c) => c.slug === "frightened"));
+    if (notScared.length) return refuse(`Fold Away works only on frightened creatures: ${notScared.map((t) => shownName(t)).join(", ")} ${notScared.length > 1 ? "aren't" : "isn't"}.`);
+    if (src) { const far = T.filter((t) => M.tokenDistance(sq(src), sq(t)) > range); if (far.length) return refuse(`Fold Away: ${far.map((t) => shownName(t)).join(", ")} ${far.length > 1 ? "are" : "is"} farther than ${range} ft.`); }
+    const noWill = T.filter((t) => !hasSave(t.actor, "will"));
+    if (noWill.length) return refuse(noSave(noWill.map((t) => shownName(t)).join(", "), "Will", "Fold Away"));
+    return paidResolve(actor, messageId, "Fold Away", async () => {
+        const folded = [];
+        const { lines } = await resolve({ actor: user, tokens: T, title: "Fold Away", save: "will", traits: ["incapacitation"], outcome: (d, t) => {
+            if (d === 1) return { conditions: [["stunned", 2]], notes: ["the paper half-closes on it"] };
+            if (d === 0) { folded.push(t); return { notes: ["sealed in the paper for 1 round: it can't act or perceive, can't be targeted or harmed"] }; }
+            return {};
+        } });
+        for (const t of folded) {
+            await t.actor.setFlag(MODULE_ID, "folded", { tokenId: t.id, wasHidden: !!t.hidden });
+            if (!t.hidden) await t.update({ hidden: true }, quietOpts());
+            if (game.combat?.started) await addTimer(t, null, 1, "start-user", user, { unfold: true, owner: user.uuid });
+        }
+        const actions = folded.map((t) => ({ label: `Unfold ${shownName(t)} now`, op: "unfoldSealed", args: { tokenId: t.id }, who: "gm" }));
+        const tail = folded.length ? [game.combat?.started ? "Folded creatures reappear at the start of your next turn, where the paper is (move the token if the paper moved)." : "Out of combat: unfold it by hand after 1 round (the button), where the paper is."] : [];
+        return card(user, "Paper Seal: Fold Away", [...(lines.length ? lines : ["No visible targets were affected."]), ...tail], { actions });
+    });
+};
+async function unfoldToken(scene, tokenId) {
+    const t = scene?.tokens.get(tokenId), a = t?.actor, f = a?.getFlag(MODULE_ID, "folded");
+    if (!f) return null;
+    await a.unsetFlag(MODULE_ID, "folded");
+    if (!f.wasHidden) await t.update({ hidden: false }, quietOpts());
+    return card(a, `${shownName(t)} unfolds from the paper`, ["It reappears where the paper is (move its token if the paper moved)."], f.wasHidden ? { gmOnly: true } : {});
+}
+OPS.unfoldSealed = async ({ tokenId }) => {
+    const r = await unfoldToken(canvas.scene, tokenId);
+    if (r === null) return refuse("That creature isn't folded any more.");
+    const combat = game.combat, list = combat?.getFlag(MODULE_ID, "timers") ?? [];
+    if (list.some((x) => x.unfold && x.tokenId === tokenId)) await combat.update({ [flagKey("timers")]: list.filter((x) => !(x.unfold && x.tokenId === tokenId)) }, quietOpts());
+    return r;
 };
 /** (12-19, Astra round 6) a GM-side refusal: told to the GM, and to the player who sent the request */
 function notice(from, text, { gm = true } = {}) {
@@ -3560,4 +3683,4 @@ OPS.reform = async ({ actorUuid, point }) => {
 };
 
 /** (round 27) for the unit tests: the delayed-impact and hanging-shot paths. */
-export const _delayed = { landPending, shotHits };
+export const _delayed = { landPending, shotHits, runTimers };

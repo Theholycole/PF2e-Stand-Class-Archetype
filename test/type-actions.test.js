@@ -672,3 +672,145 @@ test("round 27: update options are fresh per call (Foundry writes parent into th
     assert.equal(flags.pending?.length, 1);
     assert.ok(seen.length && seen.every((o) => !o?.parent));
 });
+
+/* round 28 (Astra resolve-watch): Manipulate Body, Seal, Fold Away */
+function actionWorld({ foes = 1, frightened = true, clumsy = 0, at = [1, 2] } = {}) {
+    const w = world(), r = rangeWorld(w, false), s = canvas.scene;
+    r.u.level = 17;
+    let n = 0;
+    const timers = {};
+    game.combat.getFlag = (m, k) => timers[k];
+    game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) timers[k.split(".").pop()] = v; };
+    game.combat.combatant = { actor: r.u, id: "cu" };
+    const msg = { id: "m1", item: { name: "card", system: { slug: "x" } }, flags: {}, speaker: {}, getFlag: (m, k) => msg.flags[k], async setFlag(m, k, v) { msg.flags[k] = v; },
+        async update(u) { for (const [k, v] of Object.entries(u)) { const key = k.split(".").pop(); if (key.startsWith("-=")) delete msg.flags[key.slice(2)]; else msg.flags[key] = v; } } };
+    game.messages.get = (id) => (id === "m1" ? msg : null);
+    const list = [];
+    for (let i = 0; i < foes; i++) {
+        const f = actor({ uuid: `Actor.f${i}`, name: `Foe${i}`, type: "npc" }); w.actors.set(f.uuid, f);
+        const mk = (slug, value = 1) => { const c = { id: `c${++n}`, slug, value, async update(x) { c.value = x["system.value.value"]; }, async delete() { f.itemTypes.condition = f.itemTypes.condition.filter((y) => y !== c); } }; f.itemTypes.condition.push(c); return c; };
+        f.mk = mk; f.increaseCondition = async (slug) => mk(slug);
+        if (frightened) mk("frightened", 1);
+        if (clumsy) mk("clumsy", clumsy);
+        f.deg = 1; f.rolls = 0;
+        const roll = async () => { f.rolls++; if (f.deg === null) throw new Error("no roll"); return { degreeOfSuccess: f.deg }; };
+        f.saves = { fortitude: { roll }, reflex: { roll }, will: { roll } };
+        const t = { id: `f${i}`, actor: f, parent: s, name: `Foe${i}`, x: (at[i] ?? 1) * 100, y: 0, width: 1, height: 1, elevation: 0, disposition: -1, async update(d) { Object.assign(this, d); } };
+        s.tokens.push(t); list.push(f);
+    }
+    const cond = (f, slug) => f.itemTypes.condition.find((c) => c.slug === slug);
+    return { w, r, s, msg, timers, foes: list, cond };
+}
+for (const sheet of ["user", "stand"]) test(`round 28: Manipulate Body from the ${sheet}'s card: 1 point; failure clumsy 2 for 1 round back to the earlier clumsy 1; critical failure 1 minute plus the first-action reminder`, async () => {
+    // failure over an existing clumsy 1
+    let x = actionWorld({ clumsy: 1 }), who = sheet === "user" ? x.r.u : x.r.st, f = x.foes[0];
+    const id0 = x.cond(f, "clumsy").id;
+    await x.w.send("manipulateBody", { actorUuid: who.uuid, targetIds: ["f0"], messageId: "m1" });
+    assert.deepEqual([x.cond(f, "clumsy").value, x.cond(f, "clumsy").id, x.r.u.system.resources.focus.value], [2, id0, 1]);
+    assert.deepEqual(x.timers.timers.map((t) => [t.kind, t.prev]), [["start-user", 1]]);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.deepEqual([x.cond(f, "clumsy")?.value, x.cond(f, "clumsy")?.id], [1, id0], "back to the earlier clumsy 1, same condition");
+    // critical failure
+    x = actionWorld(); who = sheet === "user" ? x.r.u : x.r.st; f = x.foes[0]; f.deg = 0;
+    await x.w.send("manipulateBody", { actorUuid: who.uuid, targetIds: ["f0"], messageId: "m1" });
+    assert.equal(x.cond(f, "clumsy").value, 2);
+    assert.deepEqual(x.timers.timers.map((t) => t.kind).sort(), ["minute", "start-own"]);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: f, token: x.s.tokens.get("f0") } });
+    assert.match(JSON.stringify(x.w.messages.at(-1)), /chooses the first action Foe0 takes/);
+    assert.equal(x.cond(f, "clumsy").value, 2, "the minute is still running");
+    game.time.worldTime += 61;
+    await A._delayed.runTimers(game.combat, x.s, {});
+    assert.equal(x.cond(f, "clumsy"), undefined);
+    game.time.worldTime = 1000;
+});
+test("round 28: a temporary clumsy 2 that was replaced (a new condition) is left alone when the timer ends; a manual Spend on the card counts", async () => {
+    const x = actionWorld({ clumsy: 1 }), f = x.foes[0];
+    x.msg.flags.spent = 1;   // the card's Spend button was pressed first
+    await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+    assert.equal(x.r.u.system.resources.focus.value, 2, "already paid on this card");
+    assert.equal(x.cond(f, "clumsy").value, 2, "it resolved");
+    await x.cond(f, "clumsy").delete(); f.mk("clumsy", 2);   // replaced by something else
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.equal(x.cond(f, "clumsy").value, 2);
+});
+test("round 28: no save result gives the point back (Manipulate Body, Seal, Fold Away)", async () => {
+    for (const [op, extra] of [["manipulateBody", {}], ["fleshSeal", { part: "eyes" }], ["foldAway", {}]]) {
+        const x = actionWorld(); x.foes[0].deg = null;
+        await x.w.send(op, { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1", ...extra });
+        assert.equal(x.foes[0].rolls, 1, op);
+        assert.equal(x.r.u.system.resources.focus.value, 2, op);
+        assert.equal(x.timers.timers, undefined, op);
+        assert.match(x.w.notices.join(" ") + JSON.stringify(x.w.messages), /given back/, op);
+    }
+});
+test("round 28: Seal asks eyes or mouth; failure 1 round, critical failure 2 rounds, on the result card", async () => {
+    for (const [part, deg] of [["eyes", 1], ["eyes", 0], ["mouth", 1], ["mouth", 0]]) {
+        const x = actionWorld(), f = x.foes[0]; f.deg = deg;
+        await x.w.send("fleshSeal", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1", part });
+        const t = x.timers.timers[0], rounds = deg === 0 ? 2 : 1;
+        assert.deepEqual([t.kind, t.skip], ["start-user", rounds - 1], `${part} ${deg}`);
+        assert.equal(!!x.cond(f, "blinded"), part === "eyes");
+        assert.match(JSON.stringify(x.w.messages.at(-1)), new RegExp(`${part === "eyes" ? "blinded" : "can't speak"} for ${rounds} round`));
+        // the timer outlasts the first start of your turn when it's 2 rounds
+        await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+        if (part === "eyes") assert.equal(!!x.cond(f, "blinded"), rounds === 2);
+        assert.equal(x.r.u.system.resources.focus.value, 1);
+    }
+    const x = actionWorld();
+    assert.match((await x.w.send("fleshSeal", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /eyes or its mouth/);
+    assert.equal(x.r.u.system.resources.focus.value, 2);
+});
+test("round 28: Fold Away needs frightened creatures (at most two, within 30 ft); failure stunned 2; critical failure folds it off the map for 1 round", async () => {
+    let x = actionWorld({ frightened: false });
+    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /only on frightened creatures/);
+    x = actionWorld({ foes: 3 });
+    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0", "f1", "f2"], messageId: "m1" })).text, /at most two/);
+    x = actionWorld({ at: [7] });
+    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /farther than 30 ft/);
+    assert.equal(x.r.u.system.resources.focus.value, 2, "refusals cost nothing");
+    x = actionWorld({ foes: 2 });
+    x.foes[0].deg = 1; x.foes[1].deg = 0;
+    await x.w.send("foldAway", { actorUuid: x.r.st.uuid, targetIds: ["f0", "f1"], messageId: "m1" });
+    assert.deepEqual([x.cond(x.foes[0], "stunned")?.value, x.cond(x.foes[0], "frightened")?.value, x.r.u.system.resources.focus.value], [2, 1, 1]);
+    const t1 = x.s.tokens.get("f1");
+    assert.deepEqual([t1.hidden, !!x.foes[1].flags.folded, x.cond(x.foes[1], "stunned")], [true, true, undefined]);
+    // off the map while folded: a Gravity-Flip-like area or a target op skips it
+    assert.match((await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f1"], messageId: "m1" })).text, /exactly one creature/);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.deepEqual([t1.hidden, !!x.foes[1].flags.folded], [false, false]);
+});
+test("round 28: the card buttons: their own controls on both sheets, no generic Resolve", async () => {
+    const w = world(), r = rangeWorld(w, false);
+    r.u.level = 17;
+    for (const who of [r.u, r.st]) for (const [slug, re] of [["flesh-spray-surge-manipulate-body", /^Manipulate Body/], ["flesh-spray-surge-seal", /^Seal target/], ["paper-seal-fold-away", /^Fold Away/]]) {
+        const ls = A.abilityButtons({ name: slug, system: { slug, description: { value: "<p>x</p>" } } }, who, (l) => l);
+        assert.ok(ls.some((l) => re.test(l)), `${who.name} ${slug}`);
+        assert.ok(!ls.some((l) => /Resolve/.test(l)), `${who.name} ${slug}`);
+    }
+});
+test("round 28: Slow Volley with nobody left (only target scattered) and with only a hidden creature left: no public roll, the same public line", async () => {
+    for (const hiddenLeft of [false, true]) {
+        const { w, r, s, flags } = delayedWorld();
+        let pub = 0; globalThis.CONFIG.Dice.rolls[0].prototype.toMessage = async () => { pub++; };
+        await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"] });
+        if (!hiddenLeft) flags.pending[0].marks = flags.pending[0].marks.filter((m) => m.id === "Remnant");
+        s.tokens.find((t) => t.id === "Remnant").actor.flags.undyingRemnant = { until: 99999, scattered: { at: { x: 1, y: 0 }, ready: false } };
+        const n0 = w.messages.length;
+        await A._delayed.landPending(flags.pending[0], game.combat);
+        const pubCards = w.messages.slice(n0).filter((m) => !m.whisper?.length).map((m) => m.content);
+        assert.equal(pub, 0, `hidden left ${hiddenLeft}`);
+        assert.deepEqual(pubCards.map((c) => /No visible targets were affected/.test(c)), [true], `hidden left ${hiddenLeft}`);
+    }
+});
+test("round 28: a held Slow Shot whose target is hidden now: the owner's whisper names nothing; the GM gets the result", async () => {
+    const { w, r, s } = delayedWorld();
+    const sec = s.tokens.find((t) => t.id === "Secret");
+    sec.actor.increaseCondition = async () => {};
+    await A._delayed.landPending({ kind: "slow-shot", owner: r.u.uuid, from: { x: 0, y: 0, w: 1, h: 1 }, at: { x: 2, y: 0, w: 1, h: 1 }, targetId: "Secret", outcome: "success" }, game.combat);
+    const gmOnly = (m) => m.whisper?.length && !m.whisper.includes?.("p1") && /GM only/.test(m.content);
+    assert.ok(w.messages.some((m) => gmOnly(m) && /Secret/.test(m.content)));
+    assert.ok(!w.messages.some((m) => !gmOnly(m) && /Secret/.test(m.content)));
+    sec.x = 900;   // moved out of the line: same rule
+    await A._delayed.landPending({ kind: "slow-shot", owner: r.u.uuid, from: { x: 0, y: 0, w: 1, h: 1 }, at: { x: 2, y: 0, w: 1, h: 1 }, targetId: "Secret", outcome: "success" }, game.combat);
+    assert.ok(!w.messages.some((m) => !gmOnly(m) && /Secret/.test(m.content)));
+});
