@@ -523,9 +523,35 @@ export function run(op, args = {}) {
     if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in for this.");
     game.socket.emit(SOCKET, { type: "auto", op, args: { ...args, from: game.user.id } });
 }
-export function autoFromSocket({ op, args }) {
+/* (12-19, button pass round 19) a refusal raised on the GM's client while it runs a player's request reaches that player too:
+   warnings raised while exactly one player's request is running are relayed to that player (notice() relays its own). */
+const REMOTE_RUNS = new Map(), NOTICE_SENT = new Set();
+let relayInstalled = false;
+function installRelay() {
+    if (relayInstalled || !ui?.notifications) return;
+    relayInstalled = true;
+    for (const k of ["warn", "error", "info"]) {
+        const orig = ui.notifications[k].bind(ui.notifications);
+        ui.notifications[k] = (text, ...rest) => {
+            const froms = [...new Set(REMOTE_RUNS.values())];
+            if (froms.length === 1 && typeof text === "string" && !NOTICE_SENT.has(text) && froms[0] !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: froms[0], text: scrubHidden(text) });
+            return orig(text, ...rest);
+        };
+    }
+}
+/** A relayed text never names a GM-hidden token on the scene. */
+export function scrubHidden(text, tokens = canvas?.scene?.tokens ?? []) {
+    let out = String(text);
+    for (const t of tokens) if (t?.hidden && t.name && !tokens.some((o) => !o.hidden && o.name === t.name)) out = out.split(t.name).join("a creature");
+    return out;
+}
+let remoteRunId = 0;
+export async function autoFromSocket({ op, args }) {
     if (!OPS[op]) return;
-    return OPS[op](args);
+    installRelay();
+    const id = ++remoteRunId;
+    if (args?.from) REMOTE_RUNS.set(id, args.from);
+    try { return await OPS[op](args); } finally { REMOTE_RUNS.delete(id); }
 }
 const toks = (ids, scene = canvas.scene) => (ids ?? []).map((id) => scene?.tokens.get(id)).filter(Boolean);
 const actorFrom = (uuid) => (uuid ? fromUuidSync(uuid) : null);
@@ -2597,7 +2623,8 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
 };
 /** (12-19, Astra round 6) a GM-side refusal: told to the GM, and to the player who sent the request */
 function notice(from, text, { gm = true } = {}) {
-    if (gm) ui.notifications?.warn?.(text);
+    NOTICE_SENT.add(text);
+    try { if (gm) ui.notifications?.warn?.(text); } finally { NOTICE_SENT.delete(text); }
     if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text });
 }
 /* (12-19, Astra round 6) First uses resolve one at a time per user and ability on the GM's client. Before anything is rolled the GM

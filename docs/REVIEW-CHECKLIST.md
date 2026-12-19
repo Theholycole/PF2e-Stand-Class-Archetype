@@ -116,3 +116,4 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Results split by visibility: public rows for visible creatures, a GM-only card for hidden ones, failures included. Every save ability, not only the one reported.
   - A preview sends what the player saw (who, and how many areas each), and the GM compares that before rolling. Ids alone miss a move from one area into two.
   - The button pass records Stand Point, target HP and condition, and store changes per click, for GM and Player alike.
+  - A refusal raised on the GM client while it runs a player's request must reach that player (relayed, hidden names scrubbed). A Player-pass click with no visible result is a bug even when the GM saw a warning.

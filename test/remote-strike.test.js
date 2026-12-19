@@ -174,3 +174,14 @@ test("round 18: hidden results split by visibility for Pain Link, Redirect Misfo
     assert.match(src, /seenCounts\[t\.id\] !== count\.get\(t\.id\)/);
     assert.match(src, /seen: cover\.map\(\(t\) => t\.id\), seenCounts \}/);
 });
+
+test("round 19 button pass: a GM-side refusal of a player's request is relayed to that player, hidden names scrubbed", async () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /if \(args\?\.from\) REMOTE_RUNS\.set\(id, args\.from\)/);
+    assert.match(src, /finally \{ REMOTE_RUNS\.delete\(id\); \}/);
+    assert.match(src, /NOTICE_SENT\.add\(text\)/);
+    const body = src.slice(src.indexOf("export function scrubHidden"), src.indexOf("let remoteRunId")).replace("export ", "");
+    const scrubHidden = new Function(`const canvas = undefined; ${body}; return scrubHidden;`)();
+    const toks = [{ name: "Secret H", hidden: true }, { name: "Foe V", hidden: false }];
+    assert.equal(scrubHidden("Secret H has no Will save; Foe V does.", toks), "a creature has no Will save; Foe V does.");
+});
