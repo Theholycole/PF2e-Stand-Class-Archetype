@@ -63,3 +63,6 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Never announce a recovery you haven't confirmed: reread the record after a give-back; if it didn't take, tell the GM and the requester how to correct it.
   - A fix to a shared helper covers every caller: when a fallback is removed (rollSave's missing result), check each direct caller and stop before its effects (check the save exists before taking a price).
   - Queues have one consumer: each entry carries its own requester, a failed entry is reported once to that requester, retried on its own and never blocks later entries; test concurrent and sequential submissions and a recovery.
+- Round 10 (Astra round 9):
+  - A stop after a price is taken gives the price back: snapshot payment, card flags and counters before paying; restore them on the stop (keep a hand payment, reopen only its use); test the retry's net cost.
+  - A correction for the GM must be usable as given: a GM-only button (or a command with the UUID, never a display name) that checks the record still matches the failed claim before clearing; the player just gets "ask the GM".
