@@ -2119,7 +2119,7 @@ function damageFormula(body, actor) {
     });
     return parts.length > 1 ? `{${parts.join(",")}}` : parts[0];
 }
-const TIMER_CHOICES = [["", "no timer (by hand)"], ["end-own", "until the end of its turn"], ["start-user", "for 1 round / until the start of your next turn"], ["end-user", "until the end of your next turn"], ["minute", "for 1 minute"]];
+const TIMER_CHOICES = [["", "no timer (by hand)"], ["end-turn", "until the end of this turn"], ["end-own", "until the end of its turn"], ["start-user", "for 1 round / until the start of your next turn"], ["end-user", "until the end of your next turn"], ["minute", "for 1 minute"]];
 const DEGREE_LABEL = { 3: "Crit. success", 2: "Success", 1: "Failure", 0: "Crit. failure", hit: "Hit", crit: "Critical hit" };
 const VALUED = new Set(["clumsy", "doomed", "drained", "dying", "enfeebled", "frightened", "sickened", "slowed", "stunned", "stupefied", "wounded"]);
 /** "(9d6)[slashing]" / "{(2d6+3)[bludgeoning],(1d6)[fire]}" as a reader sees it: "9d6 slashing", "2d6+3 bludgeoning + 1d6 fire" */
@@ -2205,6 +2205,8 @@ async function resolveDialog(item, actor, parsed, message = null) {
         <div class="form-group"><label>Save</label><select name="save">${opt("none", "no save")}${saves.join("")}</select></div>
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
+        <div class="form-group"><label>Or type the damage</label><input type="text" name="customDamage" placeholder="e.g. 2d6+4 bludgeoning" value=""></div>
+        ${item.system.slug === "bizarre-trick" ? `<p style="font-size:var(--font-size-12)"><strong>Brute Force:</strong> type your Stand Ability's at-will damage above (from its card), basic Fortitude. Off-guard on a failure lasts until the end of this turn. On a critical failure, also push the creature 10 feet away from your stand by hand. Long Reach, Steady Hands and Snatch are done by hand; the same trick can't be used twice in one encounter.</p>` : ""}
         ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th style="text-align:left">Applies on</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}</tr>${rows}</table>` : ""}
         ${(() => { const said = written ?? (fu ? M.firstUseRules(fu.key, lv, firstPicked) : null) ?? M.degreeSentences(item.system.description?.value); return said.length ? `<p class="stand-written" style="font-size:var(--font-size-12);margin:4px 0">As written (anything that isn't a condition is applied by hand):<br>${said.map(esc).join("<br>")}</p>` : ""; })()}
         ${mention.length ? `<p style="font-size:var(--font-size-12)">Mentioned, not applied (removed, prevented or a requirement): ${mentionLinks}</p>` : ""}
@@ -2235,7 +2237,10 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
     console.debug(MODULE_ID, "resolve", r);
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
-    if (r.damage !== "none") { try { damage = damageFormula(parsed.damage[Number(r.damage)].formula, actor); } catch (e) { return ui.notifications.error(`Couldn't read the damage: ${e.message}`); } }
+    // (12-19, Astra round 11) a typed formula (Brute Force's at-will damage, or any card whose damage wasn't read) wins over the list
+    const typed = String(r.customDamage ?? "").trim();
+    if (typed) { try { damage = damageFormula(/\[|\b(?:acid|bludgeoning|cold|electricity|fire|force|mental|piercing|poison|slashing|sonic|spirit|vitality|void|bleed|untyped)\b/i.test(typed) ? typed.replace(/^(.*?)\s+(\w+)$/, (m0, f, t) => (/^[a-z]+$/i.test(t) ? `${f}[${t}]` : m0)) : typed, actor); } catch (e) { return ui.notifications.error(`Couldn't read the typed damage: ${e.message}`); } }
+    else if (r.damage !== "none") { try { damage = damageFormula(parsed.damage[Number(r.damage)].formula, actor); } catch (e) { return ui.notifications.error(`Couldn't read the damage: ${e.message}`); } }
     const byDegree = {};
     const on = (v) => v === true || v === "true" || v === "on";  // FormDataExtended gives checkboxes as true/false or "true"/"false"
     apply.forEach((o, i) => { for (const d of cols) if (on(r[`d${i}_${d}`])) (byDegree[d] ??= []).push([o.slug, Math.max(1, Number(r[`v${i}`]) || o.value), r[`t${i}`] || null]); });

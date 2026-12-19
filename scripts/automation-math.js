@@ -462,6 +462,8 @@ const MENTION = /\b(ends?|end the|removes?|remove|loses?|reduces?|reduced|immune
 const DURATIONS = [
     [/until the start of your next turn|for 1 round|until the start of the stand's next turn/i, "start-user"],
     [/until the end of your next turn/i, "end-user"],
+    // (12-19, Astra round 11) "until the end of your turn" (Brute Force's off-guard): the turn going on now
+    [/until the end of (?:your|this) turn/i, "end-turn"],
     [/until the end of (?:its|their) (?:next )?turn/i, "end-own"],
     [/for 1 minute|for a minute/i, "minute"],
 ];
