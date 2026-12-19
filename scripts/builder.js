@@ -243,7 +243,12 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
         // (2026-12-07 book: ghostly resistance half your level + Durability A +2 / B +1; the highest resistance applies, so this one wins
         // over the Ghostly Stand Body's base value)
         attributes: { ac: { value: stats.ac }, hp: { value: hp.value, max: hp.max }, speed: { value: stats.speed },
-            resistances: [{ type: "all-damage", value: stats.resistance, exceptions: ["force", "ghost-touch", "spirit"] }] },
+            resistances: [{ type: "all-damage", value: stats.resistance, exceptions: ["force", "ghost-touch", "spirit"] },
+                // (12-19, Astra round 11) Colony, Spread Thin (7th): resistance to bludgeoning, piercing and slashing a quarter of your
+                // level (minimum 1) higher, area damage included
+                ...(b.type === "colony-stand" && stats.level >= 7 ? ["bludgeoning", "piercing", "slashing"].map((type) => ({ type, value: stats.resistance + Math.max(1, Math.floor(stats.level / 4)) })) : [])],
+            // (12-19, Astra round 11) Colony, Many Hands: weakness to area damage equal to half your level (minimum 1)
+            ...(b.type === "colony-stand" ? { weaknesses: [{ type: "area-damage", value: Math.max(1, Math.floor(stats.level / 2)) }] } : {}) },
         perception: { mod: stats.perception, senses },
         saves: { fortitude: { value: stats.saves.fortitude }, reflex: { value: stats.saves.reflex }, will: { value: stats.saves.will } },
         skills: skills(user, stats, b.type),

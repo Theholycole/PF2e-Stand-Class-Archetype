@@ -203,6 +203,14 @@ function typeFeature(t, which, level) {
             { key: "GrantItem", uuid: `{item|flags.system.rulesSelections.${flag}}` },
         );
     }
+    // (12-19, Astra round 11) Self-Made: martial weapons and light armor at 1st; weapons and unarmed expert at 5th, master at 13th;
+    // armor (light and unarmored) expert at 15th
+    if (name === "Self-Made") {
+        const up = (path, value, lv) => ({ key: "ActiveEffectLike", mode: "upgrade", path, value, ...(lv > 1 ? { predicate: [{ gte: ["self:level", lv] }] } : {}) });
+        rules.push(up("system.proficiencies.attacks.martial.rank", 1, 1), up("system.proficiencies.defenses.light.rank", 1, 1));
+        for (const [lv, rank] of [[5, 2], [13, 3]]) for (const cat of ["simple", "martial", "unarmed"]) rules.push(up(`system.proficiencies.attacks.${cat}.rank`, rank, lv));
+        for (const cat of ["light", "unarmored"]) rules.push(up(`system.proficiencies.defenses.${cat}.rank`, 2, 15));
+    }
     if (name === "Second Skin") description += `<p>${link(E, "effect-worn-stand", "Effect: Worn Stand")} includes this bonus once you're 7th level.</p>`;
     return feat(P, {
         name,
