@@ -57,12 +57,22 @@ export function resolvedStand(actor) {
 const sourceToken = (user) => tokenOf(standActor(user)) ?? tokenOf(user);
 const standDC = (actor) => actor?.getStatistic?.("stand")?.dc?.value ?? 10 + (actor?.level ?? 0);
 const lvOf = (actor) => actor?.level ?? 1;
+/** (round 36) The side an actor is known to be on: its set alliance (null = neutral, then disposition decides), a stand without one
+ *  takes its user's (as for flanking, stand-alliance.js), a player-owned actor is party, else unknown. */
+function side(x, depth = 0) {
+    if (!x) return null;
+    const src = x._source?.system?.details;
+    if (src && src.alliance !== undefined) return src.alliance;
+    const u = x.flags?.[MODULE_ID]?.user ?? x.getFlag?.(MODULE_ID, "user");
+    if (u && depth < 2) { const ua = actorFrom(u); if (ua && ua !== x) return side(ua, depth + 1); }
+    if (!src && x.alliance !== undefined && x.alliance !== null && !x.hasPlayerOwner) return x.alliance;
+    return x.hasPlayerOwner ? "party" : null;
+}
 /** Allies of a user: PF2e's alliance (party / opposition) when both have one, else the token disposition. */
 function isAlly(t, user) {
     const a = t.actor;
     // (12-19) PF2e reads an unset alliance as "opposition" for an actor no player owns (unassigned premades, GM-run stands):
     // trust only a set alliance or a player-owned one, else go by token disposition
-    const side = (x) => x?._source?.system?.details?.alliance ?? (x?.hasPlayerOwner ? "party" : null);
     if (side(a) && side(user)) return side(a) === side(user);
     const disp = tokenOf(user)?.disposition ?? user.prototypeToken?.disposition ?? 1;
     return t.disposition === disp;
@@ -1752,12 +1762,16 @@ export function standFootprint(user) {
     return { w: pt?.width ?? 1, h: pt?.height ?? 1 };
 }
 /** (round 35) Manifest Stand's checks for one footprint: "adjacent" (an open space next to you) or "longArm" (anywhere in range). */
+export const OFF_MAP_TEXT = "You're off the map right now (folded away or scattered): your stand can't manifest until you're back.";
 export function standSpotProblem(user, spot, mode = "adjacent", { knownOnly = false } = {}) {
     user = typeUser(user);
     const st = standActor(user), ut = tokenOf(user);
     if (!st) return "You have no stand built yet.";
     if (wornMerged(user)) return "Your stand is merged with you (Worn Stand): separate it with Worn Stand instead.";
     if (!ut) return `${user.name} has no token on this scene.`;
+    // (round 36) folded into a paper or scattered (Undying Remnant): the user can't act or perceive, so no stand comes out. An ordinary
+    // hidden token (the GM's) is still on the map.
+    if (!onMap(ut)) return OFF_MAP_TEXT;
     const fp = standFootprint(user), s = { x: spot.x, y: spot.y, w: fp.w, h: fp.h };
     if (mode === "longArm") { const no = longArmCheck(user, s); if (no) return no; }
     const ignore = canvas.scene.tokens.filter((t) => t.actorId === st.id).map((t) => t.id);
@@ -1855,15 +1869,19 @@ OPS.wornToggle = async ({ actorUuid }) => {
     if (worn) {
         // (round 35) "separate it into an adjacent space": the stand comes out first, and the merge ends only once it has a token. With no
         // open space next to you it stays merged (never merged and separate at once, never neither).
-        if (ut && !scene.tokens.some((t) => t.actor?.id === stand.id)) {
-            const fp = standFootprint(user), p = freeNextTo(ut, scene, { w: fp.w, h: fp.h, ignore: scene.tokens.filter((t) => t.actorId === stand.id).map((t) => t.id) });
+        // (round 36) the merge ends only once the stand's token actually exists on this scene: no user token, a refused or cancelled
+        // creation (an empty result) or no space keeps it merged, to try again
+        if (!ut) return refuse("Worn Stand: you have no token on this scene to separate from; the stand stays merged.");
+        if (!onMap(ut)) return refuse(`Worn Stand: ${OFF_MAP_TEXT} It stays merged.`);
+        const has = () => scene.tokens.some((t) => t.actorId === stand.id || t.actor?.id === stand.id);
+        if (!has()) {
+            const fp = standFootprint(user), p = freeNextTo(ut, scene, { w: fp.w, h: fp.h, ignore: [] });
             if (!p) return refuse("Worn Stand: there's no open space next to you to separate into; the stand stays merged.");
-            const made = await withPlacementLock(`${scene.id}:${stand.id}`, async () => {
-                if (scene.tokens.some((t) => t.actor?.id === stand.id)) return true;
-                await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y, elevation: srcZ(ut) })).toObject()]);
-                return true;
+            await withPlacementLock(`${scene.id}:${stand.id}`, async () => {
+                if (has()) return;
+                try { await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y, elevation: srcZ(ut) })).toObject()]); } catch (e) { console.error(MODULE_ID, e); }
             });
-            if (!made) return refuse("Worn Stand: the stand couldn't be placed; it stays merged.");
+            if (!has()) return refuse("Worn Stand: the stand's token wasn't made; it stays merged. Try again.");
         }
         await worn.delete();
         return card(user, `${user.name}'s stand separates into an adjacent space (Worn Stand)`, ["It acts from its own space again; the merged bonuses end."]);
@@ -2157,6 +2175,8 @@ OPS.skip = async ({ actorUuid, targetIds = [], messageId }) => {
     const actor = linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid), lv = lvOf(actor);
     const T = toks(targetIds);
     if (lv >= 9 && T.length > 1) return refuse("Skip: target only the creature whose attack or effect you skipped (or none).");
+    // (round 36) once per combat, and its off-guard runs to the end of your next turn: it needs a running encounter (checked before paying)
+    if (!game.combat?.started) return refuse("Time Skip: Skip is once per combat; start the encounter (roll initiative) first. Nothing was spent.");
     const r = await useFree(actor, "time-skip", { surge: true, messageId });
     if (!r.ok) return refuse(`Time Skip: ${r.text}.`);
     const lines = [r.text, `${actor.name} or the stand Strides up to ${lv >= 13 ? "its Speed (and can carry one adjacent ally)" : "half its Speed"}; the attack or effect resolves against the old space and misses. Until your next turn you can't attack or take reactions.`];
@@ -4069,4 +4089,4 @@ OPS.reform = async ({ actorUuid, point }) => {
 };
 
 /** (round 27) for the unit tests: the delayed-impact and hanging-shot paths. */
-export const _delayed = { landPending, shotHits, runTimers, volleyTravel, deleteCombat: onDeleteCombat };
+export const _delayed = { landPending, shotHits, runTimers, volleyTravel, deleteCombat: onDeleteCombat, side, isAlly };

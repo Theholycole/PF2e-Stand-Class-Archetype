@@ -42,6 +42,13 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Heat Theft",
+      "actionBase": 2,
+      "actionSteps": [
+        [
+          9,
+          1
+        ]
+      ],
       "pointCost": 1,
       "reminder": {
         "ability": "Heat Theft",

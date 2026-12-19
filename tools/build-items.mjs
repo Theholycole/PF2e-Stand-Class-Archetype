@@ -6,7 +6,7 @@ import { standFeats } from "../content/feats.mjs";
 import { standEffects } from "../content/effects.mjs";
 import { standUserClass } from "../content/class.mjs";
 import { standItems } from "../content/items.mjs";
-import { pointCost } from "../scripts/cost-math.js";
+import { pointCost, actionSteps } from "../scripts/cost-math.js";
 import { uuidFor } from "./lib/items.mjs";
 // (12-19, Astra/crew review "Stand actions in isolation") the parent's Price and a short point-of-use reminder for each child card.
 // Display only: stored in a flag and shown on the sheet, in chat and on trigger prompts; never written into the description,
@@ -46,6 +46,9 @@ for (const [pack, items] of Object.entries(packs)) {
             const { cost, steps } = pointCost(own, { name: item.name });
             // (round 31) an action whose own control pays (Rewind the Round: the daily rewind, 2 points, 1 from 13th) gets no stored
             // cost, so its card has no second Spend path
+            // (round 36) "(2 actions, 1 Stand Point; 1 action from 9th)": the card's action count at each level (the sheet follows it)
+            const acts = actionSteps(own, { name: item.name });
+            if (acts) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), actionBase: acts.base, actionSteps: acts.steps } };
             if (cost && !OWN_PAY.has(item.system.slug)) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost, ...(steps ? { pointCostSteps: steps } : {}) } };
         }
         const owner = item.flags?.["pf2e-stand-class-archetype"]?.grantedBy ?? item.flags?.grantedBy;

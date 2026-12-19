@@ -1472,3 +1472,59 @@ test("round 35 (found live): an encounter deleted before the Skip timer runs out
     await A._delayed.deleteCombat(game.combat);
     assert.equal(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false);
 });
+
+test("round 36: Skip before the encounter starts (or with none) is refused before paying: no point spent, no effect, no timer", async () => {
+    for (const mode of ["unstarted", "none"]) {
+        const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.r.u.system.resources.focus.value = 2;
+        if (mode === "unstarted") game.combat.started = false; else game.combat = null;
+        const r = await x.w.send("skip", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+        assert.match(r?.text ?? JSON.stringify(r), /start the encounter/);
+        assert.equal(x.r.u.system.resources.focus.value, 2, mode);
+        assert.equal(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false, mode);
+    }
+});
+test("round 36: a stand with no alliance of its own is on its user's side for foe-only actions: a party Volley neither targets nor marks a party user's stand with a hostile token; set and neutral alliances keep theirs", async () => {
+    const setup = (srcAlliance) => {
+        const y = actionWorld({ foes: 2 }); const u = y.r.u, f = y.foes[0], near = y.foes[1];
+        const other = actor({ uuid: "Actor.Other", name: "Ally", type: "character" });
+        other._source = { system: { details: { alliance: "party" } } }; y.w.actors.set(other.uuid, other);
+        for (const s of [f, near]) { s.flags[MOD] = { ...(s.flags[MOD] ?? {}), user: other.uuid }; s._source = { system: { details: srcAlliance === undefined ? {} : { alliance: srcAlliance } } }; s.alliance = "opposition"; }
+        u._source = { system: { details: { alliance: "party" } } };
+        return { y, u, f, near };
+    };
+    let { y, u, f } = setup(undefined);
+    assert.equal(A._delayed.side(f), "party");
+    await y.w.send("slowVolley", { actorUuid: u.uuid, targetIds: ["f0"], messageId: "m1", pay: true });
+    assert.equal(u.system.resources.focus.value, 2, "nothing spent");
+    assert.equal(y.timers.pending?.length ?? 0, 0, "nothing queued");
+    // the stand next to a real foe isn't marked by the burst
+    ({ y, u } = setup(undefined));
+    const foe = actor({ uuid: "Actor.Foe", name: "Foe", type: "npc" }); foe._source = { system: { details: { alliance: "opposition" } } }; y.w.actors.set(foe.uuid, foe);
+    const T = (id) => y.s.tokens.find((t) => t.id === id);
+    T("f0").actor = foe;
+    assert.equal(A._delayed.isAlly(T("f1"), u), true, "the nearby stand counts as an ally");
+    assert.equal(A._delayed.isAlly(T("f0"), u), false, "the foe doesn't");
+    // a stand set to opposition on purpose is a foe; a neutral one goes by disposition (hostile token: not an ally)
+    ({ y, u, f } = setup("opposition"));
+    assert.equal(A._delayed.side(f), "opposition");
+    assert.equal(A._delayed.isAlly(y.s.tokens.find((t) => t.id === "f0"), u), false);
+    ({ y, u, f } = setup(null));
+    assert.equal(A._delayed.side(f), null);
+    assert.equal(A._delayed.isAlly(y.s.tokens.find((t) => t.id === "f0"), u), false);
+});
+test("round 36: Heat Theft's surge: the critical failure note keeps linguistic actions and its 1 round; its card costs 2 actions at 8th and 1 from 9th", async () => {
+    assert.deepEqual(M.degreeNotes(builtCard("heat-theft-surge"), 13), { 0: ["can't speak or use linguistic actions for 1 round (by hand)"] });
+    const C = await import("../scripts/cost-math.js"), AC = await import("../scripts/action-cost.js");
+    const flags = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/heat-theft-surge.json", import.meta.url), "utf8")).flags[MOD];
+    assert.deepEqual([flags.actionBase, flags.actionSteps], [2, [[9, 1]]]);
+    assert.deepEqual([8, 9, 20].map((lv) => C.actionsAt(flags, lv)), [2, 1, 1]);
+    const item = { id: "i1", flags: { [MOD]: flags }, system: { actions: { value: 2 } } };
+    assert.equal(AC.actionUpdate(item, 8), null);
+    assert.deepEqual(AC.actionUpdate(item, 9), { _id: "i1", "system.actions.value": 1 });
+    item.system.actions.value = 1;
+    assert.deepEqual(AC.actionUpdate(item, 8), { _id: "i1", "system.actions.value": 2 }, "levelling down");
+    // the stand's copy follows its user's level
+    globalThis.fromUuidSync = ((o) => (u) => (u === "Actor.U9" ? { level: 9 } : o(u)))(globalThis.fromUuidSync);
+    assert.equal(AC.holderLevel({ level: 1, flags: { [MOD]: { user: "Actor.U9" } } }), 9);
+    assert.equal(C.actionsAt({ pointCost: 1 }, 9), null, "a card without steps keeps its own cost");
+});

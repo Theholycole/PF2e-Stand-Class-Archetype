@@ -21,6 +21,7 @@ import { registerStandAura } from "./stand-aura.js";
 import { registerStandPassives } from "./stand-passives.js";
 import { registerColonyFlank } from "./colony-flank.js";
 import { registerStandAlliance } from "./stand-alliance.js";
+import { registerActionCosts } from "./action-cost.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -42,6 +43,7 @@ registerStandPassives();
 // (Colony, Many Hands) flanking from inside an enemy's space (scripts/colony-flank.js)
 registerColonyFlank();
 registerStandAlliance();
+registerActionCosts();
 
 Hooks.once("init", () => {
     const label = "Stand";
@@ -187,7 +189,7 @@ async function requestToggle(user, at = null, mode = null) {
 /** (round 35) Pick the stand's space: "adjacent" (Manifest Stand) or "longArm" (anywhere in range). Null when cancelled. */
 async function chooseStandSpot(user, mode) {
     const { w, h } = standFootprint(user);
-    { const no = standSpotProblem(user, { x: -9999, y: -9999 }, mode); if (/merged/.test(no ?? "")) { ui.notifications.warn(no); return null; } }
+    { const no = standSpotProblem(user, { x: -9999, y: -9999 }, mode); if (/merged|off the map/.test(no ?? "")) { ui.notifications.warn(no); return null; } }
     if (mode === "adjacent" && !openStandSpots(user).length) { ui.notifications.warn("Manifest Stand: there's no open space next to you that you can see for your stand."); return null; }
     const prompt = mode === "longArm" ? "Long Arm: click the space to manifest your stand in" : "Manifest Stand: click an open space next to you (diagonals count)";
     for (let tries = 0; tries < 12; tries++) {

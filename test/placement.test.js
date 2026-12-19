@@ -259,3 +259,32 @@ test("round 35: Leave Host says where the rider actually went: adjacent, the nea
         assert.match(text, want, text);
     }
 });
+
+test("round 36: Worn Stand keeps the merge without a placed token: no user token, or a creation that returns nothing", async () => {
+    for (const mode of ["absent", "cancelled"]) {
+        const w = world({ feats: ["integrated-stand"] });
+        w.u.itemTypes.effect.push({ name: "Effect: Worn Stand", async delete() { w.u.itemTypes.effect = []; } });
+        if (mode === "absent") w.scene.tokens.splice(w.scene.tokens.indexOf(w.ut), 1);
+        else w.scene.createEmbeddedDocuments = async () => [];
+        const r = await w.send("wornToggle", { actorUuid: w.u.uuid });
+        assert.match(r.text, /stays merged/, mode);
+        assert.deepEqual([w.created.length, A.wornMerged(w.u)], [0, true], mode);
+    }
+});
+test("round 36: a folded or scattered user can't manifest (ordinary Manifest or Long Arm); an ordinary hidden token can", async () => {
+    for (const [mode, flags] of [["folded", { folded: { tokenId: "x" } }], ["scattered", { undyingRemnant: { scattered: { ready: false } } }]]) {
+        let w = world(); w.ut.hidden = true; Object.assign(w.u.flags, flags);
+        assert.match(await A.placeStand(w.u, { x: 6, y: 5 }), /off the map right now/, mode);
+        assert.deepEqual(A.openStandSpots(w.u), [], mode);
+        w = world({ level: 13, feats: ["long-arm"], range: "D", userAt: [2, 2] }); Object.assign(w.u.flags, flags);
+        assert.match(await A.placeStand(w.u, { x: 8, y: 2 }, "longArm"), /off the map right now/, `${mode} Long Arm`);
+        assert.equal(w.created.length, 0);
+    }
+    const w = world(); w.ut.hidden = true;
+    assert.equal(await A.placeStand(w.u, { x: 6, y: 5 }), null);
+    // back on the map: the flag is gone and it manifests again
+    const v = world(); v.u.flags.folded = { tokenId: "x" };
+    assert.match(await A.placeStand(v.u, { x: 6, y: 5 }), /off the map/);
+    delete v.u.flags.folded;
+    assert.equal(await A.placeStand(v.u, { x: 6, y: 5 }), null);
+});

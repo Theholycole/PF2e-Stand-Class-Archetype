@@ -41,3 +41,26 @@ export function costAt(flags, level) {
     for (const [at, c] of flags?.pointCostSteps ?? []) if (level >= at) cost = c;
     return cost;
 }
+
+/** (round 36) A level-based action cost in an action's cost bracket: "(2 actions, 1 Stand Point; 1 action from 9th)" gives
+ *  { base: 2, steps: [[9, 1]] }; null when the bracket names no later count. */
+export function actionSteps(html, { name = null } = {}) {
+    let text = strip(html);
+    if (name) { const short = String(name).split(": ").at(-1); const at = text.indexOf(short); if (at >= 0) text = text.slice(at); }
+    const W = { one: 1, two: 2, three: 3 };
+    const n = (v) => W[String(v).toLowerCase()] ?? Number(v);
+    for (const m of text.matchAll(/\(([^()]*)\)/g)) {
+        const base = m[1].match(/^\s*(\d+|one|two|three) actions?\b/i);
+        if (!base) continue;
+        const steps = [...m[1].matchAll(/(\d+|one|two|three) actions? (?:from|at) (\d+)(?:st|nd|rd|th)\b/gi)].map((x) => [Number(x[2]), n(x[1])]);
+        return steps.length ? { base: n(base[1]), steps } : null;
+    }
+    return null;
+}
+/** (round 36) The action count of a built card at a level (its stored steps), or null when it has none. */
+export function actionsAt(flags, level) {
+    if (!flags?.actionSteps) return null;
+    let v = flags.actionBase ?? null;
+    for (const [at, c] of flags.actionSteps) if (level >= at) v = c;
+    return v;
+}

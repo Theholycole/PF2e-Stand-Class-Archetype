@@ -206,7 +206,7 @@ export function degreeNotes(html, level = 20) {
     // and the parenthesis isn't a degree of its own
     let carry = false;
     src = src.replace(/\(([^)]*\bon a critical failure\b[^)]*)\)/gi, () => { carry = true; return ""; });
-    const out = {}, NOTE = /\bcan't (speak(?: or use actions with the linguistic trait)?|see|hear|move|act|cast spells|use reactions)(?:\s*\([^)]*\))?( for (?:1 round|1 minute|2 rounds))?/gi;
+    const out = {}, NOTE = /\bcan't (speak(?: or use (?:actions with the linguistic trait|linguistic actions))?|see|hear|move|act|cast spells|use reactions)(?:\s*\([^)]*\))?( for (?:1 round|1 minute|2 rounds))?/gi;
     const label = (v) => (/linguistic/.test(v) ? "speak or use linguistic actions" : v);
     let critLasts = null;
     for (const seg of src.split(/(?=\b(?:on a critical failure|on a failure|Critical failure:|Failure:))/i)) {
