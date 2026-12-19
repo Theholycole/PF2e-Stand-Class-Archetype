@@ -217,3 +217,13 @@ export function outOfSightHp({ type, level, value, userHp }) {
     const max = 5 * level;
     return { away: true, hp: { value: Math.min(value, max), max } };
 }
+
+/** (12-19, Astra P6) A build as one stable string (keys sorted; name and image left out), to tell whether recorded Strike
+ * adjustments still fit. */
+export function buildKey(b) {
+    const { name, img, ...rest } = b ?? {};
+    const stable = (v) => Array.isArray(v) ? `[${v.map(stable).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable(v[k])}`).join(",")}}` : JSON.stringify(v ?? null);
+    return stable(rest);
+}
+/** Recorded overrides ({ level, key, strikes }) apply to this build at this level. */
+export const strikeOverridesApply = (ov, b, level) => !!ov && ov.level === level && ov.key === buildKey(b);

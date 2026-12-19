@@ -2,7 +2,7 @@
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
 import { standSight } from "./stand-vision.js";
-import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, outOfSightHp, standStats } from "./stand-math.js";
+import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, outOfSightHp, standStats, strikeOverridesApply } from "./stand-math.js";
 
 export const MODULE_ID = "pf2e-stand-class-archetype";
 const SIZES = { tiny: "Tiny", sm: "Small", med: "Medium", lg: "Large" };
@@ -294,20 +294,33 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     // Replace the strikes this builder made before.
     const old = stand.items.filter((i) => i.type === "melee" && i.getFlag(MODULE_ID, "builder"));
     if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id));
+    // (12-19, Astra P6) Strike adjustments another tool recorded on the stand (an adventure's premades: runes, parity, traits, notes)
+    // come back after "Update stand", but only for the same build at the same level; any change drops them and tells the GM.
+    const ov = stand.getFlag(MODULE_ID, "strikeOverrides");
+    const keep = ov && strikeOverridesApply(ov, b, user.level);
+    if (ov && !keep) {
+        await stand.unsetFlag(MODULE_ID, "strikeOverrides");
+        ChatMessage.create({ content: `<p>${foundry.utils.escapeHTML(stand.name)}'s recorded Strike adjustments (runes, parity, notes) were removed: its build or level changed. Add item bonuses by hand.</p>`, whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) });
+    }
     const made = await stand.createEmbeddedDocuments(
         "Item",
-        (TYPES[b.type].noStrikes ? [] : stats.strikes).map((s) => ({
-            name: s.name,
-            type: "melee",
-            img: "icons/skills/melee/unarmed-punch-fist.webp",
-            system: {
-                bonus: { value: s.bonus },
-                damageRolls: { [foundry.utils.randomID()]: { damage: s.damage, damageType: s.damageType, category: null } },
-                traits: { value: s.traits },
-                weaponType: { value: "melee" },
-            },
-            flags: { [MODULE_ID]: { builder: true } },
-        })),
+        (TYPES[b.type].noStrikes ? [] : stats.strikes).map((s) => {
+            const o = keep ? ov.strikes?.[s.name] : null;
+            const rolls = o?.damage?.length ? o.damage : [{ damage: s.damage, damageType: s.damageType }];
+            return {
+                name: s.name,
+                type: "melee",
+                img: "icons/skills/melee/unarmed-punch-fist.webp",
+                system: {
+                    bonus: { value: o?.bonus ?? s.bonus },
+                    damageRolls: Object.fromEntries(rolls.map((r) => [foundry.utils.randomID(), { damage: r.damage, damageType: r.damageType ?? s.damageType, category: r.category ?? null }])),
+                    traits: { value: o?.traits ?? s.traits },
+                    weaponType: { value: "melee" },
+                    ...(o?.description ? { description: { value: o.description } } : {}),
+                },
+                flags: foundry.utils.mergeObject({ [MODULE_ID]: { builder: true } }, o?.flags ?? {}),
+            };
+        }),
     );
     await powerEffect(stand, stats, made[0]?.id);
     await userEffect(user, b, stats);

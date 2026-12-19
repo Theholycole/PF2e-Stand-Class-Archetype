@@ -95,3 +95,13 @@ test("(Astra S5) out-of-sight HP survives Update stand; leaving automatic or lev
     assert.deepEqual(outOfSightHp({ type: "automatic-stand", level: 6, value: 10, userHp }), { away: false, hp: { value: 80, max: 100 } });
     assert.deepEqual(outOfSightHp({ type: "long-range-stand", level: 9, value: 10, userHp }), { away: false, hp: { value: 80, max: 100 } });
 });
+
+test("(Astra P6) recorded Strike overrides apply only to the same build at the same level", async () => {
+    const { buildKey, strikeOverridesApply } = await import("../scripts/stand-math.js");
+    const b = { type: "long-range-stand", name: "Glass Lark", img: "a.webp", grades: { power: "B", speed: "A" }, primary: { name: "Tendril" } };
+    const ov = { level: 7, key: buildKey(b), strikes: {} };
+    assert.equal(buildKey({ ...b, name: "Other", img: "b.webp", grades: { speed: "A", power: "B" } }), ov.key, "name, image and key order don't matter");
+    assert.ok(strikeOverridesApply(ov, b, 7));
+    assert.ok(!strikeOverridesApply(ov, b, 8));
+    assert.ok(!strikeOverridesApply(ov, { ...b, grades: { power: "A", speed: "A" } }, 7));
+});
