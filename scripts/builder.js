@@ -432,7 +432,7 @@ async function userEffect(user, b, stats) {
 }
 
 function notes(b, stats) {
-    return `<p><strong>Type</strong> ${esc(TYPES[b.type].label)} · <strong>Grades</strong> ${STATS.map((s) => `${STAT_LABELS[s]} ${b.grades[s]}`).join(", ")} · <strong>Tether</strong> ${stats.tether}</p>`;
+    return `<p><strong>Type</strong> ${esc(TYPES[b.type].label)} · <strong>Grades</strong> ${STATS.map((s) => `${STAT_LABELS[s]} ${stats.apex === s ? "A+" : b.grades[s]}`).join(", ")} · <strong>Tether</strong> ${stats.tether}</p>`;
 }
 
 function summary(b, stats) {
