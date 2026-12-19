@@ -1064,6 +1064,9 @@ test("round 32: the standalone Volley card and Grid Teleport's card use their ow
         ["grid-teleport", 17, ["Drop a loose object on target (basic Reflex, 14d6)", "Wrench away target's held object (Reflex)", "Teleport yourself within the grid", "Teleport target creature within the grid (Will)"]],
         ["grid-teleport", 1, ["Drop a loose object on target (basic Reflex, 1d6)"]],
         // Erased Moment keeps Resolve for the Strike's damage and effects; paying is only its own button
+        // Aging Gas's card is the aura itself: its zone (drained +2 on a failure from 5th), not a generic Resolve that misses it
+        ["aging-aging-gas", 5, ["Gas aura (zone)", "End the aura"]],
+        ["aging-aging-gas", 17, ["Gas aura (zone)", "End the aura"]],
         ["time-skip-erased-moment", 9, ["Erased Moment: pay (first each combat free)", "Resolve on targets…"]],
         ["time-skip-erased-moment", 5, ["Erased Moment: pay (1 Stand Point)", "Resolve on targets…"]],
     ]) for (const who of [x.r.u, x.r.st]) {

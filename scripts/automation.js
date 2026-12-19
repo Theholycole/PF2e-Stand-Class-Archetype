@@ -3087,6 +3087,8 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Surge: quicken you and the stand", async () => { const r = await pickSize("Haste Surge", lv >= 9 ? [10, 20] : [10]); if (r) run("accelerateSurge", { ...A, size: r.size }); }, 5);
             break;
         // group 5
+        // (round 32) the standalone Aging Gas card is the same aura (its zone math reads the level: drained +2 on a failure from 5th)
+        case "aging-aging-gas":
         case "aging": add("Gas aura (zone)", async () => { const r = await pickSize("Aging Gas", M.zoneSpec("aging", lv).sizes, lv >= 17 ? `<div class="form-group"><label>Intensify</label><input type="checkbox" name="intense"></div>` : ""); if (r) run("zone", { ...A, slug: "aging", size: r.size, intense: !!r.intense }); }); add("End the aura", () => run("endZone", { ...A, slug: "aging" })); break;
         case "mold": add("Release mold (zone)", () => run("zone", { ...A, slug: "mold" })); add("End the mold", () => run("endZone", { ...A, slug: "mold" })); break;
         case "false-sun": add("Rise as a sun (zone)", () => run("zone", { ...A, slug: "false-sun" })); add("Set the sun", () => run("endZone", { ...A, slug: "false-sun" })); break;
@@ -3169,7 +3171,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["aging-aging-gas", "grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
