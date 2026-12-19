@@ -56,6 +56,8 @@ const TYPES = [
         initial: ["Remote Eyes", "You can Seek and Point Out through the stand's senses anywhere in its range. While you do, you're off-guard in your own body until your next turn. Distant Precision: the stand's Strikes deal 1 extra damage die against creatures that aren't adjacent to you (2 extra dice from 5th level, 3 from 15th, 4 from 17th)."],
         seventh: ["Far Eyes", "Stand range doubles and you share its senses at any distance."],
         thirteenth: ["Long Arm", "You can Manifest the stand anywhere in its range, and your Stand Ability's range doubles."],
+        // (12-19, Astra round 11) the Remote Strike feat says a long-range stand gains it for free at 8th level
+        feats: [["remote-strike", 8]],
     },
     {
         name: "Automatic Stand",
@@ -374,6 +376,7 @@ export function standFeatures() {
                 grantAtLevel(uuidFor(P, seventh.system.slug), t.levels?.seventh ?? 7),
                 grantAtLevel(uuidFor(P, thirteenth.system.slug), t.levels?.thirteenth ?? 13),
                 ...(t.actions ?? []).map((a) => [].concat(a)).map(([a, lv = 1]) => grantAtLevel(uuidFor(P, a), lv)),
+                ...(t.feats ?? []).map(([f, lv]) => grantAtLevel(uuidFor("stand-feats", f), lv)),
                 { key: "RollOption", domain: "all", option: `stand-type:${slugify(t.name).replace(/-stand$/, "")}` },
                 ...userSkillRules(t),
             ],

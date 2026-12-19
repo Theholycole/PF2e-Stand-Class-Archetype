@@ -76,6 +76,19 @@
         "reevaluateOnUpdate": true
       },
       {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e-stand-class-archetype.stand-feats.Item.ABFeivs9Pp4rwOml",
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              8
+            ]
+          }
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
         "key": "RollOption",
         "domain": "all",
         "option": "stand-type:long-range"

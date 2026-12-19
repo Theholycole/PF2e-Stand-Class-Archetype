@@ -315,14 +315,15 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
                     bonus: { value: o?.bonus ?? s.bonus },
                     damageRolls: Object.fromEntries(rolls.map((r) => [foundry.utils.randomID(), { damage: r.damage, damageType: r.damageType ?? s.damageType, category: r.category ?? null }])),
                     traits: { value: o?.traits ?? s.traits },
-                    weaponType: { value: "melee" },
+                    weaponType: { value: s.range ? "ranged" : "melee" },
+                    ...(s.range ? { range: { increment: null, max: s.range } } : {}),
                     ...(o?.description ? { description: { value: o.description } } : {}),
                 },
                 flags: foundry.utils.mergeObject({ [MODULE_ID]: { builder: true } }, o?.flags ?? {}),
             };
         }),
     );
-    await powerEffect(stand, stats, made[0]?.id);
+    await powerEffect(stand, stats, made[0]?.id, made.find((i) => stats.strikes.find((s) => s.remote)?.name === i.name)?.id);
     await userEffect(user, b, stats);
     // A Stand Ability picked in the builder (the user had none yet) goes on the user.
     if (b.ability && !userChoices(user).abilities.length) {
@@ -340,7 +341,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
  * - stand-point-blank (close-range): within 10 feet the primary gains forceful, or +1 status to damage if it already has it.
  * - stand-forceful-second / -third: the attacks you and your stand made this turn together (forceful's +1 / +2 per die).
  */
-async function powerEffect(stand, stats, primaryId) {
+async function powerEffect(stand, stats, primaryId, remoteId = null) {
     const old = stand.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "power"));
     if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id), { [MODULE_ID]: { builder: true } });
     if (!primaryId) return;
@@ -348,6 +349,8 @@ async function powerEffect(stand, stats, primaryId) {
     const rules = [{ key: "RollOption", domain: "all", option: "stand-power-down", toggleable: true, value: false, label: "Power one grade lower" }];
     if (P.dieDown !== P.die)
         rules.push({ key: "DamageDice", selector: sel, override: { dieSize: `d${P.dieDown}` }, predicate: ["stand-power-down"], label: "Power one grade lower" });
+    // (12-19, Astra round 11) Remote Strike: beyond 60 feet (up to its 120-foot maximum) the damage die drops to d4
+    if (remoteId) rules.push({ key: "DamageDice", selector: `${remoteId}-damage`, override: { dieSize: "d4" }, predicate: [{ gt: ["target:distance", 60] }], label: "Remote Strike: beyond 60 feet" });
     if (P.pointBlank) rules.push({ key: "RollOption", domain: "all", option: "stand-point-blank", toggleable: true, value: true, label: "Within 10 ft of your user (Point-Blank Power)" });
     // Forceful: built in (forceful primary), or from Point-Blank Power while within 10 feet.
     if (P.forceful || P.pointBlank) {
@@ -414,7 +417,7 @@ function notes(b, stats) {
 function summary(b, stats) {
     const [early, late] = stats.potential;
     const pot = early || late ? `Potential ${b.grades.potential}: take ${[early ? `${early} bonus evolution feat${early > 1 ? "s" : ""} at 1st level` : "", late ? `${late} at 11th level` : ""].filter(Boolean).join(" and ")}.` : `Potential ${b.grades.potential}: no bonus evolution feats.`;
-    const strikes = TYPES[b.type].noStrikes ? "none (a useless stand can't Strike)" : stats.strikes.map((s) => `${esc(s.name)} +${s.bonus} (${s.traits.join(", ")}), ${s.damage} ${s.damageType}`).join("; ");
+    const strikes = TYPES[b.type].noStrikes ? "none (a useless stand can't Strike)" : stats.strikes.map((s) => `${esc(s.name)} +${s.bonus} (${s.traits.join(", ")}${s.range ? `, range ${s.range} feet` : ""}), ${s.damage} ${s.damageType}${s.remote ? " (d4 beyond 60 feet)" : ""}`).join("; ");
     return `<h3>${esc(b.name)}</h3>${notes(b, stats)}
 <p><strong>AC</strong> ${stats.ac} · <strong>Fort</strong> +${stats.saves.fortitude} · <strong>Ref</strong> +${stats.saves.reflex} · <strong>Will</strong> +${stats.saves.will} · <strong>Perception</strong> +${stats.perception} · <strong>Speed</strong> ${stats.speed} feet</p>
 <p><strong>Strikes</strong> ${strikes}</p>

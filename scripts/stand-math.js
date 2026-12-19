@@ -202,6 +202,9 @@ export function standStats(b) {
         strikes: [
             strike(b.primary.name || "Primary", die, primaryTraits, b.primary.damageType),
             strike(b.secondary.name || "Secondary", 6, ["agile", "finesse"], b.secondary.damageType),
+            // (12-19, Astra round 11) Remote Strike (free for a long-range stand at 8th): the primary as a ranged Strike up to 120 feet;
+            // its die drops to d4 beyond 60 feet (the Stand Power effect's rule)
+            ...(remoteStrike(b, lv) ? [{ ...strike(`${b.primary.name || "Primary"} (Remote Strike)`, die, primaryTraits.filter((t) => !/^(reach|shove|trip|grapple|disarm|reposition)/.test(t)), b.primary.damageType), range: 120, remote: true }] : []),
         ],
         user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: 0 },  // (12-17 book: Precision changes Strike attack rolls only, never the stand DC)
         power: { die, dieDown, forceful: p.traits.includes("forceful"), pointBlank: b.type === "close-range-power-stand" },
@@ -209,6 +212,9 @@ export function standStats(b) {
         potential: POTENTIAL[g.potential] ?? [0, 0],
     };
 }
+
+/** (12-19, Astra round 11) Remote Strike: a long-range stand gains it for free at 8th level. */
+export const remoteStrike = (b, lv) => b?.type === "long-range-stand" && lv >= 8;
 
 /** (12-19, Astra S5) Relentless Program's own Hit Points through "Update stand": an automatic stand of 7th level or higher stays out of
  * sight with max 5 × level and its damage kept (never above the new max); otherwise it returns to the user's shared Hit Points. */
