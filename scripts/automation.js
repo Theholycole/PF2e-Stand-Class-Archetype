@@ -223,11 +223,6 @@ export async function payAsGM({ actorUuid, messageId, cost, use = false }) {
         return { ok: false, text: "Spending failed; nothing was taken. Check F12." };
     } finally { PAYING.delete(messageId); }
 }
-OPS.payCard = async ({ actorUuid, messageId, cost, use, reqId, from }) => {
-    const r = await payAsGM({ actorUuid, messageId, cost, use });
-    if (reqId) game.socket.emit(SOCKET, { type: "payReply", reqId, to: from, ok: r.ok, text: r.text ?? "" });
-    return r;
-};
 
 /** Per-combat free uses (Time Skip, Redirect Misfortune, Accelerate, Rage Field): free while any are left, then a surge. */
 async function useFree(actor, key, { surge = true, messageId = null } = {}) {
@@ -348,6 +343,12 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
 /* ==================================================================== */
 
 const OPS = {};
+// (12-19, Astra S4) the GM side of payCard
+OPS.payCard = async ({ actorUuid, messageId, cost, use, reqId, from }) => {
+    const r = await payAsGM({ actorUuid, messageId, cost, use });
+    if (reqId) game.socket.emit(SOCKET, { type: "payReply", reqId, to: from, ok: r.ok, text: r.text ?? "" });
+    return r;
+};
 /** Run an operation: here if this is the active GM, else on the GM's client. */
 export function run(op, args = {}) {
     if (isGM()) return OPS[op](args);
