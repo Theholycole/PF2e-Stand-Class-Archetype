@@ -1526,6 +1526,12 @@ async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
 /* (Bound); Worn Stand (Integrated); Switch Acts (Evolving); Possession   */
 /* and Leave Host (Suicidal)                                              */
 /* ==================================================================== */
+/** Put a token at a point (pixels) at once: Foundry's "displace" movement, no path or animation (a plain x/y update can lag a move). */
+async function placeAt(doc, x, y) {
+    if (!doc) return;
+    await doc.parent.updateEmbeddedDocuments("Token", [{ _id: doc.id, x, y }], { animate: false, [MODULE_ID]: { follow: true },
+        movement: { [doc.id]: { waypoints: [{ x, y, action: "displace" }], showRuler: false, autoRotate: false } } });
+}
 const hasFeat = (a, slug) => !!a?.itemTypes?.feat?.some((i) => i.system?.slug === slug);
 const typeUser = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
 const DAY = 86400;
@@ -1628,11 +1634,13 @@ async function vesselGuardNow({ actorUuid }) {
     const fresh = hit && !hit.guarded && (hit.round ? hit.round === rk : !rk && Date.now() - hit.at < 120000);
     if (!fresh) return refuse("Vessel Guard: no hit to answer (its trigger is a Strike hitting you).");
     if (rk && user.getFlag(MODULE_ID, "vesselGuardRound") === rk) return refuse("Vessel Guard: once per round.");
-    const hp = user.system.attributes.hp, back = Math.min(lv, hit.loss, hp.max - hp.value);
+    // the reduced damage is the last of the hit: it comes off the Hit Points it took first, then the temporary Hit Points
+    const hp = user.system.attributes.hp, back = Math.min(lv, hit.loss);
+    const hpPart = Math.min(back, hit.loss - (hit.tempLoss ?? 0)), tempPart = back - hpPart;
     if (rk) await user.setFlag(MODULE_ID, "vesselGuardRound", rk);
     await user.setFlag(MODULE_ID, "lastHit", { ...hit, guarded: true });
-    await user.update({ "system.attributes.hp.value": hp.value + back }, QUIET);
-    return card(user, `Vessel Guard: ${esc(v.name)} takes the blow (reaction)`, [`The hit's damage is reduced by the vessel's Hardness ${lv}: ${back} Hit Points back (it dealt ${hit.loss}).`]);
+    await user.update({ "system.attributes.hp.value": hp.value + hpPart, "system.attributes.hp.temp": (hp.temp ?? 0) + tempPart }, QUIET);
+    return card(user, `Vessel Guard: ${esc(v.name)} takes the blow (reaction)`, [`The hit's damage is reduced by the vessel's Hardness ${lv}: ${back} back${tempPart ? ` (${tempPart} of it temporary Hit Points)` : ""}; the hit dealt ${hit.loss}.`]);
 }
 
 /* ---------- Suicidal: Possession and Leave Host ---------- */
@@ -1675,7 +1683,7 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "" })
     const unwilling = !noSaveNeeded;
     await makeEffect(me, "Effect: Possessing", { host: t.uuid, hostActor: t.actor.uuid, unwilling }, `<p>Inside ${esc(t.name)}: you share its space and move with it. Area effects that hit it also hit you.</p>`);
     await makeEffect(t.actor, "Effect: Possessed", { rider: me.uuid, riderToken: mt.uuid, unwilling, since: game.time.worldTime, drained: 0 }, `<p>Carries ${esc(me.name)}. Damage it takes is split: half to it, half to the stand.</p>`);
-    await mt.update({ x: t.x, y: t.y }, { animate: false, [MODULE_ID]: { follow: true } });
+    await placeAt(mt, t.x, t.y);
     lines.push("You share its space and move with it, and can Strike through its body with your numbers or its weapon's damage die.", "Damage it takes is split: it takes half and you take the other half. Area effects that hit it also hit you.", "Price: each hour a living host carries you, it's drained 1 more (ends 1 day after you leave). Leave Host takes 1 action.");
     return card(me, `${me.name} possesses ${shownName(t)} (Possession)`, lines, { gmOnly: !!t.hidden });
 };
@@ -1687,7 +1695,7 @@ async function eject(me, { stun = false, why = "" } = {}) {
     if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) await he.delete();
     await e.delete();
     const mt = tokenOf(me, scene);
-    if (mt && host) { const p = freeNextTo(host, scene); await mt.update({ x: p.x, y: p.y }, { animate: false, [MODULE_ID]: { follow: true } }); }
+    if (mt && host) { const p = freeNextTo(host, scene); await placeAt(mt, p.x, p.y); }
     if (stun) await addCondition(me, "stunned", 1);
     return host;
 }
@@ -1704,7 +1712,7 @@ Hooks.on("updateToken", (doc, changes, options) => {
     const he = hostEffect(doc.actor);
     if (!he) return;
     const rt = fromUuidSync(he.getFlag(MODULE_ID, "riderToken") ?? "");
-    if (rt && rt.parent?.id === doc.parent?.id) rt.update({ x: doc.x, y: doc.y }, { animate: false, [MODULE_ID]: { follow: true } }).catch((e) => console.error(MODULE_ID, e));
+    if (rt && rt.parent?.id === doc.parent?.id) placeAt(rt, changes.x ?? doc.x, changes.y ?? doc.y).catch((e) => console.error(MODULE_ID, e));
 });
 async function splitHostDamage(host, loss) {
     const he = hostEffect(host);
@@ -2167,7 +2175,7 @@ OPS.dismiss = async ({ actorUuid, kind }) => {
 Hooks.on("preUpdateActor", (actor, changes, options) => {
     if (!("system" in changes) || options?.[MODULE_ID]?.quiet || options?.[MODULE_ID]?.rewind) return;
     const hp = actor.system.attributes?.hp;
-    if (hp) options[`${MODULE_ID}-hp`] = (hp.value ?? 0) + (hp.temp ?? 0);
+    if (hp) { options[`${MODULE_ID}-hp`] = (hp.value ?? 0) + (hp.temp ?? 0); options[`${MODULE_ID}-temp`] = hp.temp ?? 0; }
 });
 Hooks.on("updateActor", (actor, changes, options) => {
     if (!isGM() || options?.[MODULE_ID]?.quiet || options?.[MODULE_ID]?.rewind) return;
@@ -2177,7 +2185,7 @@ Hooks.on("updateActor", (actor, changes, options) => {
     const loss = before - ((hp?.value ?? 0) + (hp?.temp ?? 0));
     // (12-19, round 21) Vessel Guard's trigger (the last hit a bound user took) and Possession's split (a host's damage)
     if (loss > 0 && actor.type === "character" && actor.itemTypes?.action?.some((i) => i.system.slug === "vessel-guard"))
-        actor.setFlag(MODULE_ID, "lastHit", { loss, round: roundKey(), at: Date.now(), guarded: false }).catch((e) => console.error(MODULE_ID, e));
+        actor.setFlag(MODULE_ID, "lastHit", { loss, tempLoss: Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0)), round: roundKey(), at: Date.now(), guarded: false }).catch((e) => console.error(MODULE_ID, e));
     if (loss > 0 && hostEffect(actor)) splitHostDamage(actor, loss).catch((e) => console.error(MODULE_ID, e));
     const holds = (a) => a?.itemTypes?.feat?.some((i) => ["pain-link", "shared-fate", "redirect-misfortune"].includes(i.system.slug));
     if (loss > 0 && actor.type === "character" && (holds(actor) || holds(standActor(actor))))
