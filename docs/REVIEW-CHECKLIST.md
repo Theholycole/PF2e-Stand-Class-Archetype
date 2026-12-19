@@ -87,3 +87,7 @@ Check each before sending a milestone. Each line has a test or a live check.
   - One creature, one damage roll: extra dice from overlapping areas join that roll before halving and IWR.
   - Read degrees from the resolver, never from chat lines by name.
   - A reach/range limit checked on the client is checked again by the GM before rolling, in 3D; unmeasurable → the GM rules.
+- Round 15 (Astra round 14):
+  - Every generated action item of an ability gets that ability's dedicated buttons (and no generic resolver) — check the parent and each action card.
+  - A paid one-shot card (release → GM button) is bound by an id: once done, refused on every path; cancel/invalid stays retryable.
+  - "You choose" in the book means a real choice in the UI, with sensible defaults, and an honest report.
