@@ -1651,7 +1651,8 @@ async function makeEffect(actor, name, flags, description, rules = []) {
     return e;
 }
 OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "" }) => {
-    const me = actorFrom(actorUuid), lv = lvOf(me), scene = canvas.scene;
+    // (a mirror card on a prepared stand actor still means the suicidal stand itself)
+    const me = typeUser(actorFrom(actorUuid)), lv = lvOf(me), scene = canvas.scene;
     if (!hasFeat(me, "suicidal-stand")) return refuse("Possession: only a suicidal stand possesses.");
     if (lv < 7) return refuse("Possession comes at 7th level.");
     if (riderEffect(me)) return refuse("Possession: you're already inside a host (Leave Host first).");
@@ -1700,7 +1701,7 @@ async function eject(me, { stun = false, why = "" } = {}) {
     return host;
 }
 OPS.leaveHost = async ({ actorUuid }) => {
-    const me = actorFrom(actorUuid);
+    const me = typeUser(actorFrom(actorUuid));
     if (!riderEffect(me)) return refuse("Leave Host: you aren't inside a host.");
     const obj = riderEffect(me).getFlag(MODULE_ID, "object");
     const host = await eject(me);
@@ -2672,7 +2673,7 @@ export function abilityButtons(item, actor, button, message = null) {
         case "possession":
         case "possession-feature":
         case "leave-host": {
-            const inside = !!riderEffect(actor);
+            const inside = !!riderEffect(typeUser(actor));
             if (slug !== "leave-host" && !inside) add("Possess the targeted adjacent creature", async () => {
                 const t = targetsNow()[0];
                 const r = await promptForm("Possession", t ? `<p>${esc(t.name)}</p><div class="form-group"><label><input type="checkbox" name="willing"> it's willing (an ally)</label></div>` : `<p>No creature targeted: enter a held object.</p><div class="form-group"><input name="objectName" placeholder="held object"></div>`);
