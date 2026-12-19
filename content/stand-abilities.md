@@ -20,8 +20,8 @@ From King Crimson · **Price:** You and your stand share one Skip per encounter.
 Time abilities are the rarest in the book.
 
 **Outside combat**
-- **Unseen slip-past (1st):** When a guard tries to Grapple or arrest you, casts a spell at you, or a visible trap's dart or a thrown net is aimed at you, spend your reaction and 1 Stand Point to Skip. You Stride up to half your Speed and the effect resolves against your old space. Onlookers don't see you move, so if you end behind cover you can Hide or Sneak on your turn. It can also get you past a checkpoint or a closing door when someone tries to stop you.
-- **Pull a friend out (13th):** Your Skip [reaction] (reaction) carries one adjacent ally, so skipping an arrest attempt can move a companion out of reach too.
+- **Unseen slip-past (1st):** When a guard tries to Grapple or arrest you, casts a spell at you, or a visible trap's dart or a thrown net is aimed at you, use your reaction to Skip. Outside combat, Skip costs no Stand Point and doesn't use up your Skip for the next encounter. You Stride up to half your Speed and the effect resolves against your old space. Onlookers don't see you move, so if you end behind cover you can Hide or Sneak on your turn. It can also get you past a checkpoint or a closing door when someone tries to stop you.
+- **Pull a friend out (13th):** Your Skip [reaction] can carry one adjacent ally at no Stand Point cost outside combat. When a guard reaches for you, you can slip a friend out of reach too.
 - **Glimpse the future (5th):** If a scene turns into a fight (an ambush, a parley gone wrong), you roll initiative twice and take the higher. Describe it as a flash of foresight just before the trouble starts.
 - *GM note:* Skip needs an attack or effect that targets you, so it isn't a general teleport.
 
