@@ -306,3 +306,7 @@ test("round 3: otherPart moves a Surge picker off the other's part", () => {
     assert.equal(M.otherPart("ears"), "eyes");
     assert.equal(M.otherPart("throat"), "eyes");
 });
+
+test("ordinal for the resolver's level lines", () => {
+    assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21].map(M.ordinal), ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st"]);
+});

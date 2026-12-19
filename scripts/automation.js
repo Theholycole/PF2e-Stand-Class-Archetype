@@ -2012,8 +2012,8 @@ async function resolveDialog(item, actor, parsed) {
     const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
     const pickSave = firstUse ? parsed.checks.findIndex((c) => c.incap === !usedThisCombat) : -1;
-    const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.incap ? (firstUse ? ", incapacitation (first use this combat)" : ", incapacitation") : ""}${c.level ? ` (${c.level}th line)` : ""}`, pickSave >= 0 ? i === pickSave : i === parsed.checks.length - 1));
-    const dmg = parsed.damage.map((d, i) => { let f; try { f = readable(damageFormula(d.formula, actor)); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${d.level}th line)` : ""}`, i === parsed.damage.length - 1); });
+    const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.incap ? (firstUse ? ", incapacitation (first use this combat)" : ", incapacitation") : ""}${c.level ? ` (${M.ordinal(c.level)}-level line)` : ""}`, pickSave >= 0 ? i === pickSave : i === parsed.checks.length - 1));
+    const dmg = parsed.damage.map((d, i) => { let f; try { f = readable(damageFormula(d.formula, actor)); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${M.ordinal(d.level)}-level line)` : ""}`, i === parsed.damage.length - 1); });
     const saveDegrees = [0, 1, 2, 3];
     // (12-19, Astra P4) a card with a save resolves by save degrees; "when your Strike hits" is its prerequisite, not its degrees
     const strikeLike = !parsed.checks.length && apply.some((o) => o.degrees.some((d) => d === "hit" || d === "crit"));

@@ -626,3 +626,6 @@ export const otherPart = (part) => Object.keys(SURGE_PARTS).find((k) => k !== pa
 
 /** (12-19, Astra round 4) "Your first Pull Across each combat … has the incapacitation trait": incapacitation on the first use only */
 export const firstUseIncap = (html) => /\bfirst\b[^.]*\beach combat\b[^.]*\bincapacitation trait\b/i.test(String(html ?? "").replace(/<[^>]+>/g, " "));
+
+/** 1 → "1st", 2 → "2nd", 3 → "3rd", 11 → "11th" (the resolver's "(1st-level line)") */
+export const ordinal = (n) => { const t = n % 100; return `${n}${t >= 11 && t <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] ?? "th"}`; };
