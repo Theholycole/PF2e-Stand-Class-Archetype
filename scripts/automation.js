@@ -2845,15 +2845,18 @@ Hooks.on("updateCombat", (combat, changes, options) => {
     const prev = options[`${MODULE_ID}-prev`], prevRound = options[`${MODULE_ID}-prevRound`] ?? combat.round;
     turnQueue = turnQueue.then(() => turnChange(combat, prev, prevRound)).catch((e) => console.error(MODULE_ID, e));
 });
-Hooks.on("deleteCombat", async (combat) => {
+Hooks.on("deleteCombat", (combat) => onDeleteCombat(combat));
+async function onDeleteCombat(combat) {
     if (!isGM()) return;
     for (const z of combat.getFlag(MODULE_ID, "zones") ?? []) if (z.region) await canvas.scene?.regions.get(z.region)?.delete();
     for (const p of combat.getFlag(MODULE_ID, "pending") ?? []) if (p.region) await canvas.scene?.regions.get(p.region)?.delete();
     for (const t of canvas.scene?.tokens ?? []) for (const e of t.actor?.itemTypes?.effect ?? []) if (["Effect: Puppet Fog", "Effect: Puppet Marks"].includes(e.name)) await e.delete();
+    // (round 35, found live) Skip's off-guard-to-the-stand effect lasts to the end of the user's next turn: an encounter that ends first ends it
+    for (const x of combat.getFlag(MODULE_ID, "timers") ?? []) if (x.effectOn) { const e = actorFrom(x.effectOn)?.itemTypes?.effect?.find((y) => y.getFlag?.(MODULE_ID, "skipId") === x.skipId); if (e) await e.delete(); }
     // (round 25) Undying Remnant: a remnant that scattered in this encounter and never reached its next turn reforms now (same
     // place, same 30 feet, same Hit Points; the day's use stays spent), unless it's still in another running encounter
     await reformAfterCombat(combat);
-});
+}
 /** Is this actor in a running encounter (other than one being deleted)? */
 const inRunningCombat = (a, except = null) => (game.combats?.contents ?? (game.combat ? [game.combat] : [])).some((c) => c && c.id !== except && c.started && (c.combatants ?? []).some((x) => x.actor === a || (x.actor && x.actor.uuid === a?.uuid)));
 export async function reformAfterCombat(combat) {
@@ -4066,4 +4069,4 @@ OPS.reform = async ({ actorUuid, point }) => {
 };
 
 /** (round 27) for the unit tests: the delayed-impact and hanging-shot paths. */
-export const _delayed = { landPending, shotHits, runTimers, volleyTravel };
+export const _delayed = { landPending, shotHits, runTimers, volleyTravel, deleteCombat: onDeleteCombat };

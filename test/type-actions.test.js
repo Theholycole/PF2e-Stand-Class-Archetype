@@ -1464,3 +1464,11 @@ test("round 35: Vacuum: sickened 1 on a failure, sickened 2 on a critical failur
     const mag = M.conditionOutcomes(builtCard("magnetism-magnetize"), 9).map((o) => [o.slug, o.value, o.degrees.join(), o.timer]);
     assert.deepEqual(mag, [["clumsy", 1, "1", "start-user"], ["clumsy", 2, "0", "minute"]]);
 });
+
+test("round 35 (found live): an encounter deleted before the Skip timer runs out ends the stand's Skip effect", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.foes[0].signature = "sigF0";
+    await x.w.send("skip", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1" });
+    assert.ok(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"));
+    await A._delayed.deleteCombat(game.combat);
+    assert.equal(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false);
+});
