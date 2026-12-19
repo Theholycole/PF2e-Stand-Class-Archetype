@@ -21,6 +21,7 @@ export function plainFirstDamage(html, text) {
     if (html[end] === "{") end = html.indexOf("}", end) + 1;
     return html.slice(0, i) + text + html.slice(end);
 }
+const OWN_PAY = new Set(["loop-rewind-the-round"]);
 const REMINDERS = JSON.parse(fs.readFileSync(new URL("../content/reminders.json", import.meta.url), "utf8"));
 
 const root = new URL("../packs/_source/", import.meta.url).pathname;
@@ -40,8 +41,12 @@ for (const [pack, items] of Object.entries(packs)) {
         seen.add(item._id);
         // (12-19) the Stand Point cost, stored once on each action (the spend button reads it)
         if (item.type === "action") {
-            const { cost } = pointCost(item.system.description?.value, { name: item.name });
-            if (cost) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost } };
+            // (round 31) the action's own cost: the text before any later-level section printed on its card
+            const own = String(item.system.description?.value ?? "").split(/(?=<p><strong>\d+(?:st|nd|rd|th) level\.<\/strong><\/p>)/).slice(0, 2).join("");
+            const { cost } = pointCost(own, { name: item.name });
+            // (round 31) an action whose own control pays (Rewind the Round: the daily rewind, 2 points, 1 from 13th) gets no stored
+            // cost, so its card has no second Spend path
+            if (cost && !OWN_PAY.has(item.system.slug)) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost } };
         }
         const owner = item.flags?.["pf2e-stand-class-archetype"]?.grantedBy ?? item.flags?.grantedBy;
         const fam = pack === "stand-abilities" && owner ? REMINDERS[owner] : null;

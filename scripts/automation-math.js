@@ -389,6 +389,11 @@ export const meteorAura = (lv) => Math.floor(1.5 * lv);
 /** Ice Armor's freeze the air (5th surge): half S cold, basic Fortitude; slowed 1 on a critical failure (1 round; 1 minute from 13th). */
 export const freezeAir = (lv) => (lv >= 5 ? { dice: dice.halfS(lv), radius: 10, slowedFor: lv >= 13 ? "minute" : "round" } : null);
 
+/** (round 31) Teleport Object's falling object: 1d6, 5d6 at 5th, 12d6 at 13th, 14d6 at 17th */
+export const fallingObjectDice = (lv) => (lv >= 17 ? 14 : lv >= 13 ? 12 : lv >= 5 ? 5 : 1);
+/** (round 31) a condition link's slug from its label; a verb form ("immobilizes", Crush's 13th-level line) names its condition */
+const VERB_FORMS = { immobilizes: "immobilized", immobilize: "immobilized" };
+const condSlug = (label) => { const s = label.replace(/\s*\d+$/, "").toLowerCase().replace(/\s+/g, "-"); return VERB_FORMS[s] ?? s; };
 /** Text after a bracket that opens at s[i] ("["), to its matching "]". */
 function bracketed(s, i) {
     let depth = 0;
@@ -403,10 +408,26 @@ function bracketed(s, i) {
  * Read an ability's description for the generic "Resolve on targets" dialog: the level lines (<li><strong>N:</strong>) at or
  * below the actor's level (the whole text when there are none), and in them the saves (@Check), damage (@Damage) and conditions.
  */
-export function parseAbility(html, level) {
+/** (round 31) The parts of a description the actor has reached: an ability's level lines (<li><strong>N:</strong>), or a standalone
+ *  action card's paragraph sections (<p><strong>Nth level.</strong></p> … up to the next heading), or the whole text when it has
+ *  neither. Later lines stay in the text for reference but give no controls, saves, damage or conditions. */
+export function reachedLines(html, level) {
     html = String(html ?? "");
     const items = [...html.matchAll(/<li><strong>(\d+):<\/strong>([\s\S]*?)<\/li>/g)];
-    const lines = items.length ? items.filter((m) => Number(m[1]) <= level).map((m) => ({ level: Number(m[1]), text: m[2] })) : [{ level: 0, text: html }];
+    if (items.length) return items.filter((m) => Number(m[1]) <= level).map((m) => ({ level: Number(m[1]), text: m[2] }));
+    const heads = [...html.matchAll(/<p><strong>(\d+)(?:st|nd|rd|th) level\.<\/strong><\/p>/g)];
+    if (!heads.length) return [{ level: 0, text: html }];
+    const out = [];
+    const intro = html.slice(0, heads[0].index);
+    if (intro.trim()) out.push({ level: 0, text: intro });
+    heads.forEach((h, i) => {
+        const at = Number(h[1]);
+        if (at <= level) out.push({ level: at, text: html.slice(h.index + h[0].length, i + 1 < heads.length ? heads[i + 1].index : html.length) });
+    });
+    return out;
+}
+export function parseAbility(html, level) {
+    const lines = reachedLines(html, level);
     const checks = [], damage = [], conditions = [];
     for (const { level: at, text } of lines) {
         for (let i = text.indexOf("@Check["); i >= 0; i = text.indexOf("@Check[", i + 1)) {
@@ -428,7 +449,7 @@ export function parseAbility(html, level) {
         for (const m of text.matchAll(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.(\w+)\]\{([^}]*)\}(\s*(\d+))?/g)) {
             const label = m[2].trim();
             const value = Number(label.match(/(\d+)$/)?.[1] ?? m[4] ?? 1);
-            const slug = label.replace(/\s*\d+$/, "").toLowerCase().replace(/\s+/g, "-");
+            const slug = condSlug(label);
             if (!conditions.some((x) => x.slug === slug && x.value === value)) conditions.push({ id: m[1], slug, value, level: at });
         }
     }
@@ -471,12 +492,13 @@ const DURATIONS = [
 ];
 export function conditionOutcomes(html, level = 20) {
     const parsed = parseAbility(html, level);
-    const src = String(html ?? "");
+    // (round 31) only the text the actor has reached: a later line's condition is neither applied nor mentioned
+    const src = reachedLines(html, level).map((l) => l.text).join("\n");
     const out = [];
     for (const m of src.matchAll(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.(\w+)\]\{([^}]*)\}/g)) {
         const label = m[2].trim();
         const value = Number(label.match(/(\d+)$/)?.[1] ?? 1);
-        const slug = label.replace(/\s*\d+$/, "").toLowerCase().replace(/\s+/g, "-");
+        const slug = condSlug(label);
         if (!parsed.conditions.some((c) => c.slug === slug)) continue;  // a line not reached yet
         const before = src.slice(0, m.index).replace(/<[^>]+>/g, " ");
         const sentStart = Math.max(before.lastIndexOf(". "), before.lastIndexOf(": "), before.lastIndexOf("; "), 0);

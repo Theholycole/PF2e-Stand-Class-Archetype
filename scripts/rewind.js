@@ -152,10 +152,15 @@ async function pay(combat, actor, key, { watch = false } = {}) {
     return true;
 }
 
+/** (round 31) the stand user who pays for and owns a rewind: a stand's sheet resolves to its user */
+function rewinder(actor) {
+    const u = actor?.type !== "character" ? actor?.getFlag?.(MODULE_ID, "user") : null;
+    return (u && fromUuidSync(u)) || actor;
+}
 export async function runRewind({ kind, actorUuid, force = false }) {
     const combat = game.combat;
     if (!combat?.started) return ui.notifications.warn("Rewinds need a running combat.");
-    const actor = actorUuid ? await fromUuid(actorUuid) : null;
+    const actor = actorUuid ? rewinder(await fromUuid(actorUuid)) : null;
     if (kind === "undo") {
         const snap = combat.getFlag(MODULE_ID, "rewind.undo");
         if (!snap) return ui.notifications.warn("Nothing to undo.");
@@ -241,8 +246,10 @@ async function heartbeat(actor, who) {
 export function rewindButtons(item, actor, button) {
     const out = [];
     const lv = actor.level ?? 1;
-    if (item.system.slug === "loop" && lv >= 5) {
-        out.push(button(`Rewind the round (${lv >= 13 ? 1 : 2} SP, 1/day)`, () => requestRewind({ kind: "round", actorUuid: actor.uuid })));
+    // (round 31) the standalone Rewind the Round card, from either sheet, uses the same daily rewind; the user pays (one charge)
+    if ((item.system.slug === "loop" || item.system.slug === "loop-rewind-the-round") && lv >= 5) {
+        const user = rewinder(actor);
+        out.push(button(`Rewind the round (${lv >= 13 ? 1 : 2} SP, 1/day)`, () => requestRewind({ kind: "round", actorUuid: user.uuid })));
     }
     if (item.system.slug === "rewind") {
         const hint = document.createElement("p");

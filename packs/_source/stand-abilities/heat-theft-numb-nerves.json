@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xJhZhPKLvl5GJ7Lg]{Heat Theft}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Numb Nerves</strong> <span class=\"action-glyph\">F</span> (free action): you numb your own nerves for 1 minute, gaining temporary Hit Points equal to your level and a +2 status bonus to saves against being @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned}.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xJhZhPKLvl5GJ7Lg]{Heat Theft}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Numb Nerves</strong> <span class=\"action-glyph\">F</span> (free action): you numb your own nerves for 1 minute, gaining temporary Hit Points equal to your level and a +2 status bonus to saves against being @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned}.</p>\n<p><strong>13th level.</strong></p>\n<p>Your range becomes 60 feet, but targets beyond 30 feet get a +1 circumstance bonus to their saves, because precision drops with distance.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

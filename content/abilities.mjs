@@ -144,10 +144,23 @@ function parsePublished() {
             // (round 30, Astra round 29) a later step that upgrades an earlier action of this ability ("**17:** Fold Away can seal up to
             // three creatures.") goes on that action's card too, with the passives in the same step (its out-of-combat duration)
             if (step && !hits.length) {
-                const up = out.get(ability).find((e) => e.token !== "passive" && text.startsWith(e.name + " "));
+                // (round 31, Astra round 30) the action may be named anywhere in the line ("A creature that critically fails against
+                // Tighten the Lock is also slowed 1"); a line that changes the ability's range ("Your range becomes 60 feet") changes every
+                // earlier action's
+                const earlier = [...new Map(out.get(ability).filter((e) => e.token !== "passive").map((e) => [e.name, e])).values()];
+                // longer names first, each occurrence masked, so "Lock" isn't found inside "Tighten the Lock"
+                // a name inside a bold label is a feature of its own (Seal a Willing Creature), and "as with Take a Scrap" only compares
+                let rest = text.replace(/\*\*[^*]+\*\*/g, (m) => "\u0000".repeat(m.length)).replace(/\bas with [^,.;]+/g, (m) => "\u0000".repeat(m.length));
+                const named = [];
+                for (const e of [...earlier].sort((x, y) => y.name.length - x.name.length)) {
+                    const re = new RegExp(`(^|[^\\w])${e.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`, "g");
+                    if (re.test(rest)) { named.push(e); rest = rest.replace(re, (m, pre) => pre + "\u0000".repeat(m.length - pre.length)); }
+                }
+                // a line that opens with a bold label is a feature of its own (Flame Vigil), not an upgrade
+                const ups = /^\*\*/.test(text) ? [] : named.length ? named : /^Your range becomes\b/.test(text) ? earlier : [];
                 // the upgrade sentence only: a bold label after it starts a feature of its own (Age an Object, a passive)
                 const cut = text.search(/(?<=[.:;)])\s+\*\*/);
-                if (up) { const entry = { name: up.name, token: up.token, level, text: (cut < 0 ? text : text.slice(0, cut)).trim(), upgrade: true }; out.get(ability).push(entry); stepUp = entry; continue; }
+                if (ups.length) { for (const up of ups) { const entry = { name: up.name, token: up.token, level, text: (cut < 0 ? text : text.slice(0, cut)).trim(), upgrade: true }; out.get(ability).push(entry); stepUp ??= entry; } continue; }
             }
             // a passive in that step that changes the same action (UPGRADE_PASSIVES) joins it; other passives keep only their own card
             for (const h of hits) if (h[3] === "passive" && stepUp && stepUp.level === level && UPGRADE_PASSIVES[ability]?.[h[1].trim()] === stepUp.name) stepUp.text += " " + text.slice(h.index).trim();

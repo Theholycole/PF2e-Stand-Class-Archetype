@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eXtgjtOcgBs21Yr3]{Rewind}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rewind</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: another creature within 30 ft succeeds or fails at a check): if the check is an enemy saving throw, the cost is 2 Stand Points instead. The creature rerolls the check and must use the second result. Everyone affected remembers the rewound moment, but only you know it was your doing. From 13th level, Rewind has 1 Stand Point of its own each combat, beyond your Stand Points, usable only for Rewind.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.eXtgjtOcgBs21Yr3]{Rewind}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Rewind</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: another creature within 30 ft succeeds or fails at a check): if the check is an enemy saving throw, the cost is 2 Stand Points instead. The creature rerolls the check and must use the second result. Everyone affected remembers the rewound moment, but only you know it was your doing. From 13th level, Rewind has 1 Stand Point of its own each combat, beyond your Stand Points, usable only for Rewind.</p>\n<p><strong>5th level.</strong></p>\n<p>You can use Rewind on your own checks.</p>\n<p><strong>13th level.</strong></p>\n<p>Rewind's range becomes 60 ft.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

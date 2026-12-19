@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Dimension Step</strong> <span class=\"action-glyph\">1</span> (1 action, while sandwiched): step into a parallel world and reappear next to a different pair of objects within 30 ft.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.qy3GeyrnWak7ZeXF]{Dimension Step}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Dimension Step</strong> <span class=\"action-glyph\">1</span> (1 action, while sandwiched): step into a parallel world and reappear next to a different pair of objects within 30 ft.</p>\n<p><strong>5th level.</strong></p>\n<p>You can bring one willing adjacent creature with you when you Dimension Step.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

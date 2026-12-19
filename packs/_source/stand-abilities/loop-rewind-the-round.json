@@ -42,7 +42,6 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Loop",
-      "pointCost": 2,
       "reminder": {
         "ability": "Loop",
         "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.4lYZvlauy1LGriVI",

@@ -114,6 +114,9 @@ export function enrichLine(raw, opts = {}) {
         t = t.replace(re, (m) => hold(conditionLink(name, m)));
     }
 
+    // (round 31) a verb that applies a condition links to it (Crush: "immobilizes a creature that fails … for 1 round")
+    t = t.replace(/\bimmobiliz(?:es|e)\b/g, (m) => hold(conditionLink("Immobilized", m)));
+
     // basic actions: "Stride", "Interact", "Take Cover" (capitalized, as the rules name them; not a bold heading's own name)
     for (const name of ACTION_NAMES) {
         let done = false;

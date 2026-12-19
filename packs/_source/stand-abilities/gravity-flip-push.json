@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.fJ05XVRQan9rF4kI]{Gravity Flip}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Push</strong> <span class=\"action-glyph\">1</span> (1 action): creatures and loose objects within 10 ft of you are pushed 5 ft away from you, allies included (@Check[fortitude|against:stand]{Fortitude} negates).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.fJ05XVRQan9rF4kI]{Gravity Flip}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Push</strong> <span class=\"action-glyph\">1</span> (1 action): creatures and loose objects within 10 ft of you are pushed 5 ft away from you, allies included (@Check[fortitude|against:stand]{Fortitude} negates).</p>\n<p><strong>9th level.</strong></p>\n<p>Your Push moves creatures 10 ft, and a creature that critically fails against it falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{prone}.</p>\n<p><strong>13th level.</strong></p>\n<p>Your Push affects a @Template[emanation|distance:20]{20-ft emanation}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

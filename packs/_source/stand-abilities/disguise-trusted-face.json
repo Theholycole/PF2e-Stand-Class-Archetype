@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.U7Abv974T0ITuhNC]{Disguise}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Trusted Face</strong> <span class=\"action-glyph\">1</span> (1 action; mental, visual): in combat, flash a face that a creature within 30 ft trusts or fears (@Check[will|against:stand]{Will} negates). It hesitates: @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round, and @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} on a critical failure.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.U7Abv974T0ITuhNC]{Disguise}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Trusted Face</strong> <span class=\"action-glyph\">1</span> (1 action; mental, visual): in combat, flash a face that a creature within 30 ft trusts or fears (@Check[will|against:stand]{Will} negates). It hesitates: @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} for 1 round, and @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{frightened 1} on a critical failure.</p>\n<p><strong>5th level.</strong></p>\n<p>You can also change a willing ally's face, and your Trusted Face can fool up to 2 creatures at once.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

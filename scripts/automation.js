@@ -3010,6 +3010,13 @@ export function abilityButtons(item, actor, button, message = null) {
             break;
         }
         // (round 28) their own controls (the generic Resolve read them wrong and never charged)
+        // (round 31) Teleport Object: one button per use it has reached, each with its own save and damage (never one mixed Resolve)
+        case "grid-teleport-teleport-object":
+            add(`Drop a loose object on target (basic Reflex, ${M.fallingObjectDice(lv)}d6)`, () => run("teleportObject", { ...A, targetIds: T(), mode: "drop" }));
+            add("Wrench away target's held object (Reflex)", () => run("teleportObject", { ...A, targetIds: T(), mode: "wrench" }), 5);
+            add("Teleport yourself within the grid", () => run("teleportObject", { ...A, targetIds: [], mode: "self" }), 13);
+            add("Teleport target creature within the grid (Will)", () => run("teleportObject", { ...A, targetIds: T(), mode: "creature" }), 17);
+            break;
         case "flesh-spray-surge-manipulate-body":
             add("Manipulate Body on target (1 Stand Point)", () => run("manipulateBody", { ...A, targetIds: T() }));
             break;
@@ -3131,7 +3138,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -3347,6 +3354,30 @@ async function paidResolve(actor, messageId, label, fn) {
         return refuse(`${e.message}${giveBackText(back)}`);
     }
 }
+/** (round 31) Grid Teleport's Teleport Object, by use: a falling object (basic Reflex, prone on a critical failure), an attended
+ *  object from 5th (Reflex for the holder, no damage), yourself from 13th (no save), a creature from 17th (Will: failure 5d6 and
+ *  prone, critical failure 10d6 and prone). No Stand Point. */
+OPS.teleportObject = async ({ actorUuid, targetIds, mode }) => {
+    const actor = actorFrom(actorUuid), user = linkUser(actor) ?? actor, lv = lvOf(user);
+    const need = { drop: 1, wrench: 5, self: 13, creature: 17 }[mode];
+    if (!need) return refuse("Teleport Object: choose what it teleports.");
+    if (lv < need) return refuse(`Teleport Object can do that from ${M.ordinal(need)} level.`);
+    if (mode === "self") return card(user, "Grid Teleport: Teleport Object", [`${user.name} teleports to another square of the grid: move the token there.`]);
+    const T = toks(targetIds);
+    if (T.length !== 1) return refuse("Teleport Object: target exactly one creature in the grid.");
+    const t = T[0], save = mode === "creature" ? "will" : "reflex";
+    if (!hasSave(t.actor, save)) return refuse(noSave(shownName(t), save === "will" ? "Will" : "Reflex", "Teleport Object"));
+    let r;
+    if (mode === "drop") r = await resolve({ actor: user, tokens: [t], title: "Teleport Object: falling object", save, basic: true, damage: `(${M.fallingObjectDice(lv)}d6)[bludgeoning]`,
+        outcome: (d) => (d === 0 ? { conditions: [["prone", 1]], notes: ["knocked prone"] } : {}) });
+    else if (mode === "wrench") r = await resolve({ actor: user, tokens: [t], title: "Teleport Object: attended object", save,
+        outcome: (d) => d >= 3 ? {} : d === 2 ? { conditions: [["off-guard", 1]], timers: [["off-guard", "start-user"]], notes: ["keeps the object, off-guard until the start of your next turn"] }
+            : { conditions: [["off-guard", 1], ["prone", 1]], timers: [["off-guard", "start-user"]], notes: ["the object is wrenched away; off-guard until the start of your next turn and knocked prone"] } });
+    else r = await resolve({ actor: user, tokens: [t], title: "Teleport Object: creature", save, basic: false, damage: "(5d6)[bludgeoning]",
+        outcome: (d) => d === 0 ? { mult: 2, conditions: [["prone", 1]], notes: ["appears in the air above another square, falls (10d6) and lands prone: move the token"] }
+            : d === 1 ? { conditions: [["prone", 1]], notes: ["appears in the air above another square, falls (5d6) and lands prone: move the token"] } : { mult: 0 } });
+    return card(user, "Grid Teleport: Teleport Object", r.lines.length ? r.lines : ["No visible targets were affected."]);
+};
 OPS.manipulateBody = async ({ actorUuid, targetIds, messageId }) => {
     const actor = actorFrom(actorUuid), user = linkUser(actor) ?? actor;
     const T = toks(targetIds);

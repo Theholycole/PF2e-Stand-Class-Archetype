@@ -16,14 +16,15 @@ test("cost brackets", () => {
 
 test("the 49 cards Astra listed all cost points once built", () => {
     const dir = new URL("../packs/_source/stand-abilities/", import.meta.url);
-    const names = ["Snap Shut", "Erased Moment", "Rewind the Round", "Six-Second Rewind", "Soft Defense", "Undo the Scene", "Synchronize", "Tongue Lock", "Volley", "BIG BOOM"];
+    const names = ["Snap Shut", "Erased Moment", "Six-Second Rewind", "Soft Defense", "Undo the Scene", "Synchronize", "Tongue Lock", "Volley", "BIG BOOM"];
     const items = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(new URL(f, dir))));
     for (const n of names) {
         const it = items.find((i) => i.name.endsWith(`: ${n}`));
         assert.ok(it, n);
         assert.ok(it.flags["pf2e-stand-class-archetype"]?.pointCost >= 1, `${n} has a stored point cost`);
     }
-    assert.equal(items.find((i) => i.name.endsWith(": Rewind the Round")).flags["pf2e-stand-class-archetype"].pointCost, 2);
+    // (round 31) Rewind the Round's own button pays through the daily rewind (2 points, 1 from 13th): no stored cost, no Spend button
+    assert.equal(items.find((i) => i.name.endsWith(": Rewind the Round")).flags["pf2e-stand-class-archetype"]?.pointCost ?? 0, 0);
     assert.equal(items.find((i) => i.name.endsWith(": Spin Web"))?.flags["pf2e-stand-class-archetype"]?.pointCost ?? 0, 0);
 });
 

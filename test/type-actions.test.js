@@ -1,6 +1,8 @@
 // (12-19, round 21) type actions: Switch Acts, Vessel / Living Vessel / Vessel Guard, Worn Stand, Possession and Leave Host
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import * as M from "../scripts/automation-math.js";
 
 const MOD = "pf2e-stand-class-archetype";
 // (round 24) hooks are recorded so a test can fire them (deleteItem, updateWorldTime)
@@ -934,4 +936,95 @@ test("round 30: the built standalone action cards carry their later-level upgrad
         }
     }
     assert.ok(checked >= 15, `checked ${checked}`);
+});
+
+/* (round 31, Astra round 30) independent expectations: each row is what the printed rules give at that level, not the generator's own rule */
+const builtCard = (slug) => JSON.parse(fs.readFileSync(new URL(`../packs/_source/stand-abilities/${slug}.json`, import.meta.url), "utf8")).system.description.value;
+const dmgDice = (formula, level) => { const f = formula.replace(/@actor\.level/g, String(level)).replace(/\[[^\]]*\]$/, ""); const m = f.match(/^\((.*)\)d6$/); return m ? Function(`"use strict"; const {min,max,floor,ceil}=Math; return (${m[1]});`)() : f; };
+test("round 31: standalone action cards give only the saves, damage and conditions reached at the actor's level", () => {
+    const P = (slug, lv) => { const h = builtCard(slug); return { ...M.parseAbility(h, lv), outs: M.conditionOutcomes(h, lv).filter((o) => o.kind === "apply") }; };
+    // Tighten the Lock: 12d6 at 5th, 18d6 at 9th, 35d6 at 17th; slowed 1 on a critical failure from 9th only
+    let p = P("guilt-lock-tighten-the-lock", 5);
+    assert.deepEqual([p.checks.map((c) => `${c.basic ? "basic " : ""}${c.save}`), p.damage.map((d) => dmgDice(d.formula, 5))], [["basic will"], [12]]);
+    assert.ok(!p.outs.some((o) => o.slug === "slowed"));
+    p = P("guilt-lock-tighten-the-lock", 8); assert.ok(!p.outs.some((o) => o.slug === "slowed"));
+    p = P("guilt-lock-tighten-the-lock", 9);
+    assert.deepEqual(p.damage.map((d) => dmgDice(d.formula, 9)), [18]);
+    assert.deepEqual(p.outs.filter((o) => o.slug === "slowed").map((o) => [o.value, o.degrees, o.timer]), [[1, [0], "start-user"]]);
+    p = P("guilt-lock-tighten-the-lock", 17); assert.equal(dmgDice(p.damage.at(-1).formula, 17), 35);
+    // Teleport Object at 1st: basic Reflex and 1d6 only; nothing from 5th or 17th
+    p = P("grid-teleport-teleport-object", 1);
+    assert.deepEqual([p.checks.map((c) => `${c.basic ? "basic " : ""}${c.save}`), p.damage.length, p.outs.map((o) => o.slug)], [["basic reflex"], 1, ["prone"]]);
+    // Transfer at 1st: unattended objects only (no save, no damage, no prone)
+    p = P("hand-transfer-transfer", 1);
+    assert.deepEqual([p.checks, p.damage, p.outs], [[], [], []]);
+    // Aging Gas at 1st: no enfeebled 2 or 3 from later lines
+    p = P("aging-aging-gas", 1);
+    assert.ok(!p.outs.some((o) => o.slug === "enfeebled" && o.value >= 2), JSON.stringify(p.outs));
+    // Crush: immobilized for 1 round on a failure or critical failure from 13th; nothing at 12th
+    assert.ok(!P("gap-crush-crush", 12).outs.some((o) => o.slug === "immobilized"));
+    assert.deepEqual(P("gap-crush-crush", 13).outs.filter((o) => o.slug === "immobilized").map((o) => [o.degrees.length ? o.degrees : [1, 0], o.timer]), [[[1, 0], "start-user"]]);
+});
+test("round 31: standalone cards print later lines phrased without the action's name first (Tighten the Lock at 9th, Share Pain's 60 feet)", () => {
+    assert.match(builtCard("guilt-lock-tighten-the-lock"), /<p><strong>9th level\.<\/strong><\/p>\n<p>A creature that critically fails against Tighten the Lock is also @UUID\[[^\]]+\]\{slowed 1\} for 1 round\.<\/p>/);
+    for (const s of ["shared-fate-share-pain", "shared-fate-share-wounds", "shared-fate-share-conditions"]) assert.match(builtCard(s), /<p><strong>9th level\.<\/strong><\/p>\n<p>Your range becomes 60 feet\.<\/p>/, s);
+    assert.match(builtCard("loop-rewind-the-round"), /<p><strong>13th level\.<\/strong><\/p>\n<p>Rewind the Round costs 1 Stand Point\.<\/p>/);
+    // a name inside a bold label or after "as with" isn't an upgrade of that action; "Lock" isn't found inside "Tighten the Lock"
+    assert.doesNotMatch(builtCard("guilt-lock-lock"), /9th level|17th level/);
+    assert.doesNotMatch(builtCard("hand-transfer-take-a-scrap"), /13th level/);
+    assert.doesNotMatch(builtCard("paper-seal-seal"), /13th level/);
+});
+test("round 31: Teleport Object's own buttons by level, from either sheet, with no mixed Resolve", () => {
+    const x = actionWorld();
+    const item = { name: "to", system: { slug: "grid-teleport-teleport-object", description: { value: builtCard("grid-teleport-teleport-object") } } };
+    const want = { 1: ["Drop a loose object on target (basic Reflex, 1d6)"], 5: ["Drop a loose object on target (basic Reflex, 5d6)", "Wrench away target's held object (Reflex)"],
+        13: ["Drop a loose object on target (basic Reflex, 12d6)", "Wrench away target's held object (Reflex)", "Teleport yourself within the grid"],
+        17: ["Drop a loose object on target (basic Reflex, 14d6)", "Wrench away target's held object (Reflex)", "Teleport yourself within the grid", "Teleport target creature within the grid (Will)"] };
+    for (const [lv, labels] of Object.entries(want)) for (const who of [x.r.u, x.r.st]) {
+        x.r.u.level = Number(lv); x.r.st.level = Number(lv);
+        const ls = A.abilityButtons(item, who, (l) => l).filter((l) => typeof l === "string");
+        assert.deepEqual(ls.filter((l) => !/^Spend/.test(l)), labels, `${lv} ${who === x.r.u ? "user" : "stand"}`);
+    }
+});
+test("round 31: Teleport Object resolves each use on its own terms", async () => {
+    const rolled = [];
+    globalThis.CONFIG = { Dice: { rolls: [class DamageRoll { constructor(f) { this.formula = f; rolled.push(f); this.instances = [{ total: 10, type: "bludgeoning" }]; } async evaluate() { return this; } async toMessage() {} }] } };
+    const send = (x, mode, deg, lv = 17) => { x.r.u.level = lv; x.foes[0].deg = deg; x.foes[0].applyDamage ??= async ({ damage }) => { x.foes[0].took = damage; }; return x.w.send("teleportObject", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1", mode }); };
+    const last = (x) => JSON.stringify(x.w.messages.slice(-3)) + " " + rolled.splice(0).join(" ");
+    // a falling object: basic Reflex, 14d6 at 17th (1d6 at 1st), prone only on a critical failure
+    let x = actionWorld({ frightened: false }); await send(x, "drop", 1);
+    assert.match(last(x), /14d6/); assert.ok(!x.cond(x.foes[0], "prone"));
+    x = actionWorld({ frightened: false }); await send(x, "drop", 0, 1);
+    assert.match(last(x), /\(1d6\)|1d6/); assert.ok(x.cond(x.foes[0], "prone"));
+    // an attended object: Reflex for the holder, no damage; success off-guard only, failure off-guard and prone
+    x = actionWorld({ frightened: false }); await send(x, "wrench", 2);
+    assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["off-guard"]); assert.doesNotMatch(last(x), /d6/);
+    x = actionWorld({ frightened: false }); await send(x, "wrench", 1);
+    assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug).sort(), ["off-guard", "prone"]);
+    // a creature: Will; failure 5d6 and prone, critical failure 10d6 and prone, success nothing; never off-guard
+    x = actionWorld({ frightened: false }); await send(x, "creature", 1);
+    assert.match(last(x), /falls \(5d6\) and lands prone/); assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["prone"]);
+    x = actionWorld({ frightened: false }); await send(x, "creature", 0);
+    assert.match(last(x), /falls \(10d6\) and lands prone/); assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["prone"]);
+    x = actionWorld({ frightened: false }); await send(x, "creature", 2);
+    assert.deepEqual(x.foes[0].itemTypes.condition, []);
+    // uses not reached yet are refused before any roll
+    for (const [mode, lv, from] of [["wrench", 4, "5th"], ["self", 12, "13th"], ["creature", 16, "17th"]]) {
+        x = actionWorld({ frightened: false });
+        assert.match((await send(x, mode, 1, lv)).text, new RegExp(`from ${from} level`)); assert.equal(x.foes[0].rolls, 0);
+    }
+});
+test("round 31: Rewind the Round's standalone card on either sheet uses the daily rewind: the user pays once, 2 points at 12th and 1 at 13th", async () => {
+    const R = await import("../scripts/rewind.js");
+    const x = actionWorld();
+    x.r.st.getFlag = (m, k) => (k === "user" ? x.r.u.uuid : undefined);
+    globalThis.fromUuidSync ??= (u) => x.w.actors.get(u);
+    const item = { system: { slug: "loop-rewind-the-round" } };
+    for (const lv of [12, 13]) for (const who of [x.r.u, x.r.st]) {
+        x.r.u.level = lv; x.r.st.level = lv;
+        const bs = R.rewindButtons(item, who, (label, click) => ({ label, click }));
+        assert.deepEqual(bs.map((b) => b.label), [`Rewind the round (${lv >= 13 ? 1 : 2} SP, 1/day)`]);
+    }
+    const built = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/loop-rewind-the-round.json", import.meta.url), "utf8"));
+    assert.equal(built.flags["pf2e-stand-class-archetype"]?.pointCost ?? 0, 0, "no stored cost: no second Spend path on the card");
 });

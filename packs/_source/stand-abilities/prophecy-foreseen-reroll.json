@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Xs3t2V67g13gH8s5]{Prophecy}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Foreseen Reroll</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per round; trigger: an ally within 30 feet fails a check): the ally rerolls and uses the higher result. When you pay, choose one reroll before rolling. Give it a +1 circumstance bonus or let that ally roll twice and use the better die for that reroll. This is a single fortune effect.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Xs3t2V67g13gH8s5]{Prophecy}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Foreseen Reroll</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point, once per round; trigger: an ally within 30 feet fails a check): the ally rerolls and uses the higher result. When you pay, choose one reroll before rolling. Give it a +1 circumstance bonus or let that ally roll twice and use the better die for that reroll. This is a single fortune effect.</p>\n<p><strong>13th level.</strong></p>\n<p>One Foreseen Reroll covers two allies who fail the same check at once.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
