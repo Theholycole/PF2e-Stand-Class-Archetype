@@ -196,3 +196,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A condition the rules give as a verb ("immobilizes") is still a condition: link it and check its degrees and duration.
   - An action whose own control pays (the daily rewind) stores no card cost. Both sheets route to that control, the user pays once, and the cost follows the level.
   - Test expectations come from the printed rules (a table of level → save, dice and conditions), never from the generator's own rule.
+- Round 32 (Astra round 31):
+  - A later line can change several actions. Split it by sentence and give each sentence to the action it names. A sentence that names none goes with the one before it; "This…/That…/It…" keeps the sentence it refers to. Check both actions' cards and both their Resolve outcomes.
+  - Match an action's printed name with and without its "Surge:" prefix, before any shorter name it contains ("Absolute Fix" before "Fix").
+  - Every card of an action with its own control uses that control on both sheets: the parent card, the standalone card and the ability's own card. Generic Resolve is suppressed on all of them.
+  - Roll the dice the text names (10d6 is ten dice, not 5d6 doubled). Assert the rolled formula and dice count against the caption.
+  - A per-combat free use is shared by every card of that action and both sheets. A manual Spend can't charge it while it's unspent, nor on the card that took it. Test both sheet orders, the paid follow-up and the reset in a new combat.
+  - A hidden actor's card about itself (the speaker included) is GM-only.
