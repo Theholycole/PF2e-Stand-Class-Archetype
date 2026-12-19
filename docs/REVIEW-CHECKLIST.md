@@ -14,3 +14,12 @@ Check each before sending a milestone. Each line has a test or a live check.
 - A new item never reuses an existing slug: every 0.6.0 id keeps pack, type and slug (test/packs, fixtures/ids-0.6.0.json).
 - Type limits that change with level take the level (Colony Power C from 11th; test/stand-math).
 - No card shows two buttons for the same roll.
+- Round 2 (Astra M1):
+  - One payment per card: the GM alone writes; the card's `spent`/`used` flags decide (payDecision); a double click pays once (live: 3 clicks, 1 point).
+  - Every top-level registration comes after the object it touches: test/load.test.js imports every script with stub globals.
+  - Relink is reciprocal both ways (pairsBothWays); an old partner is cleared only while it still points back.
+  - An automatic stand out of sight keeps its own HP through rebuilds (outOfSightHp); the flag clears when the stand stops qualifying.
+  - Recorded premade Strike adjustments come back after "Update stand" only for the same build and level; otherwise they are dropped and the GM is told. They are recorded without the runes the Stand Runes effect adds.
+  - Strikes without a save: the GM picks Hit/Critical hit/Miss per target. A critical hit "instead" drops the hit entries. Body-part abilities ask for one part first.
+  - Area abilities measure from the stand's own token; with none, the GM rules. Shared MAP counts every stand attack and the card shows the next tier.
+  - The resolver lists the text's "On a …" lines so effects that aren't conditions are seen.
