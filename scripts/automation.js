@@ -11,6 +11,7 @@
 // applyDamage, so resistances and weaknesses apply. What a card can't know (who the area really spares, cover, "the GM decides")
 // stays with the GM: every card lists what it did.
 import * as M from "./automation-math.js";
+import * as P from "./placement-math.js";
 import { payDecision } from "./cost-math.js";
 import { reciprocal } from "./stand-pairs-math.js";
 
@@ -1666,13 +1667,96 @@ const typeUser = (actor) => (actor?.type === "character" ? actor : userActor(act
 const DAY = 86400;
 const dayOf = (t = game.time.worldTime) => Math.floor(t / DAY);
 /** A free square next to a token (the first of the eight around it that no other token covers), in grid squares. */
-function freeNextTo(t, scene = canvas.scene) {
-    const g = scene.grid.size, me = sq(t), taken = (x, y) => scene.tokens.some((o) => o.id !== t.id && !o.hidden && x >= Math.round(o.x / g) && x < Math.round(o.x / g) + (o.width ?? 1) && y >= Math.round(o.y / g) && y < Math.round(o.y / g) + (o.height ?? 1));
-    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-        const x = dx > 0 ? me.x + me.w : dx < 0 ? me.x - 1 : me.x, y = dy > 0 ? me.y + me.h : dy < 0 ? me.y - 1 : me.y;
-        if (x >= 0 && y >= 0 && !taken(x, y)) return { x: x * g, y: y * g };
+/* ---------- (round 35) Placement: one test for every token this module puts on the map ---------- */
+/** The playable area in squares (the scene's padding is outside). */
+function sceneBounds(scene = canvas.scene) {
+    const g = scene.grid.size, r = scene.dimensions?.sceneRect;
+    return r ? { x: Math.round(r.x / g), y: Math.round(r.y / g), w: Math.round(r.width / g), h: Math.round(r.height / g) } : null;
+}
+/** No wall (or level surface) of this kind between two points: "sight" for seeing, "move" for line of effect (a window blocks it). */
+function wallClear(type, a, b, elevation = 0) {
+    const o = { x: a.x, y: a.y, elevation }, d = { x: b.x, y: b.y, elevation };
+    try { if (canvas.scene?.testSurfaceCollision?.(o, d, { type, mode: "any" })) return false; } catch (e) { /* no surfaces on this scene */ }
+    const be = globalThis.CONFIG?.Canvas?.polygonBackends?.[type];
+    return !be || !be.testCollision(o, d, { type, mode: "any" });
+}
+const PLACE_TEXT = {
+    bounds: "That space is outside the map.",
+    adjacent: "Manifest Stand needs an open space adjacent to you (diagonals count).",
+    occupied: "That space isn't open.",
+    sight: "You can't see that space.",
+    effect: "Something solid is in the way (no line of effect to that space).",
+};
+/**
+ * (round 35) Why this footprint can't take a token, as text, or null. spot {x,y,w,h} in squares; `ut` the creature it's placed by
+ * (adjacency, sight and line of effect are from its token; elevation is its elevation). Occupants are every token on the map, hidden
+ * ones too (the text never says who is there); `knownOnly` (a player's own pre-check) skips the ones hidden from them. Sight is tested
+ * from the user's token against walls (and a blinded user sees nothing), never from the GM's view, shared sight or explored fog.
+ */
+export function placementProblem({ scene = canvas.scene, spot, ut = null, mode = null, ignore = [], sight = true, effect = true, knownOnly = false }) {
+    const g = scene.grid.size, z = ut?.elevation ?? spot.z ?? 0, from = ut ? { ...sq(ut), z } : null;
+    const skip = new Set([...ignore, ut?.id].filter(Boolean));
+    const occupants = scene.tokens.filter((t) => !skip.has(t.id) && onMap(t) && !(knownOnly && t.hidden && !game.user.isGM)).map((t) => ({ ...sq(t), z: t.elevation ?? 0 }));
+    const eye = ut ? { x: ut.x + (ut.width ?? 1) * g / 2, y: ut.y + (ut.height ?? 1) * g / 2 } : null, mid = (c) => ({ x: (c.x + 0.5) * g, y: (c.y + 0.5) * g });
+    const blind = !!ut?.actor?.hasCondition?.("blinded");
+    const code = P.spaceProblem({
+        spot: { ...spot, z }, bounds: sceneBounds(scene), occupants, from, mode,
+        sees: sight && eye ? (c) => !blind && wallClear("sight", eye, mid(c), z) : null,
+        reaches: effect && eye ? (c) => wallClear("move", eye, mid(c), z) : null,
+    });
+    return code ? PLACE_TEXT[code] : null;
+}
+/** The first open space adjacent to `t` for a w×h token (right, then clockwise), or null: never a blocked or off-map fallback. */
+function freeNextTo(t, scene = canvas.scene, { w = 1, h = 1, ignore = [], sight = false } = {}) {
+    const g = scene.grid.size;
+    const p = P.adjacentSpots(sq(t), w, h).find((s) => !placementProblem({ scene, spot: s, ut: t, mode: "adjacent", ignore, sight }));
+    return p ? { x: p.x * g, y: p.y * g } : null;
+}
+/** The nearest open space within `rings` squares of `t` (Leave Host: you come out where there's room). */
+function freeNear(t, scene = canvas.scene, { w = 1, h = 1, ignore = [], rings = 6 } = {}) {
+    const g = scene.grid.size, me = sq(t);
+    for (let r = 1; r <= rings; r++) {
+        for (let y = me.y - r - h + 1; y <= me.y + me.h + r - 1; y++) for (let x = me.x - r - w + 1; x <= me.x + me.w + r - 1; x++) {
+            const s = { x, y, w, h };
+            if (M.tokenDistance(me, s) !== r * 5) continue;
+            if (!placementProblem({ scene, spot: s, ut: t, ignore, sight: false })) return { x: x * g, y: y * g };
+        }
     }
-    return { x: t.x + (t.width ?? 1) * g, y: t.y };
+    return null;
+}
+/** The stand's footprint in squares. */
+export function standFootprint(user) {
+    const st = standActor(typeUser(user)), pt = st?.prototypeToken;
+    return { w: pt?.width ?? 1, h: pt?.height ?? 1 };
+}
+/** (round 35) Manifest Stand's checks for one footprint: "adjacent" (an open space next to you) or "longArm" (anywhere in range). */
+export function standSpotProblem(user, spot, mode = "adjacent", { knownOnly = false } = {}) {
+    user = typeUser(user);
+    const st = standActor(user), ut = tokenOf(user);
+    if (!st) return "You have no stand built yet.";
+    if (!ut) return `${user.name} has no token on this scene.`;
+    const fp = standFootprint(user), s = { x: spot.x, y: spot.y, w: fp.w, h: fp.h };
+    if (mode === "longArm") { const no = longArmCheck(user, s); if (no) return no; }
+    const ignore = canvas.scene.tokens.filter((t) => t.actorId === st.id).map((t) => t.id);
+    return placementProblem({ spot: s, ut, mode: mode === "adjacent" ? "adjacent" : null, ignore, knownOnly });
+}
+/** (round 35) Make the stand's token at a picked space after the full check (run where the token is made, just before). Refusal or null. */
+export async function placeStand(user, at, mode = "adjacent") {
+    user = typeUser(user);
+    const st = standActor(user), scene = canvas.scene;
+    const no = standSpotProblem(user, at, mode);
+    if (no) return no;
+    const g = scene.grid.size, ut = tokenOf(user, scene);
+    const td = await st.getTokenDocument({ x: at.x * g, y: at.y * g, elevation: ut?.elevation ?? 0 });
+    await scene.createEmbeddedDocuments("Token", [td.toObject()]);
+    return null;
+}
+/** The open spaces next to the user the stand could take (what a player can know: hidden tokens left out on their client). */
+export function openStandSpots(user, { knownOnly = true } = {}) {
+    user = typeUser(user);
+    const ut = tokenOf(user); if (!ut) return [];
+    const fp = standFootprint(user);
+    return P.adjacentSpots(sq(ut), fp.w, fp.h).filter((s) => !standSpotProblem(user, s, "adjacent", { knownOnly }));
 }
 
 /* ---------- Evolving: the current Act ---------- */
@@ -1726,9 +1810,12 @@ OPS.wornToggle = async ({ actorUuid }) => {
         await worn.delete();
         let where = "";
         if (ut && !scene.tokens.some((t) => t.actor?.id === stand.id)) {
-            const p = freeNextTo(ut, scene);
-            await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y })).toObject()]);
-            where = " into an adjacent space";
+            // (round 35) an open adjacent space for the stand's whole footprint, or none (no stacking, no space off the map)
+            const fp = standFootprint(user), p = freeNextTo(ut, scene, { w: fp.w, h: fp.h, ignore: scene.tokens.filter((t) => t.actorId === stand.id).map((t) => t.id) });
+            if (p) {
+                await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y, elevation: ut.elevation ?? 0 })).toObject()]);
+                where = " into an adjacent space";
+            } else where = " (no open space next to you: place it with Manifest Stand)";
         }
         return card(user, `${user.name}'s stand separates${where} (Worn Stand)`, ["It acts from its own space again; the merged bonuses end."]);
     }
@@ -1882,7 +1969,12 @@ async function eject(me, { stun = false, why = "" } = {}) {
     }
     await e.delete();
     const mt = tokenOf(me, scene);
-    if (mt && host) { const p = freeNextTo(host, scene); await placeAt(mt, p.x, p.y); }
+    // (round 35) out next to the host, or the nearest open space: never stacked on someone or off the map
+    if (mt && host) {
+        const p = freeNextTo(host, scene, { w: mt.width ?? 1, h: mt.height ?? 1, ignore: [mt.id] }) ?? freeNear(host, scene, { w: mt.width ?? 1, h: mt.height ?? 1, ignore: [mt.id] });
+        if (p) await placeAt(mt, p.x, p.y, host.elevation ?? 0);
+        else await card(me, `${me.name} leaves its host: no open space nearby (GM only)`, ["Move the token by hand."], { gmOnly: true });
+    }
     if (stun) await addCondition(me, "stunned", 1);
     return host;
 }
@@ -2426,11 +2518,13 @@ OPS.spawn = async ({ actorUuid, kind }) => {
     if (mine.length >= s.max) return refuse(`${user.name} already has ${s.max} ${s.name}${s.max > 1 ? "s" : ""} (the most at this level).`);
     const near = sourceToken(user) ?? tokenOf(user);
     if (!near) return refuse("Your stand (or you) needs a token on the scene.");
-    const taken = new Set(scene.tokens.map((t) => `${sq(t).x},${sq(t).y}`));
+    // (round 35) an open space next to the stand (or within 10 feet), checked like every placement: no stacking, nothing off the map
+    // or behind a wall, no silent fallback
     const ring = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [0, 2], [-2, 0], [0, -2]];
     const base = sq(near);
-    const spot = ring.map(([dx, dy]) => ({ x: base.x + (dx > 0 ? base.w - 1 + dx : dx), y: base.y + (dy > 0 ? base.h - 1 + dy : dy) })).find((p) => !taken.has(`${p.x},${p.y}`)) ?? { x: base.x + base.w, y: base.y };
-    const td = await a.getTokenDocument({ x: spot.x * g, y: spot.y * g, disposition: near.disposition, flags: { [MODULE_ID]: { until: game.time.worldTime + 60, owner: actorUuid } } });
+    const spot = ring.map(([dx, dy]) => ({ x: base.x + (dx > 0 ? base.w - 1 + dx : dx), y: base.y + (dy > 0 ? base.h - 1 + dy : dy), w: 1, h: 1 })).find((p) => !placementProblem({ scene, spot: p, ut: near, sight: false }));
+    if (!spot) return refuse(`No open space next to ${near.name} for the ${s.name}.`);
+    const td = await a.getTokenDocument({ x: spot.x * g, y: spot.y * g, elevation: near.elevation ?? 0, disposition: near.disposition, flags: { [MODULE_ID]: { until: game.time.worldTime + 60, owner: actorUuid } } });
     const [t] = await scene.createEmbeddedDocuments("Token", [td.toObject()]);
     if (s.invisible) await t.actor.increaseCondition("invisible");
     await card(user, `${user.name} makes a ${s.name}`, [`Level ${s.level} minion: AC ${s.ac}, ${s.hp} HP, saves +${s.save}, ${[{ strike: s.strike, attack: s.attack, damage: s.damage, damageType: s.damageType }, ...(s.extraStrikes ?? [])].map((x) => `${x.strike} +${x.attack} (${x.damage} ${x.damageType})`).join(", ")}. It lasts 1 minute; command it with 1 action.`, `${mine.length + 1} of ${s.max}.`]);
@@ -2833,7 +2927,7 @@ async function pickConditions(actor, { multi = false } = {}) {
 }
 
 /** Ask for a point on the canvas (a grid point for a burst, or the square under the cursor). */
-export function pickPoint(prompt, { square = false } = {}) {
+export function pickPoint(prompt, { square = false, w = 1, h = 1 } = {}) {
     return new Promise((resolve) => {
         ui.notifications.info(`${prompt} (right-click to cancel)`);
         const stage = canvas.stage;
@@ -2842,6 +2936,8 @@ export function pickPoint(prompt, { square = false } = {}) {
             if (ev.button === 2) return done(null);
             const pos = ev.getLocalPosition(canvas.tokens);
             const g = canvas.grid.size;
+            // (round 35) a footprint larger than a square is centred on the click
+            if (square && (w > 1 || h > 1)) { const p = P.spotAt(pos.x, pos.y, g, w, h); return done({ x: p.x, y: p.y }); }
             if (square) return done({ x: Math.floor(pos.x / g), y: Math.floor(pos.y / g) });
             return done({ x: Math.round(pos.x / g), y: Math.round(pos.y / g) });
         };
@@ -3836,7 +3932,8 @@ export function longArmCheck(user, point) {
     const ut = tokenOf(user), feet = tetherOf(user);
     if (!ut) return `Long Arm: ${user.name} has no token on this scene.`;
     if (!feet) return "Long Arm: your stand has no Range grade recorded (rebuild it).";
-    const d = M.tokenDistance(sq(ut), { x: point.x, y: point.y, w: 1, h: 1 });
+    // (round 35) the stand's whole footprint
+    const fp = standFootprint(user), d = M.tokenDistance(sq(ut), { x: point.x, y: point.y, w: point.w ?? fp.w, h: point.h ?? fp.h });
     if (d > feet) return `Long Arm: that square is ${d} feet from you; your stand's range is ${feet} feet.`;
     return null;
 }
@@ -3888,6 +3985,8 @@ OPS.reform = async ({ actorUuid, point }) => {
     if (!point || !t) return refuse("Undying Remnant: click a square on the scene (your token must be on it).");
     const s = sq(t);
     if (at && M.tokenDistance({ x: at.x, y: at.y, w: s.w, h: s.h }, { x: point.x, y: point.y, w: s.w, h: s.h }) > 30) return refuse("Undying Remnant: that square is more than 30 feet from where you scattered.");
+    // (round 35) an open space on the map, like any placement (no stacking; the text never says who is there)
+    { const no = placementProblem({ spot: { x: point.x, y: point.y, w: s.w, h: s.h, z: t.elevation ?? 0 }, ignore: [t.id], sight: false, effect: false }); if (no) return refuse(`Undying Remnant: ${no}`); }
     const g = canvas.scene.grid.size;
     await placeAt(t, point.x * g, point.y * g, t.elevation ?? 0);
     await t.update({ hidden: false }, quietOpts());

@@ -4,7 +4,7 @@ import { registerLinkSpells } from "./link-spells.js";
 import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
-import { abilityButtons, actGate, autoButtons, autoFromSocket, firstUseOf, freeReceipt, hasLongArm, longArmCheck, payCard, payReply, pickPoint, run as runAuto, waivedCost } from "./automation.js";
+import { abilityButtons, actGate, autoButtons, autoFromSocket, firstUseOf, freeReceipt, hasLongArm, longArmCheck, openStandSpots, payCard, payReply, pickPoint, placeStand, run as runAuto, standFootprint, standSpotProblem, waivedCost } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
 import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
@@ -88,7 +88,7 @@ Hooks.once("ready", () => {
         // (12-19, Astra round 6) a GM refusal meant for this player (a stale first-use dialog, no target left)
         if (data?.type === "notice") { if (data.to === game.user.id) ui.notifications.warn(data.text); return; }
         if (game.user !== game.users.activeGM) return;
-        if (data?.type === "toggle") toggleStand(data.userUuid, data.at ?? null, data.from ?? null).catch((e) => console.error(MODULE_ID, e));
+        if (data?.type === "toggle") toggleStand(data.userUuid, data.at ?? null, data.from ?? null, data.mode ?? null).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
@@ -163,24 +163,50 @@ async function bodyId() {
 /* Manifest Stand                               */
 /* -------------------------------------------- */
 
-function requestToggle(user, at = null) {
+/**
+ * (round 35) Manifest Stand: while the stand is absent, the controlling player picks an open adjacent space (diagonals count), snapped
+ * to the stand's footprint; right-click cancels. While it's out, the same button unmanifests it (one click, never a free move).
+ * The pick is checked here (what this player can know) and again where the token is made, just before it's made.
+ */
+async function requestToggle(user, at = null, mode = null) {
+    if (!at && !standOut(user)) {
+        at = await chooseStandSpot(user, "adjacent");
+        if (!at) return;
+        mode = "adjacent";
+    }
     // (0.5.10) a player allowed to create and delete tokens places their own stand; otherwise the GM's client does it
-    if (game.user === game.users.activeGM || (game.user.can("TOKEN_CREATE") && game.user.can("TOKEN_DELETE"))) return toggleStand(user.uuid, at);
+    if (game.user === game.users.activeGM || (game.user.can("TOKEN_CREATE") && game.user.can("TOKEN_DELETE"))) return toggleStand(user.uuid, at, null, mode);
     if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in to place the stand's token (or give players Foundry's Create Tokens and Delete Tokens permissions).");
-    game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid, at, from: game.user.id });
+    game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid, at, mode, from: game.user.id });
+}
+/** (round 35) Pick the stand's space: "adjacent" (Manifest Stand) or "longArm" (anywhere in range). Null when cancelled. */
+async function chooseStandSpot(user, mode) {
+    const { w, h } = standFootprint(user);
+    if (mode === "adjacent" && !openStandSpots(user).length) { ui.notifications.warn("Manifest Stand: there's no open space next to you that you can see for your stand."); return null; }
+    const prompt = mode === "longArm" ? "Long Arm: click the space to manifest your stand in" : "Manifest Stand: click an open space next to you (diagonals count)";
+    for (let tries = 0; tries < 12; tries++) {
+        const p = await pickPoint(prompt, { square: true, w, h });
+        if (!p) return null;
+        const no = standSpotProblem(user, p, mode, { knownOnly: true }) ?? (standOut(user) ? STAND_OUT[mode] : null);
+        if (!no) return p;
+        ui.notifications.warn(`${no} Pick another space.`);
+        if (standOut(user)) return null;
+    }
+    return null;
 }
 /** (round 24) Long Arm: manifest the stand on a clicked square within its range (checked here and again where it's placed). */
 // (round 25) Long Arm changes where Manifest Stand puts the stand, nothing more: while it's out, Manifest Stand unmanifests it, and a
 // new square needs a fresh Manifest.
 const standOut = (user) => { const st = standOf(user); return !!st && !!canvas.scene?.tokens.some((t) => t.actorId === st.id); };
 const LONG_ARM_OUT = "Long Arm: your stand is already manifested. Manifest Stand unmanifests it; manifest it again to pick a new square.";
+const STAND_OUT = { longArm: LONG_ARM_OUT, adjacent: "Manifest Stand: your stand is already manifested (Manifest Stand unmanifests it)." };
 async function longArmManifest(user) {
     if (standOut(user)) return ui.notifications.warn(LONG_ARM_OUT);
-    const p = await pickPoint("Long Arm: click the square to manifest your stand in", { square: true });
+    const no = longArmCheck(user, { x: 0, y: 0, w: 0, h: 0 });
+    if (no && !/feet from you/.test(no)) return ui.notifications.warn(no);
+    const p = await chooseStandSpot(user, "longArm");
     if (!p) return;
-    const no = longArmCheck(user, p) ?? (standOut(user) ? LONG_ARM_OUT : null);
-    if (no) return ui.notifications.warn(no);
-    requestToggle(user, p);
+    requestToggle(user, p, "longArm");
 }
 
 /** Run by the active GM: remove the stand's tokens from the scene, or place one next to the user's token. */
@@ -188,29 +214,25 @@ function refuseToggle(text, from) {
     if (from && from !== game.user.id) game.socket.emit(SOCKET, { type: "notice", to: from, text });
     else ui.notifications.warn(text);
 }
-async function toggleStand(userUuid, at = null, from = null) {
+async function toggleStand(userUuid, at = null, from = null, mode = null) {
     const user = await fromUuid(userUuid);
     const stand = standOf(user);
     const scene = canvas.scene;
     if (!user || !stand || !scene) return;
     const existing = scene.tokens.filter((t) => t.actorId === stand.id);
-    // (round 24) Long Arm: manifest anywhere within range. (round 25) only while the stand is absent: never a free move
-    if (at) {
-        const no = existing.length ? LONG_ARM_OUT : longArmCheck(user, at);
-        if (no) return refuseToggle(no, from);
-        const g = scene.grid.size;
-        const token = await stand.getTokenDocument({ x: at.x * g, y: at.y * g });
-        return scene.createEmbeddedDocuments("Token", [token.toObject()]);
-    }
+    // (round 25) a placement only while the stand is absent: never a free move (a stale pick from before it came out is refused)
     if (existing.length) {
+        if (at) return refuseToggle(STAND_OUT[mode ?? "longArm"] ?? LONG_ARM_OUT, from);
         await scene.deleteEmbeddedDocuments("Token", existing.map((t) => t.id));
         return;
     }
-    const userToken = scene.tokens.find((t) => t.actorId === user.id);
-    if (!userToken) return ui.notifications.warn(`${user.name} has no token on this scene.`);
-    const grid = scene.grid.size;
-    const token = await stand.getTokenDocument({ x: userToken.x + userToken.width * grid, y: userToken.y });
-    await scene.createEmbeddedDocuments("Token", [token.toObject()]);
+    // (round 35) no square picked: nothing is placed (never a silent space to the right)
+    if (!at) return refuseToggle("Manifest Stand: pick an open space next to you for your stand (click Manifest again).", from);
+    mode ??= "longArm";   // (round 24/25) a Long Arm request from before modes
+    // (round 35) checked again here, just before the token is made: bounds, the whole footprint unoccupied (hidden tokens too, never
+    // named), adjacency or Long Arm's range, the user's own sight and line of effect, at the user's elevation
+    const no = await placeStand(user, at, mode);
+    if (no) return refuseToggle(`${no} Nothing was placed; pick another space.`, from);
 }
 
 /* -------------------------------------------- */
