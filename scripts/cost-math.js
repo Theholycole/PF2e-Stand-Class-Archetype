@@ -53,6 +53,14 @@ export function actionSteps(html, { name = null } = {}) {
         const base = m[1].match(/^\s*(\d+|one|two|three) actions?\b/i);
         if (!base) continue;
         const steps = [...m[1].matchAll(/(\d+|one|two|three) actions? (?:from|at) (\d+)(?:st|nd|rd|th)\b/gi)].map((x) => [Number(x[2]), n(x[1])]);
+        // (round 37) a later level section of the card that changes this action's cost in a sentence of its own: "17th level. The String
+        // Net surge costs 1 action instead of 2."
+        const after = text.slice(m.index + m[0].length);
+        for (const sec of after.matchAll(/\b(\d+)(?:st|nd|rd|th) level\.\s*([^]*?)(?=\b\d+(?:st|nd|rd|th) level\.|$)/gi)) {
+            const c = sec[2].match(/\bcosts? (\d+|one|two|three) actions?\b(?![^.]*Stand Point)/i);
+            if (c) steps.push([Number(sec[1]), n(c[1])]);
+        }
+        steps.sort((x, y) => x[0] - y[0]);
         return steps.length ? { base: n(base[1]), steps } : null;
     }
     return null;

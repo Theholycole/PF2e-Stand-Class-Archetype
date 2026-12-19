@@ -47,7 +47,7 @@ for (const [pack, items] of Object.entries(packs)) {
             // (round 31) an action whose own control pays (Rewind the Round: the daily rewind, 2 points, 1 from 13th) gets no stored
             // cost, so its card has no second Spend path
             // (round 36) "(2 actions, 1 Stand Point; 1 action from 9th)": the card's action count at each level (the sheet follows it)
-            const acts = actionSteps(own, { name: item.name });
+            const acts = actionSteps(String(item.system.description?.value ?? ""), { name: item.name });
             if (acts) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), actionBase: acts.base, actionSteps: acts.steps } };
             if (cost && !OWN_PAY.has(item.system.slug)) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost, ...(steps ? { pointCostSteps: steps } : {}) } };
         }

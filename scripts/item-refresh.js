@@ -5,6 +5,7 @@
 // level taken, choice-set picks, key attribute, uses left, PF2e's grant links). Effects and conditions are left alone. The item keeps
 // its id, so grants, stand-sheet mirrors and macros still point at it. The GM gets one whispered list of what changed.
 import { refreshUpdate } from "./item-refresh-math.js";
+import { holderLevel, syncActionCosts } from "./action-cost.js";
 import { repairAll } from "./grant-repair.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
@@ -59,13 +60,15 @@ export async function refreshAll({ actors = game.actors, report = true } = {}) {
             if (!cache.has(uuid)) cache.set(uuid, await fromUuid(uuid).catch(() => null));
             const source = cache.get(uuid);
             if (!source) continue;
-            const update = refreshUpdate(item.toObject(), source.toObject(), MODULE_ID);
+            const update = refreshUpdate(item.toObject(), source.toObject(), MODULE_ID, { level: holderLevel(actor) });
             if (update) updates.push(update);
         }
         if (!updates.length) continue;
         await actor.updateEmbeddedDocuments("Item", updates, { recursive: false, render: false, [MODULE_ID]: { refresh: true } });
         done.push({ actor: actor.name, items: updates.map((u) => u.name) });
     }
+    // (round 37) every level-based action cost set for its holder's level once the copies are current (the ready pass may have run first)
+    for (const actor of actors) { try { await syncActionCosts(actor); } catch (e) { console.error(MODULE_ID, "action cost", actor.name, e); } }
     if (report && done.length) {
         const count = done.reduce((n, d) => n + d.items.length, 0);
         ui.notifications.info(`Stand module: updated ${count} item${count === 1 ? "" : "s"} on ${done.length} actor${done.length === 1 ? "" : "s"} to the new version.`);

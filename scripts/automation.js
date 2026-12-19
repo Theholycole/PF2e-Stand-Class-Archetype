@@ -1991,8 +1991,9 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     // (round 23) "on your side" means the same PF2e alliance (party / opposition), both known: matching dispositions prove nothing
     // (round 24) only a set alliance (or a player-owned actor) counts: PF2e reads an unset alliance on an unowned actor as "opposition",
     // so two GM-run actors with nothing set would look allied
-    const sideOf = (a) => (a?._source ? a._source.system?.details?.alliance ?? (a.hasPlayerOwner ? "party" : null) : a?.alliance ?? null);
-    const ally = !!sideOf(me) && sideOf(me) === sideOf(t.actor), byGM = !from || !!game.users?.get?.(from)?.isGM;
+    // (round 37) the one shared side (side()): an explicit neutral (null) host is never "on your side", even player-owned; a stand without
+    // its own alliance takes its user's. Only a known, matching alliance skips the GM's question.
+    const ally = !!side(me) && side(me) === side(t.actor), byGM = !from || !!game.users?.get?.(from)?.isGM;
     let isWilling = false;
     if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications?.api?.DialogV2?.confirm?.({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
     const noSaveNeeded = unconscious || isWilling;

@@ -1528,3 +1528,52 @@ test("round 36: Heat Theft's surge: the critical failure note keeps linguistic a
     assert.equal(AC.holderLevel({ level: 1, flags: { [MOD]: { user: "Actor.U9" } } }), 9);
     assert.equal(C.actionsAt({ pointCost: 1 }, 9), null, "a card without steps keeps its own cost");
 });
+
+test("round 37: Possession skips the GM's question only for a known, matching alliance: an explicit neutral player-owned host is asked (declined: it rolls Will); party skips; opposition is asked; a stand host takes its user's side", async () => {
+    const run = async (hostSide, opts = {}) => {
+        const standOf = opts.standOf;
+        const w = world(), p = possWorld(w);
+        p.u._source = { system: { details: { alliance: "party" } } };
+        if ("standOf" in opts) {
+            const owner = actor({ uuid: "Actor.hu", name: "Host's user" }); owner._source = { system: { details: { alliance: standOf } } }; w.actors.set(owner.uuid, owner);
+            p.h._source = { system: { details: {} } }; p.h.flags[MOD] = { ...(p.h.flags[MOD] ?? {}), user: owner.uuid };
+        } else p.h._source = { system: { details: { alliance: hostSide } } };
+        p.h.hasPlayerOwner = true;
+        let asked = 0; foundry.applications.api = { DialogV2: { confirm: async () => { asked++; return false; } } };
+        await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true });
+        return [asked, p.rolls.n];
+    };
+    assert.deepEqual(await run(null), [1, 1], "explicit neutral: asked, declined, rolls");
+    assert.deepEqual(await run("party"), [0, 0], "party: taken at its word");
+    assert.deepEqual(await run("opposition"), [1, 1], "opposition: asked");
+    assert.deepEqual(await run(undefined, { standOf: "party" }), [0, 0], "a stand host of a party user");
+    assert.deepEqual(await run(undefined, { standOf: null }), [1, 1], "a stand host of a neutral user");
+});
+test("round 37: level-based action costs survive an item refresh (existing and legacy copies, user and stand), and String Net's 17th-level sentence counts", async () => {
+    const { refreshUpdate } = await import("../scripts/item-refresh-math.js");
+    const { actionUpdate } = await import("../scripts/action-cost.js");
+    const read = (slug) => JSON.parse(fs.readFileSync(new URL(`../packs/_source/stand-abilities/${slug}.json`, import.meta.url), "utf8"));
+    const heat = read("heat-theft-surge");
+    const legacy = structuredClone(heat); delete legacy.flags[MOD].actionSteps; delete legacy.flags[MOD].actionBase; legacy._id = "L";
+    const current = structuredClone(heat); current.system.actions.value = 1; current._id = "C";
+    // at 9th: the legacy copy becomes 1 action; the current one stays 1 (no update needed for the count)
+    const a = refreshUpdate(legacy, heat, MOD, { level: 9 });
+    assert.equal(a.system.actions.value, 1);
+    assert.equal(actionUpdate({ ...a, id: "L" }, 9), null);
+    const b = refreshUpdate(current, heat, MOD, { level: 9 });
+    assert.equal(b, null, "an up-to-date 1-action copy at 9th isn't touched");
+    // a second refresh without reload changes nothing; the level unknown keeps the copy's own count
+    assert.equal(refreshUpdate({ ...current, ...a, system: a.system, flags: a.flags }, heat, MOD, { level: 9 }), null);
+    assert.equal(refreshUpdate(current, heat, MOD), null);
+    // level down to 8: 2 actions
+    assert.equal(refreshUpdate(current, heat, MOD, { level: 8 }).system.actions.value, 2);
+    // String Net: 2 actions to 16th, 1 from 17th, back to 2 at 16th
+    const net = read("unravel-surge-string-net");
+    assert.deepEqual([net.flags[MOD].actionBase, net.flags[MOD].actionSteps], [2, [[17, 1]]]);
+    const item = { id: "n", flags: net.flags, system: { actions: { value: 2 } } };
+    assert.equal(actionUpdate(item, 16), null);
+    assert.deepEqual(actionUpdate(item, 17), { _id: "n", "system.actions.value": 1 });
+    item.system.actions.value = 1;
+    assert.deepEqual(actionUpdate(item, 16), { _id: "n", "system.actions.value": 2 });
+    assert.equal(refreshUpdate({ ...structuredClone(net), _id: "n" }, net, MOD, { level: 17 }).system.actions.value, 1);
+});

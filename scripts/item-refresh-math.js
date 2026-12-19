@@ -70,7 +70,7 @@ export function keepSelections(oldRules = [], newRules = []) {
  * @param {object} source    its compendium version, as toObject()
  * @param {string} moduleId  this module's id (its own flags on the copy: `mirror` kept, the compendium's others taken)
  */
-export function refreshUpdate(oldItem, source, moduleId) {
+export function refreshUpdate(oldItem, source, moduleId, { level = null } = {}) {
     if (!oldItem || !source || SKIPPED_TYPES.has(oldItem.type) || oldItem.type !== source.type) return null;
     const system = clone(source.system) ?? {};
     system.rules = keepSelections(oldItem.system?.rules ?? [], source.system?.rules ?? []);
@@ -88,6 +88,14 @@ export function refreshUpdate(oldItem, source, moduleId) {
     if (oldItem.flags?.[moduleId]?.mirror !== undefined) own.mirror = oldItem.flags[moduleId].mirror;
     if (Object.keys(own).length || oldItem.flags?.[moduleId] !== undefined) flags[moduleId] = own;
     else delete flags[moduleId];
+    // (round 37) an action whose cost drops with level ("1 action from 9th"): the copy keeps the count its holder's level gives (or the
+    // one it has, when the level isn't known), never the pack's base count
+    const steps = source.flags?.[moduleId]?.actionSteps;
+    if (steps && system.actions) {
+        let at = level === null ? (oldItem.system?.actions?.value ?? system.actions.value) : (source.flags[moduleId].actionBase ?? system.actions.value);
+        if (level !== null) for (const [lv, c] of steps) if (level >= lv) at = c;
+        system.actions = { ...system.actions, value: at };
+    }
     const next = { name: source.name, img: source.img, system, flags };
     const before = { name: oldItem.name, img: oldItem.img, system: oldItem.system, flags: oldItem.flags ?? {} };
     if (stable(next) === stable(before)) return null;
