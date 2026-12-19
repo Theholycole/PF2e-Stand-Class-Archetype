@@ -27,6 +27,7 @@ function problems(list) {
 }
 
 let asking = false;
+const waiting = new Map();
 async function check(list) {
     if (asking || game.user !== game.users.activeGM) return;
     const { owners, broken } = problems(list);
@@ -43,8 +44,10 @@ async function check(list) {
             yes: { label: "Give Owner" }, no: { label: "Leave as is" },
         });
         if (!ok) return;
-        for (const { stand, ids } of owners) await stand.update({ ownership: withOwners(stand._source.ownership, ids) }, { diff: false, recursive: false });
-        ui.notifications.info(`Stand ownership updated for ${owners.length} stand${owners.length === 1 ? "" : "s"}.`);
+        // (12-19 live check) re-read at the click: a fix made while the prompt was open isn't redone
+        const now = problems(list).owners;
+        for (const { stand, ids } of now) await stand.update({ ownership: withOwners(stand._source.ownership, ids) }, { diff: false, recursive: false });
+        if (now.length) ui.notifications.info(`Stand ownership updated for ${now.length} stand${now.length === 1 ? "" : "s"}.`);
     } finally { asking = false; }
 }
 
@@ -55,7 +58,10 @@ export function registerStandPairs(fns) {
         if (!("ownership" in changes) || game.user !== game.users.activeGM) return;
         const user = actor.type === "character" ? actor : api.userOf(actor);
         const stand = actor.type === "character" ? api.standOf(actor) : actor;
-        if (user && stand) check([{ user, stand }]).catch((e) => console.error(MODULE_ID, "stand pairs", e));
+        // (12-19 live check) wait a moment: a GM giving ownership on the character and then the stand isn't asked in between
+        if (!user || !stand) return;
+        clearTimeout(waiting.get(user.id));
+        waiting.set(user.id, setTimeout(() => { waiting.delete(user.id); check([{ user, stand }]).catch((e) => console.error(MODULE_ID, "stand pairs", e)); }, 1500));
     });
 }
 
