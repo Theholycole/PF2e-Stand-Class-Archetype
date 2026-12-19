@@ -179,7 +179,6 @@ async function spendPoint(actor, n = 1, messageId = null) {
 
 /* One payment per card (12-19, Astra S4). The GM is the only writer: it checks the message's "spent" flag, claims it, then takes the
  * points (and gives the claim back if that fails), one card at a time. A player's client asks the GM and waits for the answer. */
-const PAYING = new Set();
 const PAY_WAIT = new Map();
 let payReq = 0;
 export async function payCard({ actorUuid, messageId, cost, use = false }) {
@@ -189,39 +188,52 @@ export async function payCard({ actorUuid, messageId, cost, use = false }) {
         const answer = new Promise((resolve) => { PAY_WAIT.set(reqId, resolve); setTimeout(() => { if (PAY_WAIT.delete(reqId)) resolve({ ok: false, text: "the GM didn't answer" }); }, 10000); });
         game.socket.emit(SOCKET, { type: "auto", op: "payCard", args: { actorUuid, messageId, cost, use, reqId, from: game.user.id } });
         const r = await answer;
-        if (!r.ok && r.text) ui.notifications.warn(r.text);
+        if (r.text) ui.notifications.warn(r.text);
         return r.ok;
     }
     const r = await payAsGM({ actorUuid, messageId, cost, use });
-    if (!r.ok && r.text) ui.notifications.warn(r.text);
+    if (r.text) ui.notifications.warn(r.text);
     return r.ok;
 }
 export function payReply({ reqId, ok, text }) {
     const resolve = PAY_WAIT.get(reqId);
     if (resolve) { PAY_WAIT.delete(reqId); resolve({ ok, text }); }
 }
-export async function payAsGM({ actorUuid, messageId, cost, use = false }) {
+/* (12-19, Astra round 2 S4) Payments run one at a time on the GM's client, so two cards can't both take the last point: each payment
+ * reads the card's flags and the pool's balance inside the queue, after the one before it has finished writing. */
+let PAY_CHAIN = Promise.resolve();
+export function payAsGM(args) {
+    const run = PAY_CHAIN.then(() => payNow(args));
+    PAY_CHAIN = run.catch(() => {});
+    return run;
+}
+async function payNow({ actorUuid, messageId, cost, use = false }) {
     const message = game.messages.get(messageId);
     if (!message) return { ok: false, text: "That card is gone." };
     // a paid use (an automation button) happens once per card; the plain Spend button only pays (cost-math.js payDecision)
     let pool = actorFrom(actorUuid);
     const user = pool?.type !== "character" ? userActor(pool) : null;
     if (user?.system?.resources?.focus) pool = user;
-    const focus = pool?.system?.resources?.focus;
-    const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: PAYING.has(messageId), focus: focus?.value });
+    const before = pool?.system?.resources?.focus?.value;
+    const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
     if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
-    PAYING.add(messageId);
     try {
         await message.update({ [`flags.${MODULE_ID}.spent`]: cost, ...(use ? { [`flags.${MODULE_ID}.used`]: true } : {}) });
-        try { await pool.update({ "system.resources.focus.value": focus.value - cost }); }
+        try { await pool.update({ "system.resources.focus.value": before - cost }); }
         catch (e) { await message.update({ [`flags.${MODULE_ID}.-=spent`]: null, [`flags.${MODULE_ID}.-=used`]: null }).catch(() => {}); throw e; }
-        await ChatMessage.create({ speaker: message.speaker, content: `<p>${esc(pool.name)} spends ${cost} Stand Point${cost > 1 ? "s" : ""} (${focus.value - cost} left).</p>` });
-        return { ok: true };
     } catch (e) {
         console.error(MODULE_ID, "payCard", e);
         return { ok: false, text: "Spending failed; nothing was taken. Check F12." };
-    } finally { PAYING.delete(messageId); }
+    }
+    // the points are taken: a receipt that fails to post is only a warning, never "nothing was taken"
+    try {
+        await ChatMessage.create({ speaker: message.speaker, content: `<p>${esc(pool.name)} spends ${cost} Stand Point${cost > 1 ? "s" : ""} (${before - cost} left).</p>` });
+    } catch (e) {
+        console.error(MODULE_ID, "payCard receipt", e);
+        return { ok: true, text: `${pool.name} spent ${cost} Stand Point${cost > 1 ? "s" : ""} (${before - cost} left), but the chat receipt couldn't be posted.` };
+    }
+    return { ok: true };
 }
 
 /** Per-combat free uses (Time Skip, Redirect Misfortune, Accelerate, Rage Field): free while any are left, then a surge. */
