@@ -1979,6 +1979,7 @@ async function resolveDialog(item, actor, parsed) {
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
         ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th style="text-align:left">Applies on</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}</tr>${rows}</table>` : ""}
+        ${(() => { const said = M.degreeSentences(item.system.description?.value); return said.length ? `<p style="font-size:var(--font-size-12);margin:4px 0">As written (anything that isn't a condition is applied by hand):<br>${said.map(esc).join("<br>")}</p>` : ""; })()}
         ${mention.length ? `<p style="font-size:var(--font-size-12)">Mentioned, not applied (removed, prevented or a requirement): ${mentionLinks}</p>` : ""}
         ${strikeLike ? `<p style="margin-bottom:0">Each target's result:</p>${T.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><select name="res_${t.id}">${opt("hit", "Hit", true)}${opt("crit", "Critical hit")}${opt("miss", "Miss")}</select></div>`).join("")}` : ""}
         ${cubeNote ? `<p style="font-size:var(--font-size-12)">${esc(cubeNote)}</p>` : ""}

@@ -210,6 +210,9 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     const item = message.item;
     const actor = message.actor;
     if (!item || !actor || !item.system?.traits?.value?.includes("stand")) return;
+    // (12-19, Astra screenshots 02/03) the card's icon is PF2e's action glyph, which the title already shows: hide the repeat
+    const icon = html.querySelector(".card-header img");
+    if (icon && /\/icons\/actions\//.test(icon.getAttribute("src") ?? "")) icon.style.display = "none";
     const owner = actor.isOwner;
     const row = document.createElement("div");
     row.className = "stand-buttons";

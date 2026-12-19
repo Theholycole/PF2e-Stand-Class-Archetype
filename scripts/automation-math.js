@@ -560,3 +560,10 @@ export function mapGuide(n) {
     if (!Number.isFinite(n)) return "Your next Strike this turn (yours or your stand's) uses the next multiple attack penalty tier.";
     return n >= 2 ? "Your next Strike this turn (yours or your stand's) uses the third tier: –10 (–8 agile)." : "Your next Strike this turn (yours or your stand's) uses the second tier: –5 (–4 agile).";
 }
+
+/** (12-19, Astra screenshot 04) The text's own "On a failure, …" sentences, shown in the resolver so effects that aren't conditions
+ * (a Speed penalty, a follow-on penalty) stay in view for the GM. Plain text; nothing here is applied. */
+export function degreeSentences(html) {
+    const text = String(html ?? "").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    return [...text.matchAll(/(?<=^|[.;]\s)(On a (?:critical )?(?:failure|success|hit|miss)[^.]*\.)/gi)].map((m) => m[1].trim());
+}

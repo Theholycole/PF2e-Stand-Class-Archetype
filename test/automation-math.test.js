@@ -252,3 +252,13 @@ test("(Astra P5) Overwhelm tells the next Strike's shared MAP tier", async () =>
     assert.equal(M.overwhelmRadius(12), 10);
     assert.equal(M.overwhelmRadius(13), 15);
 });
+
+test("(Astra 04) the resolver shows Snap Shut's Speed penalty and follow-on as written", async () => {
+    const M = await import("../scripts/automation-math.js");
+    const fs = await import("node:fs");
+    const h = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/web-control-snap-shut.json", import.meta.url))).system.description.value;
+    const s = M.degreeSentences(h);
+    assert.equal(s.length, 2);
+    assert.match(s[0], /^On a failure, the –10-foot Speed penalty/);
+    assert.match(s[1], /immobilized until the start of your next turn, then the penalty for 1 round/);
+});
