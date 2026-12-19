@@ -165,3 +165,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - An action card gets its own controls when the feature's action lives on it, on both sheets. Suppress generic Resolve where Resolve can't do the action. Verify with real clicks on each sheet's card, not by calling the op directly.
   - A user-and-stand feature resolves the linked pair first (`linkUser`, then the stand), from either sheet. That covers origins, ownership, caps and "you". Test each sheet with the tokens far apart, in both orders.
   - Prompts state the limit the GM checks, through the same helper.
+- Round 27 (Astra round 26):
+  - Check eligibility again when a delayed effect lands, not only when it was aimed. That covers delayed impacts, held shots and old save buttons: a creature that left the map since then is skipped, and ordinary hidden creatures still resolve.
+  - A rule like "a new set once the last is spent or expires" is a refusal while any of the set remains. Never replace silently. Clear expired entries first, and keep the regions that still hang.
+  - Receipts show the real numbers (dice, distances), never a placeholder letter.
+  - Every public announcement (launch, mark lists, hit titles) splits by visibility. A hidden creature's name goes on the GM-only card. Check it in the Player's rendered chat for each trigger path (movement, turn start).
+  - A string with `${...}` uses backticks. Assert the rendered number in the actual notice.
+  - Never pass a shared options object to `update`/`create`: Foundry writes the operation, including `parent`, back into it. Build a fresh object for each call.
