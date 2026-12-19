@@ -1173,4 +1173,9 @@ test("round 32: Volley checks everything before it pays: outside combat or witho
     await x.w.send("slowVolley", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1", pay: true });
     assert.equal(x.r.u.system.resources.focus.value, 1, "the volley uses that payment");
     assert.equal(x.timers.pending?.length, 1);
+    // a fresh card with no manual Spend: the volley itself takes the point (from either sheet's button), once
+    for (const k of Object.keys(x.msg.flags)) delete x.msg.flags[k];
+    await x.w.send("slowVolley", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1", pay: true });
+    assert.equal(x.r.u.system.resources.focus.value, 0, "the volley's own payment");
+    assert.equal(x.timers.pending?.length, 2);
 });
