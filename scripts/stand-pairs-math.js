@@ -21,3 +21,15 @@ export function withOwners(standOwnership = {}, ids = []) {
 export function reciprocal(userUuid, standFlagUser, userFlagStand, standUuid) {
     return !!userUuid && !!standUuid && standFlagUser === userUuid && userFlagStand === standUuid;
 }
+
+/** (12-19, Astra S3) Every pair named by either side: [{ userUuid, standUuid }] from characters' stand flags and stands' user flags,
+ * deduplicated, so a link missing either direction is still found. links: [{ uuid, kind: "user"|"stand", partner }] */
+export function pairsBothWays(links) {
+    const seen = new Map();
+    for (const l of links) {
+        if (!l.partner) continue;
+        const key = l.kind === "user" ? `${l.uuid}|${l.partner}` : `${l.partner}|${l.uuid}`;
+        if (!seen.has(key)) seen.set(key, l.kind === "user" ? { userUuid: l.uuid, standUuid: l.partner } : { userUuid: l.partner, standUuid: l.uuid });
+    }
+    return [...seen.values()];
+}

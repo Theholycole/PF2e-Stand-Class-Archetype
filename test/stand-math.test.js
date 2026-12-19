@@ -86,3 +86,12 @@ test("Colony Power C is legal from 11th, not before", () => {
     assert.deepEqual(gradeProblems("colony-stand", g, 11), []);
     assert.match(gradeProblems("colony-stand", { ...g, power: "B", precision: "C" }, 20).join(), /Colony/);
 });
+
+test("(Astra S5) out-of-sight HP survives Update stand; leaving automatic or level returns to shared HP", async () => {
+    const { outOfSightHp } = await import("../scripts/stand-math.js");
+    const userHp = { value: 80, max: 100 };
+    assert.deepEqual(outOfSightHp({ type: "automatic-stand", level: 7, value: 10, userHp }), { away: true, hp: { value: 10, max: 35 } });
+    assert.deepEqual(outOfSightHp({ type: "automatic-stand", level: 8, value: 10, userHp }), { away: true, hp: { value: 10, max: 40 } });
+    assert.deepEqual(outOfSightHp({ type: "automatic-stand", level: 6, value: 10, userHp }), { away: false, hp: { value: 80, max: 100 } });
+    assert.deepEqual(outOfSightHp({ type: "long-range-stand", level: 9, value: 10, userHp }), { away: false, hp: { value: 80, max: 100 } });
+});

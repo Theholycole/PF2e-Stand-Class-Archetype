@@ -2,7 +2,7 @@
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
 import { standSight } from "./stand-vision.js";
-import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, standStats } from "./stand-math.js";
+import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, outOfSightHp, standStats } from "./stand-math.js";
 
 export const MODULE_ID = "pf2e-stand-class-archetype";
 const SIZES = { tiny: "Tiny", sm: "Small", med: "Medium", lg: "Large" };
@@ -275,6 +275,20 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
             }
         }
     } else {
+        // (12-19, Astra S5) an automatic stand out of its user's sight keeps its own, damaged Hit Points through "Update stand"
+        // (max follows the level: 5 × level); a stand that is no longer automatic, or below 7th, returns to shared HP
+        const away = stand.getFlag(MODULE_ID, "outOfSight");
+        if (away) {
+            const keeps = outOfSightHp({ type: b.type, level: user.level, value: stand.system.attributes.hp.value, userHp: hp });
+            system.attributes.hp = keeps.hp;
+            flags[MODULE_ID].outOfSight = keeps.away ? { max: hp.max } : null;
+            if (!keeps.away) {
+                const fx = stand.items.filter((i) => i.getFlag(MODULE_ID, "outOfSight")).map((i) => i.id);
+                if (fx.length) await stand.deleteEmbeddedDocuments("Item", fx);
+                flags[MODULE_ID]["-=outOfSight"] = null;
+                delete flags[MODULE_ID].outOfSight;
+            }
+        }
         await stand.update({ name: b.name, img: b.img, system, flags, "prototypeToken.name": b.name, ...(stand.prototypeToken.sight?.enabled ? {} : { "prototypeToken.sight": standSight(b.type) }) });
     }
     // Replace the strikes this builder made before.

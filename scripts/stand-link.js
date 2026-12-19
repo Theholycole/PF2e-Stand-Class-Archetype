@@ -42,7 +42,8 @@ async function dropLink(target, data) {
     const stand = isStandActor(target) ? target : isStandActor(dropped) ? dropped : null;
     if (!user || !stand) return true;  // not a user–stand pair: the sheet's own drop goes on
     if (!user.isOwner || !stand.isOwner) { ui.notifications.warn("To link them you must own both the character and the stand."); return false; }
-    if (api.standOf(user) === stand) { ui.notifications.info(`${stand.name} is already ${user.name}'s stand.`); return false; }
+    // (12-19, Astra S3) "already" only for a link that points both ways; a one-way link is repaired by this drop
+    if (api.standOf(user) === stand && api.userOf(stand) === user) { ui.notifications.info(`${stand.name} is already ${user.name}'s stand.`); return false; }
     const prevStand = api.standOf(user), prevUser = api.userOf(stand);
     // (12-19, Astra review) no partial relinks: if an old partner can't be edited, its flag would keep pointing here
     const locked = [prevStand && prevStand !== stand && !prevStand.isOwner ? prevStand : null, prevUser && prevUser !== user && !prevUser.isOwner ? prevUser : null].filter(Boolean);
@@ -53,8 +54,9 @@ async function dropLink(target, data) {
         content: `<p>Make <strong>${foundry.utils.escapeHTML(stand.name)}</strong> the stand of <strong>${foundry.utils.escapeHTML(user.name)}</strong>? They will share Hit Points, actions and Stand Points.</p>${note ? `<p>${foundry.utils.escapeHTML(note)}</p>` : ""}`,
     });
     if (!ok) return false;
-    if (prevStand && prevStand !== stand && prevStand.isOwner) await prevStand.unsetFlag(MODULE_ID, "user");
-    if (prevUser && prevUser !== user && prevUser.isOwner) await prevUser.unsetFlag(MODULE_ID, "stand");
+    // an old partner is cleared only while it still points back here (never another pair's link)
+    if (prevStand && prevStand !== stand && prevStand.isOwner && prevStand.getFlag(MODULE_ID, "user") === user.uuid) await prevStand.unsetFlag(MODULE_ID, "user");
+    if (prevUser && prevUser !== user && prevUser.isOwner && prevUser.getFlag(MODULE_ID, "stand") === stand.uuid) await prevUser.unsetFlag(MODULE_ID, "stand");
     await api.linkStand(user, stand);
     return false;
 }

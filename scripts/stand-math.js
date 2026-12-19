@@ -209,3 +209,11 @@ export function standStats(b) {
         potential: POTENTIAL[g.potential] ?? [0, 0],
     };
 }
+
+/** (12-19, Astra S5) Relentless Program's own Hit Points through "Update stand": an automatic stand of 7th level or higher stays out of
+ * sight with max 5 × level and its damage kept (never above the new max); otherwise it returns to the user's shared Hit Points. */
+export function outOfSightHp({ type, level, value, userHp }) {
+    if (type !== "automatic-stand" || level < 7) return { away: false, hp: { value: userHp.value, max: userHp.max } };
+    const max = 5 * level;
+    return { away: true, hp: { value: Math.min(value, max), max } };
+}

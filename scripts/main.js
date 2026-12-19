@@ -4,7 +4,7 @@ import { registerLinkSpells } from "./link-spells.js";
 import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
-import { abilityButtons, autoButtons, autoFromSocket, run as runAuto } from "./automation.js";
+import { abilityButtons, autoButtons, autoFromSocket, payCard, payReply, run as runAuto } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
 import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
@@ -84,6 +84,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
     game.socket.on(SOCKET, (data) => {
+        if (data?.type === "payReply") { if (data.to === game.user.id) payReply(data); return; }
         if (game.user !== game.users.activeGM) return;
         if (data?.type === "toggle") toggleStand(data.userUuid).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
@@ -217,8 +218,11 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     // (0.5.28 link option 3) a stand's card spends its user's Stand Points. (12-19, Astra review) the cost is the one stored on the
     // item at build (cost-math.js), else read from its bracket; a card pays once: the message remembers the spend, and the button
     // becomes a note, so a re-render, a double click or a second viewer can't charge again.
+    // (12-19, Astra S4) the cost is only the one bound to the action at build (flags.pointCost): parent features and reference text
+    // never get a Spend button. The GM records the payment (payCard), so this button, the card's automation buttons, a re-render, a
+    // double click and a second viewer all share one payment.
     const pool = standPointPool(actor);
-    const cost = item.getFlag(MODULE_ID, "pointCost") ?? pointCost(item.system.description?.value, { name: item.name }).cost;
+    const cost = item.getFlag(MODULE_ID, "pointCost") ?? 0;
     if (cost && pool.system.resources?.focus) {
         const spent = message.getFlag(MODULE_ID, "spent");
         if (spent) {
@@ -231,13 +235,7 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
             row.append(button(`Spend ${cost} Stand Point${cost > 1 ? "s" : ""}`, async () => {
                 if (busy || message.getFlag(MODULE_ID, "spent")) return;
                 busy = true;
-                try {
-                    const focus = pool.system.resources.focus;
-                    if (focus.value < cost) return ui.notifications.warn(focus.value ? `This costs ${cost} Stand Points.` : "No Stand Points left.");
-                    await pool.update({ "system.resources.focus.value": focus.value - cost });
-                    if (message.isOwner) await message.setFlag(MODULE_ID, "spent", cost).catch(() => {});
-                    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends ${cost} Stand Point${cost > 1 ? "s" : ""}${pool !== actor ? ` of ${pool.name}'s` : ""} (${focus.value - cost} left).</p>` });
-                } finally { busy = false; }
+                try { await payCard({ actorUuid: actor.uuid, messageId: message.id, cost }); } finally { busy = false; }
             }));
         }
     }
@@ -249,7 +247,7 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         } else row.append(button("Build stand", () => buildStand(actor)));
     }
     if (owner) for (const el of rewindButtons(item, actor, button)) row.append(el);
-    if (owner) for (const el of abilityButtons(item, actor, button)) row.append(el);
+    if (owner) for (const el of abilityButtons(item, actor, button, message)) row.append(el);
     // (0.5.1) a re-render must not add a second row
     html.querySelectorAll(".stand-buttons").forEach((el) => el.remove());
     if (row.children.length) html.querySelector(".message-content")?.append(row);

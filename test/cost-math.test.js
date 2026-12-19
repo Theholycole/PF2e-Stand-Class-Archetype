@@ -26,3 +26,28 @@ test("the 49 cards Astra listed all cost points once built", () => {
     assert.equal(items.find((i) => i.name.endsWith(": Rewind the Round")).flags["pf2e-stand-class-archetype"].pointCost, 2);
     assert.equal(items.find((i) => i.name.endsWith(": Spin Web"))?.flags["pf2e-stand-class-archetype"]?.pointCost ?? 0, 0);
 });
+
+test("(Astra S4) one payment per card: Spend then surge, surge twice, double click, a parent card, Time Skip's prose cost", async () => {
+    const { payDecision, pointCost } = await import("../scripts/cost-math.js");
+    // Spend pressed, then the card's surge button: the surge rides on the payment, no second debit
+    assert.equal(payDecision({ spent: 0, cost: 1, focus: 2 }).act, "charge");
+    assert.deepEqual(payDecision({ spent: 1, cost: 1, use: true, focus: 1 }), { act: "already", markUsed: true });
+    // the surge button again on the same card: refused, nothing taken
+    assert.equal(payDecision({ spent: 1, used: true, cost: 1, use: true, focus: 1 }).act, "refuse");
+    // two presses at once (GM and player): the second is refused while the first is paid
+    assert.equal(payDecision({ spent: 0, cost: 1, focus: 2, paying: true }).act, "refuse");
+    // no points: refused
+    assert.equal(payDecision({ spent: 0, cost: 1, focus: 0 }).act, "refuse");
+    // Time Skip: Skip states its cost in prose
+    assert.equal(pointCost("<p><strong>Skip</strong> (reaction; trigger: …): … You and your stand share one use of Skip per encounter. It costs 1 Stand Point.</p>", { name: "Time Skip: Skip" }).cost, 1);
+});
+
+test("(Astra S4) no parent Stand Ability carries a cost; only actions do", async () => {
+    const fs = await import("node:fs");
+    const dir = new URL("../packs/_source/stand-abilities/", import.meta.url);
+    for (const f of fs.readdirSync(dir)) {
+        const i = JSON.parse(fs.readFileSync(new URL(f, dir)));
+        const flags = i.flags?.["pf2e-stand-class-archetype"] ?? {};
+        if (!flags.grantedBy) assert.equal(flags.pointCost, undefined, `${i.name} is a parent with a cost`);
+    }
+});

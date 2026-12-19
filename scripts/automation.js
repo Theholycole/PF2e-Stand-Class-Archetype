@@ -11,6 +11,7 @@
 // applyDamage, so resistances and weaknesses apply. What a card can't know (who the area really spares, cover, "the GM decides")
 // stays with the GM: every card lists what it did.
 import * as M from "./automation-math.js";
+import { payDecision } from "./cost-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -163,8 +164,10 @@ async function card(actor, title, lines, { actions = [], whisperGM = false, html
     return ChatMessage.create(data);
 }
 
-/** Stand Points: spend one (false and a warning if there are none). */
-async function spendPoint(actor, n = 1) {
+/** Stand Points: spend one (false and a warning if there are none). With a chat card's messageId, the card is paid once only
+ *  (12-19, Astra S4): its "Spend" button and its automation buttons share one payment, recorded on the message by the GM. */
+async function spendPoint(actor, n = 1, messageId = null) {
+    if (messageId) return payCard({ actorUuid: actor.uuid, messageId, cost: n, use: true });
     // (0.5.28) a linked stand spends its user's Stand Points
     const user = actor?.type !== "character" ? userActor(actor) : null;
     if (user?.system?.resources?.focus) actor = user;
@@ -174,8 +177,60 @@ async function spendPoint(actor, n = 1) {
     return true;
 }
 
+/* One payment per card (12-19, Astra S4). The GM is the only writer: it checks the message's "spent" flag, claims it, then takes the
+ * points (and gives the claim back if that fails), one card at a time. A player's client asks the GM and waits for the answer. */
+const PAYING = new Set();
+const PAY_WAIT = new Map();
+let payReq = 0;
+export async function payCard({ actorUuid, messageId, cost, use = false }) {
+    if (!isGM()) {
+        if (!game.users.activeGM) { ui.notifications.warn("A GM must be logged in to spend Stand Points from a card."); return false; }
+        const reqId = `${game.user.id}.${++payReq}`;
+        const answer = new Promise((resolve) => { PAY_WAIT.set(reqId, resolve); setTimeout(() => { if (PAY_WAIT.delete(reqId)) resolve({ ok: false, text: "the GM didn't answer" }); }, 10000); });
+        game.socket.emit(SOCKET, { type: "auto", op: "payCard", args: { actorUuid, messageId, cost, use, reqId, from: game.user.id } });
+        const r = await answer;
+        if (!r.ok && r.text) ui.notifications.warn(r.text);
+        return r.ok;
+    }
+    const r = await payAsGM({ actorUuid, messageId, cost, use });
+    if (!r.ok && r.text) ui.notifications.warn(r.text);
+    return r.ok;
+}
+export function payReply({ reqId, ok, text }) {
+    const resolve = PAY_WAIT.get(reqId);
+    if (resolve) { PAY_WAIT.delete(reqId); resolve({ ok, text }); }
+}
+export async function payAsGM({ actorUuid, messageId, cost, use = false }) {
+    const message = game.messages.get(messageId);
+    if (!message) return { ok: false, text: "That card is gone." };
+    // a paid use (an automation button) happens once per card; the plain Spend button only pays (cost-math.js payDecision)
+    let pool = actorFrom(actorUuid);
+    const user = pool?.type !== "character" ? userActor(pool) : null;
+    if (user?.system?.resources?.focus) pool = user;
+    const focus = pool?.system?.resources?.focus;
+    const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: PAYING.has(messageId), focus: focus?.value });
+    if (d.act === "refuse") return { ok: false, text: d.text };
+    if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
+    PAYING.add(messageId);
+    try {
+        await message.update({ [`flags.${MODULE_ID}.spent`]: cost, ...(use ? { [`flags.${MODULE_ID}.used`]: true } : {}) });
+        try { await pool.update({ "system.resources.focus.value": focus.value - cost }); }
+        catch (e) { await message.update({ [`flags.${MODULE_ID}.-=spent`]: null, [`flags.${MODULE_ID}.-=used`]: null }).catch(() => {}); throw e; }
+        await ChatMessage.create({ speaker: message.speaker, content: `<p>${esc(pool.name)} spends ${cost} Stand Point${cost > 1 ? "s" : ""} (${focus.value - cost} left).</p>` });
+        return { ok: true };
+    } catch (e) {
+        console.error(MODULE_ID, "payCard", e);
+        return { ok: false, text: "Spending failed; nothing was taken. Check F12." };
+    } finally { PAYING.delete(messageId); }
+}
+OPS.payCard = async ({ actorUuid, messageId, cost, use, reqId, from }) => {
+    const r = await payAsGM({ actorUuid, messageId, cost, use });
+    if (reqId) game.socket.emit(SOCKET, { type: "payReply", reqId, to: from, ok: r.ok, text: r.text ?? "" });
+    return r;
+};
+
 /** Per-combat free uses (Time Skip, Redirect Misfortune, Accelerate, Rage Field): free while any are left, then a surge. */
-async function useFree(actor, key, { surge = true } = {}) {
+async function useFree(actor, key, { surge = true, messageId = null } = {}) {
     const combat = game.combat;
     const free = M.FREE_USES[key]?.(lvOf(actor)) ?? 0;
     const used = combat?.getFlag(MODULE_ID, `free.${actor.id}.${key}`) ?? 0;
@@ -186,7 +241,7 @@ async function useFree(actor, key, { surge = true } = {}) {
     if (used < free) { await count(); return { ok: true, text: `free (${free - used - 1} free left this combat)` }; }
     if (!surge) return { ok: false, text: "already used this combat" };
     // (12-17 book) a use counts only once it's paid for
-    if (!(await spendPoint(actor))) return { ok: false, text: "no Stand Points" };
+    if (!(await spendPoint(actor, 1, messageId))) return { ok: false, text: "no Stand Points" };
     await count();
     return { ok: true, text: "1 Stand Point spent" };
 }
@@ -336,7 +391,7 @@ OPS.slowShot = async ({ actorUuid, targetIds }) => {
     if (ok) await card(actor, `Slow Shot hangs in the air toward ${target.name}`, [`It lands at the start of ${actor.name}'s next turn if ${target.name} is still in the shot's line.`, msg ? `Held result: ${msg.flags.pf2e.context.outcome ?? "?"}.` : "Roll the Strike now; the card at your next turn reads its result."]);
 };
 
-OPS.slowVolley = async ({ actorUuid, targetIds, split }) => {
+OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     // (12-17 book) 17th: you may split it between two creatures within 10 ft of each other (each takes the split dice, no slowing)
     const picked = toks(targetIds).slice(0, split && lv >= 17 ? 2 : 1);
@@ -401,7 +456,7 @@ function checkShotsOnMove(token, from, to) {
     }
 }
 
-OPS.meteor = async ({ actorUuid, point, size, openSky, indoors, follow, surge, wide }) => {
+OPS.meteor = async ({ actorUuid, point, size, openSky, indoors, follow, surge, wide, messageId }) => {
     const actor = actorFrom(actorUuid);
     // the surge's meteor lands at once
     if (surge) return landPending({ kind: "meteor", owner: actorUuid, point, size, openSky, surge: true, wide: wide !== false, follow: follow ?? null }, game.combat);
@@ -480,7 +535,7 @@ async function landPending(entry, combat) {
 }
 
 /* Time Stop: charges (the ability's "time-stop" resource), held Strikes. */
-OPS.timeStop = async ({ actorUuid, mode }) => {
+OPS.timeStop = async ({ actorUuid, mode, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     if (mode === "stop" || mode === "surge") {
         if (actor.getFlag(MODULE_ID, "timeStop")) return ui.notifications.warn("Time is already stopped.");
@@ -488,7 +543,7 @@ OPS.timeStop = async ({ actorUuid, mode }) => {
             const r = actor.getResource?.("time-stop");
             if (!r || r.value < 1) return ui.notifications.warn("No Time Stop charges left (they come back after 10 minutes of rest).");
             await actor.updateResource("time-stop", r.value - 1);
-        } else if (!(await spendPoint(actor))) return;
+        } else if (!(await spendPoint(actor, 1, messageId))) return;
         await actor.setFlag(MODULE_ID, "timeStop", { at: Date.now() });
         // (12-17 book) 1 action; from 5th one action of your choice or two Strikes/throws (one may be a Stride from 9th); 3 actions from 17th
         const what = lv >= 17 ? "up to 3 actions (no more than 2 Strikes or throws)" : lv >= 5 ? `1 action of your choice, or 2 actions that are each a Strike or a throw${lv >= 9 ? " (one can be a Stride instead)" : ""}` : "1 extra action";
@@ -522,12 +577,12 @@ OPS.timeStop = async ({ actorUuid, mode }) => {
 };
 
 /* Bomb Touch. Object bombs are squares on the scene; creature bombs are an effect on the creature. */
-OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst }) => {
+OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), b = M.bomb(lv);
     if (creature) {
         const t = toks(targetIds)[0];
         if (!t) return ui.notifications.warn("Target the creature your stand touched.");
-        if (lv < 13 && !(await spendPoint(actor))) return;
+        if (lv < 13 && !(await spendPoint(actor, 1, messageId))) return;
         const d = await rollSave(t.actor, "fortitude", standDC(actor), { label: "Bomb Touch" });
         if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"]);
         // (12-17 book) Detonate Creature rolls its own dice: half on a successful arming save, full on a failure, double on a critical failure
@@ -597,9 +652,9 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
 };
 
 /* Bomb Touch's seeking bomb (13th surge): the GM says which creature is hottest; it explodes there. */
-OPS.seekingRelease = async ({ actorUuid }) => {
+OPS.seekingRelease = async ({ actorUuid, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
-    if (lv < 13 || !(await spendPoint(actor))) return;
+    if (lv < 13 || !(await spendPoint(actor, 1, messageId))) return;
     await card(actor, `${actor.name} releases a seeking bomb`, [`A minion with 20-ft Speed runs to the hottest creature within 60 ft (the GM decides which; it may be an ally) and explodes in your bomb's burst: ${M.seekingBombDice(lv)}d6 force, basic Reflex.`, "GM: target that creature, then press the button."], {
         whisperGM: true, actions: [{ label: "Explode on the targeted creature", op: "seekingBomb", args: { actorUuid }, who: "gm", targets: true }],
     });
@@ -727,13 +782,13 @@ OPS.sharedFate = async ({ actorUuid, amount, loss, targetIds, halfBack }) => {
     return card(actor, `Shared Fate: ${actor.name} shares the hurt`, lines);
 };
 /** Pain Link's 5th-level surge: move one of your conditions onto a host (Will negates). */
-OPS.painTransfer = async ({ actorUuid, targetIds, conditions }) => {
+OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     const actor = actorFrom(actorUuid), c = (conditions ?? [])[0];
     const hosts = canvas.scene.tokens.filter((t) => effectOn(t.actor, "Effect: Pain Link", actor.uuid));
     const t = toks(targetIds).find((x) => hosts.includes(x)) ?? hosts[0];
     if (!t) return ui.notifications.warn("You have no Pain Link host on this scene.");
     if (!c) return ui.notifications.warn("Pick a condition to move.");
-    if (!(await spendPoint(actor))) return;
+    if (!(await spendPoint(actor, 1, messageId))) return;
     const d = await rollSave(t.actor, "will", standDC(actor), { label: "Pain Link" });
     const lines = [`${esc(t.name)}: ${DEGREE[d]}`];
     if (d <= 1) { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); lines.push(`${c.slug}${c.value > 1 ? ` ${c.value}` : ""} moves from ${esc(actor.name)} to ${esc(t.name)}.`); }
@@ -741,10 +796,10 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions }) => {
     return card(actor, "Pain Link: a condition passes down the link (surge)", lines);
 };
 /** Share Wounds, Share Conditions (5th surge) and Deep Share (17th), as the 12-17 book has them. */
-OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions }) => {
+OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), list = toks(targetIds).slice(0, lv >= 13 ? 2 : 1);
     if (!list.length) return ui.notifications.warn("Target the creature to share your wounds with.");
-    if (surge && !(await spendPoint(actor))) return;
+    if (surge && !(await spendPoint(actor, 1, messageId))) return;
     const hp = actor.system.attributes.hp;
     const capRoll = await rollDamage(`(${M.woundCapDice(lv, deep && lv >= 17)}d6)[force]`);
     const n = Math.min(hp.max - hp.value, capRoll.total);
@@ -786,11 +841,11 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
 
 /* ---------- group 4: counters and marks ---------- */
 
-OPS.ironBlood = async ({ actorUuid, targetIds, surge }) => {
+OPS.ironBlood = async ({ actorUuid, targetIds, surge, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     const list = toks(targetIds).slice(0, surge && lv >= 13 ? 2 : 1);
     if (!list.length) return ui.notifications.warn("Target the creature first.");
-    if (surge && !(await spendPoint(actor))) return;
+    if (surge && !(await spendPoint(actor, 1, messageId))) return;
     const formula = surge ? `(${M.ironSurge(lv)})[slashing]` : `{(${M.dice.D(lv)}d6)[slashing]}`;  // (12-17 book) surge table
     const { lines } = await resolve({
         actor, tokens: list, title: "Iron Blood", damage: formula, save: "fortitude",
@@ -846,14 +901,14 @@ OPS.wrench = async ({ actorUuid, targetIds }) => {
     return card(actor, "Wrench", lines);
 };
 
-OPS.sticker = async ({ actorUuid, targetIds, part, surge }) => {
+OPS.sticker = async ({ actorUuid, targetIds, part, surge, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), cap = M.stickerCap(lv);
     const have = canvas.scene.tokens.filter((t) => effectOn(t.actor, "Effect: Sticker", actor.uuid)).length;
     const lines = [];
     let n = have;
     for (const t of toks(targetIds)) {
         if (n >= cap) { lines.push(`You can keep only ${cap} creature stickers at once.`); break; }
-        if (surge && !(await spendPoint(actor))) return;
+        if (surge && !(await spendPoint(actor, 1, messageId))) return;
         const enemy = !isAlly(t, actor);
         const rules = [];
         if (enemy) {
@@ -893,11 +948,11 @@ OPS.store = async ({ actorUuid, key, entries }) => {
     const actor = actorFrom(actorUuid);
     await actor.setFlag(MODULE_ID, key, entries);
 };
-OPS.cardFlick = async ({ actorUuid, targetIds, index, surge }) => {
+OPS.cardFlick = async ({ actorUuid, targetIds, index, surge, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), deck = actor.getFlag(MODULE_ID, "deck") ?? [];
     const card0 = deck[index], t = toks(targetIds)[0];
     if (!card0 || !t) return ui.notifications.warn("Pick a stored object and target a creature.");
-    if (surge && !(await spendPoint(actor))) return;
+    if (surge && !(await spendPoint(actor, 1, messageId))) return;
     const formula = surge ? `(${M.dice.S(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
     const { lines } = await resolve({ actor, tokens: [t], title: "Card Storage", damage: formula, save: "reflex" });
     deck.splice(index, 1);
@@ -936,9 +991,9 @@ OPS.unfold = async ({ actorUuid, targetIds, index, focused }) => {
 };
 
 /* Free uses and quickened (Time Skip, Accelerate, Rage Field's 17th-level free surge). */
-OPS.freeUse = async ({ actorUuid, key, label }) => {
+OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     const actor = actorFrom(actorUuid);
-    const r = await useFree(actor, key, { surge: key !== "accelerate-quicken" });
+    const r = await useFree(actor, key, { surge: key !== "accelerate-quicken", messageId });
     if (!r.ok) return ui.notifications.warn(`${label}: ${r.text}.`);
     const lines = [r.text];
     if (key === "accelerate-quicken") {
@@ -948,9 +1003,9 @@ OPS.freeUse = async ({ actorUuid, key, label }) => {
     }
     return card(actor, `${actor.name}: ${label}`, lines);
 };
-OPS.accelerateSurge = async ({ actorUuid, size }) => {
+OPS.accelerateSurge = async ({ actorUuid, size, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
-    if (!(await spendPoint(actor))) return;
+    if (!(await spendPoint(actor, 1, messageId))) return;
     const stand = standActor(actor);
     for (const a of [actor, stand].filter(Boolean)) await putEffect(a, "Effect: Accelerated", { flags: { origin: actor.uuid } });
     const src = sourceToken(actor) ?? tokenOf(actor);
@@ -968,12 +1023,12 @@ function iceWearer(user) {
     const integrated = user.rollOptions?.all?.["stand-type:integrated"] || !standActor(user);
     return integrated ? tokenOf(user) : tokenOf(standActor(user));
 }
-OPS.freezeAir = async ({ actorUuid }) => {
+OPS.freezeAir = async ({ actorUuid, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), f = M.freezeAir(lv);
     if (!f) return;
     const w = iceWearer(actor);
     if (!w) return ui.notifications.warn("The ice's wearer (you or your stand) needs a token on the scene.");
-    if (!(await spendPoint(actor))) return;
+    if (!(await spendPoint(actor, 1, messageId))) return;
     const inside = canvas.scene.tokens.filter((t) => t.actor && t.id !== w.id && M.inEmanation(sq(w), sq(t), f.radius));
     const friendly = new Set(inside.filter((t) => isAlly(t, actor) || isUserSide(t, actor)).map((t) => t.id));
     const { lines } = await resolve({
@@ -1653,17 +1708,18 @@ async function pickStored(actor, key, label, show) {
 }
 
 /** Buttons for a Stand Ability's chat card. */
-export function abilityButtons(item, actor, button) {
+export function abilityButtons(item, actor, button, message = null) {
     const lv = lvOf(actor), slug = item.system.slug, out = [];
-    const A = { actorUuid: actor.uuid };
+    // (12-19, Astra S4) the card's id: its buttons and its Spend button share one payment
+    const A = { actorUuid: actor.uuid, messageId: message?.id ?? null };
     const T = () => targetsNow().map((t) => t.id);
     const add = (label, fn, at = 1) => { if (lv >= at) out.push(button(label, fn)); };
     switch (slug) {
         // group 2
         case "slow-shot":
             add("Hold my last shot (lands next turn)", () => run("slowShot", { ...A, targetIds: T() }));
-            add("Slow volley at target (surge)", async () => { if (await spendPoint(actor)) run("slowVolley", { ...A, targetIds: T() }); }, 5);
-            add("Split volley at 2 targets (surge)", async () => { if (await spendPoint(actor)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
+            add("Slow volley at target (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T() }); }, 5);
+            add("Split volley at 2 targets (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
             add("Hang shots (click up to 2 squares)", async () => {
                 const points = [];
                 for (let i = 0; i < 2; i++) { const p = await pickPoint(`Click hanging shot ${i + 1} of 2's square${i ? " (right-click to stop at one)" : ""}`, { square: true }); if (!p) break; points.push(p); }
@@ -1683,7 +1739,7 @@ export function abilityButtons(item, actor, button) {
             add("Meteor surge (lands now)", async () => {
                 const wide = lv >= 13 ? `<div class="form-group"><label>Wider burst (15 ft, 20 ft open sky)</label><input type="checkbox" name="wide" checked></div>` : "";
                 const r = await promptForm("Meteor surge", `<div class="form-group"><label>Open sky</label><input type="checkbox" name="openSky"></div>${wide}`);
-                if (!r || !(await spendPoint(actor))) return;
+                if (!r || !(await spendPoint(actor, 1, A.messageId))) return;
                 const point = await burstCentre("Click the burst's centre");
                 if (point) run("meteor", { ...A, point, size: 10, openSky: !!r.openSky, surge: true, wide: !!r.wide });
             }, 5);
