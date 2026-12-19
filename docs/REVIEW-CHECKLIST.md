@@ -122,3 +122,13 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Hidden handling lives in the shared resolver: GM-hidden rows go to a GM-only card, and callers get only visible rows. Titles use the shown name. Damage, conditions and stuns on a hidden creature run inside the hidden scope, including automatic follow-ups (Pain Link) on a host hidden after linking.
   - A stored entry is used under a per-store queue: found, taken out before rolling, and put back if no save result. Test two identical requests at once.
   - Check save eligibility before payment or consumption. On an eligible save with no result, give back this attempt's point, use flag and entry, never an earlier manual Spend. Then verify a retry.
+- Round 21 (Astra round 20, plus the type actions):
+  - An editor that rewrites a list keeps fields it doesn't show. A paid entry, such as a surge blow, is shown locked and sent back by reference. The GM rejects a client-side flag that claims payment. Test edit-then-release.
+  - Anything an ability records (an owner, a link, a host) is keyed to the user from either sheet. Every later check reads the same key: limits, automatic follow-ups, condition picks. Test the action from the stand's card, then the follow-up.
+  - Every reaction and surge on a card has its own paid button. The GM checks the trigger, the frequency and the target before paying. It claims the frequency before rolling and gives it back with the point on no result.
+  - Each condition with its own duration gets its own timer. A timer never removes a condition the creature already had from another source.
+  - Per-turn and per-round limits are claimed under the same queue as the entry they gate, and they are given back with it. Test across both sheets at the levels on either side of the limit.
+  - A failed payment returns a Refusal that names the reason, like any other refusal. A save roll that throws counts as no result, so it goes through the same recovery.
+  - Damage given back (reduction, split) returns to the pools the hit took, temporary Hit Points included.
+  - Token moves made by the module use a displace movement. A plain x/y update can lag one move behind.
+  - Type actions check the type and level on the GM. A mirror card acts for the user. Gated cards (an evolving stand's other Act) refuse on the GM too, not only by hiding buttons.
