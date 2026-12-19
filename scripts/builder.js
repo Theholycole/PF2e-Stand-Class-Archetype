@@ -323,7 +323,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
             };
         }),
     );
-    await powerEffect(stand, stats, made[0]?.id, made.find((i) => stats.strikes.find((s) => s.remote)?.name === i.name)?.id);
+    await powerEffect(stand, stats, made[0]?.id, made.find((i) => stats.strikes.find((s) => s.remote)?.name === i.name)?.id, b);
     await userEffect(user, b, stats);
     // A Stand Ability picked in the builder (the user had none yet) goes on the user.
     if (b.ability && !userChoices(user).abilities.length) {
@@ -341,7 +341,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
  * - stand-point-blank (close-range): within 10 feet the primary gains forceful, or +1 status to damage if it already has it.
  * - stand-forceful-second / -third: the attacks you and your stand made this turn together (forceful's +1 / +2 per die).
  */
-async function powerEffect(stand, stats, primaryId, remoteId = null) {
+async function powerEffect(stand, stats, primaryId, remoteId = null, b = null) {
     const old = stand.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "power"));
     if (old.length) await stand.deleteEmbeddedDocuments("Item", old.map((i) => i.id), { [MODULE_ID]: { builder: true } });
     if (!primaryId) return;
@@ -351,6 +351,18 @@ async function powerEffect(stand, stats, primaryId, remoteId = null) {
         rules.push({ key: "DamageDice", selector: sel, override: { dieSize: `d${P.dieDown}` }, predicate: ["stand-power-down"], label: "Power one grade lower" });
     // (12-19, Astra round 11) Remote Strike: beyond 60 feet (up to its 120-foot maximum) the damage die drops to d4
     if (remoteId) rules.push({ key: "DamageDice", selector: `${remoteId}-damage`, override: { dieSize: "d4" }, predicate: [{ gt: ["target:distance", 60] }], label: "Remote Strike: beyond 60 feet" });
+    // (12-19, Astra round 11) the type's extra Strike dice that depend on where the target is relative to the user; the module sets
+    // the toggle from the current target (automation.js standTargetOptions), and it can be flipped by hand
+    const lv = stats.level ?? 1;
+    if (b?.type === "long-range-stand") {
+        const n = lv >= 17 ? 4 : lv >= 15 ? 3 : lv >= 5 ? 2 : 1;
+        rules.push({ key: "RollOption", domain: "all", option: "stand-target-not-adjacent", toggleable: true, value: true, label: "Target isn't adjacent to your user (Distant Precision)" });
+        rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: n, predicate: ["stand-target-not-adjacent"], label: `Distant Precision (+${n} ${n > 1 ? "dice" : "die"})` });
+    }
+    if (b?.type === "close-range-power-stand" && lv >= 7) {
+        rules.push({ key: "RollOption", domain: "all", option: "stand-target-adjacent", toggleable: true, value: false, label: "Target is adjacent to your user (Point-Blank Fury)" });
+        rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: 1, predicate: ["stand-target-adjacent"], label: "Point-Blank Fury (+1 die)" });
+    }
     if (P.pointBlank) rules.push({ key: "RollOption", domain: "all", option: "stand-point-blank", toggleable: true, value: true, label: "Within 10 ft of your user (Point-Blank Power)" });
     // Forceful: built in (forceful primary), or from Point-Blank Power while within 10 feet.
     if (P.forceful || P.pointBlank) {

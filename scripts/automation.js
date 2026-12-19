@@ -1628,6 +1628,41 @@ Hooks.on("updateToken", (token, changes, options) => {
     standPower(token, at).catch((e) => console.error(MODULE_ID, e));
 });
 
+/* (12-19, Astra round 11) Distant Precision (long-range) and Point-Blank Fury (close-range, 7th) depend on whether the target is
+ * adjacent to the user. Each client sets its own stands' toggle from its current target (a player-owned stand is left to its
+ * player's client while they're logged in), when the target changes and when a token moves. The toggles can be flipped by hand. */
+const TARGET_OPTIONS = ["stand-target-adjacent", "stand-target-not-adjacent"];
+// one at a time, each reading the targets when it runs, so a stale call never overwrites a newer one (target changes fire in bursts)
+let TARGET_CHAIN = Promise.resolve();
+export function standTargetOptions(moved = null) {
+    const run = TARGET_CHAIN.then(() => targetOptionsNow(moved));
+    TARGET_CHAIN = run.catch(() => {});
+    return run;
+}
+async function targetOptionsNow(moved = null) {
+    const scene = canvas.scene;
+    const targets = [...(game.user.targets ?? [])].map((t) => t.document).filter(Boolean);
+    if (!scene || !targets.length) return;
+    const pos = (d) => (moved && moved.id === d.id ? moved : d);
+    for (const st of scene.tokens) {
+        const stand = st.actor;
+        if (!stand || stand.type === "character" || !stand.isOwner) continue;
+        const fx = powerEffectOf(stand);
+        if (!fx?.system.rules.some((r) => r.key === "RollOption" && TARGET_OPTIONS.includes(r.option))) continue;
+        if (game.user.isGM && game.users.some((u) => u.active && !u.isGM && stand.testUserPermission(u, "OWNER"))) continue;
+        const user = userActor(stand), ut = user ? tokenOf(user, scene) : null;
+        const t = targets.find((x) => x.id !== ut?.id && x.id !== st.id);
+        if (!ut || !t) continue;
+        const adjacent = M.tokenDistance(sq(pos(ut)), sq(pos(t))) <= 5;
+        await setPowerOptions(stand, { "stand-target-adjacent": adjacent, "stand-target-not-adjacent": !adjacent });
+    }
+}
+Hooks.on("targetToken", (user) => { if (user === game.user) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
+Hooks.on("updateToken", (token, changes) => {
+    if ((!("x" in changes) && !("y" in changes)) || !game.user.targets?.size) return;
+    standTargetOptions(movedTo(token, changes)).catch((e) => console.error(MODULE_ID, e));
+});
+
 // Virus: a creature that moves through a lingering virus takes the bite.
 Hooks.on("updateToken", (token, changes, options) => {
     if (!isGM() || options?.[MODULE_ID]?.rewind || !game.combat?.started) return;
