@@ -404,3 +404,86 @@ test("Long Arm (13th): manifest on any square within the stand's range; farther 
     u.level = 12;
     assert.match(A.longArmCheck(u, { x: 1, y: 0 }), /13th-level feature/);
 });
+
+/* ---------- round 25 (Astra round 24) ---------- */
+test("round 25: scattered, then the encounter ends before its next turn: the reform opens (same place, 30 ft, Hit Points, day's use)", async () => {
+    const w = world(); utilsPaths();
+    Object.assign(game.combat, { getFlag: () => null, async update() {}, combatant: null });
+    const r = actor({ uuid: "Actor.r", name: "Remnant", level: 13, feats: ["suicidal-stand", "undying-remnant"] }); w.actors.set(r.uuid, r);
+    const tok = { id: "r", actor: r, parent: canvas.scene, name: "Remnant", uuid: "Token.r", x: 300, y: 300, width: 1, height: 1, elevation: 0, hidden: false, async update(u) { Object.assign(this, u); } };
+    canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
+    await A.scatter(r);
+    const until = r.flags.undyingRemnant.until;
+    assert.equal(r.flags.undyingRemnant.scattered.ready, false);
+    // still in another running encounter: it waits for its turn there
+    const ended = { id: "c1", combatants: [{ actor: r }], getFlag: () => null };
+    game.combats = { contents: [{ id: "c2", started: true, combatants: [{ actor: r }] }] };
+    await fire("deleteCombat", ended);
+    assert.equal(r.flags.undyingRemnant.scattered.ready, false);
+    // no encounter left: the reform card is posted and the reform works with the same limits
+    game.combats = { contents: [] }; game.combat = null;
+    await fire("deleteCombat", ended);
+    assert.equal(r.flags.undyingRemnant.scattered.ready, true);
+    assert.match(titles(w), /encounter is over|reforms \(Undying Remnant\)/);
+    assert.match((await w.send("reform", { actorUuid: r.uuid, point: { x: 10, y: 3 } })).text, /more than 30 feet/);
+    await w.send("reform", { actorUuid: r.uuid, point: { x: 6, y: 3 } });
+    assert.deepEqual([tok.x, tok.hidden, r.system.attributes.hp.value, r.flags.undyingRemnant.until, r.flags.undyingRemnant.scattered], [600, false, 30, until, null]);
+});
+test("round 25: Far Eyes doubles the tether (Range A: 10,560 ft yes, 10,565 no); Apex Range is unlimited", async () => {
+    const w = world();
+    const u = actor({ uuid: "Actor.fe", name: "Sniper", level: 13, feats: ["long-range-stand", "far-eyes", "long-arm"] }); w.actors.set(u.uuid, u);
+    u.flags.build = { grades: { range: "A" } };
+    canvas.scene.tokens.push({ id: "fe", actor: u, parent: canvas.scene, x: 0, y: 0, width: 1, height: 1 });
+    assert.equal(A.tetherOf(u), 10560);
+    assert.equal(A.longArmCheck(u, { x: 2112, y: 0 }), null);
+    assert.match(A.longArmCheck(u, { x: 2113, y: 0 }), /10565 feet from you; your stand's range is 10560 feet/);
+    u.level = 6; assert.equal(A.tetherOf(u), 5280); u.level = 13;   // Far Eyes is 7th
+    const st = actor({ uuid: "Actor.fes", name: "Sniper's Stand", type: "npc", level: 13 }); w.actors.set(st.uuid, st);
+    st.flags.user = u.uuid; u.flags.stand = st.uuid; st.flags.apex = "range";
+    assert.equal(A.tetherOf(u), Infinity);
+    assert.equal(A.longArmCheck(u, { x: 100000, y: 0 }), null);
+});
+function rangeWorld(w, longArm) {
+    const u = actor({ uuid: "Actor.ss", name: "Shooter", level: 13, feats: ["long-range-stand", ...(longArm ? ["long-arm"] : [])] });
+    const st = actor({ uuid: "Actor.sst", name: "Shooter's Stand", type: "npc", level: 13 });
+    st.flags.user = u.uuid; u.flags.stand = st.uuid;
+    for (const a of [u, st]) w.actors.set(a.uuid, a);
+    game.users.find = () => null;
+    const s = canvas.scene, flags = {};
+    Object.assign(s, { getFlag: (m, k) => flags[k], async setFlag(m, k, v) { flags[k] = v; }, async createEmbeddedDocuments() { return [{ id: "reg" }]; }, regions: { get: () => null } });
+    s.updateEmbeddedDocuments = async (k, ups) => { for (const x of ups) Object.assign(s.tokens.get(x._id) ?? {}, x); };
+    s.tokens.get = (id) => s.tokens.find((t) => t.id === id);
+    s.tokens.push({ id: "ss", actor: u, parent: s, name: "Shooter", x: 0, y: 0, width: 1, height: 1, elevation: 0 });
+    return { u, st, flags };
+}
+test("round 25: Long Arm doubles ability ranges from either sheet (Hanging Guard 60 yes / 65 no; Erasure targets at 60), not pulls or areas", async () => {
+    globalThis.CONST ??= {};
+    for (const sheet of ["user", "stand"]) {
+        const w = world(), r = rangeWorld(w, true), who = sheet === "user" ? r.u : r.st;
+        if (sheet === "stand") canvas.scene.tokens[0].actor = r.st;   // the stand's own token at the same spot
+        await w.send("hangShots", { actorUuid: who.uuid, points: [{ x: 12, y: 0 }, { x: 13, y: 0 }] });
+        assert.deepEqual(r.flags.shots.map((x) => x.x), [12], sheet);
+        assert.match(JSON.stringify(w.messages.at(-1)), /1 square out of reach \(within 60 ft of you or your stand\)/);
+    }
+    // control: no Long Arm, 35 ft is out (the 30-foot range)
+    let w = world(), r = rangeWorld(w, false);
+    await w.send("hangShots", { actorUuid: r.u.uuid, points: [{ x: 7, y: 0 }, { x: 6, y: 0 }] });
+    assert.deepEqual(r.flags.shots.map((x) => x.x), [6]);
+    // Erasure: a foe 60 ft away is in range and pulled only 30 ft; 65 ft is out; without Long Arm 35 ft is out
+    for (const [longArm, x, ok] of [[true, 12, true], [true, 13, false], [false, 7, false], [false, 6, true]]) {
+        w = world(); r = rangeWorld(w, longArm);
+        const f = actor({ uuid: "Actor.f", name: "Foe", type: "npc" }); w.actors.set(f.uuid, f);
+        f.saves = { fortitude: { roll: async () => ({ degreeOfSuccess: 0 }) } };
+        canvas.scene.tokens.push({ id: "f", actor: f, parent: canvas.scene, name: "Foe", x: x * 100, y: 0, width: 1, height: 1, elevation: 0 });
+        await w.send("pull", { actorUuid: r.u.uuid, targetIds: ["f"], mode: "foe" });
+        const ft = canvas.scene.tokens.get("f");
+        if (ok) assert.equal(ft.x, Math.max(1, x - 6) * 100, `${longArm} ${x}`);   // pulled 30 ft at most, never into the shooter's square
+        else { assert.equal(ft.x, x * 100); assert.match(JSON.stringify(w.messages.at(-1)), new RegExp(`farther than ${longArm ? 60 : 30} ft`)); }
+    }
+});
+test("round 25: the rider's token is removed during the GM's willingness question: nothing is applied", async () => {
+    const w = world(), p = possWorld(w); p.u.alliance = "party"; p.h.alliance = "opposition";
+    foundry.applications.api = { DialogV2: { confirm: async () => { canvas.scene.tokens.shift(); return true; } } };
+    assert.match((await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true })).text, /your token isn't on the scene any more\. Nothing happened/);
+    assert.deepEqual([p.h.itemTypes.effect.length, p.u.itemTypes.effect.length, p.rolls.n], [0, 0, 0]);
+});

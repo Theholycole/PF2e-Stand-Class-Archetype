@@ -88,7 +88,7 @@ Hooks.once("ready", () => {
         // (12-19, Astra round 6) a GM refusal meant for this player (a stale first-use dialog, no target left)
         if (data?.type === "notice") { if (data.to === game.user.id) ui.notifications.warn(data.text); return; }
         if (game.user !== game.users.activeGM) return;
-        if (data?.type === "toggle") toggleStand(data.userUuid, data.at ?? null).catch((e) => console.error(MODULE_ID, e));
+        if (data?.type === "toggle") toggleStand(data.userUuid, data.at ?? null, data.from ?? null).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
@@ -167,30 +167,38 @@ function requestToggle(user, at = null) {
     // (0.5.10) a player allowed to create and delete tokens places their own stand; otherwise the GM's client does it
     if (game.user === game.users.activeGM || (game.user.can("TOKEN_CREATE") && game.user.can("TOKEN_DELETE"))) return toggleStand(user.uuid, at);
     if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in to place the stand's token (or give players Foundry's Create Tokens and Delete Tokens permissions).");
-    game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid, at });
+    game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid, at, from: game.user.id });
 }
 /** (round 24) Long Arm: manifest the stand on a clicked square within its range (checked here and again where it's placed). */
+// (round 25) Long Arm changes where Manifest Stand puts the stand, nothing more: while it's out, Manifest Stand unmanifests it, and a
+// new square needs a fresh Manifest.
+const standOut = (user) => { const st = standOf(user); return !!st && !!canvas.scene?.tokens.some((t) => t.actorId === st.id); };
+const LONG_ARM_OUT = "Long Arm: your stand is already manifested. Manifest Stand unmanifests it; manifest it again to pick a new square.";
 async function longArmManifest(user) {
+    if (standOut(user)) return ui.notifications.warn(LONG_ARM_OUT);
     const p = await pickPoint("Long Arm: click the square to manifest your stand in", { square: true });
     if (!p) return;
-    const no = longArmCheck(user, p);
+    const no = longArmCheck(user, p) ?? (standOut(user) ? LONG_ARM_OUT : null);
     if (no) return ui.notifications.warn(no);
     requestToggle(user, p);
 }
 
 /** Run by the active GM: remove the stand's tokens from the scene, or place one next to the user's token. */
-async function toggleStand(userUuid, at = null) {
+function refuseToggle(text, from) {
+    if (from && from !== game.user.id) game.socket.emit(SOCKET, { type: "notice", to: from, text });
+    else ui.notifications.warn(text);
+}
+async function toggleStand(userUuid, at = null, from = null) {
     const user = await fromUuid(userUuid);
     const stand = standOf(user);
     const scene = canvas.scene;
     if (!user || !stand || !scene) return;
     const existing = scene.tokens.filter((t) => t.actorId === stand.id);
-    // (round 24) Long Arm: manifest (or move the manifested stand) anywhere within range
+    // (round 24) Long Arm: manifest anywhere within range. (round 25) only while the stand is absent: never a free move
     if (at) {
-        const no = longArmCheck(user, at);
-        if (no) return ui.notifications.warn(no);
+        const no = existing.length ? LONG_ARM_OUT : longArmCheck(user, at);
+        if (no) return refuseToggle(no, from);
         const g = scene.grid.size;
-        if (existing.length) return existing[0].update({ x: at.x * g, y: at.y * g }, { animate: false });
         const token = await stand.getTokenDocument({ x: at.x * g, y: at.y * g });
         return scene.createEmbeddedDocuments("Token", [token.toObject()]);
     }
@@ -208,6 +216,14 @@ async function toggleStand(userUuid, at = null) {
 /* -------------------------------------------- */
 /* Chat buttons                                 */
 /* -------------------------------------------- */
+
+// (round 25) a stand token placed or removed changes the Manifest Stand and Long Arm cards' buttons: redraw them
+const redrawManifestCards = (tokenDoc) => {
+    if (!tokenDoc?.actor || !userOf?.(tokenDoc.actor)) return;
+    for (const m of game.messages.contents.slice(-60)) if (["manifest-stand", "long-arm"].includes(m.item?.system?.slug)) ui.chat?.updateMessage?.(m);
+};
+Hooks.on("createToken", redrawManifestCards);
+Hooks.on("deleteToken", redrawManifestCards);
 
 // (12-19, Astra round 5) a first use being spent (or a new combat) changes which card is free: redraw those cards
 const redrawFirstUseCards = () => {
@@ -295,12 +311,16 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         const stand = standOf(actor);
         if (stand) {
             row.append(button(`Manifest / unmanifest ${stand.name}`, () => requestToggle(actor)));
-            if (hasLongArm(actor)) row.append(button(`Manifest anywhere in range (Long Arm)`, () => longArmManifest(actor)));
+            // (round 25) Long Arm's placement only while the stand is absent (an older card still refuses when clicked)
+            if (hasLongArm(actor) && !standOut(actor)) row.append(button(`Manifest anywhere in range (Long Arm)`, () => longArmManifest(actor)));
             row.append(button("Rebuild stand", () => buildStand(actor)));
         } else row.append(button("Build stand", () => buildStand(actor)));
     }
     // (round 24) Long Arm's own card places the stand too; Stand Apex's card rebuilds the stand so the A+ stat applies
-    if (owner && item.system.slug === "long-arm" && standOf(actor) && hasLongArm(actor)) row.append(button("Manifest anywhere in range (Long Arm)", () => longArmManifest(actor)));
+    if (owner && item.system.slug === "long-arm" && standOf(actor) && hasLongArm(actor)) {
+        if (standOut(actor)) row.append(button(`Unmanifest ${standOf(actor).name} (manifest again to pick a square)`, () => requestToggle(actor)));
+        else row.append(button("Manifest anywhere in range (Long Arm)", () => longArmManifest(actor)));
+    }
     if (owner && item.system.slug === "stand-apex" && standOf(actor)) row.append(button("Rebuild stand (apply A+)", () => buildStand(actor)));
     if (owner) for (const el of rewindButtons(item, actor, button)) row.append(el);
     if (owner) for (const el of abilityButtons(item, actor, button, message)) row.append(el);

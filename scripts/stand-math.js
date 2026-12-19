@@ -87,6 +87,8 @@ export const PRIMARY = {
 export const MANEUVERS = ["disarm", "nonlethal", "shove", "trip"];
 
 export const TETHER = { A: "1 mile", B: "500 feet", C: "100 feet", D: "30 feet", E: "10 feet" };
+// (round 25) Far Eyes (Long-Range Stand, 7th): "Stand range doubles"
+export const TETHER_DOUBLED = { A: "2 miles", B: "1,000 feet", C: "200 feet", D: "60 feet", E: "20 feet" };
 const SPEED_INIT = { A: 2, B: 1, C: 0, D: -1, E: -2 };
 const SPEED_FEET = { A: 10, B: 5, C: 0, D: 0, E: 0 };
 // Precision: A +1, E -1. B and D round toward C (+0), as the simulator does.
@@ -216,7 +218,7 @@ export function standStats(b) {
             // a stand that can't Strike gives Precision A+'s extra +1 to your own Strikes
             ...(apex === "precision" && TYPES[b.type]?.noStrikes ? { strike: 1 } : {}) },  // (12-17 book: Precision changes Strike attack rolls only, never the stand DC)
         power: { die, dieDown, forceful: p.traits.includes("forceful"), pointBlank: b.type === "close-range-power-stand" },
-        tether: apex === "range" ? "unlimited (same plane)" : TETHER[g.range],
+        tether: apex === "range" ? "unlimited (same plane)" : (b.type === "long-range-stand" && lv >= 7 ? TETHER_DOUBLED : TETHER)[g.range],
         potential: POTENTIAL[g.potential] ?? [0, 0],
         apex, apexFeat: apex === "potential" ? 1 : 0,
     };

@@ -112,15 +112,21 @@ test("round 24: Stand Apex makes one A-graded stat A+ at 20th (nothing below 20t
     const plain = M.standStats(base);
     const power = M.standStats({ ...base, apex: "power" });
     assert.equal(plain.power.die, 8); assert.equal(power.power.die, 10); assert.equal(power.apex, "power");
-    assert.equal(M.standStats({ ...base, apex: "speed" }).apex, null);  // Speed is B
-    assert.equal(M.standStats({ ...base, level: 19, apex: "power" }).power.die, 8);
+    assert.equal(standStats({ ...base, apex: "speed" }).apex, null);  // Speed is B
+    assert.equal(standStats({ ...base, level: 19, apex: "power" }).power.die, 8);
     const g2 = { ...base.grades, power: "C", speed: "A", durability: "B", precision: "A", range: "C", potential: "E" };
     // (Precision A here only for the test of each stat; the A+ values replace A's)
     assert.deepEqual([M.standStats({ ...base, grades: { ...g2 }, apex: "speed" }).speed, M.standStats({ ...base, grades: { ...g2 }, apex: "speed" }).user.initiative], [40, 3]);
     const pr = M.standStats({ ...base, grades: { ...g2 }, apex: "precision" });
     assert.equal(pr.user.standDC, 2);
     assert.equal(pr.strikes[0].bonus - M.standStats({ ...base, grades: { ...g2 } }).strikes[0].bonus, 1);
-    assert.equal(M.standStats({ ...base, grades: { ...g2, durability: "A", precision: "B" }, apex: "durability" }).user.guard, 3);
-    assert.equal(M.standStats({ ...base, grades: { ...g2, range: "A", speed: "B" }, apex: "range" }).tether, "unlimited (same plane)");
-    assert.equal(M.standStats({ ...base, grades: { ...g2, potential: "A", speed: "B" }, apex: "potential" }).apexFeat, 1);
+    assert.equal(standStats({ ...base, grades: { ...g2, durability: "A", precision: "B" }, apex: "durability" }).user.guard, 3);
+    assert.equal(standStats({ ...base, grades: { ...g2, range: "A", speed: "B" }, apex: "range" }).tether, "unlimited (same plane)");
+    assert.equal(standStats({ ...base, grades: { ...g2, potential: "A", speed: "B" }, apex: "potential" }).apexFeat, 1);
+});
+test("round 25: Far Eyes (long-range, 7th) doubles the tether shown; Apex Range stays unlimited", () => {
+    const lr = { ...base, type: "long-range-stand", grades: { ...close, range: "A" } };
+    assert.equal(standStats({ ...lr, level: 6 }).tether, "1 mile");
+    assert.equal(standStats({ ...lr, level: 7 }).tether, "2 miles");
+    assert.equal(standStats({ ...base, level: 7, grades: { ...close, range: "C" } }).tether, "100 feet");  // not long-range
 });

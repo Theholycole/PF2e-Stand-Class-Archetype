@@ -621,9 +621,11 @@ OPS.hangShots = async ({ actorUuid, points }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), g = M.hangingGuard(lv), scene = canvas.scene;
     if (!g) return;
     const me = tokenOf(actor), st = tokenOf(standActor(actor));
+    // (round 25) Long Arm doubles the placement range (never the shots' squares)
+    const range = abilityFt(actor, g.range);
     const ok = [], bad = [];
     for (const p of points ?? []) {
-        const near = [me, st].filter(Boolean).some((t) => M.tokenDistance(sq(t), { x: p.x, y: p.y }) <= g.range);
+        const near = [me, st].filter(Boolean).some((t) => M.tokenDistance(sq(t), { x: p.x, y: p.y }) <= range);
         (near ? ok : bad).push(p);
     }
     const old = (scene.getFlag(MODULE_ID, "shots") ?? []).filter((x) => x.owner === actorUuid);
@@ -637,7 +639,7 @@ OPS.hangShots = async ({ actorUuid, points }) => {
     const others = (scene.getFlag(MODULE_ID, "shots") ?? []).filter((x) => x.owner !== actorUuid);
     await scene.setFlag(MODULE_ID, "shots", [...others, ...keepOld, ...made]);
     const lines = [`${made.length} shot${made.length === 1 ? "" : "s"} hanging for ${g.seconds / 60} minute${g.seconds > 60 ? "s" : ""} (at most ${g.max}; older ones drop).`, "The first creature to enter a shot's square (ally or foe), or a foe that starts its turn in one, takes the hit: D piercing, basic Reflex."];
-    if (bad.length) lines.push(`${bad.length} square${bad.length > 1 ? "s" : ""} out of reach (${g.range === 5 ? "adjacent to you or your stand" : "within 30 ft"}): not placed.`);
+    if (bad.length) lines.push(`${bad.length} square${bad.length > 1 ? "s" : ""} out of reach (${range === 5 ? "adjacent to you or your stand" : `within ${range} ft of you or your stand`}): not placed.`);
     await card(actor, `${actor.name} leaves slowed shots hanging`, lines, { whisperGM: true });
 };
 async function expireShots(scene) {
@@ -1699,8 +1701,11 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     if (!t?.actor || !mt) return refuse("Possession: target the adjacent creature (or name a held object).");
     // (round 22) adjacent in 3D: next to you on the grid and within 5 feet of your elevation
     // (round 24) checked again after the GM's willingness question: either token may have moved, or the host may have been taken
+    // (round 25) both tokens are looked up again: the rider's may be gone too
+    const present = (x) => !!x && (scene.tokens?.get ? !!scene.tokens.get(x.id) : !!(scene.tokens ?? []).includes?.(x));
     const reach = () => {
-        if (!scene.tokens?.get?.(t.id) && !(scene.tokens ?? []).includes?.(t)) return `Possession: ${shownName(t)} is gone.`;
+        if (!present(t)) return `Possession: ${shownName(t)} is gone.`;
+        if (!present(mt)) return "Possession: your token isn't on the scene any more.";
         if (riderEffect(me)) return "Possession: you're already inside a host (Leave Host first).";
         const dz = Math.abs((mt.elevation ?? 0) - (t.elevation ?? 0));
         if (M.tokenDistance(sq(mt), sq(t)) > 5 || dz > 5) return `Possession: ${shownName(t)} isn't adjacent${dz > 5 ? ` (${dz} feet ${(t.elevation ?? 0) > (mt.elevation ?? 0) ? "above" : "below"} you)` : ""}.`;
@@ -2072,6 +2077,8 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), scene = canvas.scene;
     const standT = tokenOf(standActor(actor)), userT = tokenOf(actor);
     const reach = lv >= 9 ? 30 : 20;
+    // (round 25) Long Arm doubles the range a target can be in; the pull itself stays ${reach} feet
+    const range = abilityFt(actor, reach);
     if (mode === "self") {
         if (!standT || !userT) return refuse("Both you and your stand need tokens on the scene.");
         const dest = M.pullDestination(sq(standT), sq(userT), reach);  // (12-17 book) "your pulls reach 30 ft" at 9th
@@ -2081,7 +2088,7 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     const toward = standT ?? userT;
     const lines = [];
     for (const t of toks(targetIds)) {
-        if (M.tokenDistance(sq(toward), sq(t)) > reach) { lines.push({ t, text: `${esc(t.name)}: farther than ${reach} ft.` }); continue; }
+        if (M.tokenDistance(sq(toward), sq(t)) > range) { lines.push({ t, text: `${esc(t.name)}: farther than ${range} ft.` }); continue; }
         const willing = mode === "ally" && lv >= 9 && isAlly(t, actor);
         const d = willing ? 0 : await rollSave(t.actor, "fortitude", standDC(actor), { quiet: !!t.hidden, label: "Erasure" });
         if (d === null) { lines.push({ t, text: `${esc(t.name)}: no Fortitude save result, not pulled` }); continue; }
@@ -2518,7 +2525,20 @@ Hooks.on("deleteCombat", async (combat) => {
     for (const z of combat.getFlag(MODULE_ID, "zones") ?? []) if (z.region) await canvas.scene?.regions.get(z.region)?.delete();
     for (const p of combat.getFlag(MODULE_ID, "pending") ?? []) if (p.region) await canvas.scene?.regions.get(p.region)?.delete();
     for (const t of canvas.scene?.tokens ?? []) for (const e of t.actor?.itemTypes?.effect ?? []) if (["Effect: Puppet Fog", "Effect: Puppet Marks"].includes(e.name)) await e.delete();
+    // (round 25) Undying Remnant: a remnant that scattered in this encounter and never reached its next turn reforms now (same
+    // place, same 30 feet, same Hit Points; the day's use stays spent), unless it's still in another running encounter
+    await reformAfterCombat(combat);
 });
+export async function reformAfterCombat(combat) {
+    const busy = (a) => (game.combats?.contents ?? []).some((c) => c.id !== combat.id && c.started && c.combatants.some((x) => x.actor === a));
+    const seen = new Set();
+    for (const c of combat.combatants ?? []) {
+        const a = c.actor;
+        if (!a || seen.has(a.uuid)) continue;
+        seen.add(a.uuid);
+        if (!busy(a)) await undyingReady(a, "The encounter is over: click a square within 30 feet of where it scattered.");
+    }
+}
 
 async function turnChange(combat, prevId, prevRound) {
     const scene = combat.scene ?? canvas.scene;
@@ -2734,7 +2754,8 @@ export function abilityButtons(item, actor, button, message = null) {
             add("Split volley at 2 targets (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
             add("Hang shots (click up to 2 squares)", async () => {
                 const points = [];
-                for (let i = 0; i < 2; i++) { const p = await pickPoint(`Click hanging shot ${i + 1} of 2's square${i ? " (right-click to stop at one)" : ""}`, { square: true }); if (!p) break; points.push(p); }
+                const hg = M.hangingGuard(lv), hr = hg ? abilityFt(actor, hg.range) : 5;
+                for (let i = 0; i < 2; i++) { const p = await pickPoint(`Click hanging shot ${i + 1} of 2's square, ${hr === 5 ? "adjacent to you or your stand" : `within ${hr} ft of you or your stand`}${i ? " (right-click to stop at one)" : ""}`, { square: true }); if (!p) break; points.push(p); }
                 if (points.length) run("hangShots", { ...A, points });
             }, 9);
             break;
@@ -3180,7 +3201,7 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     // (round 22) merged (Worn Stand): the stand acts from the user's space
     const merged = wornMerged(user), src = merged ? tokenOf(user) : tokenOf(stand);
     if (!src && !gmRuling) return refuse(merged ? "Overwhelm: your token isn't on the scene (your stand is merged with you)." : "Overwhelm needs the stand's token on the scene.");
-    if (src && M.tokenDistance(point, sq(src)) > 30) return refuse(`Overwhelm's burst must be centred within 30 feet of ${merged ? "you (your stand is merged)" : "your stand"}.`);
+    if (src && M.tokenDistance(point, sq(src)) > abilityFt(actor, 30)) return refuse(`Overwhelm's burst must be centred within ${abilityFt(actor, 30)} feet of ${merged ? "you (your stand is merged)" : "your stand"}.`);
     // the stand's own primary Strike, with everything on it (runes, Power, item bonuses): PF2e's prepared strike formula
     const strike = stand.system?.actions?.find((a) => a.type === "strike") ?? null;
     let damage = null;
@@ -3403,12 +3424,18 @@ async function boostStand(user) {
 /* ---------- (round 24) Long Arm (Long-Range Stand, 13th): manifest anywhere within the tether ---------- */
 const TETHER_FT = { A: 5280, B: 500, C: 100, D: 30, E: 10 };
 export const hasLongArm = (user) => user?.type === "character" && lvOf(user) >= 13 && hasFeat(user, "long-arm");
+/** (round 25) Long Arm: "your Stand Ability's range doubles". A range in feet for an ability used from either sheet; areas, pulls and
+ *  other distances moved stay as they are. */
+export const abilityFt = (actor, ft) => (hasLongArm(linkUser(actor)) ? ft * 2 : ft);
+/** (round 25) Far Eyes (Long-Range Stand, 7th): "Stand range doubles". */
+export const hasFarEyes = (user) => user?.type === "character" && lvOf(user) >= 7 && hasFeat(user, "far-eyes");
 /** The tether in feet from the stand's Range grade (the stand's build, else the user's). */
 export function tetherOf(user) {
     const st = standActor(user), b = st?.getFlag?.(MODULE_ID, "build") ?? user?.getFlag?.(MODULE_ID, "build");
     // Stand Apex, Range A+: the tether is unlimited (same plane)
     if (st?.getFlag?.(MODULE_ID, "apex") === "range") return Infinity;
-    return TETHER_FT[b?.grades?.range] ?? null;
+    const ft = TETHER_FT[b?.grades?.range] ?? null;
+    return ft && hasFarEyes(user) ? ft * 2 : ft;
 }
 /** Can the stand manifest at this square (grid units)? A refusal text, or null. */
 export function longArmCheck(user, point) {
@@ -3453,11 +3480,11 @@ export async function scatter(actor) {
     const lines = [`${esc(actor.name)} would drop to 0 Hit Points and scatters instead (once per day).`, `At the start of its next turn it reforms within 30 feet with ${undyingHp(actor)} Hit Points.`];
     return card(actor, `${actor.name} scatters (Undying Remnant)`, lines, { actions: [REFORM(actor)] });
 }
-export async function undyingReady(actor) {
+export async function undyingReady(actor, why = "Start of its turn: click a square within 30 feet of where it scattered.") {
     const f = actor?.getFlag?.(MODULE_ID, "undyingRemnant");
     if (!f?.scattered || f.scattered.ready) return;
     await actor.setFlag(MODULE_ID, "undyingRemnant", { ...f, scattered: { ...f.scattered, ready: true } });
-    return card(actor, `${actor.name} reforms (Undying Remnant)`, ["Start of its turn: click a square within 30 feet of where it scattered."], { actions: [REFORM(actor)] });
+    return card(actor, `${actor.name} reforms (Undying Remnant)`, [why], { actions: [REFORM(actor)] });
 }
 OPS.reform = async ({ actorUuid, point }) => {
     const actor = actorFrom(actorUuid), f = actor?.getFlag(MODULE_ID, "undyingRemnant");
