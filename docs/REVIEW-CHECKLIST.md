@@ -132,3 +132,12 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Damage given back (reduction, split) returns to the pools the hit took, temporary Hit Points included.
   - Token moves made by the module use a displace movement. A plain x/y update can lag one move behind.
   - Type actions check the type and level on the GM. A mirror card acts for the user. Gated cards (an evolving stand's other Act) refuse on the GM too, not only by hiding buttons.
+- Round 22 (Astra round 21):
+  - Anything measured from a stand (range, reach, burst centre) uses where the stand acts from. A merged stand acts from its user's space, on the client and on the GM. Test each measurement at its limit and one square past it, merged and separated.
+  - A substitution the book states ("your unarmed Strikes use the stand's numbers") gets a working roll that uses the prepared source. Check the rolled modifier and damage against that source.
+  - Who is willing, unconscious or allied is the rules' question, not the token's disposition. When the client can't know, the GM confirms. Test a willing neutral and an unwilling ally.
+  - A gate (Act, level, type) applies to payment too. The Spend button is hidden, and the GM's payment refuses through the payment channel (payReply), the GM's own Spend included. Every op a card sends carries its messageId. Dialogs recheck on submit.
+  - Adjacency and following are 3D: compare elevation, and follow vertical-only moves.
+  - A condition the module adds records its own share and its end. On removal or expiry, take off only that share. Test with the same condition already present from another source, before and after the end.
+  - A reaction's trigger is checked from the event's source where it is known, such as the item PF2e's applyDamage receives. Unknown sources and unverifiable requirements go to a GM confirmation. A refusal leaves the reaction unclaimed.
+  - Hit Points lost to a condition's rule, such as drained's LoseHitPoints, aren't damage: no splits, triggers or links.
