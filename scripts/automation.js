@@ -195,11 +195,11 @@ async function unmarkRound(actor, key, round, was) {
 }
 const giveBackText = (refund, what = "Stand Point") => (refund ? ` ${refund} ${what}${refund > 1 ? "s" : ""} given back.` : "");
 /** (12-19, Astra round 7) the same, but null when no save was rolled (no such statistic, no roll): the resolver never treats that as a failure */
-export async function rollSaveResult(actor, save, dc, { mod = 0, label = "Stand", traits = [], origin = null } = {}) {
+export async function rollSaveResult(actor, save, dc, { mod = 0, label = "Stand", traits = [], origin = null, quiet = false } = {}) {
     const stat = actor?.saves?.[save];
     if (!stat) return null;
     const modifiers = mod ? [new game.pf2e.Modifier({ label, modifier: mod, type: "circumstance" })] : [];
-    const roll = await stat.roll({ dc: { value: dc }, skipDialog: true, modifiers, extraRollOptions: ["stand", ...traits.map((t) => `item:trait:${t}`)], ...(origin ? { origin } : {}) });
+    const roll = await stat.roll({ dc: { value: dc }, skipDialog: true, modifiers, extraRollOptions: ["stand", ...traits.map((t) => `item:trait:${t}`)], ...(origin ? { origin } : {}), ...(quiet ? { createMessage: false } : {}) });
     // (12-19, Astra round 3 P4) with the origin given, PF2e's own incapacitation rule compares the saver's level with the origin's
     const d = roll?.degreeOfSuccess;
     return Number.isInteger(d) && d >= 0 && d <= 3 ? d : null;
@@ -207,6 +207,8 @@ export async function rollSaveResult(actor, save, dc, { mod = 0, label = "Stand"
 /** (12-19, Astra round 7) a requested save that produced no result: nothing of the resolution is applied */
 export class SaveIncomplete extends Error {}
 const DEGREE = ["critical failure", "failure", "success", "critical success"];
+/** The GM users' ids, for GM-only messages. */
+const gmIds = () => (ChatMessage.getWhisperRecipients?.("GM") ?? game.users?.filter?.((u) => u.isGM) ?? []).map((u) => u.id);
 /** (12-19, Astra round 15) tokens the GM has hidden: while the module resolves them, their save and damage messages are GM-only. */
 const HIDDEN_SPEAKERS = new Set();
 Hooks.on("preCreateChatMessage", (doc) => {
@@ -214,7 +216,7 @@ Hooks.on("preCreateChatMessage", (doc) => {
     if (!id || !HIDDEN_SPEAKERS.has(id)) return;
     // a whispered roll still shows players its header ("<name> rolled privately"): the roll's speaker becomes anonymous; the GM-only
     // result card names the creature
-    doc.updateSource({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), ...(doc.rolls?.length ? { speaker: { scene: doc.speaker.scene, actor: null, token: null, alias: "A hidden creature" } } : {}) });
+    doc.updateSource({ whisper: gmIds(), ...(doc.rolls?.length ? { speaker: { scene: doc.speaker.scene, actor: null, token: null, alias: "A hidden creature" } } : {}) });
 });
 const BASIC = [2, 1, 0.5, 0];
 
@@ -260,7 +262,7 @@ async function card(actor, title, lines, { actions = [], whisperGM = false, gmOn
     let content = `<p><strong>${title}</strong></p>${lines.length ? `<ul>${lines.map((l) => `<li>${l}</li>`).join("")}</ul>` : ""}${html}`;
     content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, { rollData: actor?.getRollData?.() ?? {} });
     const data = { content, speaker: actor ? ChatMessage.getSpeaker({ actor }) : undefined, flags: { [MODULE_ID]: { auto: actions } } };
-    if (gmOnly) data.whisper = ChatMessage.getWhisperRecipients("GM").map((u) => u.id);
+    if (gmOnly) data.whisper = gmIds();
     else if (whisperGM) data.whisper = [...new Set([...ChatMessage.getWhisperRecipients("GM"), ...game.users.filter((u) => actor?.testUserPermission(u, "OWNER"))].map((u) => u.id))];
     return ChatMessage.create(data);
 }
@@ -431,7 +433,8 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
     try {
     if (save) for (const t of tokens) {
         if (!t?.actor) continue;
-        const d = await rollSaveResult(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor });
+        // (12-19, Astra round 16) a GM-hidden creature's save posts no message (a whispered roll still shows players a header)
+        const d = await rollSaveResult(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor, quiet: !!t.hidden });
         if (d === null) {
             const text = `${title}: ${t.name}'s ${save} save gave no result, so nothing was applied.`;
             ui.notifications?.warn?.(text);
@@ -441,7 +444,11 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
     }
     const roll = damage ? await rollDamage(damage) : null;
     const parts = roll ? partsOf(roll) : [];
-    if (roll) await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${title}: damage (applied below)` });
+    // (12-19, Astra round 16) when every creature it lands on is GM-hidden, even a whispered roll's header would tell players something
+    // went off: the GM gets the roll as a plain GM-only card instead
+    const allHidden = tokens.length && tokens.every((t) => t?.hidden);
+    if (roll && allHidden) await card(actor, `${title}: damage (GM only)`, [`${esc(roll.formula)} = ${roll.total}`], { gmOnly: true });
+    else if (roll) await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${title}: damage (applied below)` });
     const lines = [];
     for (const t of tokens) {
         if (!t?.actor) continue;
@@ -742,11 +749,16 @@ async function disarm(owner, bomb) {
     if (bomb.p.region) await canvas.scene.regions.get(bomb.p.region)?.delete();
     else { const regions = owner.getFlag(MODULE_ID, "bombRegions") ?? []; if (regions.length) { await canvas.scene.regions.get(regions[0])?.delete(); await owner.setFlag(MODULE_ID, "bombRegions", regions.slice(1)); } }
 }
-/** Room for one more bomb: disarm the oldest past the limit. Returns the names of what was disarmed. */
+/** Room for one more bomb: disarm the oldest past the limit. Returns what was disarmed: names, or { hidden: name } for GM-hidden creatures. */
+async function disarmNote(actor, gone, max) {
+    const pub = gone.filter((g) => typeof g === "string"), hid = gone.filter((g) => typeof g !== "string").map((g) => g.hidden);
+    if (hid.length) await card(actor, "Bomb Touch: disarmed (GM only)", [`${esc(hid.join(", "))} (hidden) is no longer armed: only ${max} bomb${max > 1 ? "s" : ""} at a time.`], { gmOnly: true });
+    return pub.length ? `Disarmed (only ${max} armed at a time): ${esc(pub.join(", "))}.` : hid.length ? "An older bomb was disarmed." : "";
+}
 async function makeRoom(owner, max) {
     const out = [];
     let armed = armedBombs(owner);
-    while (armed.length >= max) { const old = armed[0]; await disarm(owner, old); out.push(old.kind === "creature" ? old.t.name : "an object bomb"); armed = armedBombs(owner); }
+    while (armed.length >= max) { const old = armed[0]; await disarm(owner, old); out.push(old.kind === "creature" ? (old.t.hidden ? { hidden: old.t.name } : old.t.name) : "an object bomb"); armed = armedBombs(owner); }
     return out;
 }
 OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }) => {
@@ -767,7 +779,8 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
         if (old) await old.delete();
         const gone = await makeRoom(owner, b.max);
         await putEffect(t.actor, ARMED, { flags: { origin: owner.uuid, mult, at: Date.now() } });
-        return card(actor, `${t.name} is armed as a bomb`, [`${DEGREE[d]}: detonating deals ${mult === 2 ? "twice" : mult === 0.5 ? "half" : "all of"} a ${M.creatureBombDice(lv)}d6 force roll, no save.`, ...(gone.length ? [`Disarmed (only ${b.max} armed at a time): ${esc(gone.join(", "))}.`] : [])]);
+        const dn = await disarmNote(actor, gone, b.max);
+        return card(actor, `${t.name} is armed as a bomb`, [`${DEGREE[d]}: detonating deals ${mult === 2 ? "twice" : mult === 0.5 ? "half" : "all of"} a ${M.creatureBombDice(lv)}d6 force roll, no save.`, ...(dn ? [dn] : [])], { gmOnly: !!t.hidden });
     }
     // (12-17 book) each bomb keeps the burst chosen when it was armed
     const size = b.bursts.includes(Number(burst)) ? Number(burst) : b.bursts[0];
@@ -775,7 +788,8 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
     const region = await drawArea({ label: "Bomb", point, radius: 0, square: true, user: owner, alpha: 0.15 });
     const keep = [...(owner.getFlag(MODULE_ID, "bombs") ?? []), { ...point, burst: size, at: Date.now(), ...(region ? { region: region.id } : {}) }];
     await owner.setFlag(MODULE_ID, "bombs", keep);
-    await card(actor, `${owner.name}'s stand arms a bomb (${size}-ft burst)`, [`${armedBombs(owner).length} of ${b.max} bomb${b.max > 1 ? "s" : ""} armed (objects and creatures together).${gone.length ? ` Disarmed: ${esc(gone.join(", "))}.` : ""}`], { whisperGM: true });
+    const dn = await disarmNote(actor, gone, b.max);
+    await card(actor, `${owner.name}'s stand arms a bomb (${size}-ft burst)`, [`${armedBombs(owner).length} of ${b.max} bomb${b.max > 1 ? "s" : ""} armed (objects and creatures together).${dn ? ` ${dn}` : ""}`], { whisperGM: true });
 };
 
 /** The creatures a set of object bombs' bursts cover (token -> number of bursts). */
@@ -816,38 +830,57 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
     const armed = armedBombs(owner);
     // (12-19, Astra round 15) Detonate Creature sets off the chosen charge (one), or every bomb at once from 17th
     const armedCreatures = armed.filter((x) => x.kind === "creature");
-    const creatures = every ? armedCreatures : which === "creature" ? armedCreatures.filter((x) => (creatureIds ?? []).includes(x.t.id)).slice(0, 1) : [];
-    if (which === "creature" && !every && !creatures.length)
-        return notice(from, armedCreatures.length ? "Detonate Creature: choose which armed creature goes off." : "No armed creature on this scene.");
+    // (12-19, Astra round 16) exactly the one chosen charge; anything else is refused with every charge left armed
+    const chosen = which === "creature" && !every ? armedCreatures.filter((x) => (creatureIds ?? []).includes(x.t.id)) : [];
+    if (which === "creature" && !every && (chosen.length !== 1 || (creatureIds ?? []).length !== 1))
+        return notice(from, armedCreatures.length ? "Detonate Creature: target exactly one armed creature (nothing went off)." : "No armed creature on this scene.");
+    const creatures = every ? armedCreatures : chosen;
+
     const objects = which === "creature" && !every ? [] : armed.filter((x) => x.kind === "object");
     const going = every ? objects.map((x) => x.p) : objects.slice(0, 1).map((x) => x.p);
     if (!going.length && !creatures.length) return notice(from, "No bomb is armed.");
-    const lines = [];
-    for (const { t, e } of creatures) {
-        const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
-        lines.push(...r.lines);
-        await e.delete();
-    }
-    if (creatures.length) await card(actor, `Creature bomb${creatures.length > 1 ? "s" : ""} detonate${creatures.length > 1 ? "" : "s"} (no save)`, lines);
-    if (!going.length) return;
+    // (12-19, Astra round 16) every check and choice first (the blast's coverage, a newcomer, the GM's hidden choices); only then
+    // does anything roll, creatures and objects alike. A stop leaves every charge armed and every HP as it was.
     const count = burstCover(going);
     const all = [...count.keys()].map((id) => scene.tokens.get(id));
-    // (12-19, Astra round 15) the preview the user saw: a visible creature that came in since is asked about again (nothing rolled);
-    // GM-hidden ones the user couldn't see are the GM's choice, privately
-    if (seen) {
+    if (seen && going.length) {
         const newcomers = all.filter((t) => !t.hidden && !seen.includes(t.id));
-        if (newcomers.length) return notice(from, `Detonate: ${names(newcomers)} moved into the blast after you looked. Nothing was rolled and the bomb is still armed; press Detonate again to choose.`);
+        if (newcomers.length) return notice(from, `Detonate: ${names(newcomers)} moved into the blast after you looked. Nothing was rolled and every bomb is still armed; press Detonate again to choose.`);
     }
     const unseenHidden = all.filter((t) => t.hidden && !(seen ?? []).includes(t.id));
     const hiddenSpare = seen ? await gmSpareHidden(owner, unseenHidden, "Detonate") : [];
-    if (hiddenSpare === null) return notice(from, "Detonate: the GM cancelled. Nothing was rolled and the bomb is still armed.");
+    if (hiddenSpare === null) return notice(from, "Detonate: the GM cancelled. Nothing was rolled and every bomb is still armed.");
+    // the GM's dialog took time: look again before rolling
+    if (seen && going.length) {
+        const now = [...burstCover(going).keys()].map((id) => scene.tokens.get(id));
+        const changed = now.filter((t) => !all.includes(t));
+        const vis = changed.filter((t) => !t.hidden), hid = changed.filter((t) => t.hidden);
+        if (vis.length) return notice(from, `Detonate: ${names(vis)} came into the blast while it was being set up. Nothing was rolled and every bomb is still armed; press Detonate again.`);
+        // a hidden newcomer: the GM decides again, privately (the player hears nothing of it)
+        if (hid.length) {
+            const more = await gmSpareHidden(owner, hid, "Detonate");
+            if (more === null) return notice(from, "Detonate: the GM cancelled. Nothing was rolled and every bomb is still armed.");
+            hiddenSpare.push(...more);
+            all.push(...hid);
+            for (const [id, n] of burstCover(going)) if (!count.has(id)) count.set(id, n);
+        }
+    }
+    const cpub = [], cgm = [];
+    for (const { t, e } of creatures) {
+        const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
+        (t.hidden ? cgm : cpub).push(...r.lines);
+        await e.delete();
+    }
+    if (cpub.length) await card(actor, `Creature bomb${cpub.length > 1 ? "s" : ""} detonate${cpub.length > 1 ? "" : "s"} (no save)`, cpub);
+    if (cgm.length) await card(actor, "Creature bomb (hidden, GM only)", cgm, { gmOnly: true });
+    if (!going.length) return;
     const spareSet = new Set(spareIds ?? all.filter((t) => isAlly(t, owner) || isUserSide(t, owner)).map((t) => t.id));
     hiddenSpare.forEach((id) => spareSet.add(id));
     const spared = all.filter((t) => spareSet.has(t.id)), hit = all.filter((t) => !spareSet.has(t.id));
     // (12-17 book; 12-19 Astra round 13) a creature in several bursts takes the damage once plus 1d6 per extra burst, in its one roll
     const extra = {}, extraNote = new Map();
     for (const t of hit) {
-        const more = count.get(t.id) - 1;
+        const more = (count.get(t.id) ?? 1) - 1;
         if (more <= 0) continue;
         const r = await rollDamage(`(${more}d6)[force]`);
         extra[t.id] = partsOf(r);
@@ -896,8 +929,14 @@ async function pickArmedCreature(actor) {
     const owner = bombOwner(actor);
     const armed = armedBombs(owner).filter((x) => x.kind === "creature" && (game.user.isGM || !x.t.hidden));
     if (!armed.length) { ui.notifications.warn("No armed creature on this scene."); return null; }
-    const tgt = targetsNow().map((t) => t.id), picked = armed.find((x) => tgt.includes(x.t.id));
-    if (picked) return [picked.t.id];
+    const tgt = targetsNow().map((t) => t.id);
+    // (12-19, Astra round 16) targets given: exactly one, and armed; no targets: the only armed creature
+    if (tgt.length) {
+        const hit = armed.filter((x) => tgt.includes(x.t.id));
+        if (tgt.length === 1 && hit.length === 1) return [hit[0].t.id];
+        ui.notifications.warn(tgt.length > 1 ? "Detonate Creature: target only one creature." : "Detonate Creature: that creature isn't armed.");
+        return null;
+    }
     if (armed.length === 1) return [armed[0].t.id];
     ui.notifications.warn(`Detonate Creature: target the one to set off (armed: ${names(armed.map((x) => x.t))}).`);
     return null;

@@ -245,6 +245,15 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
             note.style.cssText = "flex:1 1 auto;text-align:center;opacity:.8";
             note.textContent = waived;
             row.append(note);
+            // (12-19, Astra round 16 polish) the effective cost at the top of the card too
+            const head = html.querySelector(".card-header");
+            if (head && !html.querySelector(".stand-effective-cost")) {
+                const top = document.createElement("p");
+                top.className = "stand-effective-cost";
+                top.style.cssText = "margin:2px 0;font-weight:bold";
+                top.textContent = "Cost now: 1 action, no Stand Point (free from 13th)";
+                head.after(top);
+            }
         } else if (!spent && (fu?.free || freeReceipt(message, actor))) {
             const note = document.createElement("span");
             note.style.cssText = "flex:1 1 auto;text-align:center;opacity:.8";

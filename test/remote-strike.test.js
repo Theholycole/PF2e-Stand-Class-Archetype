@@ -91,7 +91,7 @@ test("round 15: bombs belong to the user, share one limit, pick one creature; Cr
     const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
     assert.match(src, /const bombOwner = \(actor\) => \(actor\?\.type === "character" \? actor : userActor\(actor\) \?\? actor\)/);
     assert.match(src, /while \(armed\.length >= max\)/);
-    assert.match(src, /armedCreatures\.filter\(\(x\) => \(creatureIds \?\? \[\]\)\.includes\(x\.t\.id\)\)\.slice\(0, 1\)/);
+    assert.match(src, /chosen\.length !== 1 \|\| \(creatureIds \?\? \[\]\)\.length !== 1/);
     assert.match(src, /moved into the blast after you looked\. Nothing was rolled/);
     assert.match(src, /game\.user\.isGM \|\| !t\.hidden/);
     assert.match(src, /HIDDEN_SPEAKERS\.has\(id\)/);
@@ -100,4 +100,32 @@ test("round 15: bombs belong to the user, share one limit, pick one creature; Cr
     const main = readFileSync(new URL("../scripts/main.js", import.meta.url), "utf8");
     assert.match(main, /const waived = waivedCost\(item, actor\)/);
     assert.match(src, /if \(waivedCost\(message\.item, actorFrom\(actorUuid\)\)\)/);
+});
+
+test("round 16: checks before any roll in Detonate; hidden disarms and creature results GM-only; quiet hidden saves; strict creature choice", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    const det = src.slice(src.indexOf("OPS.bombDetonate"), src.indexOf("/* Bomb Touch's seeking bomb"));
+    // the newcomer check and the GM's hidden choices come before the first creature resolve
+    assert.ok(det.indexOf("moved into the blast after you looked") < det.indexOf('title: "Creature bomb"'));
+    assert.ok(det.indexOf("gmSpareHidden(") < det.indexOf('title: "Creature bomb"'));
+    assert.match(det, /came into the blast while it was being set up/);
+    assert.match(det, /"Creature bomb \(hidden, GM only\)", cgm, \{ gmOnly: true \}/);
+    assert.match(src, /quiet: !!t\.hidden/);
+    assert.match(src, /createMessage: false/);
+    assert.match(src, /"Bomb Touch: disarmed \(GM only\)"/);
+    assert.match(src, /if \(tgt\.length === 1 && hit\.length === 1\) return \[hit\[0\]\.t\.id\]/);
+});
+
+test("round 16: hidden newcomers during the GM's dialog get asked again; the free cost shows at the top", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /const more = await gmSpareHidden\(owner, hid, "Detonate"\)/);
+    assert.match(src, /\(count\.get\(t\.id\) \?\? 1\) - 1/);
+    const main = readFileSync(new URL("../scripts/main.js", import.meta.url), "utf8");
+    assert.match(main, /Cost now: 1 action, no Stand Point \(free from 13th\)/);
+});
+
+test("round 16: a damage roll that lands only on GM-hidden creatures is a GM-only card, not a roll", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /const allHidden = tokens\.length && tokens\.every\(\(t\) => t\?\.hidden\)/);
+    assert.match(src, /if \(roll && allHidden\) await card\(actor, `\$\{title\}: damage \(GM only\)`/);
 });
