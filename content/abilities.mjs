@@ -119,7 +119,7 @@ function grantStep(uuid, level) {
     return { key: "GrantItem", uuid, predicate: [{ or: [own, ...late] }], reevaluateOnUpdate: true };
 }
 /** (round 30) passives that change an earlier action's rules, keyed by ability: they print on that action's card at their level too. */
-const UPGRADE_PASSIVES = { "Paper Seal": { "Out of Combat": "Fold Away" } };
+const UPGRADE_PASSIVES = { "Paper Seal": { "Out of Combat": "Fold Away" }, "Shadow Pull": { "Longer Unconsciousness": "Tear Out the Soul" } };
 function parsePublished() {
     const dir = new URL("./publish/", import.meta.url);
     const out = new Map();
@@ -193,6 +193,14 @@ function parsePublished() {
             }
             // a passive in that step that changes the same action (UPGRADE_PASSIVES) joins it; other passives keep only their own card
             for (const h of hits) if (h[3] === "passive" && stepUp && stepUp.level === level && UPGRADE_PASSIVES[ability]?.[h[1].trim()] === stepUp.name) stepUp.text += " " + text.slice(h.index).trim();
+            // (round 34) such a passive in a step with no other line for that action (Longer Unconsciousness at 17th) is that action's
+            // upgrade at that level by itself
+            for (const h of hits) {
+                const target = h[3] === "passive" ? UPGRADE_PASSIVES[ability]?.[h[1].trim()] : null;
+                if (!target || (stepUp && stepUp.level === level && stepUp.name === target)) continue;
+                const act = out.get(ability)?.find((e) => e.name === target && !e.upgrade);
+                if (act) out.get(ability).push({ name: act.name, token: act.token, level, text: text.slice(h.index).trim(), upgrade: true });
+            }
             let tail = null;
             hits.forEach((h, i) => {
                 // (2026-12-09: the action's text runs to the next bold label that starts a new sentence — not to a bold word inside its own

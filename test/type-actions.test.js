@@ -1277,7 +1277,7 @@ test("round 33: Volley lands on its fixed burst: a foe that moved out is missed;
     const centre = flags.pending[0].centre;
     assert.ok(centre);
     // Remnant: 15 ft away and back (travel 30 ft, net 0); Secret: 10 ft out of the burst
-    const at = (t) => ({ x: t.x, y: t.y, w: 100, h: 100 });
+    const at = (t) => ({ x: t.x / 100, y: t.y / 100, w: 1, h: 1, z: t.elevation ?? 0 });
     for (const dx of [100, 100, 100, -100, -100, -100]) { const from = { ...at(rem) }; rem.x += dx; await A._delayed.volleyTravel(rem, from, at(rem)); }
     const from = { ...at(sec) }; sec.x += 200; await A._delayed.volleyTravel(sec, from, at(sec));
     assert.equal(flags.pending[0].marks.find((m) => m.id === "Remnant").travel, 30);

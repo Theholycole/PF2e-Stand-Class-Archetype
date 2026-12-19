@@ -42,7 +42,6 @@
   "flags": {
     "pf2e-stand-class-archetype": {
       "grantedBy": "Time Skip",
-      "pointCost": 1,
       "reminder": {
         "ability": "Time Skip",
         "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.F3huEigTP2C2g84B",

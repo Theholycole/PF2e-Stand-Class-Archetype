@@ -199,6 +199,29 @@ export function tokenDistance(a, b) {
     return feetFor(gap(a.x, a.w ?? 1, b.x, b.w ?? 1), gap(a.y, a.h ?? 1, b.y, b.h ?? 1));
 }
 
+/** (round 34) What a degree's text says beyond its conditions, for the result line ("can't speak"): { degree: [note] }. */
+export function degreeNotes(html, level = 20) {
+    const src = reachedLines(html, level).map((l) => l.text).join("\n").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ");
+    const out = {};
+    for (const seg of src.split(/(?=\b(?:on a critical failure|on a failure|Critical failure:|Failure:))/i)) {
+        const d = /^(?:on a critical failure|Critical failure:)/i.test(seg) ? 0 : /^(?:on a failure|Failure:)/i.test(seg) ? 1 : null;
+        if (d === null) continue;
+        const body = seg.split(/\.(\s|$)/)[0];
+        for (const c of body.matchAll(/\bcan't (speak|see|hear|move|act|cast spells|use reactions)( for (?:1 round|1 minute|2 rounds))?/gi)) (out[d] ??= []).push(`can't ${c[1]}${c[2] ?? ""} (by hand)`);
+    }
+    return out;
+}
+/** (round 34) Feet between two token boxes in 3D (z: elevation in feet; nearest squares, as dist3). */
+export function boxFeet3(a, b) {
+    const h = tokenDistance(a, b), v = Math.abs((a.z ?? 0) - (b.z ?? 0));
+    return v ? feetFor(Math.round(h / 5), Math.round(v / 5)) : h;
+}
+/** (round 34) How far one fixed point of a token (its corner square) moved, in 3D: a Large token's squares overlap during a step. */
+export function pointFeet(a, b) {
+    const h = feetFor((b.x ?? 0) - (a.x ?? 0), (b.y ?? 0) - (a.y ?? 0)), v = Math.abs((b.z ?? 0) - (a.z ?? 0));
+    return v ? feetFor(Math.round(h / 5), Math.round(v / 5)) : h;
+}
+
 /** Is a token in an emanation of `feet` around a source token? */
 export const inEmanation = (source, t, feet) => tokenDistance(source, t) <= feet;
 
@@ -497,7 +520,12 @@ const DURATIONS = [
 export function conditionOutcomes(html, level = 20) {
     const parsed = parseAbility(html, level);
     // (round 31) only the text the actor has reached: a later line's condition is neither applied nor mentioned
-    const src = reachedLines(html, level).map((l) => l.text).join("\n");
+    const lines = reachedLines(html, level);
+    const src = lines.map((l) => l.text).join("\n");
+    // (round 34) the level of the line each position is in: a later level's line is an upgrade of what came before
+    const starts = []; { let at = 0; for (const l of lines) { starts.push([at, l.level ?? 0]); at += l.text.length + 1; } }
+    const single = !/<li><strong>\d+:<\/strong>/.test(String(html ?? ""));
+    const levelAt = (pos) => { let lv = 0; for (const [at, l] of starts) if (at <= pos) lv = l; return lv; };
     const out = [];
     const asFailure = /Critical failure:\s*(?:<[^>]+>\s*)*(?:as|the same as) (?:a |on a )?failure\b/i.test(src);
     for (const m of src.matchAll(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.(\w+)\]\{([^}]*)\}/g)) {
@@ -512,13 +540,32 @@ export function conditionOutcomes(html, level = 20) {
         const after = src.slice(m.index + m[0].length).replace(/<[^>]+>/g, " ");
         const rest = after.slice(0, Math.max(0, after.search(/\.(\s|$)/)) || 120);
         // (12-19, Astra P4) "the target is off-guard against it": a condition of this Strike only, a prerequisite, never applied after
-        const kind = MENTION.test(clause) || /^\s*against (?:it|this|that)\b/i.test(after) ? "mention" : "apply";
+        // (round 34) a negation covers its own verb only: "can't speak and is slowed 1" applies slowed
+        const neg = clause.match(MENTION)?.[0];
+        const kind = (neg && !/\band (?:is|it's|it is|are|becomes?|gets?|falls?)\b/i.test(neg)) || /^\s*against (?:it|this|that)\b/i.test(after) ? "mention" : "apply";
+        const line = levelAt(m.index);
         let deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
         // (round 33) "Critical failure: as a failure, but …": the failure label's conditions also apply on a critical failure
         if (deg?.length === 1 && deg[0] === 1 && asFailure) deg = [1, 0];
         // (round 33) the nearest printed duration after the condition, not the first pattern in the list ("paralyzed for 2 rounds and
         // immobilized for 1 minute"; "dazzled for 1 minute; on a critical failure it's blinded for 1 round")
         const timer = DURATIONS.map(([re, k]) => [rest.search(re), k]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
+        // (round 34) a later level line that gives the same condition another duration replaces it on the degrees it names, even when an
+        // earlier row is narrower ("9th: a creature that fails … is restrained for 1 round" after "critical failure: restrained for 2 rounds"):
+        // a degree the earlier text gave its own row (that degree alone) keeps it
+        const same = out.filter((o) => o.slug === slug && o.value === value && o.kind === kind);
+        // only on one action's own card: an ability's card lists several actions, and a later line there may be another action's
+        if (single && deg?.length && timer && same.length && same.every((o) => o.line < line) && same.some((o) => o.timer && o.timer !== timer)) {
+            // a generic "fails" ([1, 0]) leaves an explicit critical-failure row alone
+            const take = deg.filter((d) => !(d === 0 && deg.length > 1 && same.some((o) => o.degrees.length === 1 && o.degrees[0] === 0)));
+            if (take.length) {
+                const into = same.find((o) => o.timer === timer);
+                for (const o of same) { if (o === into) continue; const left = o.degrees.filter((d) => !take.includes(d)); if (left.length < o.degrees.length) { o.degrees = left; o.emptied = !left.length; } }
+                if (into) { for (const d of take) if (!into.degrees.includes(d)) into.degrees.push(d); }
+                else out.push({ id: m[1], slug, value, kind, degrees: take, timer, instead: false, line });
+            }
+            continue;
+        }
         const prev = out.find((o) => o.slug === slug && o.value === value && o.kind === kind);
         // (round 32) the same condition with a different printed duration on a narrower degree is its own row ("On a failure, off-guard
         // for 1 round. On a critical failure, … off-guard for 1 minute"): those degrees leave the earlier row. The same degrees again
@@ -526,9 +573,16 @@ export function conditionOutcomes(html, level = 20) {
         const own = prev && prev.timer && timer && prev.timer !== timer && deg?.length && prev.degrees.length
             && (deg.every((d) => prev.degrees.includes(d)) ? prev.degrees.length > deg.length : !deg.some((d) => prev.degrees.includes(d)));
         const instead = !!deg && deg.length === 1 && deg[0] === "crit" && /\binstead\b/i.test(lead);
-        if (own) { prev.degrees = prev.degrees.filter((d) => !deg.includes(d)); out.push({ id: m[1], slug, value, kind, degrees: [...deg], timer, instead: false }); continue; }
+        if (own) { prev.degrees = prev.degrees.filter((d) => !deg.includes(d)); out.push({ id: m[1], slug, value, kind, degrees: [...deg], timer, instead: false, line }); continue; }
         if (prev) { for (const d of deg ?? []) if (!prev.degrees.includes(d)) prev.degrees.push(d); prev.timer ??= timer; prev.instead ||= instead; continue; }
-        out.push({ id: m[1], slug, value, kind, degrees: deg ? [...deg] : [], timer, instead });
+        out.push({ id: m[1], slug, value, kind, degrees: deg ? [...deg] : [], timer, instead, line });
+    }
+    // (round 34) "the unconsciousness from Tear Out the Soul lasts 1 minute" (Longer Unconsciousness): that condition's duration changes
+    const plain = src.replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ");
+    for (const lm of plain.matchAll(/\bthe (\w+) from [^.]*?\blasts? (for )?(1 minute|2 rounds|1 round)\b/gi)) {
+        const noun = lm[1].toLowerCase().replace(/ness$/, "");
+        const t = DURATIONS.find(([re]) => re.test(`for ${lm[3]}`))?.[1];
+        for (const o of out) if (o.kind === "apply" && o.slug === noun && t) o.timer = t;
     }
     // (12-19, Astra P4) "On a critical hit, it's instead …" / "On a critical failure, instead …": the ordinary result's conditions
     // don't also apply on that degree
@@ -537,6 +591,12 @@ export function conditionOutcomes(html, level = 20) {
         for (const o of out) if (!o.instead && o.degrees.length > 1 && o.degrees.includes(top)) o.degrees = o.degrees.filter((d) => d !== top);
     }
     for (const o of out) delete o.instead;
+    // (round 34) restrained is the stronger hold: on a degree that restrains, grabbed isn't also applied
+    for (const g of out.filter((o) => o.slug === "grabbed" && o.kind === "apply")) {
+        const held = new Set(out.filter((o) => o.slug === "restrained" && o.kind === "apply").flatMap((o) => o.degrees));
+        if (g.degrees.length && held.size) { const left = g.degrees.filter((d) => !held.has(d)); if (left.length < g.degrees.length) { g.degrees = left; g.emptied = !left.length; } }
+    }
+    for (let i = out.length - 1; i >= 0; i--) { if (out[i].emptied) out.splice(i, 1); else { delete out[i].emptied; delete out[i].line; } }
     // a "critical failure" entry is the worse result: a condition listed only for failure also applies on a critical failure,
     // unless the critical failure lists the same condition at another value (frightened 1 / frightened 2)
     for (const o of out) if (o.degrees.includes(1) && out.some((x) => x !== o && x.slug === o.slug && x.degrees.includes(0) && !x.degrees.includes(1))) o.degrees = o.degrees.filter((d) => d !== 0);

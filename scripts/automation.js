@@ -674,9 +674,12 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId, pay = false })
     const actor = linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid), lv = lvOf(actor);
     actorUuid = actor.uuid;
     // (12-17 book) 17th: you may split it between two creatures within 10 ft of each other (each takes the split dice, no slowing)
-    const picked = toks(targetIds).slice(0, split && lv >= 17 ? 2 : 1);
+    // (round 34) the whole selection is checked before anything is dropped: exactly one creature, or exactly two for a split (17th)
+    if (split && lv < 17) return refuse("A split Volley comes at 17th level.");
+    const picked = toks(targetIds), want = split ? 2 : 1;
     const target = picked[0];
     if (!target) return refuse("Target the creature first.");
+    if (picked.length !== want) return refuse(split ? `A split Volley takes exactly two targeted foes (${picked.length} targeted).` : `Volley takes exactly one targeted creature (${picked.length} targeted); use the split volley for two.`);
     // (round 33) every check before the payment: foes only, within 100 ft of you (doubled by Long Arm, elevation counted), split spacing
     const foe = (t) => !isAlly(t, actor) && !isUserSide(t, actor);
     const notFoe = picked.filter((t) => !foe(t));
@@ -685,13 +688,14 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId, pay = false })
     if (!from) return refuse("Volley needs your token on the scene to measure its 100 ft.");
     const far = picked.filter((t) => dist3(from, t) > range);
     if (far.length) return refuse(`Volley: ${far.map((t) => shownName(t)).join(", ")} ${far.length > 1 ? "are" : "is"} farther than ${range} ft from you.`);
-    if (split && (picked.length < 2 || dist3(picked[0], picked[1]) > 10)) return refuse("A split Volley needs two targeted foes within 10 ft of each other.");
-    const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (foe(t) && M.tokenDistance(sq(target), sq(t)) <= 5)));
+    if (split && dist3(picked[0], picked[1]) > 10) return refuse("A split Volley needs two targeted foes within 10 ft of each other.");
+    // (round 34) the 5-ft burst is 3D: a creature 80 ft above the next square isn't in it
+    const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (foe(t) && M.boxFeet3(sqz(target), sqz(t)) <= 5)));
     // (round 32) every check first (a running combat included), then one payment from the card (a manual Spend on it counts)
     if (!game.combat?.started) return refuse("Delayed effects need a running combat.");
     if (pay) { const p = await payOrRefuse(actor, 1, messageId, "Volley"); if (p instanceof Refusal) return p; }
     // (round 33) the burst stays where it was placed: its centre is the target's square now; each mark counts how far it travels
-    const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, centre: sq(target), marks: marked.map((t) => ({ id: t.id, ...sq(t), travel: 0 })) });
+    const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, centre: sqz(target), marks: marked.map((t) => ({ id: t.id, ...sqz(t), travel: 0 })) });
     // (round 27) players see visible creatures only; the full list goes to the GM
     if (ok) {
         const seenPicked = picked.filter((t) => !t.hidden), seenMarked = marked.filter((t) => !t.hidden), hidden = marked.filter((t) => t.hidden);
@@ -809,10 +813,12 @@ async function landPending(entry, combat) {
             if (!t || !onMap(t)) continue;   // (round 27) gone, or scattered since it was marked
             // (round 33) an ordinary Volley lands on its fixed 5-foot burst: a marked foe that left it is missed (late arrivals were
             // never marked); a split Volley follows its two creatures
-            if (!entry.split && entry.centre && M.tokenDistance(entry.centre, sq(t)) > 5) continue;
+            // (round 34) in 3D: a creature that rose or dropped out of the burst is missed too
+            if (!entry.split && entry.centre && M.boxFeet3(entry.centre, sqz(t)) > 5) continue;
             tokens.push(t);
             // (round 33) the distance travelled since the shot, not the net displacement: 15 ft out and back still halves
-            if (Math.max(m.travel ?? 0, M.tokenDistance(m, sq(t))) > 10) half[t.id] = 0.5;
+            // (round 34) the net displacement too is one fixed point's, elevation included
+            if (Math.max(m.travel ?? 0, M.pointFeet(m, sqz(t))) > 10) half[t.id] = 0.5;
         }
         // (12-17 book) a failure: slowed 1 for 1 round and off-guard to the end of this turn; a split Volley: off-guard on a critical failure only, never slowed
         const outcome = (d) => {
@@ -1992,6 +1998,23 @@ OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     }
     return card(actor, `${actor.name}: ${label}`, lines);
 };
+/** (round 34) Time Skip's Skip from the parent or its own card: one use per combat shared by both sheets, 1 Stand Point; from 9th the
+ *  creature whose attack or effect you skipped (the one targeted) is off-guard to your stand's Strikes until the end of your next turn. */
+OPS.skip = async ({ actorUuid, targetIds = [], messageId }) => {
+    const actor = linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid), lv = lvOf(actor);
+    const T = toks(targetIds);
+    if (lv >= 9 && T.length > 1) return refuse("Skip: target only the creature whose attack or effect you skipped (or none).");
+    const r = await useFree(actor, "time-skip", { surge: true, messageId });
+    if (!r.ok) return refuse(`Time Skip: ${r.text}.`);
+    const lines = [r.text, `${actor.name} or the stand Strides up to ${lv >= 13 ? "its Speed (and can carry one adjacent ally)" : "half its Speed"}; the attack or effect resolves against the old space and misses. Until your next turn you can't attack or take reactions.`];
+    const t = lv >= 9 ? T[0] : null;
+    if (t?.actor) {
+        await addCondition(t.actor, "off-guard", 1);
+        await addTimer(t, "off-guard", 1, "end-user", actor);
+        lines.push(`${shownName(t)} is off-guard to your stand's Strikes until the end of your next turn (comes off by itself).`);
+    } else if (lv >= 9) lines.push("No creature targeted: put off-guard on the creature you skipped by hand (to your stand's Strikes, until the end of your next turn).");
+    return card(actor, `${actor.name}: Skip`, lines, t?.hidden ? { gmOnly: true } : {});
+};
 OPS.accelerateSurge = async ({ actorUuid, size, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
@@ -2542,21 +2565,26 @@ Hooks.on("createItem", (item) => {
 // Hanging shots (and Stand Guard): remember where a token was before it moved.
 // (Foundry 14 moves tokens through its movement API: the update's options aren't the ones preUpdate saw, so keep a map.)
 const lastSquare = new Map();
-Hooks.on("canvasReady", () => { lastSquare.clear(); for (const t of canvas.scene?.tokens ?? []) lastSquare.set(t.uuid, sq(t)); });
-Hooks.on("createToken", (token) => lastSquare.set(token.uuid, sq(token)));
+// (round 34) with the elevation (z): a Volley's travel counts climbing and flying too
+const sqz = (t) => ({ ...sq(t), z: t.elevation ?? 0 });
+Hooks.on("canvasReady", () => { lastSquare.clear(); for (const t of canvas.scene?.tokens ?? []) lastSquare.set(t.uuid, sqz(t)); });
+Hooks.on("createToken", (token) => lastSquare.set(token.uuid, sqz(token)));
 Hooks.on("preUpdateToken", (token, changes) => {
-    if (!("x" in changes) && !("y" in changes)) return;
-    lastSquare.set(token.uuid, sq(token));
+    if (!("x" in changes) && !("y" in changes) && !("elevation" in changes)) return;
+    lastSquare.set(token.uuid, sqz(token));
 });
 /** Where a token is going: Foundry 14 still reports the old x/y on the document while it animates the move. */
 const movedTo = (token, changes) => ({ id: token.id, x: changes.x ?? token.x, y: changes.y ?? token.y, elevation: changes.elevation ?? token.elevation, width: changes.width ?? token.width, height: changes.height ?? token.height, parent: token.parent, actor: token.actor, name: token.name, disposition: token.disposition });
 Hooks.on("updateToken", (token, changes, options) => {
-    if (!("x" in changes) && !("y" in changes)) return;
+    const moved = "x" in changes || "y" in changes;
+    if (!moved && !("elevation" in changes)) return;
     const from = lastSquare.get(token.uuid) ?? null, at = movedTo(token, changes);
-    lastSquare.set(token.uuid, sq(at));
+    lastSquare.set(token.uuid, sqz(at));
     if (!isGM() || options?.[MODULE_ID]?.rewind) return;
+    // (round 34) a marked creature's climb or fall counts toward a Volley's travel too
+    if (from) volleyTravel(token, from, sqz(at)).catch((e) => console.error(MODULE_ID, e));
+    if (!moved) return;
     checkShotsOnMove(token, from, sq(at));
-    if (from) volleyTravel(token, from, sq(at)).catch((e) => console.error(MODULE_ID, e));
     standGuard(token, at).catch((e) => console.error(MODULE_ID, e));
     standPower(token, at).catch((e) => console.error(MODULE_ID, e));
 });
@@ -3088,6 +3116,9 @@ export function abilityButtons(item, actor, button, message = null) {
             teleportButtons();
             break;
         // (round 32) the standalone Erased Moment card pays through the shared per-combat count (free first use from 9th)
+        case "time-skip-skip":
+            add(`Skip (1 Stand Point, once per combat${lv >= 9 ? "; target the creature you skipped" : ""})`, () => run("skip", { ...A, targetIds: T() }));
+            break;
         case "time-skip-erased-moment":
             add(`Erased Moment: pay${lv >= 9 ? " (first each combat free)" : " (1 Stand Point)"}`, () => run("freeUse", { ...A, key: "erased-moment", label: "Erased Moment" }));
             break;
@@ -3121,8 +3152,12 @@ export function abilityButtons(item, actor, button, message = null) {
                 add("Focused Unfold at one target", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p, focused: true }); }, 9);
             }
             break;
+        // (round 34) Time Skip's actions each have their own control and no mixed Resolve: Skip (shared once per combat, 1 point; from 9th
+        // the creature you skipped, if targeted, is off-guard to your stand's Strikes), Erased Moment's payment, and links to the cards
+        // with their own Resolve (Erased Moment's Strike, Foreseen Failure)
         case "time-skip":
-            add("Skip (1 Stand Point, once per combat)", () => run("freeUse", { ...A, key: "time-skip", label: "Time Skip" }));
+            add(`Skip (1 Stand Point, once per combat${lv >= 9 ? "; target the creature you skipped" : ""})`, () => run("skip", { ...A, targetIds: T() }));
+            actionCard("time-skip-erased-moment", "Erased Moment", 5); actionCard("time-skip-foreseen-failure", "Foreseen Failure", 13);
             // (round 33) the parent card's own payment is Skip's: Erased Moment pays from the pool, never with (or as) this card's receipt
             add(`Erased-moment Strike${lv >= 9 ? " (first each combat free)" : ""}`, () => run("freeUse", { ...A, messageId: null, key: "erased-moment", label: "Erased-moment Strike" }), 5);
             break;
@@ -3219,7 +3254,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["aging", "slow-shot", "aging-aging-gas", "grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["time-skip", "time-skip-skip", "aging", "slow-shot", "aging-aging-gas", "grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -3395,7 +3430,9 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
     const results = strikeLike ? Object.fromEntries(T.map((t) => [t.id, r[`res_${t.id}`] || "hit"])) : null;
     const targets = (on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T).filter((t) => !results || results[t.id] !== "miss");
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
-    await run("resolveGeneric", { actorUuid: actor.uuid, messageId: message?.id ?? null, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark, area: on(r.area), reachCheck });
+    // (round 34) what a degree does beyond its conditions ("can't speak") goes on the result line
+    const degreeNotes = check ? M.degreeNotes(item.system.description?.value, lvOf(actor)) : null;
+    await run("resolveGeneric", { actorUuid: actor.uuid, messageId: message?.id ?? null, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, degreeNotes, strike: strikeLike, results, traits, firstUseMark, area: on(r.area), reachCheck });
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
@@ -3549,7 +3586,8 @@ function dist3(a, b) {
 async function volleyTravel(token, from, to) {
     const combat = game.combat, list = combat?.getFlag(MODULE_ID, "pending") ?? [];
     if (!list.some((p) => p.kind === "slow-volley" && p.marks?.some((m) => m.id === token.id))) return;
-    const d = M.tokenDistance(from, to);
+    // (round 34) the move of one fixed point of the token (its corner) in 3D: a Large token's squares overlap during a 5-ft step
+    const d = M.pointFeet(from, to);
     if (!d) return;
     const next = list.map((p) => (p.kind === "slow-volley" ? { ...p, marks: p.marks.map((m) => (m.id === token.id ? { ...m, travel: (m.travel ?? 0) + d } : m)) } : p));
     await combat.update({ [flagKey("pending")]: next }, quietOpts());
@@ -3720,13 +3758,13 @@ OPS.resolveGeneric = async (args) => {
         throw e;
     }
 };
-async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer, area = false }) {
+async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, degreeNotes = null, strike = false, results = null, traits = [], fail, crit, timer, area = false }) {
     const actor = actorFrom(actorUuid);
     // (older clients send fail/crit/timer: failure list, critical-failure list, one timer)
     if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
     const { lines } = await resolve({
         actor, tokens: toks(targetIds), title, damage, save, basic, traits, area: !!area && !strike,
-        outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
+        outcome: (d, t) => { const o = M.genericOutcome({ save, strike, results, byDegree }, d, t?.id); const n = save ? degreeNotes?.[d] : null; if (n?.length) o.notes = [...(o.notes ?? []), ...n]; return o; },
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);
     // (12-19, Astra round 7) the result card is posted by the caller, after the resolution counts as done
