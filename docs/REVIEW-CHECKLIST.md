@@ -23,3 +23,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Strikes without a save: the GM picks Hit/Critical hit/Miss per target. A critical hit "instead" drops the hit entries. Body-part abilities ask for one part first.
   - Area abilities measure from the stand's own token; with none, the GM rules. Shared MAP counts every stand attack and the card shows the next tier.
   - The resolver lists the text's "On a …" lines so effects that aren't conditions are seen.
+- Round 3 (Astra round 2):
+  - Payments run one at a time on the GM; balance and card flags are read inside the queue (two cards can't share the last point). A failed receipt after the debit is a warning, never "nothing was taken" (test/pay.test.js).
+  - Overwhelm needs a resolved stand (resolvedStand); a missing or unresolved link never measures or strikes from the character.
+  - Strike-like resolver: a critical hit doubles that target's damage once; one roll for all targets (genericOutcome).
+  - Body-part abilities list every part the level allows (Cube the Arms from 9th) and the Surge's eyes/ears/throat (two from 17th), with the Price shown first.
+  - Reminders stay short; higher-level tiers go in "later" (an "At higher levels" disclosure). An ability with its own roll buttons has no second inline roll in its text.
+  - The stand-ownership prompt waits after an ownership change and re-reads at the click.
