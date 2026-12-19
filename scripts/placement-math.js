@@ -57,3 +57,6 @@ export function spaceProblem({ spot, bounds = null, occupants = [], from = null,
     if (reaches && !cells.every((c) => reaches(c))) return "effect";
     return null;
 }
+
+/** (Colony, Many Hands) Is a token inside the target's space: sharing a square with it at an overlapping elevation? */
+export const insideSpace = (a, target) => overlaps(a, target) && sameLevel(a, target);
