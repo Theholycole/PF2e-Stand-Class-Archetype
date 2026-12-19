@@ -479,6 +479,7 @@ test("round 25: Long Arm doubles ability ranges from either sheet (Hanging Guard
         await w.send("pull", { actorUuid: r.u.uuid, targetIds: ["f"], mode: "foe" });
         const ft = canvas.scene.tokens.get("f");
         if (ok) assert.equal(ft.x, Math.max(1, x - 6) * 100, `${longArm} ${x}`);   // pulled 30 ft at most, never into the shooter's square
+        if (ok) assert.match(JSON.stringify(w.messages.at(-1)), new RegExp(`pulled ${(x - Math.max(1, x - 6)) * 5} ft toward`));   // the card names the distance moved
         else { assert.equal(ft.x, x * 100); assert.match(JSON.stringify(w.messages.at(-1)), new RegExp(`farther than ${longArm ? 60 : 30} ft`)); }
     }
 });

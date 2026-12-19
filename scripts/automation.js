@@ -2094,8 +2094,10 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
         if (d === null) { lines.push({ t, text: `${esc(t.name)}: no Fortitude save result, not pulled` }); continue; }
         if (!willing && d >= 2) { lines.push({ t, text: `${esc(t.name)}: ${DEGREE[d]}, not pulled` }); continue; }
         const dest = M.pullDestination(sq(toward), sq(t), reach);
+        // (round 25) the distance is measured before the move (afterwards the token is already there: it read 0 ft)
+        const moved = Math.max(Math.abs(dest.x - sq(t).x), Math.abs(dest.y - sq(t).y)) * 5;
         await displace(scene, [{ id: t.id, ...dest }]);
-        lines.push({ t, text: `${esc(t.name)}: ${willing ? "willing ally, no save" : DEGREE[d]}; pulled ${Math.max(Math.abs(dest.x - sq(t).x), Math.abs(dest.y - sq(t).y)) * 5} ft toward the stand (off-guard until the start of your next turn if it crossed erased space)` });
+        lines.push({ t, text: `${esc(t.name)}: ${willing ? "willing ally, no save" : DEGREE[d]}; pulled ${moved} ft toward the stand (off-guard until the start of your next turn if it crossed erased space)` });
     }
     return splitCard(actor, "Erasure: pull", lines, "Nobody was pulled.");
 };
