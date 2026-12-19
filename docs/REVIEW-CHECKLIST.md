@@ -152,3 +152,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Rule elements: ActiveEffectLike can't see roll options from a RollOption rule element (they come too late). Predicate on `feature:<slug>`. A ChoiceSet selection lives in the rule source (`selection`). Rewriting `system.rules` without it marks the rule ignored. A ChoiceSet value isn't resolved again, so use a sentinel plus a `rollOption` to branch.
   - Generated content: pack JSON is rebuilt from content/*.mjs by `npm run build`. Edit the content source, never the JSON alone.
   - Placement by click: check the square against the range on the client and again where the token is created.
+- Round 25 (Astra round 24):
+  - Anything that waits for "the start of your next turn" also opens when the encounter ends, and whenever no running encounter holds the creature. Keep the place, radius, Hit Points and daily use it recorded. Test: end the encounter before that turn, and an ordinary in-encounter turn.
+  - A feature that changes *where* an action happens never adds a free move. If the action toggles (Manifest unmanifests when out), the new placement is offered only in the state where the action places. The GM checks the state again, and an old card refuses. Cards whose buttons depend on that state redraw when it changes.
+  - Range multipliers stack only as written: apply each once, in every place the range is checked *and* shown (builder text, prompts, refusals). Test the edge (exactly the range, and one square past it) plus the unlimited case.
+  - "Range doubles" scales targeting distances only. Pull or push distances and area sizes stay the same. Use one helper (`abilityFt`) from either sheet, and give a control without the feature.
+  - After an awaited question, look up every token the action uses again, the actor's own included.
+  - A card line that reports a change measures it before the change, not after.
