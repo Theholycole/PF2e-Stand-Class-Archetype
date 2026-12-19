@@ -105,3 +105,22 @@ test("(Astra P6) recorded Strike overrides apply only to the same build at the s
     assert.ok(!strikeOverridesApply(ov, b, 8));
     assert.ok(!strikeOverridesApply(ov, { ...b, grades: { power: "A", speed: "A" } }, 7));
 });
+
+test("round 24: Stand Apex makes one A-graded stat A+ at 20th (nothing below 20th or on a stat that isn't A)", async () => {
+    const M = await import("../scripts/stand-math.js");
+    const base = { type: "close-range-power-stand", key: "str", level: 20, grades: { power: "A", speed: "B", range: "E", durability: "C", precision: "C", potential: "D" }, primary: { form: "forceful", name: "Fist", damageType: "bludgeoning" }, secondary: { name: "Kick", damageType: "bludgeoning" } };
+    const plain = M.standStats(base);
+    const power = M.standStats({ ...base, apex: "power" });
+    assert.equal(plain.power.die, 8); assert.equal(power.power.die, 10); assert.equal(power.apex, "power");
+    assert.equal(M.standStats({ ...base, apex: "speed" }).apex, null);  // Speed is B
+    assert.equal(M.standStats({ ...base, level: 19, apex: "power" }).power.die, 8);
+    const g2 = { ...base.grades, power: "C", speed: "A", durability: "B", precision: "A", range: "C", potential: "E" };
+    // (Precision A here only for the test of each stat; the A+ values replace A's)
+    assert.deepEqual([M.standStats({ ...base, grades: { ...g2 }, apex: "speed" }).speed, M.standStats({ ...base, grades: { ...g2 }, apex: "speed" }).user.initiative], [40, 3]);
+    const pr = M.standStats({ ...base, grades: { ...g2 }, apex: "precision" });
+    assert.equal(pr.user.standDC, 2);
+    assert.equal(pr.strikes[0].bonus - M.standStats({ ...base, grades: { ...g2 } }).strikes[0].bonus, 1);
+    assert.equal(M.standStats({ ...base, grades: { ...g2, durability: "A", precision: "B" }, apex: "durability" }).user.guard, 3);
+    assert.equal(M.standStats({ ...base, grades: { ...g2, range: "A", speed: "B" }, apex: "range" }).tether, "unlimited (same plane)");
+    assert.equal(M.standStats({ ...base, grades: { ...g2, potential: "A", speed: "B" }, apex: "potential" }).apexFeat, 1);
+});

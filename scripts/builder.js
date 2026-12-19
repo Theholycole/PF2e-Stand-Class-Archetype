@@ -232,8 +232,10 @@ function skills(user, stats, type) {
 }
 
 /** Create or update the stand actor from a build, and refresh the user's grade effect. Run by someone allowed to. */
+/** (round 24) the user's Stand Apex choice (its ChoiceSet), or null */
+export const apexChoice = (user) => user?.items?.find?.((i) => i.type === "feat" && (i.slug ?? i.system?.slug) === "stand-apex")?.flags?.pf2e?.rulesSelections?.standApex ?? null;
 export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
-    const stats = standStats({ ...b, level: user.level });
+    const stats = standStats({ ...b, level: user.level, apex: apexChoice(user) });
     const size = b.size === "user" ? (user.size ?? "med") : b.size;
     const hp = user.system.attributes.hp;
     const senses = TYPES[b.type].senses.map((type) => ({ type }));
@@ -255,7 +257,7 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
         skills: skills(user, stats, b.type),
         traits: { value: ["eidolon", "stand"], size: { value: size } },
     };
-    const flags = { [MODULE_ID]: { build: b } };
+    const flags = { [MODULE_ID]: { build: b, apex: stats.apex } };
     if (!stand) {
         stand = await Actor.create({
             name: b.name,
@@ -403,10 +405,10 @@ async function userEffect(user, b, stats) {
     const old = user.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "grades"));
     if (old.length) await user.deleteEmbeddedDocuments("Item", old.map((i) => i.id), { [MODULE_ID]: { builder: true } });
     const rules = [];
-    if (stats.user.initiative) rules.push({ key: "FlatModifier", selector: "initiative", value: stats.user.initiative, label: `Stand Speed ${b.grades.speed}` });
+    if (stats.user.initiative) rules.push({ key: "FlatModifier", selector: "initiative", value: stats.user.initiative, label: `Stand Speed ${stats.apex === "speed" ? "A+" : b.grades.speed}` });
     if (stats.user.guard) {
         rules.push({ key: "RollOption", domain: "all", option: "stand-guard", toggleable: true, value: true, label: "Stand adjacent (guard)" });
-        rules.push({ key: "FlatModifier", selector: "ac", type: "circumstance", value: stats.user.guard, predicate: [{ or: ["stand-guard", "worn-stand"] }], label: `Stand Durability ${stats.grades.durability}` });
+        rules.push({ key: "FlatModifier", selector: "ac", type: "circumstance", value: stats.user.guard, predicate: [{ or: ["stand-guard", "worn-stand"] }], label: `Stand Durability ${stats.apex === "durability" ? "A+" : stats.grades.durability}` });
     }
     // (2026-12-07 book) Stand Armor (8th, integrated): while merged, +2 (Durability A) or +1 (B) status bonus to AC and resistance to
     // physical damage equal to your level (A) or half your level, minimum 1 (B).
@@ -415,8 +417,9 @@ async function userEffect(user, b, stats) {
         rules.push({ key: "FlatModifier", selector: "ac", type: "status", value: A ? 2 : 1, predicate: ["worn-stand"], label: "Stand Armor" });
         rules.push({ key: "Resistance", type: "physical", value: A ? "@actor.level" : "max(1,floor(@actor.level/2))", predicate: ["worn-stand"] });
     }
-    if (stats.user.standDC) rules.push({ key: "FlatModifier", selector: "stand", value: stats.user.standDC, label: `Stand Precision ${b.grades.precision}` });
-    const desc = `<p>From your stand's grades: ${STATS.map((s) => `${STAT_LABELS[s]} ${b.grades[s]}`).join(", ")}. Tether ${stats.tether}.</p>`;
+    if (stats.user.standDC) rules.push({ key: "FlatModifier", selector: "stand", value: stats.user.standDC, label: `Stand Precision ${stats.apex === "precision" ? "A+" : b.grades.precision}` });
+    if (stats.user.strike) rules.push({ key: "FlatModifier", selector: "strike-attack-roll", value: stats.user.strike, label: "Stand Precision A+" });
+    const desc = `<p>From your stand's grades: ${STATS.map((s) => `${STAT_LABELS[s]} ${stats.apex === s ? "A+" : b.grades[s]}`).join(", ")}. Tether ${stats.tether}.</p>`;
     await user.createEmbeddedDocuments("Item", [
         {
             name: "Effect: Stand Grades",
@@ -434,7 +437,8 @@ function notes(b, stats) {
 
 function summary(b, stats) {
     const [early, late] = stats.potential;
-    const pot = early || late ? `Potential ${b.grades.potential}: take ${[early ? `${early} bonus evolution feat${early > 1 ? "s" : ""} at 1st level` : "", late ? `${late} at 11th level` : ""].filter(Boolean).join(" and ")}.` : `Potential ${b.grades.potential}: no bonus evolution feats.`;
+    const potBase = early || late ? `Potential ${b.grades.potential}: take ${[early ? `${early} bonus evolution feat${early > 1 ? "s" : ""} at 1st level` : "", late ? `${late} at 11th level` : ""].filter(Boolean).join(" and ")}.` : `Potential ${b.grades.potential}: no bonus evolution feats.`;
+    const pot = stats.apexFeat ? `${potBase} Potential A+ (Stand Apex): one more bonus evolution feat.` : potBase;
     const strikes = TYPES[b.type].noStrikes ? "none (a useless stand can't Strike)" : stats.strikes.map((s) => `${esc(s.name)} +${s.bonus} (${s.traits.join(", ")}${s.range ? `, range ${s.range} feet` : ""}), ${s.damage} ${s.damageType}${s.remote ? " (d4 beyond 60 feet)" : ""}`).join("; ");
     return `<h3>${esc(b.name)}</h3>${notes(b, stats)}
 <p><strong>AC</strong> ${stats.ac} · <strong>Fort</strong> +${stats.saves.fortitude} · <strong>Ref</strong> +${stats.saves.reflex} · <strong>Will</strong> +${stats.saves.will} · <strong>Perception</strong> +${stats.perception} · <strong>Speed</strong> ${stats.speed} feet</p>

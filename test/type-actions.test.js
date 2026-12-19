@@ -351,3 +351,56 @@ test("round 24: replaced while inside, then ejected; and the 3 -> 1 control", as
     await A.possessionDrainRecover(p.h, game.time.worldTime + 86401);
     assert.deepEqual(p.drained(), ["other:1"]);
 });
+
+/* ---------- round 24 planned coverage: Undying Remnant, Long Arm ---------- */
+function utilsPaths() {
+    foundry.utils.getProperty = (o, k) => k.split(".").reduce((x, p) => x?.[p], o);
+    foundry.utils.flattenObject = (o, pre = "") => Object.entries(o ?? {}).reduce((acc, [k, v]) => (v && typeof v === "object" && !Array.isArray(v) ? Object.assign(acc, foundry.utils.flattenObject(v, pre + k + ".")) : ((acc[pre + k] = v), acc)), {});
+    foundry.utils.setProperty = (o, k, v) => { const p = k.split("."); let x = o; for (const s of p.slice(0, -1)) x = x[s] ??= {}; x[p.at(-1)] = v; };
+}
+test("Undying Remnant (13th): once a day a drop to 0 scatters instead; reform at the start of the next turn within 30 ft at half (3/4 from 17th)", async () => {
+    const w = world(); utilsPaths();
+    Object.assign(game.combat, { getFlag: () => null, async update() {}, combatant: null });
+    const r = actor({ uuid: "Actor.r", name: "Remnant", level: 13, feats: ["suicidal-stand", "undying-remnant"] }); w.actors.set(r.uuid, r);
+    r.increaseCondition = async () => {};
+    const tok = { id: "r", actor: r, parent: canvas.scene, name: "Remnant", uuid: "Token.r", x: 300, y: 300, width: 1, height: 1, elevation: 0, hidden: false, async update(u) { Object.assign(this, u); } };
+    canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
+    // a 12th-level remnant (or anyone without the feature) just drops
+    const low = actor({ uuid: "Actor.l", name: "Low", level: 12, feats: ["suicidal-stand", "undying-remnant"] });
+    let ch = { system: { attributes: { hp: { value: 0 } } } }, opt = {};
+    await fire("preUpdateActor", low, ch, opt);
+    assert.equal(ch.system.attributes.hp.value, 0);
+    // the drop is stopped at 1; the GM takes it off the map
+    ch = { system: { attributes: { hp: { value: 0 } } } }; opt = {};
+    await fire("preUpdateActor", r, ch, opt);
+    assert.equal(ch.system.attributes.hp.value, 1);
+    assert.equal(opt["pf2e-stand-class-archetype-scatter"], true);
+    await fire("updateActor", r, ch, opt);
+    assert.equal(tok.hidden, true);
+    assert.ok(r.flags.undyingRemnant.scattered);
+    assert.equal(r.flags.undyingRemnant.until, game.time.worldTime + 86400);
+    // not before its next turn
+    assert.match((await w.send("reform", { actorUuid: r.uuid, point: { x: 4, y: 3 } })).text, /start of your next turn/);
+    await A.undyingReady(r);
+    assert.match((await w.send("reform", { actorUuid: r.uuid, point: { x: 10, y: 3 } })).text, /more than 30 feet/);
+    await w.send("reform", { actorUuid: r.uuid, point: { x: 6, y: 3 } });
+    assert.deepEqual([tok.x, tok.y, tok.hidden, r.system.attributes.hp.value, r.flags.undyingRemnant.scattered], [600, 300, false, 30, null]);
+    assert.match(titles(w), /scatters \(Undying Remnant\)[\s\S]*reforms \(Undying Remnant\)/);
+    // once a day: the next drop that day goes through
+    ch = { system: { attributes: { hp: { value: 0 } } } }; opt = {};
+    await new Promise((res) => setTimeout(res, 3100));
+    await fire("preUpdateActor", r, ch, opt);
+    assert.equal(ch.system.attributes.hp.value, 0);
+    // 17th: three quarters
+    r.level = 17; assert.equal(A.undyingHp(r), 45);
+});
+test("Long Arm (13th): manifest on any square within the stand's range; farther squares and lower levels are refused", async () => {
+    const w = world();
+    const u = actor({ uuid: "Actor.lr", name: "Sniper", level: 13, feats: ["long-range-stand", "long-arm"] }); w.actors.set(u.uuid, u);
+    u.flags.build = { grades: { range: "C" } };
+    canvas.scene.tokens.push({ id: "lr", actor: u, parent: canvas.scene, x: 0, y: 0, width: 1, height: 1 });
+    assert.equal(A.longArmCheck(u, { x: 20, y: 0 }), null);
+    assert.match(A.longArmCheck(u, { x: 21, y: 0 }), /105 feet from you; your stand's range is 100 feet/);
+    u.level = 12;
+    assert.match(A.longArmCheck(u, { x: 1, y: 0 }), /13th-level feature/);
+});

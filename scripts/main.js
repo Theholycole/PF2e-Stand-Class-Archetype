@@ -4,7 +4,7 @@ import { registerLinkSpells } from "./link-spells.js";
 import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
-import { abilityButtons, actGate, autoButtons, autoFromSocket, firstUseOf, freeReceipt, payCard, payReply, run as runAuto, waivedCost } from "./automation.js";
+import { abilityButtons, actGate, autoButtons, autoFromSocket, firstUseOf, freeReceipt, hasLongArm, longArmCheck, payCard, payReply, pickPoint, run as runAuto, waivedCost } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
 import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
@@ -88,7 +88,7 @@ Hooks.once("ready", () => {
         // (12-19, Astra round 6) a GM refusal meant for this player (a stale first-use dialog, no target left)
         if (data?.type === "notice") { if (data.to === game.user.id) ui.notifications.warn(data.text); return; }
         if (game.user !== game.users.activeGM) return;
-        if (data?.type === "toggle") toggleStand(data.userUuid).catch((e) => console.error(MODULE_ID, e));
+        if (data?.type === "toggle") toggleStand(data.userUuid, data.at ?? null).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
@@ -163,20 +163,37 @@ async function bodyId() {
 /* Manifest Stand                               */
 /* -------------------------------------------- */
 
-function requestToggle(user) {
+function requestToggle(user, at = null) {
     // (0.5.10) a player allowed to create and delete tokens places their own stand; otherwise the GM's client does it
-    if (game.user === game.users.activeGM || (game.user.can("TOKEN_CREATE") && game.user.can("TOKEN_DELETE"))) return toggleStand(user.uuid);
+    if (game.user === game.users.activeGM || (game.user.can("TOKEN_CREATE") && game.user.can("TOKEN_DELETE"))) return toggleStand(user.uuid, at);
     if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in to place the stand's token (or give players Foundry's Create Tokens and Delete Tokens permissions).");
-    game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid });
+    game.socket.emit(SOCKET, { type: "toggle", userUuid: user.uuid, at });
+}
+/** (round 24) Long Arm: manifest the stand on a clicked square within its range (checked here and again where it's placed). */
+async function longArmManifest(user) {
+    const p = await pickPoint("Long Arm: click the square to manifest your stand in", { square: true });
+    if (!p) return;
+    const no = longArmCheck(user, p);
+    if (no) return ui.notifications.warn(no);
+    requestToggle(user, p);
 }
 
 /** Run by the active GM: remove the stand's tokens from the scene, or place one next to the user's token. */
-async function toggleStand(userUuid) {
+async function toggleStand(userUuid, at = null) {
     const user = await fromUuid(userUuid);
     const stand = standOf(user);
     const scene = canvas.scene;
     if (!user || !stand || !scene) return;
     const existing = scene.tokens.filter((t) => t.actorId === stand.id);
+    // (round 24) Long Arm: manifest (or move the manifested stand) anywhere within range
+    if (at) {
+        const no = longArmCheck(user, at);
+        if (no) return ui.notifications.warn(no);
+        const g = scene.grid.size;
+        if (existing.length) return existing[0].update({ x: at.x * g, y: at.y * g }, { animate: false });
+        const token = await stand.getTokenDocument({ x: at.x * g, y: at.y * g });
+        return scene.createEmbeddedDocuments("Token", [token.toObject()]);
+    }
     if (existing.length) {
         await scene.deleteEmbeddedDocuments("Token", existing.map((t) => t.id));
         return;
@@ -278,9 +295,13 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         const stand = standOf(actor);
         if (stand) {
             row.append(button(`Manifest / unmanifest ${stand.name}`, () => requestToggle(actor)));
+            if (hasLongArm(actor)) row.append(button(`Manifest anywhere in range (Long Arm)`, () => longArmManifest(actor)));
             row.append(button("Rebuild stand", () => buildStand(actor)));
         } else row.append(button("Build stand", () => buildStand(actor)));
     }
+    // (round 24) Long Arm's own card places the stand too; Stand Apex's card rebuilds the stand so the A+ stat applies
+    if (owner && item.system.slug === "long-arm" && standOf(actor) && hasLongArm(actor)) row.append(button("Manifest anywhere in range (Long Arm)", () => longArmManifest(actor)));
+    if (owner && item.system.slug === "stand-apex" && standOf(actor)) row.append(button("Rebuild stand (apply A+)", () => buildStand(actor)));
     if (owner) for (const el of rewindButtons(item, actor, button)) row.append(el);
     if (owner) for (const el of abilityButtons(item, actor, button, message)) row.append(el);
     // (0.5.1) a re-render must not add a second row

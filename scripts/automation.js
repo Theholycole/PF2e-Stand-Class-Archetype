@@ -1713,7 +1713,9 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     const unconscious = t.actor.itemTypes?.condition?.some((c) => c.slug === "unconscious");
     // (round 22) willingness isn't a faction: an ally on your side is taken at its word; anyone else's willingness is the GM's call
     // (round 23) "on your side" means the same PF2e alliance (party / opposition), both known: matching dispositions prove nothing
-    const sideOf = (a) => a?.alliance ?? null;
+    // (round 24) only a set alliance (or a player-owned actor) counts: PF2e reads an unset alliance on an unowned actor as "opposition",
+    // so two GM-run actors with nothing set would look allied
+    const sideOf = (a) => (a?._source ? a._source.system?.details?.alliance ?? (a.hasPlayerOwner ? "party" : null) : a?.alliance ?? null);
     const ally = !!sideOf(me) && sideOf(me) === sideOf(t.actor), byGM = !from || !!game.users?.get?.(from)?.isGM;
     let isWilling = false;
     if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications?.api?.DialogV2?.confirm?.({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
@@ -2554,6 +2556,7 @@ async function turnChange(combat, prevId, prevRound) {
     // start of the new creature's turn
     const cur = combat.combatant, ct = cur?.token;
     if (cur?.actor) await runTimers(combat, scene, { started: cur });
+    if (ct?.actor) await undyingReady(ct.actor);
     if (ct?.actor) {
         await absoluteCold(ct);
         // a foe that starts its turn in a hanging shot's square
@@ -2614,7 +2617,11 @@ export function autoButtons(message, button) {
         if (!ok) continue;
         out.push(button(a.label, async () => {
             const extra = a.targets ? { targetIds: targetsNow().map((t) => t.id) } : {};
-            if (a.pick === "seeking") {
+            if (a.pick === "square") {
+                const p = await pickPoint(a.label, { square: true });
+                if (!p) return;
+                extra.point = p;
+            } else if (a.pick === "seeking") {
                 const r = await pickSeeking(a.args);
                 if (!r) return;
                 Object.assign(extra, r);
@@ -2641,7 +2648,7 @@ async function pickConditions(actor, { multi = false } = {}) {
 }
 
 /** Ask for a point on the canvas (a grid point for a burst, or the square under the cursor). */
-function pickPoint(prompt, { square = false } = {}) {
+export function pickPoint(prompt, { square = false } = {}) {
     return new Promise((resolve) => {
         ui.notifications.info(`${prompt} (right-click to cancel)`);
         const stage = canvas.stage;
@@ -3392,3 +3399,80 @@ async function boostStand(user) {
         await user.createEmbeddedDocuments("Item", [src]);
     }
 }
+
+/* ---------- (round 24) Long Arm (Long-Range Stand, 13th): manifest anywhere within the tether ---------- */
+const TETHER_FT = { A: 5280, B: 500, C: 100, D: 30, E: 10 };
+export const hasLongArm = (user) => user?.type === "character" && lvOf(user) >= 13 && hasFeat(user, "long-arm");
+/** The tether in feet from the stand's Range grade (the stand's build, else the user's). */
+export function tetherOf(user) {
+    const st = standActor(user), b = st?.getFlag?.(MODULE_ID, "build") ?? user?.getFlag?.(MODULE_ID, "build");
+    // Stand Apex, Range A+: the tether is unlimited (same plane)
+    if (st?.getFlag?.(MODULE_ID, "apex") === "range") return Infinity;
+    return TETHER_FT[b?.grades?.range] ?? null;
+}
+/** Can the stand manifest at this square (grid units)? A refusal text, or null. */
+export function longArmCheck(user, point) {
+    if (!hasLongArm(user)) return "Long Arm: a long-range stand's 13th-level feature.";
+    const ut = tokenOf(user), feet = tetherOf(user);
+    if (!ut) return `Long Arm: ${user.name} has no token on this scene.`;
+    if (!feet) return "Long Arm: your stand has no Range grade recorded (rebuild it).";
+    const d = M.tokenDistance(sq(ut), { x: point.x, y: point.y, w: 1, h: 1 });
+    if (d > feet) return `Long Arm: that square is ${d} feet from you; your stand's range is ${feet} feet.`;
+    return null;
+}
+
+/* ---------- (round 24) Undying Remnant (Suicidal, 13th) ---------- */
+// Once per day, when you would drop to 0 Hit Points, you scatter instead: you leave the map and reform at the start of your next
+// turn in a space within 30 feet, with half your Hit Points (three quarters from 17th).
+export const hasUndying = (a) => a?.type === "character" && lvOf(a) >= 13 && hasFeat(a, "undying-remnant");
+export const undyingHp = (a) => Math.max(1, Math.floor((a.system.attributes.hp.max ?? 0) * (lvOf(a) >= 17 ? 3 / 4 : 1 / 2)));
+const SCATTERING = new Set();
+Hooks.on("preUpdateActor", (actor, changes, options) => {
+    const nv = foundry.utils.getProperty(changes, "system.attributes.hp.value");
+    if (nv === undefined || nv > 0 || !hasUndying(actor)) return;
+    if ((actor.system.attributes.hp.value ?? 0) <= 0 || SCATTERING.has(actor.uuid)) return;
+    const f = actor.getFlag(MODULE_ID, "undyingRemnant");
+    if (f?.scattered || (f?.until ?? 0) > game.time.worldTime) return;
+    // the drop to 0 doesn't happen: 1 Hit Point until it reforms (the GM's hook takes it off the map)
+    foundry.utils.setProperty(changes, "system.attributes.hp.value", 1);
+    options[`${MODULE_ID}-scatter`] = true;
+    SCATTERING.add(actor.uuid);
+    setTimeout(() => SCATTERING.delete(actor.uuid), 3000);
+});
+Hooks.on("updateActor", (actor, changes, options) => {
+    if (!isGM() || !options?.[`${MODULE_ID}-scatter`]) return;
+    scatter(actor).catch((e) => console.error(MODULE_ID, "Undying Remnant", e));
+});
+const REFORM = (actor) => ({ label: "Reform (click a square within 30 ft)", op: "reform", args: { actorUuid: actor.uuid }, who: `owner:${actor.uuid}`, pick: "square" });
+export async function scatter(actor) {
+    const t = tokenOf(actor);
+    const at = t ? { x: sq(t).x, y: sq(t).y } : null;
+    await actor.setFlag(MODULE_ID, "undyingRemnant", { until: game.time.worldTime + DAY, scattered: { at, ready: !game.combat?.started } });
+    await makeEffect(actor, "Effect: Scattered (Undying Remnant)", {}, "<p>Off the map. You reform at the start of your next turn within 30 feet of where you scattered.</p>");
+    if (t) await t.update({ hidden: true }, QUIET);
+    const lines = [`${esc(actor.name)} would drop to 0 Hit Points and scatters instead (once per day).`, `At the start of its next turn it reforms within 30 feet with ${undyingHp(actor)} Hit Points.`];
+    return card(actor, `${actor.name} scatters (Undying Remnant)`, lines, { actions: [REFORM(actor)] });
+}
+export async function undyingReady(actor) {
+    const f = actor?.getFlag?.(MODULE_ID, "undyingRemnant");
+    if (!f?.scattered || f.scattered.ready) return;
+    await actor.setFlag(MODULE_ID, "undyingRemnant", { ...f, scattered: { ...f.scattered, ready: true } });
+    return card(actor, `${actor.name} reforms (Undying Remnant)`, ["Start of its turn: click a square within 30 feet of where it scattered."], { actions: [REFORM(actor)] });
+}
+OPS.reform = async ({ actorUuid, point }) => {
+    const actor = actorFrom(actorUuid), f = actor?.getFlag(MODULE_ID, "undyingRemnant");
+    if (!f?.scattered) return refuse("Undying Remnant: you aren't scattered.");
+    if (!f.scattered.ready) return refuse("Undying Remnant: you reform at the start of your next turn.");
+    const t = tokenOf(actor), at = f.scattered.at;
+    if (!point || !t) return refuse("Undying Remnant: click a square on the scene (your token must be on it).");
+    const s = sq(t);
+    if (at && M.tokenDistance({ x: at.x, y: at.y, w: s.w, h: s.h }, { x: point.x, y: point.y, w: s.w, h: s.h }) > 30) return refuse("Undying Remnant: that square is more than 30 feet from where you scattered.");
+    const g = canvas.scene.grid.size;
+    await placeAt(t, point.x * g, point.y * g, t.elevation ?? 0);
+    await t.update({ hidden: false }, QUIET);
+    const hp = undyingHp(actor);
+    await actor.update({ "system.attributes.hp.value": hp });
+    await effectOn(actor, "Effect: Scattered (Undying Remnant)")?.delete();
+    await actor.setFlag(MODULE_ID, "undyingRemnant", { until: f.until, scattered: null });
+    return card(actor, `${actor.name} reforms (Undying Remnant)`, [`Back with ${hp} Hit Points.`]);
+};

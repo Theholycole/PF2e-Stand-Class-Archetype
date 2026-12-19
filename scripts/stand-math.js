@@ -148,6 +148,10 @@ export function powerDie(base, power) {
     return dice[Math.max(0, Math.min(dice.length - 1, dice.indexOf(base) + shift))];
 }
 
+/** (round 24) Stand Apex: the stat that becomes A+ (from 20th, only if it's graded A), else null. */
+export const apexStat = (b, lv = b?.level ?? 1, g = b?.grades ?? {}) => (b?.apex && STATS.includes(b.apex) && lv >= 20 && g[b.apex] === "A" ? b.apex : null);
+const stepDie = (die, steps) => { const dice = [4, 6, 8, 10, 12]; return dice[Math.min(dice.length - 1, dice.indexOf(die) + steps)] ?? die; };
+
 /** Every number the stand actor needs. */
 export function standStats(b) {
     const lv = b.level;
@@ -163,18 +167,20 @@ export function standStats(b) {
     if (b.type === "automatic-stand" && lv >= 13 && g.precision === "E") g.precision = "D";
     if (b.type === "long-range-stand" && lv >= 17 && GRADES.indexOf(g.durability) > 1) g.durability = "B";
     const a = attributes(b);
+    // (round 24) Stand Apex (20th feat): one stat graded A becomes A+
+    const apex = apexStat(b, lv, g);
     // (12-17 book) stand unarmed attacks: expert at 7th (11th for Close-Range Power, Automatic and Colony Stands), master at 15th;
     // eidolon weapon specialization comes with expert
     const lateExpert = ["close-range-power-stand", "automatic-stand", "colony-stand"].includes(b.type);
     const expertAt = lateExpert ? 11 : 7;
     const unarmed = PROF[rank(lv, [[1, 1], [expertAt, 2], [15, 3]])];
     const defense = PROF[rank(lv, [[1, 1], [11, 2], [19, 3]])];
-    const prec = PRECISION[g.precision] ?? 0;
+    const prec = apex === "precision" ? 2 : PRECISION[g.precision] ?? 0;
     const spec = lv >= 15 ? 6 : lv >= expertAt ? 2 : 0;
     const cap = b.key === "str" ? 3 : 4;
     const itemAC = b.key === "str" ? 2 : 1;
     const p = PRIMARY[b.primary.form] ?? PRIMARY.maneuver;
-    const die = powerDie(p.die, g.power);
+    const die = apex === "power" ? stepDie(powerDie(p.die, g.power), 1) : powerDie(p.die, g.power);
     // Power one grade lower (Point-Blank Power beyond 10 feet, Sub-Stand's Price): the primary's die with the next grade down.
     const dieDown = powerDie(p.die, GRADES[Math.min(GRADES.length - 1, GRADES.indexOf(g.power) + 1)] ?? g.power);
     const strike = (name, die, traits, damageType) => {
@@ -198,7 +204,7 @@ export function standStats(b) {
             will: lv + PROF[rank(lv, [[1, 2], [15, 3]])] + a.wis,
         },
         perception: lv + PROF[rank(lv, [[1, 1], [3, 2]])] + a.wis,
-        speed: 25 + (SPEED_FEET[g.speed] ?? 0),
+        speed: 25 + (apex === "speed" ? 15 : SPEED_FEET[g.speed] ?? 0),
         strikes: [
             strike(b.primary.name || "Primary", die, primaryTraits, b.primary.damageType),
             strike(b.secondary.name || "Secondary", 6, ["agile", "finesse"], b.secondary.damageType),
@@ -206,10 +212,13 @@ export function standStats(b) {
             // its die drops to d4 beyond 60 feet (the Stand Power effect's rule)
             ...(remoteStrike(b, lv) ? [{ ...strike(`${b.primary.name || "Primary"} (Remote Strike)`, die, primaryTraits.filter((t) => !/^(reach|shove|trip|grapple|disarm|reposition)/.test(t)), b.primary.damageType), range: 120, remote: true }] : []),
         ],
-        user: { initiative: SPEED_INIT[g.speed] ?? 0, guard: GUARD[g.durability] ?? 0, standDC: 0 },  // (12-17 book: Precision changes Strike attack rolls only, never the stand DC)
+        user: { initiative: apex === "speed" ? 3 : SPEED_INIT[g.speed] ?? 0, guard: apex === "durability" ? 3 : GUARD[g.durability] ?? 0, standDC: apex === "precision" ? 2 : 0,
+            // a stand that can't Strike gives Precision A+'s extra +1 to your own Strikes
+            ...(apex === "precision" && TYPES[b.type]?.noStrikes ? { strike: 1 } : {}) },  // (12-17 book: Precision changes Strike attack rolls only, never the stand DC)
         power: { die, dieDown, forceful: p.traits.includes("forceful"), pointBlank: b.type === "close-range-power-stand" },
-        tether: TETHER[g.range],
+        tether: apex === "range" ? "unlimited (same plane)" : TETHER[g.range],
         potential: POTENTIAL[g.potential] ?? [0, 0],
+        apex, apexFeat: apex === "potential" ? 1 : 0,
     };
 }
 
