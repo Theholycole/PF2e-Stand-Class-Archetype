@@ -180,3 +180,9 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A non-condition result (sealed in a paper, a mouth that can't speak, "you choose its first action") gets an explicit mechanism or reminder, plus a manual control where automation can't finish it (out of combat).
   - An effect with nobody left to resolve on posts no roll. Public feedback is the same whether nobody was left or only hidden creatures were hit.
   - A result about a creature that is hidden now (even if it was visible when aimed) is GM-only, including owner whispers.
+- Round 29 (Astra round 28):
+  - When a second use hits a condition the module already times, extend the timer, don't skip it. Keep the longer expiry (a minute outlasts a round) and the first baseline (the earlier value and the condition item). Test both orders, then the expiry.
+  - Use one identity rule for every timer insertion path (`sameTimer`). Entries with no condition (reminders, fold endings) never replace each other or a condition timer. Check that each fires once at its own turn.
+  - Read every level line of an ability's text for its limits (targets, range, duration from 17th). Test both sides of the level, on both sheets.
+  - Ranges are 3D (elevation counts) and are checked before payment. Test the exact boundary with Long Arm and without.
+  - No origin token means no measurement: refuse a player at no cost, and let only a GM's own request carry a range ruling (`from` is a GM). Never trust a ruling flag sent by a player.
