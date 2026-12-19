@@ -27,6 +27,19 @@ function row(item) {
     return li;
 }
 
+const fromModule = (item) => String(item._stats?.compendiumSource ?? item.flags?.core?.sourceId ?? "").startsWith(`Compendium.${MODULE_ID}.`);
+/** The module's passive actions on the actor, by name (the Passives list). */
+export const passiveItems = (actor) => (actor?.itemTypes?.action ?? []).filter((i) => i.system?.actionType?.value === "passive" && fromModule(i)).sort((a, b) => a.name.localeCompare(b.name));
+/** PF2e's own rows ({ dataset: { itemId } }) that repeat one of those passives. */
+export function nativeDuplicates(rows, items) {
+    const ids = new Set(items.map((i) => i.id));
+    return rows.filter((li) => !li.classList?.contains?.("stand-passive") && ids.has(li.dataset?.itemId));
+}
+function hideNative(li) {
+    // (its header keeps PF2e's Create Action / Browse controls, so an emptied Free Actions list stays as PF2e shows an empty one)
+    li.remove();
+}
+
 export function passivesSection(sheet, html) {
     const actor = sheet.actor;
     if (actor?.type !== "character") return;
@@ -34,8 +47,11 @@ export function passivesSection(sheet, html) {
     const panel = root?.querySelector('.actions-panel[data-tab="encounter"]');
     if (!panel) return;
     panel.querySelectorAll(".stand-passives").forEach((n) => n.remove());
-    const items = actor.itemTypes.action.filter((i) => i.system.actionType?.value === "passive").sort((a, b) => a.name.localeCompare(b.name));
+    const items = passiveItems(actor);
     if (!items.length) return;
+    // (round 38) PF2e 8.6 lists a passive action under Free Actions too: the module's own passives are shown once, under Passives (the
+    // native row goes). Other passives are left where PF2e puts them.
+    for (const li of nativeDuplicates([...panel.querySelectorAll("li[data-item-id]:not(.stand-passive)")], items)) hideNative(li);
     const header = document.createElement("header");
     header.className = "stand-passives";
     header.textContent = "Passives";
