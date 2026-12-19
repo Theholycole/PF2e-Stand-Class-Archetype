@@ -117,7 +117,8 @@ test("Pull Across: a dialog opened before the combat changed, or opened as a lat
 test("Pull Across: a resolution that throws gives the first use back", async () => {
     const t = pullSetup();
     t.canvas.scene.tokens.get("diego").actor.saves.will.roll = async () => { throw new Error("roll failed"); };
-    await assert.rejects(t.send(t.args("m1")));
+    // (12-19, Astra round 20) a thrown roll is no result: the op refuses (SaveIncomplete) instead of throwing, and the use is given back
+    await t.send(t.args("m1"));
     assert.equal(t.flags["firstUse.pull-across"] ?? null, null);
     assert.equal(A.firstUseOf(t.messages.get("m1").item, t.user, "m2").available, true);
 });
@@ -253,7 +254,7 @@ test("direct saves: a missing result is null (never a failure); every direct rol
     assert.equal(await A.rollSave({ saves: {} }, "will", 23), null);
     const src = (await import("node:fs")).readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8").split("\n");
     const calls = src.map((l, i) => [l, i]).filter(([l]) => /await rollSave\(/.test(l));
-    assert.equal(calls.length, 5, "Bomb Touch, Pain Link, Redirect Misfortune, Erasure, Gravity Flip");
+    assert.equal(calls.length, 6, "resolve() (round 20), Bomb Touch, Pain Link, Redirect Misfortune, Erasure, Gravity Flip");
     for (const [l, i] of calls) assert.match(src[i + 1], /d === null/, `line ${i + 1}: ${l.trim()}`);
 });
 

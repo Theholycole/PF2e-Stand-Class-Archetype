@@ -144,21 +144,26 @@ const noSave = (name, save, label) => `${label}: ${name} has no ${save} save res
  * earlier "used"), and the give-back runs in the same queue, so a payment made by anyone else in between is never touched. If the
  * point can't be given back, the card stays paid and only its use is reopened (a retry costs nothing), and the GM and the requester
  * are told. */
-async function spendReceipt(actor, n = 1, messageId = null) {
+async function spendReceipt(actor, n = 1, messageId = null, { quiet = false } = {}) {
     if (!isGM()) return { ok: await spendPoint(actor, n, messageId), unknown: true };
     if (messageId) {
         const r = await payAsGM({ actorUuid: actor.uuid, messageId, cost: n, use: true, receipt: true });
-        if (r.text) ui.notifications.warn(r.text);
+        if (r.text && !quiet) ui.notifications.warn(r.text);
         return r;
     }
     const run = PAY_CHAIN.then(async () => {
         const pool = pointPool(actor), focus = pool?.system?.resources?.focus;
-        if (!focus || focus.value < n) { ui.notifications.warn(`${pool?.name ?? actor.name} doesn't have ${n} Stand Point${n > 1 ? "s" : ""}.`); return { ok: false }; }
+        if (!focus || focus.value < n) { const text = `${pool?.name ?? actor.name} doesn't have ${n} Stand Point${n > 1 ? "s" : ""}.`; if (!quiet) ui.notifications.warn(text); return { ok: false, text }; }
         await pool.update({ "system.resources.focus.value": focus.value - n });
         return { ok: true, debited: n, pool };
     });
     PAY_CHAIN = run.catch(() => {});
     return run;
+}
+/** (12-19, Astra round 20) an op's payment: the receipt, or a Refusal that autoFromSocket returns to the requester */
+async function payOrRefuse(actor, n = 1, messageId = null, label = "") {
+    const r = await spendReceipt(actor, n, messageId, { quiet: true });
+    return r.ok ? r : refuse(`${label ? `${label}: ` : ""}${r.text ?? `no Stand Point to spend`}`);
 }
 const pointPool = (actor) => { const u = actor?.type !== "character" ? userActor(actor) : null; return u?.system?.resources?.focus ? u : actor; };
 function refundAttempt(rec, { label, from = null } = {}) {
@@ -452,7 +457,8 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
     if (save) for (const t of tokens) {
         if (!t?.actor) continue;
         // (12-19, Astra round 16) a GM-hidden creature's save posts no message (a whispered roll still shows players a header)
-        const d = await rollSaveResult(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor, quiet: !!t.hidden });
+        // (12-19, Astra round 20) a roll that throws counts as no result (rollSave), so the recovery below handles it before any effect
+        const d = await rollSave(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor, quiet: !!t.hidden });
         if (d === null) {
             const text = `${title}: ${t.name}'s ${save} save gave no result, so nothing was applied.`;
             ui.notifications?.warn?.(text);
@@ -486,6 +492,9 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
             // a meteor the aura takes to 0 brings none of its conditions
             if (!dealt && mult > 0) { o.conditions = []; o.increase = []; o.timers = []; }
         }
+        // (12-19, Astra round 20) a condition the creature already had at that value or higher came from elsewhere: no timer takes it off
+        const pre = new Map((t.actor.itemTypes?.condition ?? []).map((c) => [c.slug, c.value ?? 1]));
+        o.timers = (o.timers ?? []).filter(([x]) => !(pre.has(x) && pre.get(x) >= ((o.conditions ?? []).find((c) => c[0] === x)?.[1] ?? 1)));
         for (const [slug, v] of o.conditions ?? []) if (immuneTo(t.actor, slug)) { (o.notes ??= []).push(`immune to ${slug}`); o.timers = (o.timers ?? []).filter(([x]) => x !== slug); } else await addCondition(t.actor, slug, v);
         if (o.conditions) o.conditions = o.conditions.filter(([slug]) => !immuneTo(t.actor, slug));
         for (const [slug, by, max] of o.increase ?? []) await raiseCondition(t.actor, slug, by, max);
@@ -735,7 +744,7 @@ OPS.timeStop = async ({ actorUuid, mode, messageId }) => {
             const r = actor.getResource?.("time-stop");
             if (!r || r.value < 1) return refuse("No Time Stop charges left (they come back after 10 minutes of rest).");
             await actor.updateResource("time-stop", r.value - 1);
-        } else if (!(await spendPoint(actor, 1, messageId))) return;
+        } else { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
         await actor.setFlag(MODULE_ID, "timeStop", { at: Date.now() });
         // (12-17 book) 1 action; from 5th one action of your choice or two Strikes/throws (one may be a Stride from 9th); 3 actions from 17th
         const what = lv >= 17 ? "up to 3 actions (no more than 2 Strikes or throws)" : lv >= 5 ? `1 action of your choice, or 2 actions that are each a Strike or a throw${lv >= 9 ? " (one can be a Stride instead)" : ""}` : "1 extra action";
@@ -948,7 +957,8 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
    unticked and labelled (its Price: it may chase an ally), and any box can be changed deliberately. One release explodes once. */
 OPS.seekingRelease = async ({ actorUuid, messageId, burst = 5 }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
-    if (lv < 13 || !(await spendPoint(actor, 1, messageId))) return;
+    if (lv < 13) return refuse("That comes at 13th level.");
+    { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     const size = M.bomb(lv).bursts.includes(Number(burst)) ? Number(burst) : 5;
     const releaseId = `sb${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     await card(actor, `${actor.name} releases a seeking bomb (${size}-ft burst)`, [`A minion with 20-ft Speed runs to the hottest creature within 60 ft (the GM decides which; it may be an ally) and explodes in a ${size}-ft burst: ${M.seekingBombDice(lv)}d6 force, basic Reflex.`, "GM: target the creature it reaches (only that one), press the button and click the burst's centre (a grid point the burst covers it from)."], {
@@ -1071,17 +1081,24 @@ OPS.loopBoom = async ({ actorUuid, attackerId }) => {
 
 /* ---------- group 3: damage mirroring ---------- */
 
+/** (12-19, Astra round 20) Pain Link belongs to the user, from either sheet: links record the user, and every check reads it. A link an
+ *  earlier version recorded under the stand still counts. */
+const linkUser = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
+const linkOf = (t, user) => effectOn(t?.actor, "Effect: Pain Link", user?.uuid) ?? (standActor(user) ? effectOn(t?.actor, "Effect: Pain Link", standActor(user).uuid) : null);
+const linkedHosts = (user) => (canvas.scene?.tokens ?? []).filter((t) => linkOf(t, user));
+const roundKey = () => (game.combat?.started ? `${game.combat.id}:${game.combat.round}` : null);
+
 OPS.painLink = async ({ actorUuid, targetIds }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor);
+    const actor = actorFrom(actorUuid), user = linkUser(actor), lv = lvOf(user);
     const max = lv >= 9 ? 2 : 1;
-    const linked = canvas.scene.tokens.filter((t) => effectOn(t.actor, "Effect: Pain Link", actor.uuid));
+    const linked = linkedHosts(user);
     const lines = [];
     for (const t of toks(targetIds)) {
         if (linked.length >= max) { lines.push(`${esc(shownName(t))}: you can link only ${max} creature${max > 1 ? "s" : ""}.`); continue; }
         const { lines: l, degrees: dg } = await resolve({ actor, tokens: [t], title: "Pain Link", damage: `(${M.painLinkDice(lv)}d6)[mental]`, save: "will", outcome: (d) => (d <= 1 ? { notes: ["linked for 1 minute"] } : {}) });  // (12-17 book)
         lines.push(...l);
         if ((dg.get(t) ?? 3) <= 1) {
-            await putEffect(t.actor, "Effect: Pain Link", { flags: { origin: actor.uuid }, extraRules: lv >= 13 ? [{ key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] }] : [] });
+            await putEffect(t.actor, "Effect: Pain Link", { flags: { origin: user.uuid }, extraRules: lv >= 13 ? [{ key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] }] : [] });
             linked.push(t);
         }
     }
@@ -1100,17 +1117,20 @@ async function onUserDamaged(actor, loss, { stand = false } = {}) {
     const lv = lvOf(actor), combat = game.combat, round = combat?.round ?? 0;
     // Pain Link
     for (const t of stand ? [] : canvas.scene?.tokens ?? []) {
-        const e = effectOn(t.actor, "Effect: Pain Link", actor.uuid);
+        const e = linkOf(t, actor);
         if (!e) continue;
         const half = Math.floor(loss / 2);
         // (12-19, Astra round 19) a host the GM has hidden (even after linking): its damage and stun stay GM-only
         const dealt = await hiddenScope([t], () => applyParts(t, [{ total: half, type: "untyped" }]));
+        // (12-19, Astra round 20) the trigger for Pain Flare: this host took damage through the link (one Flare per link hit)
+        await e.setFlag(MODULE_ID, "linkHit", { round: roundKey(), at: Date.now(), flared: false });
         const lines = [`${esc(t.name)} takes ${dealt} (half of ${loss})`];
         if (lv >= 17 && e.getFlag(MODULE_ID, "stunRound") !== round) {
             await hiddenScope([t], () => addCondition(t.actor, "stunned", 1));
             await e.setFlag(MODULE_ID, "stunRound", round);
             lines.push(`${esc(t.name)} is stunned 1 (first time this round)`);
         }
+        if (lv >= 5 && !t.hidden) lines.push("Pain Flare can answer this (reaction, 1 Stand Point): use the Pain Flare button.");
         await card(actor, `Pain Link: ${actor.name} took ${loss}${t.hidden ? " (hidden host, GM only)" : ""}`, lines, { gmOnly: !!t.hidden });
     }
     const used = (k) => combat?.getFlag(MODULE_ID, `round.${actor.id}.${k}`) === round;
@@ -1154,19 +1174,19 @@ OPS.sharedFate = async ({ actorUuid, amount, loss, targetIds, halfBack }) => {
 };
 /** Pain Link's 5th-level surge: move one of your conditions onto a host (Will negates). */
 OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
-    const actor = actorFrom(actorUuid), c = (conditions ?? [])[0];
-    const hosts = canvas.scene.tokens.filter((t) => effectOn(t.actor, "Effect: Pain Link", actor.uuid));
+    const actor = actorFrom(actorUuid), user = linkUser(actor), c = (conditions ?? [])[0];
+    const hosts = linkedHosts(user);
     const t = toks(targetIds).find((x) => hosts.includes(x)) ?? hosts[0];
     if (!t) return refuse("You have no Pain Link host on this scene.");
     if (!c) return refuse("Pick a condition to move.");
     if (!hasSave(t.actor, "will")) return refuse(noSave(t.name, "Will", "Pain Link"));
-    const pay = await spendReceipt(actor, 1, messageId);
-    if (!pay.ok) return;
+    const pay = await payOrRefuse(actor, 1, messageId, "Pain Link");
+    if (pay instanceof Refusal) return pay;
     const d = await rollSave(t.actor, "will", standDC(actor), { quiet: !!t.hidden, label: "Pain Link" });
     if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return refuse(noSave(shownName(t, "the host"), "Will", "Pain Link") + giveBackText(back)); }
     // (12-19, Astra round 18) a GM-hidden host: the GM gets its name and degree; players read what happened to their condition
     const moved = d <= 1;
-    if (moved) await hiddenScope([t], async () => { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); });
+    if (moved) await hiddenScope([t], async () => { await removeCondition(user, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); });
     const what = `${c.slug}${c.value > 1 ? ` ${c.value}` : ""}`;
     const title = "Pain Link: a condition passes down the link (surge)";
     if (t.hidden) {
@@ -1175,11 +1195,44 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     }
     return card(actor, title, [`${esc(t.name)}: ${DEGREE[d]}`, moved ? `${what} moves from ${esc(actor.name)} to ${esc(t.name)}.` : "Negated: you keep it."]);
 };
+/** (12-19, Astra round 20) Pain Link's Pain Flare (5th, reaction, 1 Stand Point, once per round; trigger: a host takes damage through
+ *  the link): extra mental damage, basic Will; failure sickened 1, critical failure sickened 2 and slowed 1 for 1 round. The GM checks
+ *  the host, the trigger and the round before paying; the round is claimed before rolling and given back with the point on no result. */
+OPS.painFlare = async (args) => storeQueue(linkUser(actorFrom(args.actorUuid)), "painFlare", () => painFlareNow(args));
+async function painFlareNow({ actorUuid, targetIds, messageId }) {
+    const actor = actorFrom(actorUuid), user = linkUser(actor), lv = lvOf(user);
+    if (lv < 5) return refuse("Pain Flare comes at 5th level.");
+    const hosts = linkedHosts(user);
+    const t = toks(targetIds).find((x) => hosts.includes(x)) ?? (hosts.length === 1 ? hosts[0] : null);
+    if (!t) return refuse(hosts.length ? "Pain Flare: target the host that took damage through the link." : "Pain Flare: you have no Pain Link host on this scene.");
+    const e = linkOf(t, user), hit = e.getFlag(MODULE_ID, "linkHit");
+    const fresh = hit && !hit.flared && (hit.round ? hit.round === roundKey() : !roundKey() && Date.now() - hit.at < 600000);
+    if (!fresh) return refuse(`Pain Flare: ${shownName(t, "the host")} hasn't taken damage through the link since the last Flare (that's its trigger).`);
+    const rk = roundKey(), prevRound = user.getFlag(MODULE_ID, "painFlareRound") ?? null;
+    if (rk && prevRound === rk) return refuse("Pain Flare: once per round.");
+    if (!hasSave(t.actor, "will")) return refuse(noSave(shownName(t, "the host"), "Will", "Pain Flare"));
+    const pay = await payOrRefuse(actor, 1, messageId, "Pain Flare");
+    if (pay instanceof Refusal) return pay;
+    if (rk) await user.setFlag(MODULE_ID, "painFlareRound", rk);
+    await e.setFlag(MODULE_ID, "linkHit", { ...hit, flared: true });
+    let lines;
+    try {
+        ({ lines } = await resolve({ actor, tokens: [t], title: "Pain Flare", damage: `(${M.painFlareDice(lv)}d6)[mental]`, save: "will", traits: ["mental"],
+            outcome: (d) => (d === 1 ? { conditions: [["sickened", 1]] } : d === 0 ? { conditions: [["sickened", 2], ["slowed", 1]], timers: [["slowed", "start-user"]], notes: ["slowed 1 for 1 round (comes off by itself)"] } : {}) }));
+    } catch (err) {
+        if (!(err instanceof SaveIncomplete)) throw err;
+        if (rk) await user.setFlag(MODULE_ID, "painFlareRound", prevRound);
+        await e.setFlag(MODULE_ID, "linkHit", hit);
+        const back = await refundAttempt(pay, { label: "Pain Flare", from: msgFrom(messageId) });
+        return refuse(`${err.message}${giveBackText(back)} The Flare is still available.`);
+    }
+    return card(actor, `Pain Flare: the link burns ${shownName(t, "the host")} (reaction)`, lines.length ? lines : ["The GM resolves it."]);
+}
 /** Share Wounds, Share Conditions (5th surge) and Deep Share (17th), as the 12-17 book has them. */
 OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), list = toks(targetIds).slice(0, lv >= 13 ? 2 : 1);
     if (!list.length) return refuse("Target the creature to share your wounds with.");
-    if (surge && !(await spendPoint(actor, 1, messageId))) return;
+    if (surge) { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     const hp = actor.system.attributes.hp;
     const capRoll = await rollDamage(`(${M.woundCapDice(lv, deep && lv >= 17)}d6)[force]`);
     const n = Math.min(hp.max - hp.value, capRoll.total);
@@ -1235,7 +1288,7 @@ OPS.ironBlood = async ({ actorUuid, targetIds, surge, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     const list = toks(targetIds).slice(0, surge && lv >= 13 ? 2 : 1);
     if (!list.length) return refuse("Target the creature first.");
-    if (surge && !(await spendPoint(actor, 1, messageId))) return;
+    if (surge) { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     const formula = surge ? `(${M.ironSurge(lv)})[slashing]` : `{(${M.dice.D(lv)}d6)[slashing]}`;  // (12-17 book) surge table
     const { lines } = await resolve({
         actor, tokens: list, title: "Iron Blood", damage: formula, save: "fortitude",
@@ -1298,7 +1351,7 @@ OPS.sticker = async ({ actorUuid, targetIds, part, surge, messageId }) => {
     let n = have;
     for (const t of toks(targetIds)) {
         if (n >= cap) { lines.push(`You can keep only ${cap} creature stickers at once.`); break; }
-        if (surge && !(await spendPoint(actor, 1, messageId))) return;
+        if (surge) { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
         const enemy = !isAlly(t, actor);
         const rules = [];
         if (enemy) {
@@ -1340,10 +1393,16 @@ const storeOwner = (actor) => bombOwner(actor);
 const STORE_MAX = { deck: () => 4, phase: (lv) => (lv >= 17 ? 2 : 1), seals: () => 6 };
 const bulkValue = (b) => (b === "L" ? 0.1 : Number(b));
 const bulkFits = (b, lv) => Number.isFinite(bulkValue(b)) && bulkValue(b) <= M.cardCap(lv);
-OPS.store = async ({ actorUuid, key, entries, from = null }) => {
-    const owner = storeOwner(actorFrom(actorUuid)), lv = lvOf(owner);
-    if (!STORE_MAX[key]) return;
-    let list = (entries ?? []).slice(0, STORE_MAX[key](lv));
+OPS.store = async (args) => (STORE_MAX[args.key] ? storeQueue(storeOwner(actorFrom(args.actorUuid)), args.key, () => storeNow(args)) : undefined);
+async function storeNow({ actorUuid, key, entries, from = null }) {
+    const owner = storeOwner(actorFrom(actorUuid)), lv = lvOf(owner), was = owner.getFlag(MODULE_ID, key) ?? [];
+    // (12-19, Astra round 20) a kept surge blow is the stored one (found again by its place); an edited row never carries surge
+    const kept = new Set();
+    let list = (entries ?? []).map((e) => {
+        if (key !== "phase") return e;
+        if (e?.keep !== undefined) { const old = was[e.keep]; if (!old?.surge || old.where !== e.where || kept.has(e.keep)) return null; kept.add(e.keep); return old; }
+        const { surge, keep, ...rest } = e ?? {}; return rest;
+    }).filter(Boolean).slice(0, STORE_MAX[key](lv));
     if (key === "deck") {
         const over = list.filter((e) => !bulkFits(e.bulk, lv));
         if (over.length) notice(from, `Card Storage: ${esc(over.map((e) => e.name).join(", "))} is over your ${M.cardCap(lv)}-Bulk cap and wasn't stored.`);
@@ -1386,7 +1445,7 @@ async function cardFlickNow({ actorUuid, targetIds, index, entry, surge, message
     // (12-19, Astra round 19) no Reflex save: refused before the point or the object is touched
     if (!hasSave(t.actor, "reflex")) return refuse(noSave(shownName(t), "Reflex", surge ? "Card Burst" : "Card Storage"));
     let pay = null;
-    if (surge) { pay = await spendReceipt(actor, 1, messageId); if (!pay.ok) return; }
+    if (surge) { pay = await payOrRefuse(actor, 1, messageId, "Card Burst"); if (pay instanceof Refusal) return pay; }
     // take it out before rolling, so a second click can't use it again; put back (and this attempt's payment given back) if no result
     const putBack = await claimEntry(owner, "deck", index);
     const formula = surge ? `(${M.dice.S(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
@@ -1412,7 +1471,7 @@ async function phaseReleaseNow({ actorUuid, targetIds, index, entry }) {
     if (!hasSave(t.actor, "reflex")) return refuse(noSave(shownName(t), "Reflex", "Phase Store"));
     const putBack = await claimEntry(owner, "phase", index);
     let lines;
-    try { ({ lines } = await resolve({ actor, tokens: [t], title: "Phase Store", damage: formula, save: "reflex", outcome: (d) => (d === 0 && lv >= 5 ? { conditions: [["off-guard", 1], ...(lv >= 17 ? [["immobilized", 1]] : [])], timers: [["off-guard", "end-user"]], notes: ["thrown off its footing: off-guard until the end of your next turn (comes off by itself)"] } : {}) }));
+    try { ({ lines } = await resolve({ actor, tokens: [t], title: "Phase Store", damage: formula, save: "reflex", outcome: (d) => (d === 0 && lv >= 5 ? { conditions: [["off-guard", 1], ...(lv >= 17 ? [["immobilized", 1]] : [])], timers: [["off-guard", "end-user"], ...(lv >= 17 ? [["immobilized", "start-user"]] : [])], notes: ["thrown off its footing: off-guard until the end of your next turn (comes off by itself)", ...(lv >= 17 ? ["immobilized by the object's shape for 1 round (comes off by itself)"] : [])] } : {}) }));
     } catch (e) { if (e instanceof SaveIncomplete) { await putBack(); return refuse(`${e.message} The blow stays stored.`); } throw e; }
     return card(actor, `A stored blow lands on ${shownName(t)}`, lines.length ? lines : ["The GM resolves it."]);
 }
@@ -1423,7 +1482,7 @@ OPS.phaseStoreSurge = async (args) => storeQueue(storeOwner(actorFrom(args.actor
     if (lv < 5) return refuse("Surge Blow comes at 5th level.");
     const max = STORE_MAX.phase(lv);
     if (list.length >= max) return refuse(`Phase Store holds ${max} blow${max > 1 ? "s" : ""}: release one first.`);
-    if (!(await spendPoint(actor, 1, messageId))) return;
+    { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     list.push({ where: String(where ?? "an object").slice(0, 80), dice: M.phaseSurge(lv), type: "bludgeoning", surge: true });
     await owner.setFlag(MODULE_ID, "phase", list);
     return card(actor, `${actor.name}'s stand stores a surge blow`, [`In ${esc(list.at(-1).where)}: ${M.phaseSurge(lv)} bludgeoning to the next creature that touches it (basic Reflex).`]);
@@ -1441,7 +1500,12 @@ async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
     const hit = lv >= 5 && !focus ? tokens : tokens.slice(0, 1);
     const noRef = hit.find((x) => !hasSave(x.actor, "reflex"));
     if (noRef) return refuse(noSave(shownName(noRef), "Reflex", "Paper Seal"));
-    const putBack = await claimEntry(owner, "seals", index);
+    // (12-19, Astra round 20) until 9th level, once per turn (from either sheet); claimed with the paper, given back with it
+    const tk = lv < 9 ? turnKey() : null, prevTurn = owner.getFlag(MODULE_ID, "unfoldTurn") ?? null;
+    if (tk && prevTurn === tk) return refuse("Until 9th level, you can Unfold only once per turn. The paper stays sealed.");
+    if (tk) await owner.setFlag(MODULE_ID, "unfoldTurn", tk);
+    const putBack0 = await claimEntry(owner, "seals", index);
+    const putBack = async () => { await putBack0(); if (tk) await owner.setFlag(MODULE_ID, "unfoldTurn", prevTurn); };
     let lines, degrees;
     try {
         ({ lines, degrees } = await resolve({
@@ -1468,7 +1532,7 @@ OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
 };
 OPS.accelerateSurge = async ({ actorUuid, size, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
-    if (!(await spendPoint(actor, 1, messageId))) return;
+    { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     const stand = standActor(actor);
     for (const a of [actor, stand].filter(Boolean)) await putEffect(a, "Effect: Accelerated", { flags: { origin: actor.uuid } });
     const src = sourceToken(actor) ?? tokenOf(actor);
@@ -1491,7 +1555,7 @@ OPS.freezeAir = async ({ actorUuid, messageId }) => {
     if (!f) return;
     const w = iceWearer(actor);
     if (!w) return refuse("The ice's wearer (you or your stand) needs a token on the scene.");
-    if (!(await spendPoint(actor, 1, messageId))) return;
+    { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     const inside = canvas.scene.tokens.filter((t) => t.actor && t.id !== w.id && M.inEmanation(sq(w), sq(t), f.radius));
     const friendly = new Set(inside.filter((t) => isAlly(t, actor) || isUserSide(t, actor)).map((t) => t.id));
     const { lines } = await resolve({
@@ -1884,7 +1948,8 @@ Hooks.on("updateActor", (actor, changes, options) => {
     if (before === undefined) return;
     const hp = actor.system.attributes?.hp;
     const loss = before - ((hp?.value ?? 0) + (hp?.temp ?? 0));
-    if (loss > 0 && actor.type === "character" && actor.itemTypes.feat.some((i) => ["pain-link", "shared-fate", "redirect-misfortune"].includes(i.system.slug)))
+    const holds = (a) => a?.itemTypes?.feat?.some((i) => ["pain-link", "shared-fate", "redirect-misfortune"].includes(i.system.slug));
+    if (loss > 0 && actor.type === "character" && (holds(actor) || holds(standActor(actor))))
         onUserDamaged(actor, loss).catch((e) => console.error(MODULE_ID, e));
     // (12-17 book) Redirect: "you or your stand take damage"
     const owner = loss > 0 && actor.type !== "character" ? userActor(actor) : null;
@@ -2241,11 +2306,15 @@ async function pickSize(title, sizes, extra = "") {
 /** Store dialogs (Card Storage's deck, Phase Store's blows, Paper Seal's papers). */
 async function editStore(actor, key, { label, max, fields }) {
     const list = storeOwner(actor).getFlag(MODULE_ID, key) ?? [];
-    const rows = Array.from({ length: max }, (_, i) => `<div class="form-group"><label>${i + 1}</label>${fields.map((f) => f.options ? `<select name="${f.name}${i}">${f.options.map((o) => `<option value="${o}" ${list[i]?.[f.name] == o ? "selected" : ""}>${o}</option>`).join("")}</select>` : `<input type="text" name="${f.name}${i}" placeholder="${f.placeholder ?? ""}" value="${esc(list[i]?.[f.name] ?? "")}">`).join("")}</div>`).join("");
+    // (12-19, Astra round 20) a paid surge blow is shown locked (keep or discard); it goes back as a reference, so it keeps its dice
+    const rows = Array.from({ length: max }, (_, i) => list[i]?.surge ? `<div class="form-group"><label>${i + 1}</label><span>${esc(list[i].where)}: surge blow (${esc(list[i].dice)}, paid)</span><label><input type="checkbox" name="discard${i}"> discard</label></div>` : `<div class="form-group"><label>${i + 1}</label>${fields.map((f) => f.options ? `<select name="${f.name}${i}">${f.options.map((o) => `<option value="${o}" ${list[i]?.[f.name] == o ? "selected" : ""}>${o}</option>`).join("")}</select>` : `<input type="text" name="${f.name}${i}" placeholder="${f.placeholder ?? ""}" value="${esc(list[i]?.[f.name] ?? "")}">`).join("")}</div>`).join("");
     const r = await promptForm(label, `<p>Leave a row's name empty to free it.</p>${rows}`);
     if (!r) return;
     const out = [];
-    for (let i = 0; i < max; i++) { const e = Object.fromEntries(fields.map((f) => [f.name, r[`${f.name}${i}`]])); if (e[fields[0].name]) out.push(e); }
+    for (let i = 0; i < max; i++) {
+        if (list[i]?.surge) { if (!r[`discard${i}`]) out.push({ keep: i, where: list[i].where }); continue; }
+        const e = Object.fromEntries(fields.map((f) => [f.name, r[`${f.name}${i}`]])); if (e[fields[0].name]) out.push(e);
+    }
     run("store", { actorUuid: actor.uuid, key, entries: out });
 }
 async function pickStored(actor, key, label, show) {
@@ -2329,8 +2398,11 @@ export function abilityButtons(item, actor, button, message = null) {
         case "pain-link":
         case "pain-link-link":
         case "pain-link-surge":
-            if (slug !== "pain-link-surge") add("Link targeted creature", () => run("painLink", { ...A, targetIds: T() }));
-            if (slug !== "pain-link-link") add("Pass a condition to the host (surge)", async () => { const c = await pickConditions(actor); if (c) run("painTransfer", { ...A, targetIds: T(), conditions: c }); }, 5);
+        case "pain-link-surge-pain-flare":
+            if (["pain-link", "pain-link-link"].includes(slug)) add("Link targeted creature", () => run("painLink", { ...A, targetIds: T() }));
+            // (12-19, Astra round 20) the conditions passed on are the user's, from either sheet
+            if (["pain-link", "pain-link-surge"].includes(slug)) add("Pass a condition to the host (surge)", async () => { const c = await pickConditions(linkUser(actor)); if (c) run("painTransfer", { ...A, targetIds: T(), conditions: c }); }, 5);
+            if (["pain-link", "pain-link-surge-pain-flare"].includes(slug)) add("Pain Flare on the host (reaction)", () => run("painFlare", { ...A, targetIds: T() }), 5);
             break;
         case "shared-fate":
             add(`Share your wounds with target${lv >= 13 ? "(s)" : ""}`, () => run("woundShare", { ...A, targetIds: T() }));
@@ -2473,7 +2545,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }

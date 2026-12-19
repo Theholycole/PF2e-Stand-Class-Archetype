@@ -154,8 +154,8 @@ test("round 18: one user-owned store for both sheets, Bulk cap enforced, dedicat
     assert.match(src, /if \(!bulkFits\(card0\.bulk, lv\)\) return/);
     // refusals come before the Card Burst payment, and the object leaves the deck before the roll
     const flick = src.slice(src.indexOf("OPS.cardFlick"), src.indexOf("OPS.phaseRelease"));
-    assert.ok(flick.indexOf("nothing stored") < flick.indexOf("spendReceipt("));
-    assert.ok(flick.indexOf('hasSave(t.actor, "reflex")') < flick.indexOf("spendReceipt("));
+    assert.ok(flick.indexOf("nothing stored") < flick.indexOf("payOrRefuse("));
+    assert.ok(flick.indexOf('hasSave(t.actor, "reflex")') < flick.indexOf("payOrRefuse("));
     assert.ok(flick.indexOf("claimEntry(owner, \"deck\", index)") < flick.indexOf("await resolve("));
     assert.match(src, /case "card-storage-flick-a-card":\n\s+case "card-storage-card-burst": \{/);
     assert.match(src, /"card-storage", "card-storage-flick-a-card", "card-storage-card-burst",/);
@@ -207,11 +207,11 @@ test("round 19: hidden rows leave resolve's public lines for a GM-only card; Pai
 
 test("round 20 button pass: Pain Link, Paper Seal and Phase Store action cards get their dedicated handlers, no generic Resolve", () => {
     const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
-    for (const slugs of [["pain-link", "pain-link-link", "pain-link-surge"], ["paper-seal", "paper-seal-seal", "paper-seal-unfold"], ["phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"]]) {
+    for (const slugs of [["pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare"], ["paper-seal", "paper-seal-seal", "paper-seal-unfold"], ["phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"]]) {
         assert.match(src, new RegExp(slugs.map((x) => `case "${x}":`).join("\\n\\s+")));
         for (const x of slugs) assert.match(src.slice(src.indexOf("const ownResolver")), new RegExp(`"${x}"`));
     }
     const op = src.slice(src.indexOf("OPS.phaseStoreSurge"), src.indexOf("OPS.unfold = async"));
-    assert.ok(op.indexOf("refuse(`Phase Store holds") < op.indexOf("spendPoint("));
+    assert.ok(op.indexOf("refuse(`Phase Store holds") < op.indexOf("payOrRefuse("));
     assert.match(op, /surge: true/);
 });

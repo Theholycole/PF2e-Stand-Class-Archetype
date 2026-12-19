@@ -362,6 +362,8 @@ export const loopBombDice = (lv) => stepAt([[1, 1], [3, 2], [5, 8], [7, 10], [9,
 export const volleyDice = (lv, split = false) => (split ? (lv >= 19 ? 18 : 16) : lv >= 11 ? 20 + 4 * Math.floor((lv - 11) / 2) : stepAt([[1, 12], [7, 14], [9, 16]], lv));
 /** Pain Link's Link: 1d6, 2d6 at 3rd, 7d6 at 5th, 10d6 at 13th. */
 export const painLinkDice = (lv) => stepAt([[1, 1], [3, 2], [5, 7], [13, 10]], lv);
+/** Pain Link's Pain Flare (5th): 6d6, +2d6 at 7th and every 2 levels after, to 20d6 at 19th. */
+export const painFlareDice = (lv) => (lv < 7 ? 6 : 6 + 2 * Math.floor((lv - 5) / 2));
 /** Shared Fate's Share Wounds cap: 1d6, 4d6 from 5th; Deep Share (17th) 9d6, 11d6 at 19th. Temporary HP 5, 8 from 5th. */
 export const woundCapDice = (lv, deep = false) => (deep ? (lv >= 19 ? 11 : 9) : lv >= 5 ? 4 : 1);
 export const woundTempHP = (lv) => (lv >= 5 ? 8 : 5);
