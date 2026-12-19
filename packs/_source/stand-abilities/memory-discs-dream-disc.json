@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Dream Disc</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; outside a fight only; incapacitation, sleep): a creature you touch attempts a @Check[will|against:stand]{Will} save. On a failure, it falls asleep for 1 minute into an illusion you shape. Each round it can attempt a Perception check against your DC to notice what's wrong and wake.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Dream Disc</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point; outside a fight only; incapacitation, sleep): a creature you touch attempts a @Check[will|against:stand|traits:incapacitation]{Will} save. On a failure, it falls asleep for 1 minute into an illusion you shape. Each round it can attempt a Perception check against your DC to notice what's wrong and wake.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

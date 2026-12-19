@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Soul Disc</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; your first Soul Disc each combat costs no Stand Point; incapacitation): the target attempts a @Check[will|against:stand]{Will} save. On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 minute. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} until the disc is put back. When paid, a success leaves the target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} and unable to use reactions until the start of your next turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Q4JJHeKzZ2VfOOu5]{Memory Discs}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Soul Disc</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; your first Soul Disc each combat costs no Stand Point; incapacitation): the target attempts a @Check[will|against:stand|traits:incapacitation]{Will} save. On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 minute. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} until the disc is put back. When paid, a success leaves the target @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{off-guard} and unable to use reactions until the start of your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

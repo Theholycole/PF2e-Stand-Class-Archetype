@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IKiHGdxMRTTyY08u]{Ice}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Freeze</strong> <span class=\"action-glyph\">2</span> (2 actions; incapacitation): freeze a creature in ice (@Check[fortitude|against:stand]{Fortitude} save). On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 minute (@UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape} against your stand DC). On a critical failure it's also @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{paralyzed} for 1 round.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IKiHGdxMRTTyY08u]{Ice}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Freeze</strong> <span class=\"action-glyph\">2</span> (2 actions; incapacitation): freeze a creature in ice (@Check[fortitude|against:stand|traits:incapacitation]{Fortitude} save). On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 1 minute (@UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape} against your stand DC). On a critical failure it's also @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{paralyzed} for 1 round.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

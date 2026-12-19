@@ -172,7 +172,11 @@ function abilityActions(abilityName) {
         const label = a.name === abilityName ? a.name : `${abilityName}: ${a.name}`;
         const [actionType, actions] = TOKEN[a.token];
         const link = `@UUID[${uuidFor(P, slugify(abilityName))}]{${abilityName}}`;
-        const body = a.parts.map((p) => `<p><strong>${ord(p.level)} level.</strong></p>\n${MANUAL_ACTIONS[abilityName] ? enrichBlock(p.text, { type: DAMAGE_TYPE[abilityName] }).replace(/\[(one-action|two-actions)\]/g, (_m, t) => `<span class="action-glyph">${t === "one-action" ? 1 : 2}</span>`) : enrichAction(p.text, abilityName)}`).join("\n");
+        // (12-19, Astra round 3 P4) "(1 action, 1 Stand Point; incapacitation)": the action's own cost line gives the trait,
+        // and its saves get it too, so PF2e adjusts a higher-level creature's save
+        const incap = a.parts.some((p) => /\bincapacitation\b/i.test((p.text.match(/^(?:\*\*[^*]+\*\*\s*)?(?:\[[^\]]+\]\s*)?\(([^()]*)\)/) ?? [])[1] ?? ""));
+        const body0 = a.parts.map((p) => `<p><strong>${ord(p.level)} level.</strong></p>\n${MANUAL_ACTIONS[abilityName] ? enrichBlock(p.text, { type: DAMAGE_TYPE[abilityName] }).replace(/\[(one-action|two-actions)\]/g, (_m, t) => `<span class="action-glyph">${t === "one-action" ? 1 : 2}</span>`) : enrichAction(p.text, abilityName)}`).join("\n");
+        const body = incap ? body0.replace(/@Check\[((?:fortitude|reflex|will)\|[^\]]*?)\]/g, (m, inner) => (/traits:/.test(inner) ? m : `@Check[${inner}|traits:incapacitation]`)) : body0;
         return {
             level: a.level,
             item: action(P, {
@@ -180,7 +184,7 @@ function abilityActions(abilityName) {
                 slug: slugify(`${abilityName} ${a.name}`),
                 actionType,
                 actions,
-                traits: a.token === "passive" ? ["occult", "stand"] : ["concentrate", "occult", "stand"],
+                traits: [...(a.token === "passive" ? ["occult", "stand"] : ["concentrate", "occult", "stand"]), ...(incap ? ["incapacitation"] : [])],
                 tags: a.token === "passive" ? ["stand-ability-action", "stand-ability-passive"] : ["stand-ability-action"],
                 img: "icons/magic/symbols/runes-star-pentagon-blue.webp",
                 description: `<p><em>${a.token === "passive" ? "A passive" : "An action"} from the Stand Ability ${link}, gained at ${ord(a.level)} level.</em></p><hr />\n${body}`,

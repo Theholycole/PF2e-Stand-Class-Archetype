@@ -290,3 +290,16 @@ test("Disassemble Surge: eyes/ears/throat on failure and critical failure, two p
     assert.match(M.surgeNotes(["throat"], 5).join(" "), /2 actions before 9th/);
     assert.doesNotMatch(M.surgeNotes(["throat"], 9).join(" "), /2 actions/);
 });
+
+test("round 3: incapacitation from traits or the cost line; distinct Surge parts; Cube text per part", () => {
+    assert.deepEqual(M.incapTraits([], "<p><strong>Surge</strong> (1 action, 1 Stand Point; incapacitation): …</p>"), ["incapacitation"]);
+    assert.deepEqual(M.incapTraits(["incapacitation"], ""), ["incapacitation"]);
+    assert.deepEqual(M.incapTraits([], "a creature immune to incapacitation effects"), []);
+    for (const pair of [["eyes", "ears"], ["eyes", "throat"], ["ears", "throat"]]) assert.ok(M.surgePartsOk(pair, 17), pair.join("+"));
+    assert.ok(!M.surgePartsOk(["eyes", "eyes"], 17));
+    assert.ok(!M.surgePartsOk(["eyes", "ears"], 16), "one part below 17th");
+    assert.ok(M.surgePartsOk(["throat"], 16));
+    assert.deepEqual(M.surgeOutcomes(["eyes", "ears"]).map((o) => o.slug), ["blinded", "deafened"]);
+    assert.ok(M.cubeSentences("legs").join(" ").includes("–20 feet"));
+    assert.ok(!M.cubeSentences("hands").join(" ").includes("feet"), "no Speed text beside Hands");
+});

@@ -12,6 +12,7 @@
 // stays with the GM: every card lists what it did.
 import * as M from "./automation-math.js";
 import { payDecision } from "./cost-math.js";
+import { reciprocal } from "./stand-pairs-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -43,9 +44,11 @@ function userActor(stand) {
  *  standing in for a missing or unresolved link. */
 export function resolvedStand(actor) {
     if (!actor) return null;
-    if (actor.type !== "character") return actor.getFlag(MODULE_ID, "user") ? actor : null;
-    const s = standActor(actor);
-    return s && s !== actor && s.type !== "character" ? s : null;
+    // (12-19, Astra round 3 P5) only a pair that resolves and points both ways, from either sheet (the same test as the link checks)
+    const stand = actor.type === "character" ? standActor(actor) : actor;
+    const user = actor.type === "character" ? actor : userActor(actor);
+    if (!stand || !user || stand === user || stand.type === "character" || user.type !== "character") return null;
+    return reciprocal(user.uuid, stand.getFlag(MODULE_ID, "user"), user.getFlag(MODULE_ID, "stand"), stand.uuid) ? stand : null;
 }
 /** Ranges are measured from the stand: its token if it's on the scene, else the user's. */
 const sourceToken = (user) => tokenOf(standActor(user)) ?? tokenOf(user);
@@ -116,11 +119,12 @@ async function removeCondition(actor, slug) {
 }
 
 /** Roll a creature's save against a DC. Returns the degree of success (0 critical failure … 3 critical success). */
-async function rollSave(actor, save, dc, { mod = 0, label = "Stand", traits = [] } = {}) {
+export async function rollSave(actor, save, dc, { mod = 0, label = "Stand", traits = [], origin = null } = {}) {
     const stat = actor?.saves?.[save];
     if (!stat) return 1;
     const modifiers = mod ? [new game.pf2e.Modifier({ label, modifier: mod, type: "circumstance" })] : [];
-    const roll = await stat.roll({ dc: { value: dc }, skipDialog: true, modifiers, extraRollOptions: ["stand", ...traits.map((t) => `item:trait:${t}`)] });
+    const roll = await stat.roll({ dc: { value: dc }, skipDialog: true, modifiers, extraRollOptions: ["stand", ...traits.map((t) => `item:trait:${t}`)], ...(origin ? { origin } : {}) });
+    // (12-19, Astra round 3 P4) with the origin given, PF2e's own incapacitation rule compares the saver's level with the origin's
     return roll?.degreeOfSuccess ?? 1;
 }
 const DEGREE = ["critical failure", "failure", "success", "critical success"];
@@ -327,7 +331,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
     const lines = [];
     for (const t of tokens) {
         if (!t?.actor) continue;
-        const degree = save ? await rollSave(t.actor, save, dc, { mod, label: title, traits }) : null;
+        const degree = save ? await rollSave(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor }) : null;
         const o = outcome ? (outcome(degree, t) ?? {}) : {};
         let mult = save && basic ? BASIC[degree] : save ? (degree <= 1 ? 1 : 0) : noSaveMult;
         if (o.mult !== undefined) mult = o.mult;
@@ -1965,9 +1969,11 @@ async function resolveDialog(item, actor, parsed) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
     const lv = lvOf(actor);
+    // (12-19, Astra round 3 P4) incapacitation from the item's traits or its own cost line ("(1 action, 1 Stand Point; incapacitation)")
+    const traits = M.incapTraits(item.system.traits?.value, item.system.description?.value);
     // (12-19, Astra/crew review) Restore's Reassemble and Reassembling Strike: Reassemble's own outcomes plus its passives
     // (off-guard on a failure from 5th, clumsy 1 from 9th). The Strike resolves Reassemble on a hit with no extra actions.
-    let outs, cubeNote = "";
+    let outs, cubeNote = "", written = null;
     if (["restore-reassemble", "restore-reassembling-strike"].includes(item.system.slug)) {
         const src = item.system.slug === "restore-reassemble" ? item : (actor.items.find((i) => i.system.slug === "restore-reassemble") ?? userActor(actor)?.items.find((i) => i.system.slug === "restore-reassemble"));
         const html = src?.system.description?.value ?? item.system.description?.value;
@@ -1976,19 +1982,23 @@ async function resolveDialog(item, actor, parsed) {
     } else if (item.system.slug === "disassemble-cube-a-part") {
         // (12-19, Astra P4) one part per use, then its Fortitude degrees; arms from 9th; the Price comes first
         const parts = M.cubeParts(lv);
-        const pick = await promptForm("Cube a Part", `<p><strong>Price:</strong> the target must have touched you or your stand.</p><div class="form-group"><label>Part</label><select name="part">${parts.map((k) => `<option value="${k}">${esc(M.CUBE_PARTS[k].label)}</option>`).join("")}</select></div>`);
+        const pick = await promptForm("Cube a Part", `<p><strong>Price:</strong> the target must have touched you or your stand.</p><div class="form-group"><label>Part</label><select name="part">${parts.map((k) => `<option value="${k}">${esc(M.CUBE_PARTS[k].label)}</option>`).join("")}</select></div><ul style="font-size:var(--font-size-12);margin:4px 0">${parts.map((k) => `<li>${esc(M.CUBE_PARTS[k].detail)}</li>`).join("")}</ul>`);
         if (!pick) return;
         outs = M.cubeOutcomes(pick.part);
-        cubeNote = pick.part === "legs" ? "Legs: also a –10-foot status penalty to Speeds (–20 on a critical failure) until pushed back; apply it by hand." : "";
+        written = M.cubeSentences(pick.part);
+        cubeNote = pick.part === "legs" ? "Apply the Speed penalty by hand (–10 feet, or –20 on a critical failure)." : "";
     } else if (item.system.slug === "disassemble-surge") {
         // (12-19, Astra round 2 P4) the whole part lost: eyes, ears or throat; two parts from 17th; failure and critical failure
         const n = M.surgePartCount(lv);
-        const sel = (name) => `<select name="${name}">${Object.entries(M.SURGE_PARTS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("")}</select>`;
+        const swap = `const o=this.form.querySelector('select[name=' + (this.name==='p1'?'p2':'p1') + ']'); if (o && o.value===this.value) o.value=[...o.options].map(x=>x.value).find(v=>v!==this.value);`;
+        const sel = (name, first) => `<select name="${name}" onchange="${swap.replace(/"/g, "&quot;")}">${Object.entries(M.SURGE_PARTS).map(([k, p]) => `<option value="${k}" ${k === first ? "selected" : ""}>${esc(p.label)}</option>`).join("")}</select>`;
         const pick = await promptForm("Surge: lose a part", `<p><strong>Price:</strong> the target must have touched you or your stand. The Strike must hit first.</p>
-            <div class="form-group"><label>Part</label>${sel("p1")}</div>${n > 1 ? `<div class="form-group"><label>Second part</label>${sel("p2")}</div>` : ""}
+            <div class="form-group"><label>Part</label>${sel("p1", "eyes")}</div>${n > 1 ? `<div class="form-group"><label>Second part</label>${sel("p2", "ears")}</div>` : ""}
             ${lv < 9 ? `<p style="font-size:var(--font-size-12)">Removing the throat makes this surge cost 2 actions before 9th level.</p>` : ""}`);
         if (!pick) return;
         const parts = [pick.p1, n > 1 ? pick.p2 : null].filter(Boolean);
+        // (12-19, Astra round 3 P4) two whole parts from 17th: the same part twice isn't a choice
+        if (!M.surgePartsOk(parts, lv)) return ui.notifications.warn("Pick two different parts.");
         outs = M.surgeOutcomes(parts);
         cubeNote = M.surgeNotes(parts, lv).join(" ");
     } else outs = M.conditionOutcomes(item.system.description?.value, lv);
@@ -2014,18 +2024,18 @@ async function resolveDialog(item, actor, parsed) {
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
         ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th style="text-align:left">Applies on</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}</tr>${rows}</table>` : ""}
-        ${(() => { const said = M.degreeSentences(item.system.description?.value); return said.length ? `<p style="font-size:var(--font-size-12);margin:4px 0">As written (anything that isn't a condition is applied by hand):<br>${said.map(esc).join("<br>")}</p>` : ""; })()}
+        ${(() => { const said = written ?? M.degreeSentences(item.system.description?.value); return said.length ? `<p style="font-size:var(--font-size-12);margin:4px 0">As written (anything that isn't a condition is applied by hand):<br>${said.map(esc).join("<br>")}</p>` : ""; })()}
         ${mention.length ? `<p style="font-size:var(--font-size-12)">Mentioned, not applied (removed, prevented or a requirement): ${mentionLinks}</p>` : ""}
         ${strikeLike ? `<p style="margin-bottom:0">Each target's result:</p>${T.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><select name="res_${t.id}">${opt("hit", "Hit", true)}${opt("crit", "Critical hit")}${opt("miss", "Miss")}</select></div>`).join("")}` : ""}
         ${cubeNote ? `<p style="font-size:var(--font-size-12)">${esc(cubeNote)}</p>` : ""}
         <div class="form-group"><label>Skip allies among the targets</label><input type="checkbox" name="skipAllies" ${choose ? "checked" : ""}></div>
         <p style="font-size:var(--font-size-11)">Cover and "the GM decides": target only who it really hits. Immune creatures don't get a condition.</p>`;
-    const r = await promptForm(`Resolve: ${item.name}`, html, { width: 520 });
+    const r = await promptForm(`Resolve: ${item.name}`, html + (traits.includes("incapacitation") ? `<p style="font-size:var(--font-size-11)"><strong>Incapacitation:</strong> a creature of higher level than ${esc((userActor(actor) ?? actor)?.name ?? "the user")} (level ${lvOf(userActor(actor) ?? actor)}) treats its save as one degree better; PF2e applies this on the roll.</p>` : ""), { width: 520 });
     if (!r) return;
-    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r); }
+    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
 }
-async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r) {
+async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits = []) {
     console.debug(MODULE_ID, "resolve", r);
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
@@ -2038,7 +2048,7 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r)
     const results = strikeLike ? Object.fromEntries(T.map((t) => [t.id, r[`res_${t.id}`] || "hit"])) : null;
     const targets = (on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T).filter((t) => !results || results[t.id] !== "miss");
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
-    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results });
+    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits });
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
@@ -2065,12 +2075,12 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
         `Counts as one attack toward the multiple attack penalty you and your stand share (the save ignores it). ${M.mapGuide(n)}`,
         ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
 };
-OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, fail, crit, timer }) => {
+OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer }) => {
     const actor = actorFrom(actorUuid);
     // (older clients send fail/crit/timer: failure list, critical-failure list, one timer)
     if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
     const { lines } = await resolve({
-        actor, tokens: toks(targetIds), title, damage, save, basic,
+        actor, tokens: toks(targetIds), title, damage, save, basic, traits,
         outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);

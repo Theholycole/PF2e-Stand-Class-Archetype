@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU]{Stored Heat}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Surge: Boil the Blood</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): boil the blood of a creature within 120 feet carrying your heated spot. It takes the fire damage listed for Release Heat, @Check[fortitude|against:stand|basic]{basic Fortitude} save. On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} for 1 round (it wakes if it takes damage).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.MRJgDL065psBdNkU]{Stored Heat}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Surge: Boil the Blood</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): boil the blood of a creature within 120 feet carrying your heated spot. It takes the fire damage listed for Release Heat, @Check[fortitude|against:stand|basic|traits:incapacitation]{basic Fortitude} save. On a failure it's @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{slowed 1} for 1 round; on a critical failure it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} for 1 round (it wakes if it takes damage).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

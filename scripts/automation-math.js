@@ -505,12 +505,22 @@ export function conditionOutcomes(html, level = 20) {
 /** (12-19, Astra P4) Disassemble's Cube a Part: one part, chosen per use. Fortitude failure gives value 1, critical failure value 2;
  * legs also fall prone (the Speed penalty, –10 or –20 feet, is noted for the GM). */
 export const CUBE_PARTS = {
-    legs: { slug: "prone", id: "j91X7x0XSomq8d60", valued: false, speed: true, label: "Legs (prone, –10 ft Speeds; –20 on a critical failure)" },
-    hands: { slug: "clumsy", id: "i3OJZU2nk64Df3xm", valued: true, label: "Hands (clumsy)" },
-    head: { slug: "stupefied", id: "e1XGnhKNSQIm5IXg", valued: true, label: "Head (stupefied)" },
+    legs: { slug: "prone", id: "j91X7x0XSomq8d60", valued: false, speed: true, label: "Legs", detail: "Legs: it falls prone and takes a –10-foot status penalty to its Speeds (–20 feet on a critical failure)." },
+    hands: { slug: "clumsy", id: "i3OJZU2nk64Df3xm", valued: true, label: "Hands", detail: "Hands: clumsy 1 (clumsy 2 on a critical failure)." },
+    head: { slug: "stupefied", id: "e1XGnhKNSQIm5IXg", valued: true, label: "Head", detail: "Head: stupefied 1 (stupefied 2 on a critical failure)." },
     // (12-19, Astra round 2 P4) Cube the Arms (9th): enfeebled 1, or enfeebled 2 and slowed 1 for 1 round on a critical failure
-    arms: { slug: "enfeebled", id: "MIRkyAjyBeXivMa7", valued: true, level: 9, label: "Arms (enfeebled; also slowed 1 for 1 round on a critical failure)" },
+    arms: { slug: "enfeebled", id: "MIRkyAjyBeXivMa7", valued: true, level: 9, label: "Arms", detail: "Arms: enfeebled 1 (enfeebled 2 and slowed 1 for 1 round on a critical failure)." },
 };
+/** (12-19, Astra round 3) what the resolver prints for the chosen part: its own effect, then pushing it back. Speed text only for legs. */
+export function cubeSentences(part) {
+    const p = CUBE_PARTS[part];
+    if (!p) return [];
+    return [p.detail,
+        "On a failure, the part stays cubed until the creature, adjacent to the cube, uses an Interact action to push it back in (1 minute at most).",
+        `On a critical failure, it takes two Interact actions, each lowering the ${p.speed ? "Speed penalty by 10 feet" : "value by 1"}.`];
+}
+/** (12-19, Astra round 3 P4) two different parts from 17th (Throat included); one below */
+export const surgePartsOk = (parts, level) => parts.length === surgePartCount(level) && new Set(parts).size === parts.length && parts.every((k) => k in SURGE_PARTS);
 /** The parts Cube a Part offers at this level. */
 export const cubeParts = (level) => Object.keys(CUBE_PARTS).filter((k) => (CUBE_PARTS[k].level ?? 1) <= level);
 export function cubeOutcomes(part) {
@@ -607,4 +617,11 @@ export function mapGuide(n) {
 export function degreeSentences(html) {
     const text = String(html ?? "").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     return [...text.matchAll(/(?<=^|[.;]\s)(On a (?:critical )?(?:failure|success|hit|miss)[^.]*\.)/gi)].map((m) => m[1].trim());
+}
+
+/** (12-19, Astra round 3 P4) ["incapacitation"] when the item has the trait or its text gives it in a parenthetical
+ *  ("(1 action, 1 Stand Point; incapacitation)", "(Will, incapacitation)"); else []. */
+export function incapTraits(itemTraits = [], html = "") {
+    const text = String(html ?? "").replace(/<[^>]+>/g, " ");
+    return (itemTraits ?? []).includes("incapacitation") || /\([^()]*\bincapacitation\b[^()]*\)/i.test(text) ? ["incapacitation"] : [];
 }

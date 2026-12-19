@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): your stand Strikes, and on a hit the creature attempts a @Check[fortitude|against:stand]{Fortitude} save or loses a whole part: its eyes (@UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded}), its ears (@UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{deafened}) or its throat (it can't use auditory or linguistic actions, and its spells with those traits are lost). Removing the throat makes the surge cost 2 actions <span class=\"action-glyph\">2</span> until 9th level. The part stays gone until pushed back in, as a cube: one @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact} on a failure, two on a critical failure, 1 minute at most.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3haZHOHRSgkV64Yz]{Disassemble}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; incapacitation): your stand Strikes, and on a hit the creature attempts a @Check[fortitude|against:stand|traits:incapacitation]{Fortitude} save or loses a whole part: its eyes (@UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{blinded}), its ears (@UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{deafened}) or its throat (it can't use auditory or linguistic actions, and its spells with those traits are lost). Removing the throat makes the surge cost 2 actions <span class=\"action-glyph\">2</span> until 9th level. The part stays gone until pushed back in, as a cube: one @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact} on a failure, two on a critical failure, 1 minute at most.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
