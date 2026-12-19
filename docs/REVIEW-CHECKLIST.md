@@ -203,3 +203,13 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Roll the dice the text names (10d6 is ten dice, not 5d6 doubled). Assert the rolled formula and dice count against the caption.
   - A per-combat free use is shared by every card of that action and both sheets. A manual Spend can't charge it while it's unspent, nor on the card that took it. Test both sheet orders, the paid follow-up and the reset in a new combat.
   - A hidden actor's card about itself (the speaker included) is GM-only.
+- Round 33 (Astra round 32):
+  - Each condition takes the duration printed nearest after it, inside its own degree. Degree labels ("Failure:", "Critical failure:") bind the conditions that follow; "as a failure" carries the failure's conditions into the critical failure; "maximum N" is a mention, not a condition. Test the actual expiry turn (two rounds: still on after one, gone after the second), not only the stored timer.
+  - Every timer path keeps baselines, including "until the end of its turn": a condition already at that value stays, a raised one goes back to its earlier value on the same item.
+  - When a rule names more than one possible origin (you or your stand), offer the choice, follow the chosen token, and exempt every creature the text exempts from both ticks and save buttons.
+  - A delayed area keeps its original burst and its original members. Count distance travelled, not net displacement. Check range (3D, Long Arm), sides, target count and spacing before payment, at the exact boundary (100 and 105 ft).
+  - A receipt belongs to one operation. A free use recorded on a card with other paid actions must not waive them: test the free action, then the paid one, on the same card.
+  - Visibility follows the creature the card is about: a hidden user's own teleport is GM-only whatever the stand's visibility, and both arrangements are tested.
+  - A parent card with several actions offers named controls (or links to the action cards), never a mixed Resolve.
+  - A cost that changes with level is stored with its steps and read at the user's level on both sheets, including with exactly the lower cost in the pool.
+  - Live harness: GM steps carry a per-step nonce (identical code twice in a row was dropped by the flag diff), and GM token moves bypass Foundry's movement-cost limit, or a move silently doesn't happen.
