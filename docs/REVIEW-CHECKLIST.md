@@ -186,3 +186,7 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Read every level line of an ability's text for its limits (targets, range, duration from 17th). Test both sides of the level, on both sheets.
   - Ranges are 3D (elevation counts) and are checked before payment. Test the exact boundary with Long Arm and without.
   - No origin token means no measurement: refuse a player at no cost, and let only a GM's own request carry a range ruling (`from` is a GM). Never trust a ruling flag sent by a player.
+- Round 30 (Astra round 29):
+  - A timer inherits ownership, baseline or expiry only while it still tracks the live condition item (`liveCond`). Test this sequence: the condition is removed, a fresh one is gained, then a second use. The new item must be tracked and restored.
+  - Give every duration a single rule that feeds both the result line and the card's tail. Check both sides of the level, both in and out of combat.
+  - Generated action cards must print every later-level line that changes that action (targets, damage, duration), at its level. Read the rendered card next to its buttons: the button and the text must say the same thing.
