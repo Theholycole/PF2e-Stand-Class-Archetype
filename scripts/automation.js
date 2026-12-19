@@ -1665,7 +1665,7 @@ async function vesselGuardNow({ actorUuid }) {
     if (hit.strike === false) return refuse(`Vessel Guard: that damage${hit.source ? ` (${esc(hit.source)})` : ""} wasn't a Strike (its trigger is a Strike hitting you).`);
     const ask = [hit.strike == null ? `Was the last ${hit.loss} damage to ${esc(user.name)} from a Strike?` : null, !v.itemId ? `Is ${esc(user.name)} holding ${esc(v.name)}?` : null].filter(Boolean);
     if (ask.length) {
-        const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Vessel Guard" }, content: `<p>${ask.join("</p><p>")}</p><p>Yes to all: the vessel takes the blow.</p>`, rejectClose: false });
+        const ok = await foundry.applications?.api?.DialogV2?.confirm?.({ window: { title: "Vessel Guard" }, content: `<p>${ask.join("</p><p>")}</p><p>Yes to all: the vessel takes the blow.</p>`, rejectClose: false });
         if (!ok) return refuse("Vessel Guard: the GM ruled the trigger isn't met (a Strike hitting you while you hold the vessel). The reaction is still unused.");
     }
     // the reduced damage is the last of the hit: it comes off the Hit Points it took first, then the temporary Hit Points
@@ -1707,7 +1707,7 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     // (round 22) willingness isn't a faction: an ally on your side is taken at its word; anyone else's willingness is the GM's call
     const ally = mt.disposition === t.disposition, byGM = !from || !!game.users?.get?.(from)?.isGM;
     let isWilling = false;
-    if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications.api.DialogV2.confirm({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
+    if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications?.api?.DialogV2?.confirm?.({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
     const noSaveNeeded = unconscious || isWilling;
     const lines = [];
     if (!noSaveNeeded) {
