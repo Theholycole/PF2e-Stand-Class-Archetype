@@ -1622,9 +1622,9 @@ function formValues(form) {
     for (const el of form.querySelectorAll('input[type="checkbox"][name]')) out[el.name] = el.checked;
     return out;
 }
-async function promptForm(title, html) {
+async function promptForm(title, html, { width = null } = {}) {
     return foundry.applications.api.DialogV2.prompt({
-        window: { title }, content: html, ok: { label: "OK", callback: (_e, b) => formValues(b.form) }, rejectClose: false,
+        window: { title }, ...(width ? { position: { width } } : {}), content: html, ok: { label: "OK", callback: (_e, b) => formValues(b.form) }, rejectClose: false,
     });
 }
 
@@ -1813,7 +1813,8 @@ export function abilityButtons(item, actor, button) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    if (parsed.checks.length || parsed.damage.length) out.push(button("Resolve on targets…", () => resolveDialog(item, actor, parsed)));
+    const ownResolver = ["overwhelm-burst"];  // (12-19) its own button already rolls the save and damage
+    if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button("Resolve on targets…", () => resolveDialog(item, actor, parsed)));
     return out;
 }
 
@@ -1836,7 +1837,10 @@ function damageFormula(body, actor) {
     return parts.length > 1 ? `{${parts.join(",")}}` : parts[0];
 }
 const TIMER_CHOICES = [["", "no timer (by hand)"], ["end-own", "until the end of its turn"], ["start-user", "for 1 round / until the start of your next turn"], ["end-user", "until the end of your next turn"], ["minute", "for 1 minute"]];
-const DEGREE_LABEL = { 3: "crit. success", 2: "success", 1: "failure", 0: "crit. failure", hit: "hit", crit: "critical hit" };
+const DEGREE_LABEL = { 3: "Crit. success", 2: "Success", 1: "Failure", 0: "Crit. failure", hit: "Hit", crit: "Critical hit" };
+const VALUED = new Set(["clumsy", "doomed", "drained", "dying", "enfeebled", "frightened", "sickened", "slowed", "stunned", "stupefied", "wounded"]);
+/** "(9d6)[slashing]" / "{(2d6+3)[bludgeoning],(1d6)[fire]}" as a reader sees it: "9d6 slashing", "2d6+3 bludgeoning + 1d6 fire" */
+const readable = (f) => { const parts = [...String(f).matchAll(/\(?([^()[\],{}]+)\)?\[([^\]]+)\]/g)].map(([, d, t]) => `${d} ${t.replace("persistent,", "persistent ")}`); return parts.length && !parts.some((p) => /^d/.test(p)) ? parts.join(" + ") : String(f); };
 /** (12-19, Astra review) The resolver: a save and damage from the reached lines, and every condition the text applies with the degrees
  *  it applies on (ticked from the text, editable), its value and its duration. Conditions the text only removes, prevents or
  *  mentions are listed as links and never applied. Allies can be skipped; immune creatures are never given a condition. */
@@ -1848,15 +1852,16 @@ async function resolveDialog(item, actor, parsed) {
     const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
     const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.level ? ` (${c.level}th line)` : ""}`, i === parsed.checks.length - 1));
-    const dmg = parsed.damage.map((d, i) => { let f; try { f = damageFormula(d.formula, actor); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${d.level}th line)` : ""}`, i === parsed.damage.length - 1); });
+    const dmg = parsed.damage.map((d, i) => { let f; try { f = readable(damageFormula(d.formula, actor)); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${d.level}th line)` : ""}`, i === parsed.damage.length - 1); });
     const saveDegrees = [0, 1, 2, 3];
     const strikeLike = apply.some((o) => o.degrees.some((d) => d === "hit" || d === "crit"));
     const cols = strikeLike ? ["hit", "crit"] : saveDegrees;
     const rows = apply.map((o, i) => {
         const deg = o.degrees.length ? o.degrees : strikeLike ? ["hit", "crit"] : [1, 0];
-        return `<tr><td>${esc(o.slug)}</td><td><input type="number" name="v${i}" value="${o.value}" min="1" max="4" style="width:3em"></td>` +
-            cols.map((d) => `<td style="text-align:center"><input type="checkbox" name="d${i}_${d}" ${deg.includes(d) ? "checked" : ""}></td>`).join("") +
-            `<td><select name="t${i}">${TIMER_CHOICES.map(([v, l]) => opt(v, l, v === (o.timer ?? ""))).join("")}</select></td></tr>`;
+        const val = VALUED.has(o.slug) ? `<input type="number" name="v${i}" value="${o.value}" min="1" max="4" style="width:3em">` : `<input type="hidden" name="v${i}" value="1">`;
+        return `<tr><td style="font-weight:bold">${esc(o.slug)} ${val}</td>` +
+            cols.map((d) => `<td style="text-align:center"><input type="checkbox" name="d${i}_${d}" ${deg.includes(d) ? "checked" : ""}></td>`).join("") + `</tr>` +
+            `<tr><td colspan="${cols.length + 1}" style="padding-bottom:6px">Lasts: <select name="t${i}">${TIMER_CHOICES.map(([v, l]) => opt(v, l, v === (o.timer ?? ""))).join("")}</select></td></tr>`;
     }).join("");
     const mentionLinks = mention.length ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(mention.map((o) => `@UUID[Compendium.pf2e.conditionitems.Item.${o.id}]{${o.slug}${o.value > 1 ? ` ${o.value}` : ""}}`).join(", ")) : "";
     const choose = /\b(creatures you choose|foes|enemies|enemy)\b/i.test(item.system.description?.value ?? "") && !/allies included|including allies/i.test(item.system.description?.value ?? "");
@@ -1864,11 +1869,11 @@ async function resolveDialog(item, actor, parsed) {
         <div class="form-group"><label>Save</label><select name="save">${opt("none", "no save")}${saves.join("")}</select></div>
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
-        ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th>Applies</th><th>Value</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}<th>Lasts</th></tr>${rows}</table>` : ""}
+        ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th style="text-align:left">Applies on</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}</tr>${rows}</table>` : ""}
         ${mention.length ? `<p style="font-size:var(--font-size-12)">Mentioned, not applied (removed, prevented or a requirement): ${mentionLinks}</p>` : ""}
         <div class="form-group"><label>Skip allies among the targets</label><input type="checkbox" name="skipAllies" ${choose ? "checked" : ""}></div>
         <p style="font-size:var(--font-size-11)">Cover and "the GM decides": target only who it really hits. Immune creatures don't get a condition.</p>`;
-    const r = await promptForm(`Resolve: ${item.name}`, html);
+    const r = await promptForm(`Resolve: ${item.name}`, html, { width: 520 });
     if (!r) return;
     try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
