@@ -256,3 +256,81 @@ test("direct saves: a missing result is null (never a failure); every direct rol
     assert.equal(calls.length, 5, "Bomb Touch, Pain Link, Redirect Misfortune, Erasure, Gravity Flip");
     for (const [l, i] of calls) assert.match(src[i + 1], /d === null/, `line ${i + 1}: ${l.trim()}`);
 });
+
+// (12-19, Astra round 9) direct operations: a price taken for a save that gives no result is given back; a retry then pays once
+function directSetup() {
+    const t = pullSetup({ focus: 2 });
+    const target = t.canvas.scene.tokens.get("diego").actor, msg = t.messages.get("m1");
+    t.user.level = 7; t.user.id = "user";
+    msg.item = { system: { slug: "x", description: { value: "x" } } };
+    const counters = {};
+    Object.assign(game.combat, { started: true, round: 3, getFlag: (m, k) => counters[`flags.${m}.${k}`], update: async (u) => Object.assign(counters, u) });
+    t.canvas.scene.tokens.filter = (fn) => Array.from(t.canvas.scene.tokens.values()).filter(fn);
+    target.itemTypes.effect = [{ name: "Effect: Pain Link", getFlag: () => t.user.uuid }];
+    const moved = [];
+    t.user.itemTypes = { condition: [{ slug: "frightened", value: 1, delete: async () => moved.push("removed from user") }] };
+    target.increaseCondition = async (slug) => moved.push(`${slug} on Diego`);
+    let result = null, attempts = 0;
+    target.saves.will = target.saves.fortitude = { roll: async () => { attempts++; return result; } };
+    const send = (op, extra = {}) => A.autoFromSocket({ op, args: { actorUuid: t.user.uuid, creature: true, targetIds: ["diego"], messageId: "m1", loss: 8, conditions: [{ slug: "frightened", value: 1 }], ...extra } });
+    return { ...t, msg, counters, moved, send, setResult: (r) => { result = r; }, attempts: () => attempts };
+}
+
+for (const op of ["bombArm", "painTransfer"]) test(`${op}: a save with no result gives the point back and reopens the card; a manually paid card isn't refunded; no second debit`, async () => {
+    const t = directSetup();
+    await t.send(op);
+    assert.equal(t.user.system.resources.focus.value, 2, "the point is given back");
+    assert.deepEqual(t.msg.flags, {}, "the card is unpaid again");
+    assert.match(t.notices.at(-1), /no .* save result.*1 Stand Point given back/);
+    await t.send(op);
+    assert.equal(t.attempts(), 2, "the retry reaches the roll");
+    assert.equal(t.user.system.resources.focus.value, 2);
+    // the card was paid by hand first: a null save reopens its use but keeps the payment, and refunds nothing
+    await A.payAsGM({ actorUuid: t.user.uuid, messageId: "m1", cost: 1 });
+    assert.equal(t.user.system.resources.focus.value, 1);
+    await t.send(op);
+    assert.equal(t.msg.flags.spent, 1);
+    assert.equal(t.msg.flags.used, undefined);
+    assert.equal(t.user.system.resources.focus.value, 1, "no refund of the hand payment");
+    if (op === "painTransfer") {
+        t.setResult({ degreeOfSuccess: 0 });                 // a real critical failure: the condition moves, no second debit
+        await t.send(op);
+        assert.equal(t.user.system.resources.focus.value, 1, "net cost one point");
+        assert.deepEqual(t.moved, ["removed from user", "frightened on Diego"]);
+    }
+});
+
+test("redirect: a save with no result gives back its free use and its once-per-round mark", async () => {
+    const t = directSetup();
+    await t.send("redirect");
+    assert.equal(t.counters["flags.pf2e-stand-class-archetype.free.user.redirect-misfortune"] ?? 0, 0);
+    assert.equal(t.counters["flags.pf2e-stand-class-archetype.round.user.redirect-misfortune"] ?? null, null);
+    assert.equal(t.user.system.resources.focus.value, 2);
+    assert.match(t.notices.at(-1), /given back/);
+});
+
+test("first use correction: GM card with a button that clears that claim only; the player is told to ask the GM", async () => {
+    const t = pullSetup();
+    const write = t.user.setFlag, told = [];
+    t.user.name = "Lena Example";
+    game.socket.emit = (_, d) => told.push(d.text);
+    ChatMessage.getWhisperRecipients = () => [{ id: "gm" }];
+    game.users.filter = () => [];
+    let n = 0;
+    t.user.setFlag = async (...a) => { if (++n > 1) throw new Error("write failed"); await write(...a); t.canvas.scene.tokens.clear(); };
+    await t.send(t.args("m1"));
+    assert.ok(t.notices.some((x) => /fromUuidSync\("Actor\.user"\)/.test(x)), "an executable command with the UUID");
+    assert.ok(told.some((x) => /Ask the GM to restore it/.test(x)));
+    const gmCard = t.receipts.find((r) => /still marked used/.test(r.content));
+    assert.ok(gmCard, "a GM card");
+    const action = gmCard.flags["pf2e-stand-class-archetype"].auto[0];
+    assert.deepEqual([action.op, action.who, action.args.messageId], ["clearFirstUse", "gm", "m1"]);
+    // a newer claim isn't cleared
+    t.user.unsetFlag = async (m, k) => { delete t.flags[k]; };
+    t.flags["firstUse.pull-across"] = { combat: "c1", messageId: "m9" };
+    await A.autoFromSocket({ op: "clearFirstUse", args: action.args });
+    assert.equal(t.flags["firstUse.pull-across"].messageId, "m9");
+    t.flags["firstUse.pull-across"] = { combat: "c1", messageId: "m1" };
+    assert.equal(await A.autoFromSocket({ op: "clearFirstUse", args: action.args }), true);
+    assert.equal(t.flags["firstUse.pull-across"], undefined);
+});
