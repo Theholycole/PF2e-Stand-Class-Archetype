@@ -43,3 +43,8 @@ Check each before sending a milestone. Each line has a test or a live check.
   - "First use each combat" incapacitation is a separate save option, chosen by default until used in that combat (flag per combat).
   - Level labels use ordinals ("1st-level line").
   - Remove helpers the resolver no longer uses (incapTraits).
+- Round 6 (Astra round 5):
+  - A "first … each combat" use is one decision for the save, the conditions and the price: kept on the user (parent card, action card and the stand's mirror share it), per combat, marked by the GM only when a resolution completes (never on a cancel or an empty target list).
+  - Conditions written in the first-use sentence apply only on that use's ordinary failure; other uses and the first use's critical failure follow the full rules (include later-level critical failures). Ticks and written rules follow the chosen save.
+  - A free use shows Free, not Spend, and payment refuses it, also after it's resolved; the next card costs one, once.
+  - Live checks for resolver abilities use failed saves, from the GM and a Player client.
