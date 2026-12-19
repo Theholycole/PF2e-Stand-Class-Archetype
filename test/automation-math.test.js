@@ -303,3 +303,9 @@ test("round 3: incapacitation from traits or the cost line; distinct Surge parts
     assert.ok(M.cubeSentences("legs").join(" ").includes("–20 feet"));
     assert.ok(!M.cubeSentences("hands").join(" ").includes("feet"), "no Speed text beside Hands");
 });
+
+test("round 3: otherPart moves a Surge picker off the other's part", () => {
+    assert.equal(M.otherPart("eyes"), "ears");
+    assert.equal(M.otherPart("ears"), "eyes");
+    assert.equal(M.otherPart("throat"), "eyes");
+});

@@ -1714,9 +1714,10 @@ function formValues(form) {
     for (const el of form.querySelectorAll('input[type="checkbox"][name]')) out[el.name] = el.checked;
     return out;
 }
-async function promptForm(title, html, { width = null } = {}) {
+async function promptForm(title, html, { width = null, render = null } = {}) {
     return foundry.applications.api.DialogV2.prompt({
         window: { title }, ...(width ? { position: { width } } : {}), content: html, ok: { label: "OK", callback: (_e, b) => formValues(b.form) }, rejectClose: false,
+        ...(render ? { render: (_e, dialog) => render(dialog.element) } : {}),
     });
 }
 
@@ -1990,11 +1991,15 @@ async function resolveDialog(item, actor, parsed) {
     } else if (item.system.slug === "disassemble-surge") {
         // (12-19, Astra round 2 P4) the whole part lost: eyes, ears or throat; two parts from 17th; failure and critical failure
         const n = M.surgePartCount(lv);
-        const swap = `const o=this.form.querySelector('select[name=' + (this.name==='p1'?'p2':'p1') + ']'); if (o && o.value===this.value) o.value=[...o.options].map(x=>x.value).find(v=>v!==this.value);`;
-        const sel = (name, first) => `<select name="${name}" onchange="${swap.replace(/"/g, "&quot;")}">${Object.entries(M.SURGE_PARTS).map(([k, p]) => `<option value="${k}" ${k === first ? "selected" : ""}>${esc(p.label)}</option>`).join("")}</select>`;
+        const sel = (name, first) => `<select name="${name}">${Object.entries(M.SURGE_PARTS).map(([k, p]) => `<option value="${k}" ${k === first ? "selected" : ""}>${esc(p.label)}</option>`).join("")}</select>`;
         const pick = await promptForm("Surge: lose a part", `<p><strong>Price:</strong> the target must have touched you or your stand. The Strike must hit first.</p>
             <div class="form-group"><label>Part</label>${sel("p1", "eyes")}</div>${n > 1 ? `<div class="form-group"><label>Second part</label>${sel("p2", "ears")}</div>` : ""}
-            ${lv < 9 ? `<p style="font-size:var(--font-size-12)">Removing the throat makes this surge cost 2 actions before 9th level.</p>` : ""}`);
+            ${lv < 9 ? `<p style="font-size:var(--font-size-12)">Removing the throat makes this surge cost 2 actions before 9th level.</p>` : ""}`, { render: (el) => {
+            // (12-19, Astra round 3 P4) a change that lands on the other picker's part moves that one to the first free part
+            const a = el.querySelector('select[name="p1"]'), b = el.querySelector('select[name="p2"]');
+            if (!a || !b) return;
+            for (const [me, other] of [[a, b], [b, a]]) me.addEventListener("change", () => { if (other.value === me.value) other.value = M.otherPart(me.value); });
+        } });
         if (!pick) return;
         const parts = [pick.p1, n > 1 ? pick.p2 : null].filter(Boolean);
         // (12-19, Astra round 3 P4) two whole parts from 17th: the same part twice isn't a choice

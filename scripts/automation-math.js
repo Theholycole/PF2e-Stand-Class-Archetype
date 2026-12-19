@@ -625,3 +625,6 @@ export function incapTraits(itemTraits = [], html = "") {
     const text = String(html ?? "").replace(/<[^>]+>/g, " ");
     return (itemTraits ?? []).includes("incapacitation") || /\([^()]*\bincapacitation\b[^()]*\)/i.test(text) ? ["incapacitation"] : [];
 }
+
+/** (12-19, Astra round 3 P4) the first Surge part that isn't this one (keeps the two 17th-level pickers apart) */
+export const otherPart = (part) => Object.keys(SURGE_PARTS).find((k) => k !== part);
