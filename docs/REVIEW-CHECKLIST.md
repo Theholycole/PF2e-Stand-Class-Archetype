@@ -103,3 +103,8 @@ Check each before sending a milestone. Each line has a test or a live check.
   - An action with several parts settles every check and choice (coverage, newcomers, GM dialogs) before any part rolls. Recheck after any dialog.
   - Hidden means everything: names, disarm notes, owner whispers, roll headers, and rolls that only land on hidden creatures. Read the Player's rendered chat, not message data.
   - A selection must match exactly one valid choice. A shortcut (the only charge) applies only when nothing is selected.
+- Round 18 (Astra round 17, button pass):
+  - After each dialog, compare the whole picture: who is in it and in how many areas. A creature leaving matters as much as one arriving.
+  - Test hidden as the starting state (hidden before the action), not only hidden partway through. Every branch, failures and critical successes included, follows the same privacy.
+  - A variable moved from one function into another needs passing in. Run a click-every-button pass after any refactor: unit tests and mocks never rendered that path.
+  - An inline DC that reads 0 means the actor lacks the statistic. Check a fully built user and stand before suspecting the formula.
