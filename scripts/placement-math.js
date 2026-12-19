@@ -25,7 +25,7 @@ export function sameLevel(a, b) {
     return za < zb + hb && zb < za + ha;
 }
 
-/** Every top-left spot where a w×h footprint is adjacent to `to` (sides and corners), nearest-first from the right, clockwise. */
+/** Every top-left spot where a w×h footprint is adjacent to `to` (sides and corners), row by row from the top left. */
 export function adjacentSpots(to, w = 1, h = 1) {
     const out = [], seen = new Set();
     for (let y = to.y - h; y <= to.y + (to.h ?? 1); y++) for (let x = to.x - w; x <= to.x + (to.w ?? 1); x++) {
@@ -46,7 +46,7 @@ export const spotAt = (px, py, g, w = 1, h = 1) => ({ x: Math.round(px / g - w /
  * (within maxFeet of `from`, by distance(from, spot)); sees(cell) / reaches(cell) → boolean, the user's sight and line of effect.
  * Codes: bounds, adjacent, range, occupied, sight, effect. The caller words them; occupied never names who is there.
  */
-export function spaceProblem({ spot, bounds = null, occupants = [], from = null, mode = null, maxFeet = Infinity, distance = null, sees = null, reaches = null }) {
+export function spaceProblem({ spot, bounds = null, occupants = [], from = null, mode = null, maxFeet = Infinity, distance = null, sees = null, reaches = null, lit = null }) {
     if (bounds && !inside(spot, bounds)) return "bounds";
     if (mode === "adjacent" && from && !adjacent(spot, from)) return "adjacent";
     if (mode === "range" && from && distance && distance(from, spot) > maxFeet) return "range";
@@ -54,9 +54,21 @@ export function spaceProblem({ spot, bounds = null, occupants = [], from = null,
     if (occupants.some((o) => overlaps(spot, o) && sameLevel(spot, o))) return "occupied";
     const cells = cellsOf(spot);
     if (sees && !cells.every((c) => sees(c))) return "sight";
+    // (round 35) light: lit(cell) → can the user's own senses make out that square (light, darkvision)?
+    if (lit && !cells.every((c) => lit(c))) return "dark";
     if (reaches && !cells.every((c) => reaches(c))) return "effect";
     return null;
 }
 
 /** (Colony, Many Hands) Is a token inside the target's space: sharing a square with it at an overlapping elevation? */
 export const insideSpace = (a, target) => overlaps(a, target) && sameLevel(a, target);
+
+/** (round 35) Can a creature's own senses make out a square? lit: the square is in light (bright or dim, from the scene or a light
+ *  source); magical: inside a darkness source; senses: its PF2e senses. Darkvision sees in ordinary darkness, greater darkvision in
+ *  magical darkness too; blinded sees nothing. */
+export function senseSees({ lit, magical = false, senses = [], blinded = false }) {
+    if (blinded) return false;
+    if (senses.includes("greater-darkvision")) return true;
+    if (magical) return false;
+    return !!lit || senses.includes("darkvision");
+}

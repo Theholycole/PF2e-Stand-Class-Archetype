@@ -22,7 +22,7 @@ function actor({ uuid, name, type = "character", level = 7, feats = [], flags = 
         itemTypes: { feat: feats.map((slug) => ({ system: { slug } })), effect: [], condition: [], action: [] }, async update() {} };
 }
 /** A 10×10 playable map with 2 squares of padding (squares 2..11); the user at (5,5). walls: [{a,b,sight,move}] in pixels. */
-function world({ size = 1, level = 7, feats = [], range = "C", userAt = [5, 5], elevation = 0, gm = true, walls = [] } = {}) {
+function world({ size = 1, level = 7, feats = [], range = "C", userAt = [5, 5], elevation = 0, gm = true, walls = [], light = null, senses = [] } = {}) {
     const notices = [], messages = [], actors = new Map(), created = [];
     const gmUser = { id: "gm", isGM: true }, player = { id: "p1", isGM: false };
     globalThis.ui = { notifications: { warn: (t) => notices.push(t), info() {}, error() {} } };
@@ -35,12 +35,15 @@ function world({ size = 1, level = 7, feats = [], range = "C", userAt = [5, 5], 
     const scene = { grid: { size: 100 }, dimensions: { sceneRect: { x: 200, y: 200, width: 1000, height: 1000 } }, tokens,
         async createEmbeddedDocuments(kind, docs) { for (const d of docs) { created.push(d); tokens.push({ ...d, id: `new${created.length}`, parent: scene, actor: actors.get(d.actorUuid) }); } return docs; },
         async updateEmbeddedDocuments(k, ups) { for (const x of ups) Object.assign(tokens.get(x._id) ?? {}, x); } };
-    globalThis.canvas = { scene };
+    // (round 35) light: { darkness (scene level), lights: [[x0,y0,x1,y1] px boxes], darkness sources: [[...]] }
+    const inBox = (pt, b) => pt.x >= b[0] && pt.x <= b[2] && pt.y >= b[1] && pt.y <= b[3];
+    globalThis.canvas = { scene, ...(light ? { effects: { testInsideLight: (pt) => (light.lights ?? []).some((b) => inBox(pt, b)), testInsideDarkness: (pt) => (light.magic ?? []).some((b) => inBox(pt, b)), getDarknessLevel: () => light.darkness ?? 0 } } : {}) };
     const u = actor({ uuid: "Actor.u", name: "User", level, feats: ["long-range-stand", ...feats] });
     const st = actor({ uuid: "Actor.st", name: "User's Stand", type: "npc", level, flags: { user: "Actor.u", build: { grades: { range } } } });
     st.prototypeToken = { width: size, height: size };
     st.getTokenDocument = async (d) => ({ toObject: () => ({ ...d, actorId: st.id, actorUuid: st.uuid, width: size, height: size }) });
     u.flags.stand = st.uuid;
+    u.system.perception = { senses: senses.map((type) => ({ type })) };
     for (const a of [u, st]) actors.set(a.uuid, a);
     const ut = { id: "ut", actor: u, actorId: u.id, parent: scene, name: "User", x: userAt[0] * 100, y: userAt[1] * 100, width: 1, height: 1, elevation, hidden: false };
     tokens.push(ut);
@@ -182,4 +185,77 @@ test("round 35 (found live): a token still animating on this client is checked w
     const w2 = world(); w2.put(7, 5, { name: "Mover" });
     w2.scene.tokens.get("Mover")._source = { x: 400, y: 500, width: 1, height: 1, elevation: 0 };
     assert.equal(await A.placeStand(w2.u, { x: 4, y: 5 }, "adjacent"), "That space isn't open.");
+});
+
+test("round 35: lighting and darkvision, from the user's own senses: an unlit square in a dark scene is refused without darkvision, seen with darkvision or a light there; magical darkness needs greater darkvision (Manifest and Long Arm, checked again at creation)", async () => {
+    const dark = { darkness: 1, lights: [], magic: [] };
+    let w = world({ light: dark });
+    assert.equal(A.standSpotProblem(w.u, { x: 4, y: 5 }, "adjacent", { knownOnly: true }), "That space is too dark for you to see.");
+    assert.equal(await A.placeStand(w.u, { x: 4, y: 5 }, "adjacent"), "That space is too dark for you to see.");
+    assert.deepEqual(A.openStandSpots(w.u), []);
+    w = world({ light: dark, senses: ["darkvision"] });
+    assert.equal(await A.placeStand(w.u, { x: 4, y: 5 }, "adjacent"), null);
+    w = world({ light: { ...dark, lights: [[400, 500, 500, 600]] } });   // a torch over (4,5) only
+    assert.equal(await A.placeStand(w.u, { x: 6, y: 5 }, "adjacent"), "That space is too dark for you to see.");
+    assert.equal(await A.placeStand(w.u, { x: 4, y: 5 }, "adjacent"), null);
+    w = world({ light: { darkness: 0, magic: [[400, 500, 500, 600]] }, senses: ["darkvision"] });
+    assert.equal(await A.placeStand(w.u, { x: 4, y: 5 }, "adjacent"), "That space is too dark for you to see.", "magical darkness");
+    w = world({ light: { darkness: 0, magic: [[400, 500, 500, 600]] }, senses: ["greater-darkvision"] });
+    assert.equal(await A.placeStand(w.u, { x: 4, y: 5 }, "adjacent"), null);
+    w = world({ light: { darkness: 0.7 } });   // dim scene light (PF2e: dark only at a light level of 0.25 or less)
+    assert.equal(await A.placeStand(w.u, { x: 4, y: 5 }, "adjacent"), null);
+    w = world({ level: 13, feats: ["long-arm"], range: "D", userAt: [2, 2], light: dark });
+    assert.equal(await A.placeStand(w.u, { x: 8, y: 2 }, "longArm"), "That space is too dark for you to see.");
+});
+
+test("round 35: merged (Worn Stand): ordinary placement is refused; boxed in, separating keeps the merge and makes no token; with room, the token comes first, then the merge ends", async () => {
+    let w = world({ feats: ["integrated-stand"] });
+    const worn = () => ({ name: "Effect: Worn Stand", async delete() { w.u.itemTypes.effect = w.u.itemTypes.effect.filter((e) => e.name !== "Effect: Worn Stand"); } });
+    w.u.itemTypes.effect.push(worn());
+    assert.match(await A.placeStand(w.u, { x: 6, y: 5 }, "adjacent"), /merged with you \(Worn Stand\)/);
+    assert.equal(w.created.length, 0);
+    assert.equal(A.wornMerged(w.u), true);
+    for (const p of P.adjacentSpots({ x: 5, y: 5, w: 1, h: 1 })) w.put(p.x, p.y);
+    const r = await w.send("wornToggle", { actorUuid: w.u.uuid });
+    assert.match(r.text, /no open space next to you to separate into; the stand stays merged/);
+    assert.deepEqual([w.created.length, A.wornMerged(w.u)], [0, true]);
+    w = world({ feats: ["integrated-stand"] }); w.u.itemTypes.effect.push(worn());
+    await w.send("wornToggle", { actorUuid: w.u.uuid });
+    assert.deepEqual([w.created.length, A.wornMerged(w.u), w.created[0].x, w.created[0].y], [1, false, 400, 400]);
+});
+
+test("round 35: two picks in flight make one stand: the second is refused (never an unmanifest); the token made by another client at the same moment is removed", async () => {
+    const w = world();
+    const r = await Promise.all([A.placeStand(w.u, { x: 4, y: 5 }), A.placeStand(w.u, { x: 6, y: 5 })]);
+    assert.equal(w.created.length, 1);
+    assert.deepEqual(r, [null, "Your stand is already manifested."]);
+    // another client's token appears between the check and the creation: the newer one is deleted
+    const w2 = world(), deleted = [];
+    w2.scene.deleteEmbeddedDocuments = async (k, ids) => { deleted.push(...ids); for (const id of ids) w2.scene.tokens.splice(w2.scene.tokens.findIndex((t) => t.id === id), 1); };
+    const make = w2.scene.createEmbeddedDocuments.bind(w2.scene);
+    w2.scene.createEmbeddedDocuments = async (k, docs) => {
+        w2.scene.tokens.push({ id: "other", actorId: w2.st.id, actor: w2.st, parent: w2.scene, x: 400, y: 400, width: 1, height: 1, elevation: 0, _stats: { createdTime: 1 } });
+        await make(k, docs); const t = w2.scene.tokens.at(-1); t._stats = { createdTime: 2 }; return [t];
+    };
+    assert.equal(await A.placeStand(w2.u, { x: 6, y: 5 }), "Your stand is already manifested.");
+    assert.deepEqual(w2.scene.tokens.filter((t) => t.actorId === w2.st.id).map((t) => t.id), ["other"]);
+});
+
+test("round 35: a map whose width isn't a whole number of squares: the partial edge square is outside; an exact fit passes", async () => {
+    let w = world(); w.scene.dimensions.sceneRect.width = 960; w.ut.x = 1000; w.ut._source = { x: 1000, y: 500, width: 1, height: 1, elevation: 0 };
+    assert.equal(await A.placeStand(w.u, { x: 11, y: 5 }, "adjacent"), "That space is outside the map.");
+    w = world(); w.ut.x = 1000; w.ut._source = { x: 1000, y: 500, width: 1, height: 1, elevation: 0 };
+    assert.equal(await A.placeStand(w.u, { x: 11, y: 5 }, "adjacent"), null, "x 1100–1200 fits a map ending at 1200");
+});
+
+test("round 35: Leave Host says where the rider actually went: adjacent, the nearest open space with its distance, or by hand", async () => {
+    for (const [block, want] of [[0, /<li>Into an adjacent space\.<\/li>/], [8, /nearest open space, 10 feet from the host/]]) {
+        const w = world();
+        const host = w.put(8, 8, { name: "Host" }); host.uuid = "Scene.s.Token.Host"; w.actors.set(host.uuid, host);
+        for (const p of P.adjacentSpots({ x: 8, y: 8, w: 1, h: 1 }).slice(0, block)) w.put(p.x, p.y);
+        w.u.itemTypes.effect.push({ name: "Effect: Possessing", getFlag: (m, k) => ({ host: host.uuid })[k], async delete() { w.u.itemTypes.effect = []; } });
+        const r = await w.send("leaveHost", { actorUuid: w.u.uuid });
+        const text = JSON.stringify(w.messages.at(-1));
+        assert.match(text, want, text);
+    }
 });

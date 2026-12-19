@@ -201,14 +201,23 @@ export function tokenDistance(a, b) {
 
 /** (round 34) What a degree's text says beyond its conditions, for the result line ("can't speak"): { degree: [note] }. */
 export function degreeNotes(html, level = 20) {
-    const src = reachedLines(html, level).map((l) => l.text).join("\n").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ");
-    const out = {};
+    let src = reachedLines(html, level).map((l) => l.text).join("\n").replace(/@\w+\[[^\]]*\]\{([^}]*)\}/g, "$1").replace(/<[^>]+>/g, " ");
+    // (round 35) "(sickened 2 on a critical failure)" inside a failure sentence: the failure's effects carry over to a critical failure,
+    // and the parenthesis isn't a degree of its own
+    let carry = false;
+    src = src.replace(/\(([^)]*\bon a critical failure\b[^)]*)\)/gi, () => { carry = true; return ""; });
+    const out = {}, NOTE = /\bcan't (speak(?: or use actions with the linguistic trait)?|see|hear|move|act|cast spells|use reactions)(?:\s*\([^)]*\))?( for (?:1 round|1 minute|2 rounds))?/gi;
+    const label = (v) => (/linguistic/.test(v) ? "speak or use linguistic actions" : v);
+    let critLasts = null;
     for (const seg of src.split(/(?=\b(?:on a critical failure|on a failure|Critical failure:|Failure:))/i)) {
         const d = /^(?:on a critical failure|Critical failure:)/i.test(seg) ? 0 : /^(?:on a failure|Failure:)/i.test(seg) ? 1 : null;
         if (d === null) continue;
         const body = seg.split(/\.(\s|$)/)[0];
-        for (const c of body.matchAll(/\bcan't (speak|see|hear|move|act|cast spells|use reactions)( for (?:1 round|1 minute|2 rounds))?/gi)) (out[d] ??= []).push(`can't ${c[1]}${c[2] ?? ""} (by hand)`);
+        for (const c of body.matchAll(NOTE)) (out[d] ??= []).push(`can't ${label(c[1])}${c[2] ?? ""} (by hand)`);
+        // (round 35) "On a critical failure, this lasts 1 minute": the failure's restriction, for that long
+        if (d === 0) critLasts = body.match(/\b(?:this|that|it) lasts (1 minute|2 rounds|1 round)\b/i)?.[1] ?? critLasts;
     }
+    if (out[1] && !out[0] && (critLasts || carry)) out[0] = out[1].map((n) => (critLasts ? n.replace(/( for (?:1 round|1 minute|2 rounds))? \(by hand\)$/, ` for ${critLasts} (by hand)`) : n));
     return out;
 }
 /** (round 34) Feet between two token boxes in 3D (z: elevation in feet; nearest squares, as dist3). */
@@ -541,15 +550,23 @@ export function conditionOutcomes(html, level = 20) {
         const rest = after.slice(0, Math.max(0, after.search(/\.(\s|$)/)) || 120);
         // (12-19, Astra P4) "the target is off-guard against it": a condition of this Strike only, a prerequisite, never applied after
         // (round 34) a negation covers its own verb only: "can't speak and is slowed 1" applies slowed
-        const neg = clause.match(MENTION)?.[0];
+        // (round 35) inside "(frightened 2 on a critical failure)": that condition is the critical failure's, and the parenthesis is its own
+        // phrase (a "can't speak" before it doesn't make it a mention)
+        const open = before.lastIndexOf("("), paren = open > before.lastIndexOf(")") ? before.slice(open) + rest.slice(0, Math.max(0, rest.indexOf(")"))) : null;
+        const critParen = !!paren && /\bon a critical failure\b/i.test(paren);
+        const neg = (critParen ? paren : clause).match(MENTION)?.[0];
         const kind = (neg && !/\band (?:is|it's|it is|are|becomes?|gets?|falls?)\b/i.test(neg)) || /^\s*against (?:it|this|that)\b/i.test(after) ? "mention" : "apply";
         const line = levelAt(m.index);
-        let deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
+        let deg = critParen ? [0] : DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
         // (round 33) "Critical failure: as a failure, but …": the failure label's conditions also apply on a critical failure
         if (deg?.length === 1 && deg[0] === 1 && asFailure) deg = [1, 0];
         // (round 33) the nearest printed duration after the condition, not the first pattern in the list ("paralyzed for 2 rounds and
         // immobilized for 1 minute"; "dazzled for 1 minute; on a critical failure it's blinded for 1 round")
-        const timer = DURATIONS.map(([re, k]) => [rest.search(re), k]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
+        // (round 35) the parenthetical critical value lasts as long as the value it replaces
+        const near = (txt) => DURATIONS.map(([re, k]) => [txt.search(re), k]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
+        // (a duration printed inside the parenthesis is its own: "(clumsy 2 for 1 minute on a critical failure)")
+        const inParen = critParen ? rest.slice(0, Math.max(0, rest.indexOf(")"))) : "";
+        const timer = critParen ? (near(inParen) ?? (/\bwhole minute\b/i.test(inParen) ? "minute" : null) ?? out.find((o) => o.slug === slug && o.kind === "apply")?.timer ?? null) : near(rest);
         // (round 34) a later level line that gives the same condition another duration replaces it on the degrees it names, even when an
         // earlier row is narrower ("9th: a creature that fails … is restrained for 1 round" after "critical failure: restrained for 2 rounds"):
         // a degree the earlier text gave its own row (that degree alone) keeps it
@@ -570,8 +587,10 @@ export function conditionOutcomes(html, level = 20) {
         // (round 32) the same condition with a different printed duration on a narrower degree is its own row ("On a failure, off-guard
         // for 1 round. On a critical failure, … off-guard for 1 minute"): those degrees leave the earlier row. The same degrees again
         // merge as before.
-        const own = prev && prev.timer && timer && prev.timer !== timer && deg?.length && prev.degrees.length
-            && (deg.every((d) => prev.degrees.includes(d)) ? prev.degrees.length > deg.length : !deg.some((d) => prev.degrees.includes(d)));
+        const own = (prev && prev.timer && timer && prev.timer !== timer && deg?.length && prev.degrees.length
+            && (deg.every((d) => prev.degrees.includes(d)) ? prev.degrees.length > deg.length : !deg.some((d) => prev.degrees.includes(d))))
+            // (round 35) a parenthetical critical failure with its own duration is its own row ("blinded for the whole minute on a critical failure")
+            || (critParen && prev && timer && prev.timer !== timer);
         const instead = !!deg && deg.length === 1 && deg[0] === "crit" && /\binstead\b/i.test(lead);
         if (own) { prev.degrees = prev.degrees.filter((d) => !deg.includes(d)); out.push({ id: m[1], slug, value, kind, degrees: [...deg], timer, instead: false, line }); continue; }
         if (prev) { for (const d of deg ?? []) if (!prev.degrees.includes(d)) prev.degrees.push(d); prev.timer ??= timer; prev.instead ||= instead; continue; }

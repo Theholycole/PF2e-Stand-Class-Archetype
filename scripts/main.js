@@ -185,6 +185,7 @@ async function requestToggle(user, at = null, mode = null) {
 /** (round 35) Pick the stand's space: "adjacent" (Manifest Stand) or "longArm" (anywhere in range). Null when cancelled. */
 async function chooseStandSpot(user, mode) {
     const { w, h } = standFootprint(user);
+    { const no = standSpotProblem(user, { x: -9999, y: -9999 }, mode); if (/merged/.test(no ?? "")) { ui.notifications.warn(no); return null; } }
     if (mode === "adjacent" && !openStandSpots(user).length) { ui.notifications.warn("Manifest Stand: there's no open space next to you that you can see for your stand."); return null; }
     const prompt = mode === "longArm" ? "Long Arm: click the space to manifest your stand in" : "Manifest Stand: click an open space next to you (diagonals count)";
     for (let tries = 0; tries < 12; tries++) {

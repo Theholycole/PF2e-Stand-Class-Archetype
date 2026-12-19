@@ -1404,8 +1404,10 @@ test("round 34: Time Skip: Skip from either card shares one use per combat and 1
     assert.equal(x.r.u.system.resources.focus.value, 2, "the free Erased Moment");
     await x.w.send("skip", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1" });
     assert.equal(x.r.u.system.resources.focus.value, 1);
-    assert.ok(x.cond(x.foes[0], "off-guard"));
-    assert.ok((x.timers.timers ?? []).some((t) => t.slug === "off-guard" && t.kind === "end-user"));
+    // (round 35) off-guard to the stand's Strikes only: an effect on the stand, nothing on the creature
+    assert.equal(x.cond(x.foes[0], "off-guard"), undefined);
+    assert.ok(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"));
+    assert.ok((x.timers.timers ?? []).some((t) => t.effectOn === x.r.st.uuid && t.kind === "end-user"));
     await x.w.send("skip", { actorUuid: x.r.u.uuid, targetIds: [], messageId: null });
     assert.equal(x.r.u.system.resources.focus.value, 1, "one Skip per combat, from either card");
 });
@@ -1429,4 +1431,36 @@ test("round 34: a timer set from the stand's card counts the user's turns: Ghost
     assert.ok(x.cond(x.foes[0], "restrained"));
     await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
     assert.equal(x.cond(x.foes[0], "restrained"), undefined);
+});
+
+test("round 35: Skip's off-guard is the stand's Strikes only (an EphemeralEffect on the stand for that creature); an unrelated off-guard survives the expiry", async () => {
+    const x = actionWorld({ frightened: false }), f = x.foes[0]; x.r.u.level = 9; f.signature = "sigF0";
+    const original = f.mk("off-guard", 1);
+    await x.w.send("skip", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1" });
+    const eff = x.r.st.itemTypes.effect.find((e) => e.system?.slug === "stand-skipped");
+    assert.deepEqual(eff.system.rules.map((r) => [r.key, r.affects, r.selectors.join(), r.predicate.join(), r.uuid]),
+        [["EphemeralEffect", "target", "strike-attack-roll", "target:signature:sigF0", "Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg"]]);
+    assert.equal(x.r.u.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false, "not on the user");
+    assert.equal(f.itemTypes.condition.filter((c) => c.slug === "off-guard").length, 1, "no off-guard added to the creature");
+    for (let i = 0; i < 2; i++) await A._delayed.runTimers(game.combat, x.s, { ended: { actor: x.r.u } });
+    assert.ok(f.itemTypes.condition.includes(original), "the creature's own off-guard is untouched");
+    assert.equal(x.r.st.itemTypes.effect.some((e) => e.system?.slug === "stand-skipped"), false, "the stand's effect ended");
+});
+test("round 35: Tongue Lock at 13th and 17th: frightened 1 on a failure, 2 on a critical failure; the linguistic restriction for 1 round / 1 minute", () => {
+    for (const lv of [13, 17]) {
+        const h = builtCard("lie-curse-tongue-lock");
+        const rows = M.conditionOutcomes(h, lv).map((o) => [o.slug, o.value, o.kind, o.degrees.join(), o.timer]);
+        assert.deepEqual(rows, [["stupefied", 2, "apply", "0", "minute"], ["frightened", 1, "apply", "1", null], ["frightened", 2, "apply", "0", null]], `${lv}`);
+        assert.deepEqual(M.degreeNotes(h, lv), { 1: ["can't speak or use linguistic actions for 1 round (by hand)"], 0: ["can't speak or use linguistic actions for 1 minute (by hand)"] });
+    }
+    assert.deepEqual(M.conditionOutcomes(builtCard("lie-curse-tongue-lock"), 12).map((o) => o.slug), ["stupefied"]);
+});
+test("round 35: Vacuum: sickened 1 on a failure, sickened 2 on a critical failure (applied, not a mention); can't speak for 1 round on both", () => {
+    const h = builtCard("zero-gravity-surge-vacuum");
+    const rows = M.conditionOutcomes(h, 17).map((o) => [o.slug, o.value, o.kind, o.degrees.join()]);
+    assert.deepEqual(rows, [["sickened", 1, "apply", "1"], ["stunned", 1, "apply", "1,0"], ["sickened", 2, "apply", "0"]]);
+    assert.deepEqual(M.degreeNotes(h, 17), { 1: ["can't speak for 1 round (by hand)"], 0: ["can't speak for 1 round (by hand)"] });
+    // a printed duration inside the parenthesis is the critical value's own (Magnetize: clumsy 2 for 1 minute)
+    const mag = M.conditionOutcomes(builtCard("magnetism-magnetize"), 9).map((o) => [o.slug, o.value, o.degrees.join(), o.timer]);
+    assert.deepEqual(mag, [["clumsy", 1, "1", "start-user"], ["clumsy", 2, "0", "minute"]]);
 });

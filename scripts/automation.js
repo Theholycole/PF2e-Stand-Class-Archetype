@@ -461,6 +461,8 @@ async function endTimer(scene, x) {
     // (round 28) a reminder (Manipulate Body's first action) or a fold ending (Fold Away), not a condition
     if (x.note) return card(actorFrom(x.owner) ?? a, x.note.title, x.note.lines, x.note.gmOnly || t?.hidden ? { gmOnly: true } : { whisperGM: true });
     if (x.unfold) return unfoldToken(scene, x.tokenId);
+    // (round 35) an effect this module put on an actor (Skip's off-guard to the stand's Strikes): only that effect ends
+    if (x.effectOn) { const on = actorFrom(x.effectOn); const e = on?.itemTypes?.effect?.find((y) => y.getFlag?.(MODULE_ID, "skipId") === x.skipId); if (e) await e.delete(); return; }
     const c = x.condId ? a?.itemTypes.condition.find((y) => y.id === x.condId) : a?.itemTypes.condition.find((y) => y.slug === x.slug);
     if (!c || (c.value ?? 1) > (x.value ?? 1)) return;   // replaced or removed (a new item), or raised since by something else
     // (round 28) a temporary increase over an earlier value goes back to that value (clumsy 1 under Manipulate Body's clumsy 2)
@@ -1662,6 +1664,7 @@ async function placeAt(doc, x, y, elevation = undefined) {
     await doc.parent.updateEmbeddedDocuments("Token", [{ _id: doc.id, x, y, elevation: z }], { animate: false, [MODULE_ID]: { follow: true },
         movement: { [doc.id]: { waypoints: [{ x, y, elevation: z, action: "displace" }], showRuler: false, autoRotate: false } } });
 }
+const OFF_GUARD_UUID = "Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg";
 const hasFeat = (a, slug) => !!a?.itemTypes?.feat?.some((i) => i.system?.slug === slug);
 const typeUser = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
 const DAY = 86400;
@@ -1671,7 +1674,8 @@ const dayOf = (t = game.time.worldTime) => Math.floor(t / DAY);
 /** The playable area in squares (the scene's padding is outside). */
 function sceneBounds(scene = canvas.scene) {
     const g = scene.grid.size, r = scene.dimensions?.sceneRect;
-    return r ? { x: Math.round(r.x / g), y: Math.round(r.y / g), w: Math.round(r.width / g), h: Math.round(r.height / g) } : null;
+    // (round 35) the real edges in squares, unrounded: a 960-px-wide map on a 100-px grid ends 40 px into its last square, which is outside
+    return r ? { x: r.x / g, y: r.y / g, w: r.width / g, h: r.height / g } : null;
 }
 /** Where a token is (or is going): its stored position, not a point of a movement still animating on this client. */
 const srcSq = (t) => { const src = t._source ?? t, g = t.parent?.grid.size ?? grid(); return { id: t.id, x: Math.round((src.x ?? t.x) / g), y: Math.round((src.y ?? t.y) / g), w: src.width ?? t.width ?? 1, h: src.height ?? t.height ?? 1 }; };
@@ -1689,7 +1693,21 @@ const PLACE_TEXT = {
     occupied: "That space isn't open.",
     sight: "You can't see that space.",
     effect: "Something solid is in the way (no line of effect to that space).",
+    dark: "That space is too dark for you to see.",
 };
+/** (round 35) Can this token's own senses make out the point (lighting and its darkvision), whatever this client can see? Scene light
+ *  per PF2e (dark at a light level of 0.25 or less, darkness regions included), light sources, darkness sources. Never the GM's view,
+ *  shared vision or explored fog. */
+function sensesReach(ut, point, z) {
+    const fx = canvas.effects, a = ut?.actor;
+    if (!fx || !a) return true;
+    const pt = { x: point.x, y: point.y, elevation: z };
+    let lit = false, magical = false;
+    try { lit = fx.testInsideLight?.(pt) || (1 - (fx.getDarknessLevel?.(pt) ?? canvas.environment?.darknessLevel ?? 0)) > 0.25; } catch (e) { lit = true; }
+    try { magical = !!fx.testInsideDarkness?.(pt); } catch (e) { magical = false; }
+    const senses = (a.system?.perception?.senses ?? []).map((x) => x.type ?? x);
+    return P.senseSees({ lit, magical, senses, blinded: !!a.hasCondition?.("blinded") });
+}
 /**
  * (round 35) Why this footprint can't take a token, as text, or null. spot {x,y,w,h} in squares; `ut` the creature it's placed by
  * (adjacency, sight and line of effect are from its token; elevation is its elevation). Occupants are every token on the map, hidden
@@ -1706,6 +1724,7 @@ export function placementProblem({ scene = canvas.scene, spot, ut = null, mode =
         spot: { ...spot, z }, bounds: sceneBounds(scene), occupants, from, mode,
         sees: sight && eye ? (c) => !blind && wallClear("sight", eye, mid(c), z) : null,
         reaches: effect && eye ? (c) => wallClear("move", eye, mid(c), z) : null,
+        lit: sight && eye ? (c) => sensesReach(ut, mid(c), z) : null,
     });
     return code ? PLACE_TEXT[code] : null;
 }
@@ -1737,6 +1756,7 @@ export function standSpotProblem(user, spot, mode = "adjacent", { knownOnly = fa
     user = typeUser(user);
     const st = standActor(user), ut = tokenOf(user);
     if (!st) return "You have no stand built yet.";
+    if (wornMerged(user)) return "Your stand is merged with you (Worn Stand): separate it with Worn Stand instead.";
     if (!ut) return `${user.name} has no token on this scene.`;
     const fp = standFootprint(user), s = { x: spot.x, y: spot.y, w: fp.w, h: fp.h };
     if (mode === "longArm") { const no = longArmCheck(user, s); if (no) return no; }
@@ -1747,12 +1767,35 @@ export function standSpotProblem(user, spot, mode = "adjacent", { knownOnly = fa
 export async function placeStand(user, at, mode = "adjacent") {
     user = typeUser(user);
     const st = standActor(user), scene = canvas.scene;
-    const no = standSpotProblem(user, at, mode);
-    if (no) return no;
-    const g = scene.grid.size, ut = tokenOf(user, scene);
-    const td = await st.getTokenDocument({ x: at.x * g, y: at.y * g, elevation: ut ? srcZ(ut) : 0 });
-    await scene.createEmbeddedDocuments("Token", [td.toObject()]);
-    return null;
+    // (round 35) merged (Worn Stand): it's in your space already; separating is Worn Stand's own action
+    if (wornMerged(user)) return "Your stand is merged with you (Worn Stand): separate it with Worn Stand instead.";
+    if (!st) return "You have no stand built yet.";
+    // (round 35) one placement at a time per scene and stand: two picks in flight never make two stands, and the second is refused
+    // (never turned into an unmanifest)
+    return withPlacementLock(`${scene.id}:${st.id}`, async () => {
+        if (scene.tokens.some((t) => t.actorId === st.id)) return "Your stand is already manifested.";
+        const no = standSpotProblem(user, at, mode);
+        if (no) return no;
+        const g = scene.grid.size, ut = tokenOf(user, scene);
+        const td = await st.getTokenDocument({ x: at.x * g, y: at.y * g, elevation: ut ? srcZ(ut) : 0 });
+        const made = await scene.createEmbeddedDocuments("Token", [td.toObject()]);
+        // another client (a player allowed to make tokens) may have placed one at the same moment: every client keeps the oldest
+        const mine = scene.tokens.filter((t) => t.actorId === st.id);
+        if (mine.length > 1) {
+            const keep = [...mine].sort((a, b) => (a._stats?.createdTime ?? 0) - (b._stats?.createdTime ?? 0) || String(a.id).localeCompare(String(b.id)))[0];
+            const drop = (made ?? []).map((d) => d?.id).filter((id) => id && id !== keep.id);
+            if (drop.length) { await scene.deleteEmbeddedDocuments("Token", drop); return "Your stand is already manifested."; }
+        }
+        return null;
+    });
+}
+/** (round 35) Run placements one at a time per key (scene and stand). */
+const PLACING = new Map();
+function withPlacementLock(key, fn) {
+    const prev = PLACING.get(key) ?? Promise.resolve();
+    const run = prev.then(fn, fn);
+    PLACING.set(key, run.catch(() => {}));
+    return run;
 }
 /** The open spaces next to the user the stand could take (what a player can know: hidden tokens left out on their client). */
 export function openStandSpots(user, { knownOnly = true } = {}) {
@@ -1810,17 +1853,20 @@ OPS.wornToggle = async ({ actorUuid }) => {
     const worn = user.itemTypes.effect.find((e) => e.name === "Effect: Worn Stand");
     const ut = tokenOf(user, scene);
     if (worn) {
-        await worn.delete();
-        let where = "";
+        // (round 35) "separate it into an adjacent space": the stand comes out first, and the merge ends only once it has a token. With no
+        // open space next to you it stays merged (never merged and separate at once, never neither).
         if (ut && !scene.tokens.some((t) => t.actor?.id === stand.id)) {
-            // (round 35) an open adjacent space for the stand's whole footprint, or none (no stacking, no space off the map)
             const fp = standFootprint(user), p = freeNextTo(ut, scene, { w: fp.w, h: fp.h, ignore: scene.tokens.filter((t) => t.actorId === stand.id).map((t) => t.id) });
-            if (p) {
-                await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y, elevation: ut.elevation ?? 0 })).toObject()]);
-                where = " into an adjacent space";
-            } else where = " (no open space next to you: place it with Manifest Stand)";
+            if (!p) return refuse("Worn Stand: there's no open space next to you to separate into; the stand stays merged.");
+            const made = await withPlacementLock(`${scene.id}:${stand.id}`, async () => {
+                if (scene.tokens.some((t) => t.actor?.id === stand.id)) return true;
+                await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y, elevation: srcZ(ut) })).toObject()]);
+                return true;
+            });
+            if (!made) return refuse("Worn Stand: the stand couldn't be placed; it stays merged.");
         }
-        return card(user, `${user.name}'s stand separates${where} (Worn Stand)`, ["It acts from its own space again; the merged bonuses end."]);
+        await worn.delete();
+        return card(user, `${user.name}'s stand separates into an adjacent space (Worn Stand)`, ["It acts from its own space again; the merged bonuses end."]);
     }
     await putEffect(user, "Effect: Worn Stand", { flags: { origin: user.uuid } });
     const st = scene ? scene.tokens.filter((t) => t.actor?.id === stand.id).map((t) => t.id) : [];
@@ -1952,7 +1998,7 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     lines.push("You share its space and move with it, and can Strike through its body with your numbers or its weapon's damage die.", "Damage it takes is split: it takes half and you take the other half. Area effects that hit it also hit you.", "Price: each hour a living host carries you, it's drained 1 more (ends 1 day after you leave). Leave Host takes 1 action.");
     return card(me, `${me.name} possesses ${shownName(t)} (Possession)`, lines, { gmOnly: !!t.hidden });
 };
-async function eject(me, { stun = false, why = "" } = {}) {
+async function eject(me, { stun = false, why = "", out = {} } = {}) {
     const e = riderEffect(me), scene = canvas.scene;
     if (!e) return null;
     const host = e.getFlag(MODULE_ID, "host") ? fromUuidSync(e.getFlag(MODULE_ID, "host")) : null;
@@ -1974,9 +2020,16 @@ async function eject(me, { stun = false, why = "" } = {}) {
     const mt = tokenOf(me, scene);
     // (round 35) out next to the host, or the nearest open space: never stacked on someone or off the map
     if (mt && host) {
-        const p = freeNextTo(host, scene, { w: mt.width ?? 1, h: mt.height ?? 1, ignore: [mt.id] }) ?? freeNear(host, scene, { w: mt.width ?? 1, h: mt.height ?? 1, ignore: [mt.id] });
-        if (p) await placeAt(mt, p.x, p.y, host.elevation ?? 0);
-        else await card(me, `${me.name} leaves its host: no open space nearby (GM only)`, ["Move the token by hand."], { gmOnly: true });
+        const fp = { w: mt.width ?? 1, h: mt.height ?? 1 }, next = freeNextTo(host, scene, { ...fp, ignore: [mt.id] }), p = next ?? freeNear(host, scene, { ...fp, ignore: [mt.id] });
+        // (round 35) the card says where it actually went
+        if (p) {
+            await placeAt(mt, p.x, p.y, srcZ(host));
+            const g = scene.grid.size, ft = M.tokenDistance(srcSq(host), { x: Math.round(p.x / g), y: Math.round(p.y / g), ...fp });
+            out.where = next ? "Into an adjacent space." : `No adjacent space was open: out into the nearest open space, ${ft} feet from the host.`;
+        } else {
+            out.where = "No open space nearby: the GM moves the token by hand.";
+            await card(me, `${me.name} leaves its host: no open space nearby (GM only)`, ["Move the token by hand."], { gmOnly: true });
+        }
     }
     if (stun) await addCondition(me, "stunned", 1);
     return host;
@@ -1985,8 +2038,9 @@ OPS.leaveHost = async ({ actorUuid }) => {
     const me = typeUser(actorFrom(actorUuid));
     if (!riderEffect(me)) return refuse("Leave Host: you aren't inside a host.");
     const obj = riderEffect(me).getFlag(MODULE_ID, "object");
-    const host = await eject(me);
-    return card(me, `${me.name} leaves ${obj ? obj : host ? shownName(host, "its host") : "its host"} (Leave Host)`, ["Into an adjacent space."]);
+    const out = {};
+    const host = await eject(me, { out });
+    return card(me, `${me.name} leaves ${obj ? obj : host ? shownName(host, "its host") : "its host"} (Leave Host)`, [out.where ?? "Move the token by hand."]);
 };
 /** GM hooks: the rider moves with its host; a host's damage is split; an unwilling host saves at the end of its turns; the hourly Price. */
 Hooks.on("updateToken", (doc, changes, options) => {
@@ -2019,8 +2073,9 @@ export async function possessionTurnEnd(pt) {
     if (d === null) return card(me, "Possession: the host's save gave no result", ["The GM rolls it by hand."], { gmOnly: true });
     if (d >= 2) {
         await pt.actor.setFlag(MODULE_ID, "possessionImmune", { by: me.uuid, until: game.time.worldTime + DAY });
-        await eject(me, { stun: true });
-        return card(me, `Possession: ${shownName(pt, "the host")} throws ${me.name} out`, [`${DEGREE[d]}: ${esc(me.name)} lands in an adjacent space, stunned 1. The host is immune for 1 day.`]);
+        const out = {};
+        await eject(me, { stun: true, out });
+        return card(me, `Possession: ${shownName(pt, "the host")} throws ${me.name} out`, [`${DEGREE[d]}: ${esc(me.name)} is thrown out, stunned 1. ${out.where ?? ""} The host is immune for 1 day.`]);
     }
     return card(me, `Possession: ${shownName(pt, "the host")} fails to throw ${me.name} out`, [`${DEGREE[d]}.`], { gmOnly: !!pt.hidden });
 }
@@ -2107,8 +2162,18 @@ OPS.skip = async ({ actorUuid, targetIds = [], messageId }) => {
     const lines = [r.text, `${actor.name} or the stand Strides up to ${lv >= 13 ? "its Speed (and can carry one adjacent ally)" : "half its Speed"}; the attack or effect resolves against the old space and misses. Until your next turn you can't attack or take reactions.`];
     const t = lv >= 9 ? T[0] : null;
     if (t?.actor) {
-        await addCondition(t.actor, "off-guard", 1);
-        await addTimer(t, "off-guard", 1, "end-user", actor);
+        // (round 35) off-guard to the stand's Strikes only: an effect on the stand that makes that creature off-guard against its Strikes
+        // (PF2e's EphemeralEffect, matched by the creature's signature). No condition on the creature, so everyone else's attacks and any
+        // off-guard it has from elsewhere are untouched; the effect (only it) ends after your next turn.
+        const stand = standActor(actor), skipId = foundry.utils.randomID();
+        const sig = t.actor.signature ?? t.actor.uuid;
+        if (stand) {
+            await stand.createEmbeddedDocuments("Item", [{ type: "effect", name: `Effect: Skipped (${t.actor.name})`, img: "icons/svg/clockwork.svg",
+                system: { slug: "stand-skipped", rules: [{ key: "EphemeralEffect", affects: "target", selectors: ["strike-attack-roll"], predicate: [`target:signature:${sig}`], uuid: OFF_GUARD_UUID }],
+                    duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, description: { value: `<p>${esc(t.actor.name)} is off-guard to this stand's Strikes until the end of its user's next turn (Time Skip).</p>` } },
+                flags: { [MODULE_ID]: { origin: actor.uuid, skipId, skipTarget: t.actor.uuid } } }]);
+            await addTimer(t, null, 1, "end-user", actor, { effectOn: stand.uuid, skipId });
+        }
         lines.push(`${shownName(t)} is off-guard to your stand's Strikes until the end of your next turn (comes off by itself).`);
     } else if (lv >= 9) lines.push("No creature targeted: put off-guard on the creature you skipped by hand (to your stand's Strikes, until the end of your next turn).");
     return card(actor, `${actor.name}: Skip`, lines, t?.hidden ? { gmOnly: true } : {});
