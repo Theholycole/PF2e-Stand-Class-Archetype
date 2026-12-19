@@ -148,19 +148,46 @@ function parsePublished() {
                 // Tighten the Lock is also slowed 1"); a line that changes the ability's range ("Your range becomes 60 feet") changes every
                 // earlier action's
                 const earlier = [...new Map(out.get(ability).filter((e) => e.token !== "passive").map((e) => [e.name, e])).values()];
-                // longer names first, each occurrence masked, so "Lock" isn't found inside "Tighten the Lock"
-                // a name inside a bold label is a feature of its own (Seal a Willing Creature), and "as with Take a Scrap" only compares
-                let rest = text.replace(/\*\*[^*]+\*\*/g, (m) => "\u0000".repeat(m.length)).replace(/\bas with [^,.;]+/g, (m) => "\u0000".repeat(m.length));
-                const named = [];
-                for (const e of [...earlier].sort((x, y) => y.name.length - x.name.length)) {
-                    const re = new RegExp(`(^|[^\\w])${e.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`, "g");
-                    if (re.test(rest)) { named.push(e); rest = rest.replace(re, (m, pre) => pre + "\u0000".repeat(m.length - pre.length)); }
-                }
-                // a line that opens with a bold label is a feature of its own (Flame Vigil), not an upgrade
-                const ups = /^\*\*/.test(text) ? [] : named.length ? named : /^Your range becomes\b/.test(text) ? earlier : [];
-                // the upgrade sentence only: a bold label after it starts a feature of its own (Age an Object, a passive)
+                // (round 32) a "Surge: Absolute Fix" action is printed as "Absolute Fix" in later lines: match the name without the prefix too
+                const names = earlier.flatMap((e) => [...new Set([e.name, e.name.replace(/^Surge:\s*/, "")])].map((n) => ({ e, n }))).sort((x, y) => y.n.length - x.n.length);
+                // the upgrade text only: a bold label after it starts a feature of its own (Age an Object, a passive)
                 const cut = text.search(/(?<=[.:;)])\s+\*\*/);
-                if (ups.length) { for (const up of ups) { const entry = { name: up.name, token: up.token, level, text: (cut < 0 ? text : text.slice(0, cut)).trim(), upgrade: true }; out.get(ability).push(entry); stepUp ??= entry; } continue; }
+                const body = (cut < 0 ? text : text.slice(0, cut)).trim();
+                // the actions a sentence names, longest names first, each occurrence masked ("Lock" isn't found inside "Tighten the Lock").
+                // A name inside a bold label is a feature of its own (Seal a Willing Creature); "as with Take a Scrap" and "any normal Fix
+                // save" only compare.
+                const namedIn = (sentence) => {
+                    let rest = sentence.replace(/\*\*[^*]+\*\*/g, (m) => "\u0000".repeat(m.length)).replace(/\b(?:as with|(?:any )?normal) [^,.;]+/g, (m) => "\u0000".repeat(m.length));
+                    const found = [];
+                    for (const { e, n } of names) {
+                        const re = new RegExp(`(^|[^\\w])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w])`, "g");
+                        if (re.test(rest)) { if (!found.includes(e)) found.push(e); rest = rest.replace(re, (m, pre) => pre + "\u0000".repeat(m.length - pre.length)); }
+                    }
+                    return found;
+                };
+                // (round 32, Astra round 31) each sentence goes to the actions it names; a sentence naming none belongs with the one before
+                // it. Aging's "…against Withering Grip is enfeebled 1… Against non-allies, Aging Gas now inflicts…" splits between the two.
+                // Sentences before the first name are the setting of what follows (Vine Divination's "A Spirit Picture can be a live
+                // window…"); a sentence opening "This/That/It…" keeps the sentence it refers to (Cursed Wealth's "This does not remove the
+                // save against Crushing Wealth").
+                const parts = new Map();
+                let cur = [], prev = null;
+                const lead = [];
+                for (const sentence of body.split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+                    const found = namedIn(sentence);
+                    if (found.length) {
+                        for (const e of found) if (!parts.has(e)) parts.set(e, [...lead, ...(prev && !lead.includes(prev) && /^(?:This|That|These|It)\b/.test(sentence) ? [prev] : [])]);
+                        cur = found;
+                    }
+                    if (!cur.length) lead.push(sentence);
+                    for (const e of cur) parts.set(e, [...parts.get(e), sentence]);
+                    prev = sentence;
+                }
+                // a line that opens with a bold label is a feature of its own (Flame Vigil), not an upgrade; "Your range becomes …" is every
+                // earlier action's
+                if (!parts.size && /^Your range becomes\b/.test(body)) for (const e of earlier) parts.set(e, [body]);
+                const ups = /^\*\*/.test(text) ? [] : [...parts.keys()];
+                if (ups.length) { for (const up of ups) { const entry = { name: up.name, token: up.token, level, text: parts.get(up).join(" "), upgrade: true }; out.get(ability).push(entry); stepUp ??= entry; } continue; }
             }
             // a passive in that step that changes the same action (UPGRADE_PASSIVES) joins it; other passives keep only their own card
             for (const h of hits) if (h[3] === "passive" && stepUp && stepUp.level === level && UPGRADE_PASSIVES[ability]?.[h[1].trim()] === stepUp.name) stepUp.text += " " + text.slice(h.index).trim();

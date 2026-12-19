@@ -653,7 +653,9 @@ OPS.slowShot = async ({ actorUuid, targetIds }) => {
 };
 
 OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor);
+    // (round 32) from either sheet the volley is the user's (its DC, its owner at landing)
+    const actor = linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid), lv = lvOf(actor);
+    actorUuid = actor.uuid;
     // (12-17 book) 17th: you may split it between two creatures within 10 ft of each other (each takes the split dice, no slowing)
     const picked = toks(targetIds).slice(0, split && lv >= 17 ? 2 : 1);
     const target = picked[0];
@@ -1942,7 +1944,8 @@ Hooks.on("updateWorldTime", (now) => {
 
 /* Free uses and quickened (Time Skip, Accelerate, Rage Field's 17th-level free surge). */
 OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
-    const actor = actorFrom(actorUuid);
+    // (round 32) from either sheet: the user's per-combat count and points (the parent card and its action cards share them)
+    const actor = linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid);
     const r = await useFree(actor, key, { surge: key !== "accelerate-quicken", messageId });
     if (!r.ok) return refuse(`${label}: ${r.text}.`);
     const lines = [r.text];
@@ -2838,6 +2841,17 @@ export function abilityButtons(item, actor, button, message = null) {
             if (points.length) run("hangShots", { ...A, points });
         }, 9);
     };
+    const volleyButtons = () => {
+        add(`Slow volley at target (surge; lands next turn, ${M.volleyDice(lv)}d6)`, async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T() }); }, 5);
+        add(`Split volley at 2 targets (surge; lands next turn, ${M.volleyDice(lv, true)}d6 each, no slowing)`, async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
+    };
+    // (round 32) Teleport Object's uses, on its own card and on Grid Teleport's
+    const teleportButtons = () => {
+        add(`Drop a loose object on target (basic Reflex, ${M.fallingObjectDice(lv)}d6)`, () => run("teleportObject", { ...A, targetIds: T(), mode: "drop" }));
+        add("Wrench away target's held object (Reflex)", () => run("teleportObject", { ...A, targetIds: T(), mode: "wrench" }), 5);
+        add("Teleport yourself within the grid", () => run("teleportObject", { ...A, targetIds: [], mode: "self" }), 13);
+        add("Teleport target creature within the grid (Will)", () => run("teleportObject", { ...A, targetIds: T(), mode: "creature" }), 17);
+    };
     const pullButtons = () => {
         add("Pull target toward the stand", () => run("pull", { ...A, targetIds: T(), mode: "foe" }));
         add("Pull yourself to the stand", () => run("pull", { ...A, mode: "self" }));
@@ -2847,9 +2861,12 @@ export function abilityButtons(item, actor, button, message = null) {
         // group 2
         case "slow-shot":
             add("Hold my last shot (lands next turn)", () => run("slowShot", { ...A, targetIds: T() }));
-            add("Slow volley at target (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T() }); }, 5);
-            add("Split volley at 2 targets (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
+            volleyButtons();
             hangButton();
+            break;
+        // (round 32) the standalone Volley card: the same delayed volley (lands at the start of your next turn), paid once per card
+        case "slow-shot-volley":
+            volleyButtons();
             break;
         case "meteor-call":
             add("Call a meteor", async () => {
@@ -3012,10 +3029,12 @@ export function abilityButtons(item, actor, button, message = null) {
         // (round 28) their own controls (the generic Resolve read them wrong and never charged)
         // (round 31) Teleport Object: one button per use it has reached, each with its own save and damage (never one mixed Resolve)
         case "grid-teleport-teleport-object":
-            add(`Drop a loose object on target (basic Reflex, ${M.fallingObjectDice(lv)}d6)`, () => run("teleportObject", { ...A, targetIds: T(), mode: "drop" }));
-            add("Wrench away target's held object (Reflex)", () => run("teleportObject", { ...A, targetIds: T(), mode: "wrench" }), 5);
-            add("Teleport yourself within the grid", () => run("teleportObject", { ...A, targetIds: [], mode: "self" }), 13);
-            add("Teleport target creature within the grid (Will)", () => run("teleportObject", { ...A, targetIds: T(), mode: "creature" }), 17);
+        case "grid-teleport":
+            teleportButtons();
+            break;
+        // (round 32) the standalone Erased Moment card pays through the shared per-combat count (free first use from 9th)
+        case "time-skip-erased-moment":
+            add(`Erased Moment: pay${lv >= 9 ? " (first each combat free)" : " (1 Stand Point)"}`, () => run("freeUse", { ...A, key: "erased-moment", label: "Erased Moment" }));
             break;
         case "flesh-spray-surge-manipulate-body":
             add("Manipulate Body on target (1 Stand Point)", () => run("manipulateBody", { ...A, targetIds: T() }));
@@ -3138,7 +3157,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -3362,7 +3381,8 @@ OPS.teleportObject = async ({ actorUuid, targetIds, mode }) => {
     const need = { drop: 1, wrench: 5, self: 13, creature: 17 }[mode];
     if (!need) return refuse("Teleport Object: choose what it teleports.");
     if (lv < need) return refuse(`Teleport Object can do that from ${M.ordinal(need)} level.`);
-    if (mode === "self") return card(user, "Grid Teleport: Teleport Object", [`${user.name} teleports to another square of the grid: move the token there.`]);
+    // (round 32) a hidden user teleporting itself: the whole card (speaker included) is the GM's
+    if (mode === "self") { const own = [tokenOf(user), tokenOf(standActor(user))].filter(Boolean); return card(user, "Grid Teleport: Teleport Object", [`${user.name} teleports to another square of the grid: move the token there.`], { gmOnly: own.length > 0 && own.every((t) => t.hidden) }); }
     const T = toks(targetIds);
     if (T.length !== 1) return refuse("Teleport Object: target exactly one creature in the grid.");
     const t = T[0], save = mode === "creature" ? "will" : "reflex";
@@ -3373,9 +3393,16 @@ OPS.teleportObject = async ({ actorUuid, targetIds, mode }) => {
     else if (mode === "wrench") r = await resolve({ actor: user, tokens: [t], title: "Teleport Object: attended object", save,
         outcome: (d) => d >= 3 ? {} : d === 2 ? { conditions: [["off-guard", 1]], timers: [["off-guard", "start-user"]], notes: ["keeps the object, off-guard until the start of your next turn"] }
             : { conditions: [["off-guard", 1], ["prone", 1]], timers: [["off-guard", "start-user"]], notes: ["the object is wrenched away; off-guard until the start of your next turn and knocked prone"] } });
-    else r = await resolve({ actor: user, tokens: [t], title: "Teleport Object: creature", save, basic: false, damage: "(5d6)[bludgeoning]",
-        outcome: (d) => d === 0 ? { mult: 2, conditions: [["prone", 1]], notes: ["appears in the air above another square, falls (10d6) and lands prone: move the token"] }
-            : d === 1 ? { conditions: [["prone", 1]], notes: ["appears in the air above another square, falls (5d6) and lands prone: move the token"] } : { mult: 0 } });
+    else {
+        // (round 32) the save first, then the fall rolled for its own dice: 5d6 on a failure, ten dice (10d6) on a critical failure
+        r = await resolve({ actor: user, tokens: [t], title: "Teleport Object: creature", save, basic: false,
+            outcome: (d) => d <= 1 ? { conditions: [["prone", 1]], notes: ["appears in the air above another square, falls and lands prone: move the token"] } : {} });
+        const d = r.degrees.get(t);
+        if (d !== undefined && d <= 1) {
+            const fall = await resolve({ actor: user, tokens: [t], title: `Teleport Object: the fall (${d === 0 ? 10 : 5}d6)`, damage: `(${d === 0 ? 10 : 5}d6)[bludgeoning]` });
+            r.lines = [...r.lines, ...fall.lines.map((l) => `${l} (the fall, ${d === 0 ? 10 : 5}d6)`)];
+        }
+    }
     return card(user, "Grid Teleport: Teleport Object", r.lines.length ? r.lines : ["No visible targets were affected."]);
 };
 OPS.manipulateBody = async ({ actorUuid, targetIds, messageId }) => {

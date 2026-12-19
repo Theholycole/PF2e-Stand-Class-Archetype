@@ -1003,9 +1003,10 @@ test("round 31: Teleport Object resolves each use on its own terms", async () =>
     assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug).sort(), ["off-guard", "prone"]);
     // a creature: Will; failure 5d6 and prone, critical failure 10d6 and prone, success nothing; never off-guard
     x = actionWorld({ frightened: false }); await send(x, "creature", 1);
-    assert.match(last(x), /falls \(5d6\) and lands prone/); assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["prone"]);
+    // (round 32) the fall is its own roll: 5d6 on a failure, ten dice on a critical failure (never 5d6 doubled)
+    let l = last(x); assert.match(l, /\(5d6\)\[bludgeoning\]/); assert.doesNotMatch(l, /10d6/); assert.match(l, /the fall, 5d6/); assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["prone"]);
     x = actionWorld({ frightened: false }); await send(x, "creature", 0);
-    assert.match(last(x), /falls \(10d6\) and lands prone/); assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["prone"]);
+    l = last(x); assert.match(l, /\(10d6\)\[bludgeoning\]/); assert.doesNotMatch(l, /\(5d6\)|double/); assert.match(l, /the fall, 10d6/); assert.deepEqual(x.foes[0].itemTypes.condition.map((c) => c.slug), ["prone"]);
     x = actionWorld({ frightened: false }); await send(x, "creature", 2);
     assert.deepEqual(x.foes[0].itemTypes.condition, []);
     // uses not reached yet are refused before any roll
@@ -1027,4 +1028,92 @@ test("round 31: Rewind the Round's standalone card on either sheet uses the dail
     }
     const built = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/loop-rewind-the-round.json", import.meta.url), "utf8"));
     assert.equal(built.flags["pf2e-stand-class-archetype"]?.pointCost ?? 0, 0, "no stored cost: no second Spend path on the card");
+});
+
+/* (round 32, Astra round 31) */
+test("round 32: a shared upgrade line splits by action (Withering Grip: enfeebled only; Aging Gas: its own sentence)", () => {
+    const grip = builtCard("aging-withering-grip"), gas = builtCard("aging-aging-gas");
+    assert.match(grip, /<p><strong>5th level\.<\/strong><\/p>\n<p>A creature that fails its save against Withering Grip is @UUID\[[^\]]+\]\{enfeebled 1\} for 1 minute\.<\/p>/);
+    assert.doesNotMatch(grip, /drained|Aging Gas now/);
+    assert.match(gas, /<p><strong>5th level\.<\/strong><\/p>\n<p>Against non-allies, Aging Gas now inflicts/);
+    assert.doesNotMatch(gas, /fails its save against Withering Grip/);
+    const outs = (h, lv) => M.conditionOutcomes(h, lv).filter((o) => o.kind === "apply").map((o) => [o.slug, o.value, o.degrees, o.timer]);
+    assert.deepEqual(outs(grip, 5).sort(), [["enfeebled", 1, [1], "minute"], ["enfeebled", 2, [0], "minute"]].sort());
+    assert.deepEqual(outs(grip, 4), [["enfeebled", 2, [0], "minute"]]);
+});
+test("round 32: Absolute Fix's 9th- and 17th-level lines are on Surge: Absolute Fix, not on Fix; immobilized 1 minute on a critical failure from 17th", () => {
+    const fix = builtCard("fix-in-place-fix"), abs = builtCard("fix-in-place-surge-absolute-fix");
+    assert.doesNotMatch(fix, /9th level|17th level|Absolute Fix/);
+    assert.match(abs, /<p><strong>9th level\.<\/strong><\/p>\n<p>After Absolute Fix, you can apply its save for free to a different creature/);
+    assert.match(abs, /<p><strong>17th level\.<\/strong><\/p>\n<p>On a critical failure against Absolute Fix, the creature is also @UUID\[[^\]]+\]\{immobilized\} for 1 minute\. Restraint still lasts only 1 round\./);
+    const o = (lv) => M.conditionOutcomes(abs, lv).filter((x) => x.kind === "apply" && ["immobilized", "restrained"].includes(x.slug)).map((x) => [x.slug, x.degrees, x.timer]);
+    assert.deepEqual(o(16), [["restrained", [0], "start-user"]]);
+    assert.deepEqual(o(17), [["restrained", [0], "start-user"], ["immobilized", [0], "minute"]]);
+    // the parent's free-use and the action's own lines go to the action they name
+    assert.match(builtCard("time-skip-erased-moment"), /<p><strong>9th level\.<\/strong><\/p>\n<p>Your first Erased Moment each combat costs no Stand Point\.<\/p>/);
+    assert.match(builtCard("time-skip-skip"), /<p><strong>9th level\.<\/strong><\/p>\n<p>After a Skip,/);
+    // context sentences stay: Cursed Wealth's "This does not remove the save…", Vine Divination's opening sentence
+    assert.match(builtCard("cursed-wealth-crushing-wealth"), /A creature that willingly accepts the coin[^<]*This does not remove the save against Crushing Wealth\./);
+    assert.match(builtCard("vine-divination-read-thoughts"), /<p>A Spirit Picture can be a live window/);
+});
+test("round 32: the standalone Volley card and Grid Teleport's card use their own controls on both sheets, never generic Resolve; Erased Moment pays only through its button", () => {
+    const x = actionWorld();
+    for (const [slug, lv, want] of [
+        ["slow-shot-volley", 17, ["Slow volley at target (surge; lands next turn, 32d6)", "Split volley at 2 targets (surge; lands next turn, 16d6 each, no slowing)"]],
+        ["slow-shot-volley", 5, ["Slow volley at target (surge; lands next turn, 12d6)"]],
+        ["grid-teleport", 17, ["Drop a loose object on target (basic Reflex, 14d6)", "Wrench away target's held object (Reflex)", "Teleport yourself within the grid", "Teleport target creature within the grid (Will)"]],
+        ["grid-teleport", 1, ["Drop a loose object on target (basic Reflex, 1d6)"]],
+        // Erased Moment keeps Resolve for the Strike's damage and effects; paying is only its own button
+        ["time-skip-erased-moment", 9, ["Erased Moment: pay (first each combat free)", "Resolve on targets…"]],
+        ["time-skip-erased-moment", 5, ["Erased Moment: pay (1 Stand Point)", "Resolve on targets…"]],
+    ]) for (const who of [x.r.u, x.r.st]) {
+        x.r.u.level = lv; x.r.st.level = lv;
+        const item = { name: slug, system: { slug, description: { value: builtCard(slug) } } };
+        const ls = A.abilityButtons(item, who, (l) => l).filter((l) => typeof l === "string" && !/^Spend/.test(l));
+        assert.deepEqual(ls, want, `${slug} ${lv} ${who === x.r.u ? "user" : "stand"}`);
+    }
+});
+test("round 32: Volley from the stand's sheet is the user's delayed volley: 32d6 with slowed at 17th, split 16d6 each without slowing", async () => {
+    for (const split of [false, true]) {
+        const { w, r, s, flags } = delayedWorld();
+        const rolled = [];
+        globalThis.CONFIG.Dice.rolls[0] = class DamageRoll { constructor(f) { rolled.push(f); this.instances = [{ total: 10, type: "piercing" }]; } async evaluate() { return this; } async toMessage() {} };
+        r.u.level = 17; r.st.level = 17;
+        for (const n of ["Remnant", "Secret"]) { const t = s.tokens.find((x) => x.id === n); t.hidden = false; t.actor.saves.reflex.roll = async () => ({ degreeOfSuccess: 1 }); t.actor.itemTypes.condition = []; t.actor.increaseCondition = async (slug) => t.actor.itemTypes.condition.push({ slug, value: 1 }); }
+        await w.send("slowVolley", { actorUuid: r.st.uuid, targetIds: split ? ["Remnant", "Secret"] : ["Remnant"], split });
+        assert.equal(flags.pending[0].owner, r.u.uuid, "the user owns it from the stand's sheet");
+        assert.equal(rolled.length, 0, "nothing lands now");
+        await A._delayed.landPending(flags.pending[0], game.combat);
+        assert.deepEqual(rolled.filter((f) => /d6/.test(f)), [split ? "(16d6)[piercing]" : "(32d6)[piercing]"]);
+        const rem = s.tokens.find((x) => x.id === "Remnant").actor.itemTypes.condition.map((c) => c.slug);
+        assert.equal(rem.includes("slowed"), !split);
+    }
+});
+test("round 32: Erased Moment's free first use is shared by both sheets; the next one pays 1; a new combat frees it again", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.r.st.level = 9;
+    const store = {};
+    game.combat.getFlag = (m, k) => store[k];
+    game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) store[k.replace(/^flags\.[^.]+\./, "")] = v; };
+    game.combat.started = true;
+    const use = (who) => x.w.send("freeUse", { actorUuid: who.uuid, key: "erased-moment", label: "Erased Moment", messageId: null });
+    x.r.u.system.resources.focus.value = 2;
+    let r1 = await use(x.r.st);
+    assert.equal(x.r.u.system.resources.focus.value, 2, "stand's card first: free");
+    await use(x.r.u);
+    assert.equal(x.r.u.system.resources.focus.value, 1, "the user's card next: 1 point");
+    for (const k of Object.keys(store)) delete store[k];   // a new combat
+    await use(x.r.u);
+    assert.equal(x.r.u.system.resources.focus.value, 1, "free again in the next combat");
+    assert.equal(JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/time-skip-erased-moment.json", import.meta.url), "utf8")).flags["pf2e-stand-class-archetype"]?.pointCost ?? 0, 0, "no Spend button: no second payment path");
+});
+test("round 32: a hidden user's self-teleport card is GM-only; a visible user's is public", async () => {
+    for (const hidden of [true, false]) {
+        const x = actionWorld({ frightened: false });
+        const own = x.s.tokens.find((t) => t.actor === x.r.u); if (own) own.hidden = hidden;
+        for (const t of x.s.tokens.filter((t) => t.actor === x.r.st)) t.hidden = hidden;
+        await x.w.send("teleportObject", { actorUuid: x.r.st.uuid, targetIds: [], mode: "self" });
+        const m = x.w.messages.at(-1);
+        assert.match(m.content, /teleports to another square/);
+        assert.equal(!!m.whisper?.length, hidden, `hidden ${hidden}`);
+    }
 });

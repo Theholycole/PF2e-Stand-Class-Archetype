@@ -21,7 +21,7 @@ export function plainFirstDamage(html, text) {
     if (html[end] === "{") end = html.indexOf("}", end) + 1;
     return html.slice(0, i) + text + html.slice(end);
 }
-const OWN_PAY = new Set(["loop-rewind-the-round"]);
+const OWN_PAY = new Set(["loop-rewind-the-round", "time-skip-erased-moment"]);
 const REMINDERS = JSON.parse(fs.readFileSync(new URL("../content/reminders.json", import.meta.url), "utf8"));
 
 const root = new URL("../packs/_source/", import.meta.url).pathname;

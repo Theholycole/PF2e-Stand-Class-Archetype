@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe]{Inflate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Balloon Shield</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike targets you or an adjacent ally): inflate the incoming projectile into a harmless balloon, and the Strike misses. The first use each fight costs no Stand Point. When you pay, you can also protect an ally within 15 feet. The protected creature can immediately float up to 10 feet horizontally to open ground without triggering reactions.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe]{Inflate}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Balloon Shield</strong> <span class=\"action-glyph\">R</span> (reaction, 1 Stand Point; trigger: a ranged Strike targets you or an adjacent ally): inflate the incoming projectile into a harmless balloon, and the Strike misses. The first use each fight costs no Stand Point. When you pay, you can also protect an ally within 15 feet. The protected creature can immediately float up to 10 feet horizontally to open ground without triggering reactions.</p>\n<p><strong>17th level.</strong></p>\n<p>The Balloon Shield works against any physical projectile within 30 ft.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
