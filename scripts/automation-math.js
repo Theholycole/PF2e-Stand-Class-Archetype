@@ -504,13 +504,54 @@ export function conditionOutcomes(html, level = 20) {
 /** (12-19) Colony Overwhelm's burst: 10 ft, 15 ft from 13th (Swarm Tide). */
 /** (12-19, Astra P4) Disassemble's Cube a Part: one part, chosen per use. Fortitude failure gives value 1, critical failure value 2;
  * legs also fall prone (the Speed penalty, –10 or –20 feet, is noted for the GM). */
-export const CUBE_PARTS = { legs: { slug: "prone", id: "j91X7x0XSomq8d60", valued: false, speed: true }, hands: { slug: "clumsy", id: "i3OJZU2nk64Df3xm", valued: true }, head: { slug: "stupefied", id: "e1XGnhKNSQIm5IXg", valued: true } };
+export const CUBE_PARTS = {
+    legs: { slug: "prone", id: "j91X7x0XSomq8d60", valued: false, speed: true, label: "Legs (prone, –10 ft Speeds; –20 on a critical failure)" },
+    hands: { slug: "clumsy", id: "i3OJZU2nk64Df3xm", valued: true, label: "Hands (clumsy)" },
+    head: { slug: "stupefied", id: "e1XGnhKNSQIm5IXg", valued: true, label: "Head (stupefied)" },
+    // (12-19, Astra round 2 P4) Cube the Arms (9th): enfeebled 1, or enfeebled 2 and slowed 1 for 1 round on a critical failure
+    arms: { slug: "enfeebled", id: "MIRkyAjyBeXivMa7", valued: true, level: 9, label: "Arms (enfeebled; also slowed 1 for 1 round on a critical failure)" },
+};
+/** The parts Cube a Part offers at this level. */
+export const cubeParts = (level) => Object.keys(CUBE_PARTS).filter((k) => (CUBE_PARTS[k].level ?? 1) <= level);
 export function cubeOutcomes(part) {
     const p = CUBE_PARTS[part];
     if (!p) return [];
-    return p.valued
+    const out = p.valued
         ? [{ id: p.id, slug: p.slug, value: 1, kind: "apply", degrees: [1], timer: "minute" }, { id: p.id, slug: p.slug, value: 2, kind: "apply", degrees: [0], timer: "minute" }]
         : [{ id: p.id, slug: p.slug, value: 1, kind: "apply", degrees: [1, 0], timer: null }];
+    if (part === "arms") out.push({ id: "xYTAsEpcJE1Ccni3", slug: "slowed", value: 1, kind: "apply", degrees: [0], timer: "start-user" });
+    return out;
+}
+/** (12-19, Astra round 2 P4) Disassemble's Surge (5th): on a hit, Fortitude; on a failure or critical failure the creature loses a whole
+ *  part until it's pushed back (1 minute at most). Two parts from 17th. The throat has no PF2e condition (no auditory or linguistic
+ *  actions, those spells lost) and is applied by hand; removing it makes the surge cost 2 actions before 9th. */
+export const SURGE_PARTS = {
+    eyes: { slug: "blinded", id: "XgEqL1kFApUbl5Z2", label: "Eyes (blinded)" },
+    ears: { slug: "deafened", id: "9PR9y0bi4JPKnHPR", label: "Ears (deafened)" },
+    throat: { slug: null, label: "Throat (no auditory or linguistic actions; its spells with those traits are lost)" },
+};
+export const surgePartCount = (level) => (level >= 17 ? 2 : 1);
+export function surgeOutcomes(parts) {
+    return [...new Set(parts)].map((k) => SURGE_PARTS[k]).filter((p) => p?.slug).map((p) => ({ id: p.id, slug: p.slug, value: 1, kind: "apply", degrees: [1, 0], timer: "minute" }));
+}
+export function surgeNotes(parts, level) {
+    const notes = [];
+    if (parts.includes("throat")) notes.push(`Throat: it can't use auditory or linguistic actions, and its spells with those traits are lost, until pushed back (apply by hand).${level < 9 ? " Removing the throat makes this surge cost 2 actions before 9th level." : ""}`);
+    notes.push("Pushing a part back: one Interact on a failure, two on a critical failure; 1 minute at most.");
+    return notes;
+}
+
+/** (12-19, Astra round 2 P4) damage multiplier for a Strike result chosen in the resolver */
+export const strikeMult = (result) => (result === "crit" ? 2 : result === "miss" ? 0 : 1);
+
+/** The resolver's per-target outcome: by save degree, or for a Strike-like card (no save) by that target's chosen result, with its damage
+ *  multiplier (critical hit doubles, once); with neither, the failure list. byDegree: { degree|"hit"|"crit": [[slug, value, timer]] } */
+export function genericOutcome({ save, strike, results, byDegree }, degree, targetId) {
+    const key = save ? degree : strike ? (results?.[targetId] ?? "hit") : 1;
+    const c = byDegree?.[key] ?? [];
+    const o = c.length ? { conditions: c.map(([s, v]) => [s, v]), timers: c.filter(([, , t]) => t).map(([s, , t]) => [s, t]) } : {};
+    if (!save && strike) o.mult = strikeMult(key);
+    return o;
 }
 
 export const overwhelmRadius = (level) => (level >= 13 ? 15 : 10);

@@ -262,3 +262,31 @@ test("(Astra 04) the resolver shows Snap Shut's Speed penalty and follow-on as w
     assert.match(s[0], /^On a failure, the –10-foot Speed penalty/);
     assert.match(s[1], /immobilized until the start of your next turn, then the penalty for 1 round/);
 });
+
+// (12-19, Astra round 2 P4)
+test("Strike-like resolver: one roll, a critical hit doubles that target only, a hit stays x1, conditions by result", async () => {
+    const M = await import("../scripts/automation-math.js");
+    const byDegree = { hit: [["slowed", 1, null]], crit: [["stunned", 1, null], ["slowed", 2, null]] };
+    const ctx = { save: null, strike: true, results: { a: "hit", b: "crit" }, byDegree };
+    const a = M.genericOutcome(ctx, null, "a"), b = M.genericOutcome(ctx, null, "b");
+    assert.equal(a.mult, 1); assert.equal(b.mult, 2);
+    assert.deepEqual(a.conditions, [["slowed", 1]]);
+    assert.deepEqual(b.conditions, [["stunned", 1], ["slowed", 2]]);
+    const saved = M.genericOutcome({ save: "fortitude", strike: false, byDegree: { 1: [["clumsy", 1, null]] } }, 1, "a");
+    assert.equal(saved.mult, undefined, "a save's own multiplier is left alone");
+});
+test("Cube a Part: arms only from 9th, enfeebled 1 / enfeebled 2 + slowed 1 for a round", async () => {
+    const M = await import("../scripts/automation-math.js");
+    assert.deepEqual(M.cubeParts(8), ["legs", "hands", "head"]);
+    assert.deepEqual(M.cubeParts(9), ["legs", "hands", "head", "arms"]);
+    assert.deepEqual(M.cubeOutcomes("arms").map((o) => [o.slug, o.value, o.degrees, o.timer]),
+        [["enfeebled", 1, [1], "minute"], ["enfeebled", 2, [0], "minute"], ["slowed", 1, [0], "start-user"]]);
+});
+test("Disassemble Surge: eyes/ears/throat on failure and critical failure, two parts from 17th, throat by hand with the 2-action note before 9th", async () => {
+    const M = await import("../scripts/automation-math.js");
+    assert.equal(M.surgePartCount(16), 1); assert.equal(M.surgePartCount(17), 2);
+    assert.deepEqual(M.surgeOutcomes(["eyes", "ears"]).map((o) => [o.slug, o.degrees]), [["blinded", [1, 0]], ["deafened", [1, 0]]]);
+    assert.deepEqual(M.surgeOutcomes(["throat"]), []);
+    assert.match(M.surgeNotes(["throat"], 5).join(" "), /2 actions before 9th/);
+    assert.doesNotMatch(M.surgeNotes(["throat"], 9).join(" "), /2 actions/);
+});

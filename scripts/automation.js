@@ -1964,11 +1964,23 @@ async function resolveDialog(item, actor, parsed) {
         if (src !== item) parsed = M.parseAbility(html, lv);
         outs = M.mergeOutcomes(M.conditionOutcomes(html, lv), M.reassembleExtras(lv));
     } else if (item.system.slug === "disassemble-cube-a-part") {
-        // (12-19, Astra P4) one part per use, then its Fortitude degrees
-        const pick = await promptForm("Cube a Part", `<div class="form-group"><label>Part</label><select name="part"><option value="legs">Legs (prone, –10 ft Speeds; –20 on a critical failure)</option><option value="hands">Hands (clumsy)</option><option value="head">Head (stupefied)</option></select></div>`);
+        // (12-19, Astra P4) one part per use, then its Fortitude degrees; arms from 9th; the Price comes first
+        const parts = M.cubeParts(lv);
+        const pick = await promptForm("Cube a Part", `<p><strong>Price:</strong> the target must have touched you or your stand.</p><div class="form-group"><label>Part</label><select name="part">${parts.map((k) => `<option value="${k}">${esc(M.CUBE_PARTS[k].label)}</option>`).join("")}</select></div>`);
         if (!pick) return;
         outs = M.cubeOutcomes(pick.part);
         cubeNote = pick.part === "legs" ? "Legs: also a –10-foot status penalty to Speeds (–20 on a critical failure) until pushed back; apply it by hand." : "";
+    } else if (item.system.slug === "disassemble-surge") {
+        // (12-19, Astra round 2 P4) the whole part lost: eyes, ears or throat; two parts from 17th; failure and critical failure
+        const n = M.surgePartCount(lv);
+        const sel = (name) => `<select name="${name}">${Object.entries(M.SURGE_PARTS).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join("")}</select>`;
+        const pick = await promptForm("Surge: lose a part", `<p><strong>Price:</strong> the target must have touched you or your stand. The Strike must hit first.</p>
+            <div class="form-group"><label>Part</label>${sel("p1")}</div>${n > 1 ? `<div class="form-group"><label>Second part</label>${sel("p2")}</div>` : ""}
+            ${lv < 9 ? `<p style="font-size:var(--font-size-12)">Removing the throat makes this surge cost 2 actions before 9th level.</p>` : ""}`);
+        if (!pick) return;
+        const parts = [pick.p1, n > 1 ? pick.p2 : null].filter(Boolean);
+        outs = M.surgeOutcomes(parts);
+        cubeNote = M.surgeNotes(parts, lv).join(" ");
     } else outs = M.conditionOutcomes(item.system.description?.value, lv);
     const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
@@ -2048,12 +2060,7 @@ OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, 
     if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
     const { lines } = await resolve({
         actor, tokens: toks(targetIds), title, damage, save, basic,
-        outcome: (d, t) => {
-            // no save: a Strike-like card applies each target's chosen result (hit or critical hit); otherwise the failure list
-            const key = save ? d : strike ? (results?.[t?.id] ?? "hit") : 1;
-            const c = byDegree[key] ?? [];
-            return c.length ? { conditions: c.map(([s, v]) => [s, v]), timers: c.filter(([, , t]) => t).map(([s, , t]) => [s, t]) } : {};
-        },
+        outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);
     return card(actor, `${title}: resolved on the targets`, [...lines, ...(lasting.length ? ["Timed conditions come off by themselves."] : [])]);
