@@ -1673,6 +1673,9 @@ function sceneBounds(scene = canvas.scene) {
     const g = scene.grid.size, r = scene.dimensions?.sceneRect;
     return r ? { x: Math.round(r.x / g), y: Math.round(r.y / g), w: Math.round(r.width / g), h: Math.round(r.height / g) } : null;
 }
+/** Where a token is (or is going): its stored position, not a point of a movement still animating on this client. */
+const srcSq = (t) => { const src = t._source ?? t, g = t.parent?.grid.size ?? grid(); return { id: t.id, x: Math.round((src.x ?? t.x) / g), y: Math.round((src.y ?? t.y) / g), w: src.width ?? t.width ?? 1, h: src.height ?? t.height ?? 1 }; };
+const srcZ = (t) => t._source?.elevation ?? t.elevation ?? 0;
 /** No wall (or level surface) of this kind between two points: "sight" for seeing, "move" for line of effect (a window blocks it). */
 function wallClear(type, a, b, elevation = 0) {
     const o = { x: a.x, y: a.y, elevation }, d = { x: b.x, y: b.y, elevation };
@@ -1694,10 +1697,10 @@ const PLACE_TEXT = {
  * from the user's token against walls (and a blinded user sees nothing), never from the GM's view, shared sight or explored fog.
  */
 export function placementProblem({ scene = canvas.scene, spot, ut = null, mode = null, ignore = [], sight = true, effect = true, knownOnly = false }) {
-    const g = scene.grid.size, z = ut?.elevation ?? spot.z ?? 0, from = ut ? { ...sq(ut), z } : null;
+    const g = scene.grid.size, z = ut ? srcZ(ut) : spot.z ?? 0, from = ut ? { ...srcSq(ut), z } : null;
     const skip = new Set([...ignore, ut?.id].filter(Boolean));
-    const occupants = scene.tokens.filter((t) => !skip.has(t.id) && onMap(t) && !(knownOnly && t.hidden && !game.user.isGM)).map((t) => ({ ...sq(t), z: t.elevation ?? 0 }));
-    const eye = ut ? { x: ut.x + (ut.width ?? 1) * g / 2, y: ut.y + (ut.height ?? 1) * g / 2 } : null, mid = (c) => ({ x: (c.x + 0.5) * g, y: (c.y + 0.5) * g });
+    const occupants = scene.tokens.filter((t) => !skip.has(t.id) && onMap(t) && !(knownOnly && t.hidden && !game.user.isGM)).map((t) => ({ ...srcSq(t), z: srcZ(t) }));
+    const eye = from ? { x: (from.x + from.w / 2) * g, y: (from.y + from.h / 2) * g } : null, mid = (c) => ({ x: (c.x + 0.5) * g, y: (c.y + 0.5) * g });
     const blind = !!ut?.actor?.hasCondition?.("blinded");
     const code = P.spaceProblem({
         spot: { ...spot, z }, bounds: sceneBounds(scene), occupants, from, mode,
@@ -1709,12 +1712,12 @@ export function placementProblem({ scene = canvas.scene, spot, ut = null, mode =
 /** The first open space adjacent to `t` for a w×h token (right, then clockwise), or null: never a blocked or off-map fallback. */
 function freeNextTo(t, scene = canvas.scene, { w = 1, h = 1, ignore = [], sight = false } = {}) {
     const g = scene.grid.size;
-    const p = P.adjacentSpots(sq(t), w, h).find((s) => !placementProblem({ scene, spot: s, ut: t, mode: "adjacent", ignore, sight }));
+    const p = P.adjacentSpots(srcSq(t), w, h).find((s) => !placementProblem({ scene, spot: s, ut: t, mode: "adjacent", ignore, sight }));
     return p ? { x: p.x * g, y: p.y * g } : null;
 }
 /** The nearest open space within `rings` squares of `t` (Leave Host: you come out where there's room). */
 function freeNear(t, scene = canvas.scene, { w = 1, h = 1, ignore = [], rings = 6 } = {}) {
-    const g = scene.grid.size, me = sq(t);
+    const g = scene.grid.size, me = srcSq(t);
     for (let r = 1; r <= rings; r++) {
         for (let y = me.y - r - h + 1; y <= me.y + me.h + r - 1; y++) for (let x = me.x - r - w + 1; x <= me.x + me.w + r - 1; x++) {
             const s = { x, y, w, h };
@@ -1747,7 +1750,7 @@ export async function placeStand(user, at, mode = "adjacent") {
     const no = standSpotProblem(user, at, mode);
     if (no) return no;
     const g = scene.grid.size, ut = tokenOf(user, scene);
-    const td = await st.getTokenDocument({ x: at.x * g, y: at.y * g, elevation: ut?.elevation ?? 0 });
+    const td = await st.getTokenDocument({ x: at.x * g, y: at.y * g, elevation: ut ? srcZ(ut) : 0 });
     await scene.createEmbeddedDocuments("Token", [td.toObject()]);
     return null;
 }
@@ -1756,7 +1759,7 @@ export function openStandSpots(user, { knownOnly = true } = {}) {
     user = typeUser(user);
     const ut = tokenOf(user); if (!ut) return [];
     const fp = standFootprint(user);
-    return P.adjacentSpots(sq(ut), fp.w, fp.h).filter((s) => !standSpotProblem(user, s, "adjacent", { knownOnly }));
+    return P.adjacentSpots(srcSq(ut), fp.w, fp.h).filter((s) => !standSpotProblem(user, s, "adjacent", { knownOnly }));
 }
 
 /* ---------- Evolving: the current Act ---------- */
@@ -3933,7 +3936,7 @@ export function longArmCheck(user, point) {
     if (!ut) return `Long Arm: ${user.name} has no token on this scene.`;
     if (!feet) return "Long Arm: your stand has no Range grade recorded (rebuild it).";
     // (round 35) the stand's whole footprint
-    const fp = standFootprint(user), d = M.tokenDistance(sq(ut), { x: point.x, y: point.y, w: point.w ?? fp.w, h: point.h ?? fp.h });
+    const fp = standFootprint(user), d = M.tokenDistance(srcSq(ut), { x: point.x, y: point.y, w: point.w ?? fp.w, h: point.h ?? fp.h });
     if (d > feet) return `Long Arm: that square is ${d} feet from you; your stand's range is ${feet} feet.`;
     return null;
 }

@@ -172,3 +172,14 @@ test("round 35: no silent space to the right: Manifest without a pick places not
     assert.doesNotMatch(auto, /\?\? \{ x: base\.x \+ base\.w, y: base\.y \}/, "minions: no fallback onto a taken space");
     assert.doesNotMatch(auto, /return \{ x: t\.x \+ \(t\.width \?\? 1\) \* g, y: t\.y \};/, "Worn Stand / Leave Host: no fallback to the right");
 });
+
+test("round 35 (found live): a token still animating on this client is checked where it's going (its stored position and elevation)", async () => {
+    const w = world(); w.put(7, 5, { name: "Mover" });
+    const user = w.ut; user._source = { x: 500, y: 500, width: 1, height: 1, elevation: 30 };   // raised to 30; this client still shows 0
+    const mover = w.scene.tokens.get("Mover"); mover._source = { x: 600, y: 500, width: 1, height: 1, elevation: 0 }; // arrived at 6,5; still drawn at 7,5
+    assert.equal(await A.placeStand(w.u, { x: 6, y: 5 }, "adjacent"), null, "the mover is on the ground, the user at 30 ft");
+    assert.equal(w.created[0].elevation, 30);
+    const w2 = world(); w2.put(7, 5, { name: "Mover" });
+    w2.scene.tokens.get("Mover")._source = { x: 400, y: 500, width: 1, height: 1, elevation: 0 };
+    assert.equal(await A.placeStand(w2.u, { x: 4, y: 5 }, "adjacent"), "That space isn't open.");
+});
