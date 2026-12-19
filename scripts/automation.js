@@ -229,7 +229,7 @@ async function payNow({ actorUuid, messageId, cost, use = false }) {
     const before = pool?.system?.resources?.focus?.value;
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
-    if (fu?.free || message.getFlag(MODULE_ID, "free")) return use ? { ok: true, free: true } : { ok: false, text: "This is the free first use this combat: no Stand Point to spend." };
+    if (fu?.free || message.getFlag(MODULE_ID, "free")) return use ? { ok: true, free: true } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
     if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
