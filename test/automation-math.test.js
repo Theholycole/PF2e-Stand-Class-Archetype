@@ -197,3 +197,10 @@ test("Overwhelm's burst: 10 ft, 15 ft from 13th", async () => {
     const { overwhelmRadius } = await import("../scripts/automation-math.js");
     assert.deepEqual([7, 12, 13, 20].map(overwhelmRadius), [10, 10, 15, 15]);
 });
+
+test("PF2e's labelled strike formula becomes a damage formula", async () => {
+    const { strikeFormula } = await import("../scripts/automation-math.js");
+    assert.equal(strikeFormula("{2d6 + 3 bludgeoning}"), "(2d6+3)[bludgeoning]");
+    assert.equal(strikeFormula("{2d6 + 3 bludgeoning, 1d6 fire, 1d4 persistent fire}"), "{(2d6+3)[bludgeoning],(1d6)[fire],(1d4)[persistent,fire]}");
+    assert.equal(strikeFormula("bludgeoning"), null);
+});

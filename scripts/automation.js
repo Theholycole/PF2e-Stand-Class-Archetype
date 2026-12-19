@@ -45,7 +45,10 @@ const lvOf = (actor) => actor?.level ?? 1;
 /** Allies of a user: PF2e's alliance (party / opposition) when both have one, else the token disposition. */
 function isAlly(t, user) {
     const a = t.actor;
-    if (a?.alliance && user?.alliance) return a.alliance === user.alliance;
+    // (12-19) PF2e reads an unset alliance as "opposition" for an actor no player owns (unassigned premades, GM-run stands):
+    // trust only a set alliance or a player-owned one, else go by token disposition
+    const side = (x) => x?._source?.system?.details?.alliance ?? (x?.hasPlayerOwner ? "party" : null);
+    if (side(a) && side(user)) return side(a) === side(user);
     const disp = tokenOf(user)?.disposition ?? user.prototypeToken?.disposition ?? 1;
     return t.disposition === disp;
 }
@@ -1612,9 +1615,16 @@ async function burstCentre(prompt) {
     return pickPoint(prompt);
 }
 
+/** (12-19) A dialog form's values with checkboxes as booleans: FormData entries give unchecked boxes as the string "false", which
+ *  is truthy (Meteor's open-sky/indoors/wide and the resolver's degree boxes read every box as ticked). */
+function formValues(form) {
+    const out = Object.fromEntries(new foundry.applications.ux.FormDataExtended(form).entries());
+    for (const el of form.querySelectorAll('input[type="checkbox"][name]')) out[el.name] = el.checked;
+    return out;
+}
 async function promptForm(title, html) {
     return foundry.applications.api.DialogV2.prompt({
-        window: { title }, content: html, ok: { label: "OK", callback: (_e, b) => Object.fromEntries(new foundry.applications.ux.FormDataExtended(b.form).entries()) }, rejectClose: false,
+        window: { title }, content: html, ok: { label: "OK", callback: (_e, b) => formValues(b.form) }, rejectClose: false,
     });
 }
 
@@ -1860,15 +1870,21 @@ async function resolveDialog(item, actor, parsed) {
         <p style="font-size:var(--font-size-11)">Cover and "the GM decides": target only who it really hits. Immune creatures don't get a condition.</p>`;
     const r = await promptForm(`Resolve: ${item.name}`, html);
     if (!r) return;
+    try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r); }
+    catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
+}
+async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r) {
+    console.debug(MODULE_ID, "resolve", r);
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
     if (r.damage !== "none") { try { damage = damageFormula(parsed.damage[Number(r.damage)].formula, actor); } catch (e) { return ui.notifications.error(`Couldn't read the damage: ${e.message}`); } }
     const byDegree = {};
-    apply.forEach((o, i) => { for (const d of cols) if (r[`d${i}_${d}`]) (byDegree[d] ??= []).push([o.slug, Math.max(1, Number(r[`v${i}`]) || o.value), r[`t${i}`] || null]); });
+    const on = (v) => v === true || v === "true" || v === "on";  // FormDataExtended gives checkboxes as true/false or "true"/"false"
+    apply.forEach((o, i) => { for (const d of cols) if (on(r[`d${i}_${d}`])) (byDegree[d] ??= []).push([o.slug, Math.max(1, Number(r[`v${i}`]) || o.value), r[`t${i}`] || null]); });
     const user = userActor(actor) ?? actor;
-    const targets = r.skipAllies ? T.filter((t) => !isAlly(t, user)) : T;
+    const targets = on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T;
     if (!targets.length) return ui.notifications.warn("Every target is an ally: nothing to resolve.");
-    run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: !!r.basic, damage, byDegree, strike: strikeLike });
+    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike });
 }
 OPS.overwhelm = async ({ actorUuid, point }) => {
     const actor = actorFrom(actorUuid);
@@ -1881,7 +1897,7 @@ OPS.overwhelm = async ({ actorUuid, point }) => {
     // the stand's own primary Strike, with everything on it (runes, Power, item bonuses): PF2e's prepared strike formula
     const strike = stand.system?.actions?.find((a) => a.type === "strike") ?? null;
     let damage = null;
-    try { damage = strike ? String(await strike.damage({ getFormula: true })) : null; } catch { damage = null; }
+    try { damage = strike ? M.strikeFormula(String(await strike.damage({ getFormula: true }))) : null; } catch { damage = null; }
     if (!damage) { const s2 = standStrike(user); damage = s2 ? `(${s2.damage})[${s2.damageType ?? "bludgeoning"}]` : null; }
     if (!damage) return ui.notifications.warn("Your stand has no Strike to overwhelm with.");
     await drawArea({ label: `Overwhelm (${radius}-ft burst)`, point, radius, user });

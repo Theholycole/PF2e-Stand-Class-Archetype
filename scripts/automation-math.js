@@ -494,3 +494,18 @@ export function conditionOutcomes(html, level = 20) {
 
 /** (12-19) Colony Overwhelm's burst: 10 ft, 15 ft from 13th (Swarm Tide). */
 export const overwhelmRadius = (level) => (level >= 13 ? 15 : 10);
+
+/** (12-19) PF2e's labelled strike formula ("{2d6 + 3 bludgeoning, 1d6 fire}", "2d6 + 3 bludgeoning") as a DamageRoll formula
+ *  ("{(2d6+3)[bludgeoning],(1d6)[fire]}"); persistent parts keep their tag. Returns null when a part has no damage type. */
+export function strikeFormula(label) {
+    const body = String(label ?? "").trim().replace(/^\{|\}$/g, "");
+    if (!body) return null;
+    const parts = [];
+    for (const raw of body.split(/,\s*/)) {
+        const m = raw.trim().match(/^(.+?)\s+(persistent\s+)?([a-z-]+)$/i);
+        if (!m || !/\d/.test(m[1])) return null;
+        const dice = m[1].replace(/\s+/g, "");
+        parts.push(`(${dice})[${m[2] ? `persistent,${m[3]}` : m[3]}]`);
+    }
+    return parts.length === 1 ? parts[0] : `{${parts.join(",")}}`;
+}
