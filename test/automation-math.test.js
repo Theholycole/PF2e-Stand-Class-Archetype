@@ -292,9 +292,6 @@ test("Disassemble Surge: eyes/ears/throat on failure and critical failure, two p
 });
 
 test("round 3: incapacitation from traits or the cost line; distinct Surge parts; Cube text per part", () => {
-    assert.deepEqual(M.incapTraits([], "<p><strong>Surge</strong> (1 action, 1 Stand Point; incapacitation): …</p>"), ["incapacitation"]);
-    assert.deepEqual(M.incapTraits(["incapacitation"], ""), ["incapacitation"]);
-    assert.deepEqual(M.incapTraits([], "a creature immune to incapacitation effects"), []);
     for (const pair of [["eyes", "ears"], ["eyes", "throat"], ["ears", "throat"]]) assert.ok(M.surgePartsOk(pair, 17), pair.join("+"));
     assert.ok(!M.surgePartsOk(["eyes", "eyes"], 17));
     assert.ok(!M.surgePartsOk(["eyes", "ears"], 16), "one part below 17th");

@@ -620,12 +620,6 @@ export function degreeSentences(html) {
     return [...text.matchAll(/(?<=^|[.;]\s)(On a (?:critical )?(?:failure|success|hit|miss)[^.]*\.)/gi)].map((m) => m[1].trim());
 }
 
-/** (12-19, Astra round 3 P4) ["incapacitation"] when the item has the trait or its text gives it in a parenthetical
- *  ("(1 action, 1 Stand Point; incapacitation)", "(Will, incapacitation)"); else []. */
-export function incapTraits(itemTraits = [], html = "") {
-    const text = String(html ?? "").replace(/<[^>]+>/g, " ");
-    return (itemTraits ?? []).includes("incapacitation") || /\([^()]*\bincapacitation\b[^()]*\)/i.test(text) ? ["incapacitation"] : [];
-}
 
 /** (12-19, Astra round 3 P4) the first Surge part that isn't this one (keeps the two 17th-level pickers apart) */
 export const otherPart = (part) => Object.keys(SURGE_PARTS).find((k) => k !== part);
