@@ -532,7 +532,7 @@ OPS.payCard = async ({ actorUuid, messageId, cost, use, reqId, from }) => {
 };
 /** Run an operation: here if this is the active GM, else on the GM's client. */
 export function run(op, args = {}) {
-    if (isGM()) return OPS[op](args);
+    if (isGM()) return autoFromSocket({ op, args });
     if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in for this.");
     game.socket.emit(SOCKET, { type: "auto", op, args: { ...args, from: game.user.id } });
 }
@@ -551,6 +551,9 @@ export async function autoFromSocket({ op, args }) {
     if (!OPS[op]) return;
     const from = args?.from, toSender = (text) => { if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text: scrubHidden(text) }); };
     try {
+        // (12-19, round 21) an evolving stand: only the current Act's Stand Ability works (checked on the GM for every card's op)
+        const gate = actGate(actorFrom(args?.actorUuid), args?.messageId ? game.messages?.get?.(args.messageId)?.item : null);
+        if (gate) { const r = refuse(gate); toSender(r.text); return r; }
         const r = await OPS[op](args);
         if (r instanceof Refusal) toSender(r.text);
         return r;
@@ -1517,6 +1520,230 @@ async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
     return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines.length ? lines : ["The GM resolves it."]);
 }
 
+
+/* ==================================================================== */
+/* Type actions (12-19, round 21): Vessel, Living Vessel, Vessel Guard    */
+/* (Bound); Worn Stand (Integrated); Switch Acts (Evolving); Possession   */
+/* and Leave Host (Suicidal)                                              */
+/* ==================================================================== */
+const hasFeat = (a, slug) => !!a?.itemTypes?.feat?.some((i) => i.system?.slug === slug);
+const typeUser = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
+const DAY = 86400;
+const dayOf = (t = game.time.worldTime) => Math.floor(t / DAY);
+/** A free square next to a token (the first of the eight around it that no other token covers), in grid squares. */
+function freeNextTo(t, scene = canvas.scene) {
+    const g = scene.grid.size, me = sq(t), taken = (x, y) => scene.tokens.some((o) => o.id !== t.id && !o.hidden && x >= Math.round(o.x / g) && x < Math.round(o.x / g) + (o.width ?? 1) && y >= Math.round(o.y / g) && y < Math.round(o.y / g) + (o.height ?? 1));
+    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+        const x = dx > 0 ? me.x + me.w : dx < 0 ? me.x - 1 : me.x, y = dy > 0 ? me.y + me.h : dy < 0 ? me.y - 1 : me.y;
+        if (x >= 0 && y >= 0 && !taken(x, y)) return { x: x * g, y: y * g };
+    }
+    return { x: t.x + (t.width ?? 1) * g, y: t.y };
+}
+
+/* ---------- Evolving: the current Act ---------- */
+/** The user's Acts: Act One is the Stand Ability not granted by Act Two or Act Three. [{ act, item }] */
+export function actsOf(user) {
+    if (!hasFeat(user, "evolving-stand")) return [];
+    const abil = (user.itemTypes?.feat ?? []).filter((i) => i.system?.traits?.otherTags?.includes("stand-ability"));
+    const actOf = (i) => { const by = i.grantedBy?.system?.slug; return by === "act-two" ? 2 : by === "act-three" ? 3 : 1; };
+    return abil.map((item) => ({ act: actOf(item), item })).sort((a, b) => a.act - b.act);
+}
+const ACT_NAME = ["", "Act One", "Act Two", "Act Three"];
+export const currentAct = (user) => Number(user?.getFlag?.(MODULE_ID, "act") ?? 1) || 1;
+/** Why an evolving stand's card can't be used now (its Act isn't the current one), or null. */
+export function actGate(actor, item) {
+    const user = typeUser(actor);
+    if (!item || !user || !hasFeat(user, "evolving-stand")) return null;
+    const acts = actsOf(user);
+    if (acts.length < 2) return null;
+    const slug = item.system?.slug ?? "";
+    const own = acts.find((a) => slug === a.item.system.slug || slug.startsWith(`${a.item.system.slug}-`));
+    if (!own) return null;
+    const cur = currentAct(user);
+    return own.act === cur ? null : `${own.item.name} is ${ACT_NAME[own.act]}; your stand is in ${ACT_NAME[cur]}. Switch Acts first (1 action).`;
+}
+OPS.switchAct = async ({ actorUuid, act }) => {
+    const user = typeUser(actorFrom(actorUuid));
+    if (!hasFeat(user, "evolving-stand")) return refuse("Switch Acts: only an evolving stand has Acts.");
+    const acts = actsOf(user), want = acts.find((a) => a.act === Number(act));
+    if (acts.length < 2) return refuse("Switch Acts: your stand needs at least two Acts (Act Two comes at 7th level).");
+    if (!want) return refuse("Switch Acts: your stand hasn't unlocked that Act.");
+    const cur = currentAct(user);
+    if (want.act === cur) return refuse(`Switch Acts: your stand is already in ${ACT_NAME[cur]}.`);
+    await user.setFlag(MODULE_ID, "act", want.act);
+    return card(user, `${user.name}'s stand switches to ${ACT_NAME[want.act]}`, [`Now: ${esc(want.item.name)}. Only this Act's Stand Ability works until you switch again.`, `Was: ${ACT_NAME[cur]} (${esc(acts.find((a) => a.act === cur)?.item.name ?? "")}).`]);
+};
+
+/* ---------- Integrated: Worn Stand ---------- */
+OPS.wornToggle = async ({ actorUuid }) => {
+    const user = typeUser(actorFrom(actorUuid)), stand = standActor(user), scene = canvas.scene;
+    if (!hasFeat(user, "integrated-stand")) return refuse("Worn Stand: only an integrated stand merges with its user.");
+    if (!stand) return refuse("Worn Stand: you have no stand built yet.");
+    const worn = user.itemTypes.effect.find((e) => e.name === "Effect: Worn Stand");
+    const ut = tokenOf(user, scene);
+    if (worn) {
+        await worn.delete();
+        let where = "";
+        if (ut && !scene.tokens.some((t) => t.actor?.id === stand.id)) {
+            const p = freeNextTo(ut, scene);
+            await scene.createEmbeddedDocuments("Token", [(await stand.getTokenDocument({ x: p.x, y: p.y })).toObject()]);
+            where = " into an adjacent space";
+        }
+        return card(user, `${user.name}'s stand separates${where} (Worn Stand)`, ["It acts from its own space again; the merged bonuses end."]);
+    }
+    await putEffect(user, "Effect: Worn Stand", { flags: { origin: user.uuid } });
+    const st = scene ? scene.tokens.filter((t) => t.actor?.id === stand.id).map((t) => t.id) : [];
+    if (st.length) await scene.deleteEmbeddedDocuments("Token", st);
+    const lv = lvOf(user);
+    return card(user, `${user.name} merges with the stand (Worn Stand)`, [`It shares your space: your unarmed Strikes use its attack modifier and damage, and Act Together happens from your space.`, `Ghostly resistance ${lv >= 17 ? Math.floor(lv * 3 / 4) : Math.max(1, Math.floor(lv / 2))} (not force, spirit, ghost touch or area)${lv >= 7 ? "; +1 status to Athletics (Second Skin)" : ""}.`]);
+};
+
+/* ---------- Bound: Vessel, Living Vessel, Vessel Guard ---------- */
+export const vesselOf = (user) => user?.getFlag?.(MODULE_ID, "vessel") ?? null;
+OPS.vesselBind = async ({ actorUuid, name, itemId = null, tokenId = null, move = false }) => {
+    const user = typeUser(actorFrom(actorUuid)), lv = lvOf(user);
+    if (!hasFeat(user, "bound-stand")) return refuse("Vessel: only a bound stand lives in an object.");
+    if (move && lv < 13) return refuse("Living Vessel comes at 13th level.");
+    const item = itemId ? user.items.get(itemId) : null, vt = tokenId ? canvas.scene?.tokens.get(tokenId) : null;
+    if (vt && !move) return refuse("Vessel: binding the stand to a vehicle is Living Vessel (13th level).");
+    if (vt && vt.actor?.type !== "vehicle") return refuse(`Living Vessel: ${shownName(vt)} isn't a vehicle.`);
+    const label = String(vt?.name ?? item?.name ?? name ?? "").trim().slice(0, 80);
+    if (!label) return refuse("Vessel: name the object (or pick an item you hold).");
+    const was = vesselOf(user), gone = was?.itemId && !user.items.get(was.itemId);
+    if (!move && was && was.day === dayOf() && !gone) return refuse(`Vessel: your stand is already bound to ${esc(was.name)} today.${lv >= 13 ? " Living Vessel (1 action) moves it." : ""}`);
+    await user.setFlag(MODULE_ID, "vessel", { name: label, itemId: item?.id ?? null, tokenId: vt?.id ?? null, day: dayOf() });
+    const lines = [`Bound to ${esc(label)}${vt ? " (a vehicle)" : ""}${item?.type === "weapon" ? ": Strikes with it can use the stand's attack modifier and damage" : ""}.`, `Hardness ${lv}. While the stand is manifested, it can't be disarmed or taken from you against your will.`];
+    if (was && was.name !== label) lines.push(`Left: ${esc(was.name)}.`);
+    return card(user, move ? `Living Vessel: ${user.name}'s stand moves into ${label}` : `${user.name} binds the stand to ${label} (Vessel)`, lines);
+};
+OPS.vesselGuard = async (args) => storeQueue(typeUser(actorFrom(args.actorUuid)), "vesselGuard", () => vesselGuardNow(args));
+async function vesselGuardNow({ actorUuid }) {
+    const user = typeUser(actorFrom(actorUuid)), lv = lvOf(user), v = vesselOf(user);
+    if (!hasFeat(user, "bound-stand")) return refuse("Vessel Guard: only a bound stand's vessel can take the blow.");
+    if (!v) return refuse("Vessel Guard: bind the vessel first (the Vessel card).");
+    const held = v.itemId ? user.items.get(v.itemId) : null;
+    if (v.tokenId || (v.itemId && !held?.isHeld)) return refuse(`Vessel Guard: you must be holding ${esc(v.name)}.`);
+    const hit = user.getFlag(MODULE_ID, "lastHit");
+    const rk = roundKey();
+    const fresh = hit && !hit.guarded && (hit.round ? hit.round === rk : !rk && Date.now() - hit.at < 120000);
+    if (!fresh) return refuse("Vessel Guard: no hit to answer (its trigger is a Strike hitting you).");
+    if (rk && user.getFlag(MODULE_ID, "vesselGuardRound") === rk) return refuse("Vessel Guard: once per round.");
+    const hp = user.system.attributes.hp, back = Math.min(lv, hit.loss, hp.max - hp.value);
+    if (rk) await user.setFlag(MODULE_ID, "vesselGuardRound", rk);
+    await user.setFlag(MODULE_ID, "lastHit", { ...hit, guarded: true });
+    await user.update({ "system.attributes.hp.value": hp.value + back }, QUIET);
+    return card(user, `Vessel Guard: ${esc(v.name)} takes the blow (reaction)`, [`The hit's damage is reduced by the vessel's Hardness ${lv}: ${back} Hit Points back (it dealt ${hit.loss}).`]);
+}
+
+/* ---------- Suicidal: Possession and Leave Host ---------- */
+const riderEffect = (actor) => actor?.itemTypes?.effect?.find((e) => e.name === "Effect: Possessing") ?? null;
+const hostEffect = (actor) => actor?.itemTypes?.effect?.find((e) => e.name === "Effect: Possessed") ?? null;
+async function makeEffect(actor, name, flags, description, rules = []) {
+    const [e] = await actor.createEmbeddedDocuments("Item", [{ type: "effect", name, img: "icons/magic/unholy/silhouette-evil-horned-giant.webp", system: { description: { value: description }, duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, start: { value: game.time.worldTime }, rules, tokenIcon: { show: true } }, flags: { [MODULE_ID]: flags } }]);
+    return e;
+}
+OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "" }) => {
+    const me = actorFrom(actorUuid), lv = lvOf(me), scene = canvas.scene;
+    if (!hasFeat(me, "suicidal-stand")) return refuse("Possession: only a suicidal stand possesses.");
+    if (lv < 7) return refuse("Possession comes at 7th level.");
+    if (riderEffect(me)) return refuse("Possession: you're already inside a host (Leave Host first).");
+    const mt = tokenOf(me, scene);
+    const t = toks(targetIds)[0];
+    if (!t && objectName) {
+        await makeEffect(me, "Effect: Possessing", { object: String(objectName).slice(0, 80) }, `<p>Inside ${esc(objectName)}.</p>`);
+        return card(me, `${me.name} slips into ${String(objectName).slice(0, 80)} (Possession)`, ["You're inside the held object. Leave Host takes 1 action."]);
+    }
+    if (!t?.actor || !mt) return refuse("Possession: target the adjacent creature (or name a held object).");
+    if (M.tokenDistance(sq(mt), sq(t)) > 5) return refuse(`Possession: ${shownName(t)} isn't adjacent.`);
+    if (hostEffect(t.actor)) return refuse(`Possession: ${shownName(t)} already carries a stand.`);
+    const imm = t.actor.getFlag(MODULE_ID, "possessionImmune");
+    if (imm && imm.until > game.time.worldTime && imm.by === me.uuid) return refuse(`Possession: ${shownName(t)} resisted you today and is immune for 1 day.`);
+    const unconscious = t.actor.itemTypes?.condition?.some((c) => c.slug === "unconscious");
+    const ally = mt.disposition === t.disposition;
+    const noSaveNeeded = unconscious || (willing && ally);
+    const lines = [];
+    if (!noSaveNeeded) {
+        if (!hasSave(t.actor, "will")) return refuse(noSave(shownName(t), "Will", "Possession"));
+        const d = await rollSave(t.actor, "will", standDC(me), { label: "Possession", traits: ["incapacitation"], origin: me, quiet: !!t.hidden });
+        if (d === null) return refuse(noSave(shownName(t), "Will", "Possession"));
+        if (d >= 2) {
+            await t.actor.setFlag(MODULE_ID, "possessionImmune", { by: me.uuid, until: game.time.worldTime + DAY });
+            return card(me, `Possession: ${shownName(t)} resists`, [`${esc(shownName(t))}: ${DEGREE[d]}. It's immune to your Possession for 1 day.`], { gmOnly: !!t.hidden });
+        }
+        lines.push(`${esc(shownName(t))}: ${DEGREE[d]} (unwilling: it tries again at the end of each of its turns).`);
+    } else lines.push(unconscious ? "It's unconscious: no save." : "It's willing: no save.");
+    const unwilling = !noSaveNeeded;
+    await makeEffect(me, "Effect: Possessing", { host: t.uuid, hostActor: t.actor.uuid, unwilling }, `<p>Inside ${esc(t.name)}: you share its space and move with it. Area effects that hit it also hit you.</p>`);
+    await makeEffect(t.actor, "Effect: Possessed", { rider: me.uuid, riderToken: mt.uuid, unwilling, since: game.time.worldTime, drained: 0 }, `<p>Carries ${esc(me.name)}. Damage it takes is split: half to it, half to the stand.</p>`);
+    await mt.update({ x: t.x, y: t.y }, { animate: false, [MODULE_ID]: { follow: true } });
+    lines.push("You share its space and move with it, and can Strike through its body with your numbers or its weapon's damage die.", "Damage it takes is split: it takes half and you take the other half. Area effects that hit it also hit you.", "Price: each hour a living host carries you, it's drained 1 more (ends 1 day after you leave). Leave Host takes 1 action.");
+    return card(me, `${me.name} possesses ${shownName(t)} (Possession)`, lines, { gmOnly: !!t.hidden });
+};
+async function eject(me, { stun = false, why = "" } = {}) {
+    const e = riderEffect(me), scene = canvas.scene;
+    if (!e) return null;
+    const host = e.getFlag(MODULE_ID, "host") ? fromUuidSync(e.getFlag(MODULE_ID, "host")) : null;
+    const he = hostEffect(host?.actor);
+    if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) await he.delete();
+    await e.delete();
+    const mt = tokenOf(me, scene);
+    if (mt && host) { const p = freeNextTo(host, scene); await mt.update({ x: p.x, y: p.y }, { animate: false, [MODULE_ID]: { follow: true } }); }
+    if (stun) await addCondition(me, "stunned", 1);
+    return host;
+}
+OPS.leaveHost = async ({ actorUuid }) => {
+    const me = actorFrom(actorUuid);
+    if (!riderEffect(me)) return refuse("Leave Host: you aren't inside a host.");
+    const obj = riderEffect(me).getFlag(MODULE_ID, "object");
+    const host = await eject(me);
+    return card(me, `${me.name} leaves ${obj ? obj : host ? shownName(host, "its host") : "its host"} (Leave Host)`, ["Into an adjacent space."]);
+};
+/** GM hooks: the rider moves with its host; a host's damage is split; an unwilling host saves at the end of its turns; the hourly Price. */
+Hooks.on("updateToken", (doc, changes, options) => {
+    if (!isGM() || options?.[MODULE_ID]?.follow || !("x" in changes || "y" in changes)) return;
+    const he = hostEffect(doc.actor);
+    if (!he) return;
+    const rt = fromUuidSync(he.getFlag(MODULE_ID, "riderToken") ?? "");
+    if (rt && rt.parent?.id === doc.parent?.id) rt.update({ x: doc.x, y: doc.y }, { animate: false, [MODULE_ID]: { follow: true } }).catch((e) => console.error(MODULE_ID, e));
+});
+async function splitHostDamage(host, loss) {
+    const he = hostEffect(host);
+    const rider = he ? actorFrom(he.getFlag(MODULE_ID, "rider")) : null;
+    if (!rider) return;
+    const hostTakes = Math.floor(loss / 2), riderTakes = loss - hostTakes;
+    const hp = host.system.attributes.hp;
+    await host.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + riderTakes) }, QUIET);
+    const rh = rider.system.attributes.hp, fromTemp = Math.min(rh.temp ?? 0, riderTakes);
+    await rider.update({ "system.attributes.hp.temp": (rh.temp ?? 0) - fromTemp, "system.attributes.hp.value": Math.max(0, rh.value - (riderTakes - fromTemp)) });
+    const t = tokenOf(host);
+    await card(rider, `Possession: the hit is split${t?.hidden ? " (hidden host, GM only)" : ""}`, [`${esc(t ? (t.hidden ? t.name : shownName(t)) : host.name)} takes ${hostTakes}; ${esc(rider.name)} takes ${riderTakes} (of ${loss}).`], { gmOnly: !!t?.hidden });
+}
+async function possessionTurnEnd(pt) {
+    const he = hostEffect(pt.actor);
+    if (!he?.getFlag(MODULE_ID, "unwilling")) return;
+    const me = actorFrom(he.getFlag(MODULE_ID, "rider"));
+    if (!me) return;
+    const d = await rollSave(pt.actor, "will", standDC(me), { label: "Possession", traits: ["incapacitation"], origin: me, quiet: !!pt.hidden });
+    if (d === null) return card(me, "Possession: the host's save gave no result", ["The GM rolls it by hand."], { gmOnly: true });
+    if (d >= 2) {
+        await pt.actor.setFlag(MODULE_ID, "possessionImmune", { by: me.uuid, until: game.time.worldTime + DAY });
+        await eject(me, { stun: true });
+        return card(me, `Possession: ${shownName(pt, "the host")} throws ${me.name} out`, [`${DEGREE[d]}: ${esc(me.name)} lands in an adjacent space, stunned 1. The host is immune for 1 day.`]);
+    }
+    return card(me, `Possession: ${shownName(pt, "the host")} fails to throw ${me.name} out`, [`${DEGREE[d]}.`], { gmOnly: !!pt.hidden });
+}
+Hooks.on("updateWorldTime", (now) => {
+    if (!isGM()) return;
+    for (const t of canvas.scene?.tokens ?? []) {
+        const he = hostEffect(t.actor);
+        if (!he) continue;
+        const living = !t.actor.traits?.has?.("undead") && !t.actor.traits?.has?.("construct") && t.actor.type !== "vehicle";
+        const hours = Math.floor((now - (he.getFlag(MODULE_ID, "since") ?? now)) / 3600), done = he.getFlag(MODULE_ID, "drained") ?? 0;
+        if (!living || hours <= done) continue;
+        (async () => { await he.setFlag(MODULE_ID, "drained", hours); await raiseCondition(t.actor, "drained", hours - done); await card(actorFrom(he.getFlag(MODULE_ID, "rider")), `Possession's Price: ${shownName(t, "the host")} is drained`, [`${hours} hour${hours > 1 ? "s" : ""} carried: drained ${hours - done} more.`], { gmOnly: !!t.hidden }); })().catch((e) => console.error(MODULE_ID, e));
+    }
+});
+
 /* Free uses and quickened (Time Skip, Accelerate, Rage Field's 17th-level free surge). */
 OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     const actor = actorFrom(actorUuid);
@@ -1948,6 +2175,10 @@ Hooks.on("updateActor", (actor, changes, options) => {
     if (before === undefined) return;
     const hp = actor.system.attributes?.hp;
     const loss = before - ((hp?.value ?? 0) + (hp?.temp ?? 0));
+    // (12-19, round 21) Vessel Guard's trigger (the last hit a bound user took) and Possession's split (a host's damage)
+    if (loss > 0 && actor.type === "character" && actor.itemTypes?.action?.some((i) => i.system.slug === "vessel-guard"))
+        actor.setFlag(MODULE_ID, "lastHit", { loss, round: roundKey(), at: Date.now(), guarded: false }).catch((e) => console.error(MODULE_ID, e));
+    if (loss > 0 && hostEffect(actor)) splitHostDamage(actor, loss).catch((e) => console.error(MODULE_ID, e));
     const holds = (a) => a?.itemTypes?.feat?.some((i) => ["pain-link", "shared-fate", "redirect-misfortune"].includes(i.system.slug));
     if (loss > 0 && actor.type === "character" && (holds(actor) || holds(standActor(actor))))
         onUserDamaged(actor, loss).catch((e) => console.error(MODULE_ID, e));
@@ -2152,6 +2383,7 @@ async function turnChange(combat, prevId, prevRound) {
             await combat.update({ [`flags.${MODULE_ID}.untilEnd.-=${pt.id}`]: null }, QUIET);
         }
         await runTimers(combat, scene, { ended: prev });
+        await possessionTurnEnd(pt);
         for (const z of combat.getFlag(MODULE_ID, "zones") ?? []) if (M.zoneSpec(z.slug, 1)?.when === "end" && zoneHas(z, pt, lvOf(actorFrom(z.owner)))) await zoneTick(z, pt);
         const iron = effectOn(pt.actor, "Effect: Iron Loss");
         if (iron && (iron.system.badge?.value ?? 0) >= 3) {
@@ -2333,6 +2565,9 @@ export function abilityButtons(item, actor, button, message = null) {
     const A = { actorUuid: actor.uuid, messageId: message?.id ?? null };
     const T = () => targetsNow().map((t) => t.id);
     const add = (label, fn, at = 1) => { if (lv >= at) out.push(button(label, fn)); };
+    // (12-19, round 21) an evolving stand's card from an Act that isn't current: one note button instead of its actions
+    const gate = actGate(actor, item);
+    if (gate) return [button("Not the current Act (Switch Acts first)", () => ui.notifications.warn(gate))];
     switch (slug) {
         // group 2
         case "slow-shot":
@@ -2395,6 +2630,48 @@ export function abilityButtons(item, actor, button, message = null) {
             break;
         // group 3
         // (12-19, round-20 button pass) each action's own card gets the same dedicated handler as the parent, on both sheets
+        // (12-19, round 21) type actions
+        case "vessel":
+        case "living-vessel":
+        case "living-vessel-feature": {
+            const pick = async (move) => {
+                const u = typeUser(actor), held = (u.items ?? []).filter((i) => ["weapon", "shield", "equipment", "backpack", "consumable", "treasure"].includes(i.type) && (i.isHeld || i.isEquipped));
+                const vt = move ? targetsNow().find((t) => t.actor?.type === "vehicle") : null;
+                const r = await promptForm(move ? "Living Vessel: the new vessel" : "Vessel: bind the stand (today)", `${vt ? `<p>Targeted vehicle: ${esc(vt.name)}</p><div class="form-group"><label><input type="checkbox" name="vehicle" checked> bind to the vehicle</label></div>` : ""}<div class="form-group"><label>Held item</label><select name="itemId"><option value="">(an object, named below)</option>${held.map((i) => `<option value="${i.id}">${esc(i.name)}</option>`).join("")}</select></div><div class="form-group"><label>Object</label><input name="name" placeholder="object you hold or touch"></div>`);
+                if (r) run("vesselBind", { ...A, itemId: r.itemId || null, name: r.name, tokenId: vt && r.vehicle ? vt.id : null, move });
+            };
+            if (slug === "vessel") add("Bind the vessel (today)", () => pick(false));
+            if (slug !== "vessel" || lv >= 13) add("Move into a new object or vehicle (Living Vessel)", () => pick(true), 13);
+            break;
+        }
+        case "vessel-guard":
+            add("Vessel Guard: the vessel takes the hit (reaction)", () => run("vesselGuard", { ...A }));
+            break;
+        case "worn-stand":
+        case "worn-stand-feature":
+            add(typeUser(actor)?.itemTypes?.effect?.some((e) => e.name === "Effect: Worn Stand") ? "Separate the stand (Worn Stand)" : "Merge with the stand (Worn Stand)", () => run("wornToggle", { ...A }));
+            break;
+        case "switch-acts":
+        case "evolving-stand": {
+            const u = typeUser(actor), acts = actsOf(u);
+            if (acts.length >= 2) add(`Switch Acts (now ${ACT_NAME[currentAct(u)]})`, async () => {
+                const r = await promptForm("Switch Acts", `<div class="form-group"><select name="act">${acts.filter((a) => a.act !== currentAct(u)).map((a) => `<option value="${a.act}">${ACT_NAME[a.act]}: ${esc(a.item.name)}</option>`).join("")}</select></div>`);
+                if (r) run("switchAct", { ...A, act: Number(r.act) });
+            });
+            break;
+        }
+        case "possession":
+        case "possession-feature":
+        case "leave-host": {
+            const inside = !!riderEffect(actor);
+            if (slug !== "leave-host" && !inside) add("Possess the targeted adjacent creature", async () => {
+                const t = targetsNow()[0];
+                const r = await promptForm("Possession", t ? `<p>${esc(t.name)}</p><div class="form-group"><label><input type="checkbox" name="willing"> it's willing (an ally)</label></div>` : `<p>No creature targeted: enter a held object.</p><div class="form-group"><input name="objectName" placeholder="held object"></div>`);
+                if (r) run("possess", { ...A, targetIds: T(), willing: !!r.willing, objectName: r.objectName ?? "" });
+            }, 7);
+            if (slug === "leave-host" || inside) add("Leave the host (1 action)", () => run("leaveHost", { ...A }), 7);
+            break;
+        }
         case "pain-link":
         case "pain-link-link":
         case "pain-link-surge":
@@ -2545,7 +2822,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -2935,7 +3212,8 @@ async function boostStand(user) {
     if (user.rollOptions?.all?.["stand-type:bound"]) {
         // the vessel: the held weapon (the one with the most damage dice when two are held); the effect's ChoiceSet is for applying it by
         // hand, so here it is resolved in place — a ChoiceSet with two or more weapons would wait on a dialog for the GM.
-        const vessel = user.itemTypes.weapon.filter((w) => w.isHeld).sort((a, b) => (b.system.damage?.dice ?? 1) - (a.system.damage?.dice ?? 1))[0];
+        const bound = vesselOf(user)?.itemId ? user.items.get(vesselOf(user).itemId) : null;
+        const vessel = (bound?.type === "weapon" && bound.isHeld ? bound : null) ?? user.itemTypes.weapon.filter((w) => w.isHeld).sort((a, b) => (b.system.damage?.dice ?? 1) - (a.system.damage?.dice ?? 1))[0];
         if (!vessel) return;
         const src = await effectSource("Effect: Boost Eidolon (Vessel)");
         if (!src) return;

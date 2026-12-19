@@ -254,7 +254,7 @@ test("direct saves: a missing result is null (never a failure); every direct rol
     assert.equal(await A.rollSave({ saves: {} }, "will", 23), null);
     const src = (await import("node:fs")).readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8").split("\n");
     const calls = src.map((l, i) => [l, i]).filter(([l]) => /await rollSave\(/.test(l));
-    assert.equal(calls.length, 6, "resolve() (round 20), Bomb Touch, Pain Link, Redirect Misfortune, Erasure, Gravity Flip");
+    assert.equal(calls.length, 8, "resolve() (round 20), Bomb Touch, Pain Link, Redirect Misfortune, Erasure, Gravity Flip, Possession and its end-of-turn save (round 21)");
     for (const [l, i] of calls) assert.match(src[i + 1], /d === null/, `line ${i + 1}: ${l.trim()}`);
 });
 
@@ -361,4 +361,89 @@ test("refunds: a payment made elsewhere during the save, or just before, is neve
             assert.equal(t.user.system.resources.focus.value, 1, "no second debit");
         }
     }
+});
+
+// (12-19, Astra round 20) behaviour checks for the round-20 findings
+function r20Setup({ level = 17, focus = 2 } = {}) {
+    const t = directSetup();
+    t.user.level = level; t.user.system.resources.focus.value = focus;
+    const target = t.canvas.scene.tokens.get("diego").actor;
+    target.saves.reflex = target.saves.will;
+    target.applyDamage = async () => {};
+    target.name = "Diego";
+    const formulas = [];
+    globalThis.CONFIG = { Dice: { rolls: [class DamageRoll { constructor(f) { formulas.push(f); this.formula = f; this.total = 10; this.instances = [{ total: 10, type: "bludgeoning" }]; } async evaluate() { return this; } async toMessage() {} }] } };
+    const sent = []; game.socket = { emit: (s, d) => sent.push(d) };
+    const send = (op, extra = {}) => A.autoFromSocket({ op, args: { actorUuid: t.user.uuid, targetIds: ["diego"], messageId: "m1", from: "p1", ...extra } });
+    return { ...t, target, formulas, sent, send };
+}
+test("round 20: a paid surge blow keeps surge:true through a Stored blows edit; an edited row can't add surge; discard frees it", async () => {
+    const t = r20Setup();
+    t.setResult({ degreeOfSuccess: 2 });
+    await t.send("phaseStoreSurge", { where: "Door" });
+    assert.equal(t.user.system.resources.focus.value, 1);
+    const door = t.flags.phase[0];
+    await t.send("store", { key: "phase", entries: [{ keep: 0, where: "Door" }, { where: "Gate", dice: "2d8", type: "piercing", surge: true }] });
+    assert.deepEqual(t.flags.phase, [door, { where: "Gate", dice: "2d8", type: "piercing" }], "the surge is kept; the forged flag is dropped");
+    await t.send("store", { key: "phase", entries: [{ keep: 0, where: "Door" }, { keep: 0, where: "Door" }] });
+    assert.equal(t.flags.phase.length, 1, "one stored surge can't be kept twice");
+    await t.send("phaseRelease", { index: 0, entry: door });
+    assert.ok(t.formulas.includes("(11d6+18)[bludgeoning]"), t.formulas.join(" "));
+    await t.send("phaseStoreSurge", { where: "Door" });
+    await t.send("store", { key: "phase", entries: [] });
+    assert.deepEqual(t.flags.phase, [], "discarded");
+});
+test("round 20: payment refusals go back to the requester (Card Burst, Surge Blow at zero points)", async () => {
+    const t = r20Setup({ focus: 0 });
+    t.flags.deck = [{ name: "cart", bulk: "4" }];
+    await t.send("cardFlick", { index: 0, entry: t.flags.deck[0], surge: true });
+    await t.send("phaseStoreSurge", { where: "Door" });
+    const toP1 = t.sent.filter((x) => x.type === "notice" && x.to === "p1").map((x) => x.text);
+    assert.equal(toP1.length, 2, JSON.stringify(t.sent));
+    assert.match(toP1[0], /^Card Burst: /);
+    assert.equal(t.flags.deck.length, 1, "the cart stays");
+    assert.equal((t.flags.phase ?? []).length, 0);
+});
+test("round 20: an eligible save that throws is no result: cart, point and use restored", async () => {
+    const t = r20Setup({ focus: 2 });
+    t.flags.deck = [{ name: "cart", bulk: "4" }];
+    t.target.saves.reflex = { roll: async () => { throw new Error("rejected roll"); } };
+    await t.send("cardFlick", { index: 0, entry: t.flags.deck[0], surge: true });
+    assert.equal(t.flags.deck.length, 1);
+    assert.equal(t.user.system.resources.focus.value, 2);
+    assert.ok(!t.msg.flags.used && !t.msg.flags.spent, JSON.stringify(t.msg.flags));
+    assert.match(t.sent.at(-1).text, /no result|gave no result/);
+});
+test("round 20: Unfold once per turn before 9th (different papers, the second stays sealed); at 9th both unfold", async () => {
+    for (const level of [8, 9]) {
+        const t = r20Setup({ level });
+        t.setResult({ degreeOfSuccess: 2 });
+        t.flags.seals = [{ name: "fire paper", type: "fire" }, { name: "cold paper", type: "cold" }];
+        await t.send("unfold", { index: 0, entry: t.flags.seals[0] });
+        await t.send("unfold", { actorUuid: "Actor.stand", index: 0, entry: t.flags.seals[0] });
+        if (level === 8) { assert.deepEqual(t.flags.seals.map((x) => x.name), ["cold paper"]); assert.match(t.sent.at(-1).text, /only once per turn/); }
+        else assert.deepEqual(t.flags.seals, []);
+        if (level === 8) { game.combat.turn = 1; await t.send("unfold", { index: 0, entry: t.flags.seals[0] }); assert.deepEqual(t.flags.seals, [], "next turn it works"); }
+    }
+});
+test("round 20: Pain Flare checks the trigger and the round before paying, pays once, refunds on no result", async () => {
+    const t = r20Setup({ level: 7, focus: 2 });
+    const eff = { name: "Effect: Pain Link", flags: { origin: "Actor.stand" }, getFlag(m, k) { return this.flags[k]; }, async setFlag(m, k, v) { this.flags[k] = v; } };
+    t.target.itemTypes.effect = [eff];                                // a link recorded under the stand still counts as the user's
+    await t.send("painFlare");
+    assert.match(t.sent.at(-1).text, /hasn't taken damage through the link/);
+    assert.equal(t.user.system.resources.focus.value, 2);
+    eff.flags.linkHit = { round: "c1:3", at: Date.now(), flared: false };
+    t.setResult(null);
+    await t.send("painFlare");
+    assert.equal(t.user.system.resources.focus.value, 2, "no result: the point is given back");
+    assert.equal(eff.flags.linkHit.flared, false, "and the trigger is still open");
+    t.setResult({ degreeOfSuccess: 1 });
+    await t.send("painFlare");
+    assert.equal(t.user.system.resources.focus.value, 1);
+    assert.ok(t.formulas.includes("(8d6)[mental]"), t.formulas.join(" "));
+    eff.flags.linkHit = { round: "c1:3", at: Date.now(), flared: false };
+    await t.send("painFlare");
+    assert.match(t.sent.at(-1).text, /once per round/);
+    assert.equal(t.user.system.resources.focus.value, 1);
 });

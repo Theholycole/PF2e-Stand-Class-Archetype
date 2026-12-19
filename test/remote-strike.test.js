@@ -215,3 +215,15 @@ test("round 20 button pass: Pain Link, Paper Seal and Phase Store action cards g
     assert.ok(op.indexOf("refuse(`Phase Store holds") < op.indexOf("payOrRefuse("));
     assert.match(op, /surge: true/);
 });
+
+test("round 20: Pain Link records the user from either sheet; automatic damage and transfer read the same user; timers spare another source", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /putEffect\(t\.actor, "Effect: Pain Link", \{ flags: \{ origin: user\.uuid \}/);
+    assert.match(src, /const e = linkOf\(t, actor\);/);
+    assert.match(src, /removeCondition\(user, c\.slug\)/);
+    assert.match(src, /pickConditions\(linkUser\(actor\)\)/);
+    assert.match(src, /holds\(actor\) \|\| holds\(standActor\(actor\)\)/);
+    assert.match(src, /\["immobilized", "start-user"\]/);
+    assert.match(src, /o\.timers = \(o\.timers \?\? \[\]\)\.filter\(\(\[x\]\) => !\(pre\.has\(x\)/);
+    assert.match(src, /const d = await rollSave\(t\.actor, save, dc/);
+});
