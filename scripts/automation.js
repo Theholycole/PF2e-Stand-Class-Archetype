@@ -1705,7 +1705,9 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     if (imm && imm.until > game.time.worldTime && imm.by === me.uuid) return refuse(`Possession: ${shownName(t)} resisted you today and is immune for 1 day.`);
     const unconscious = t.actor.itemTypes?.condition?.some((c) => c.slug === "unconscious");
     // (round 22) willingness isn't a faction: an ally on your side is taken at its word; anyone else's willingness is the GM's call
-    const ally = mt.disposition === t.disposition, byGM = !from || !!game.users?.get?.(from)?.isGM;
+    // (round 23) "on your side" means the same PF2e alliance (party / opposition), both known: matching dispositions prove nothing
+    const sideOf = (a) => a?.alliance ?? null;
+    const ally = !!sideOf(me) && sideOf(me) === sideOf(t.actor), byGM = !from || !!game.users?.get?.(from)?.isGM;
     let isWilling = false;
     if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications?.api?.DialogV2?.confirm?.({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
     const noSaveNeeded = unconscious || isWilling;
@@ -1734,8 +1736,9 @@ async function eject(me, { stun = false, why = "" } = {}) {
     const he = hostEffect(host?.actor);
     if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) {
         // (round 22) Price: the drained this possession gave ends 1 day after the rider leaves (only this source's share)
-        const n = Number(he.getFlag(MODULE_ID, "drained") ?? 0);
-        if (n > 0) await host.actor.setFlag(MODULE_ID, "possessionDrain", [...(host.actor.getFlag(MODULE_ID, "possessionDrain") ?? []), { amount: n, until: game.time.worldTime + DAY, by: me.uuid }]);
+        const n = Number(he.getFlag(MODULE_ID, "drained") ?? 0), cond = host.actor.itemTypes?.condition?.find((c) => c.slug === "drained");
+        // (round 23) the share belongs to this drained condition: if it's removed, the share is retired with it
+        if (n > 0 && cond) await host.actor.setFlag(MODULE_ID, "possessionDrain", [...(host.actor.getFlag(MODULE_ID, "possessionDrain") ?? []), { amount: Math.min(n, cond.value ?? n), until: game.time.worldTime + DAY, by: me.uuid, condId: cond.id }]);
         await he.delete();
     }
     await e.delete();
@@ -1792,12 +1795,24 @@ export async function possessionDrainRecover(actor, now = game.time.worldTime) {
     const list = actor?.getFlag?.(MODULE_ID, "possessionDrain") ?? [];
     const due = list.filter((x) => x.until <= now);
     if (!due.length) return 0;
-    const amount = due.reduce((a, x) => a + (Number(x.amount) || 0), 0);
     await actor.setFlag(MODULE_ID, "possessionDrain", list.filter((x) => x.until > now));
-    const cur = actor.itemTypes?.condition?.find((c) => c.slug === "drained");
-    if (cur) { const next = (cur.value ?? 1) - amount; if (next > 0) await cur.update({ "system.value.value": next }); else await cur.delete(); }
-    return amount;
+    // (round 23) only the drained condition the share went onto, and never more than it still has; a replacement is never touched
+    let taken = 0;
+    for (const x of due) {
+        const cur = actor.itemTypes?.condition?.find((c) => c.slug === "drained" && c.id === x.condId);
+        if (!cur) continue;
+        const share = Math.min(Number(x.amount) || 0, cur.value ?? 1), next = (cur.value ?? 1) - share;
+        if (next > 0) await cur.update({ "system.value.value": next }); else await cur.delete();
+        taken += share;
+    }
+    return taken;
 }
+/* (round 23) a drained condition that's removed takes Possession's share with it (a later drained is a new condition) */
+Hooks.on("deleteItem", (item) => {
+    if (!isGM() || item.type !== "condition" || item.slug !== "drained" || !item.actor) return;
+    const list = item.actor.getFlag(MODULE_ID, "possessionDrain") ?? [];
+    if (list.some((x) => x.condId === item.id)) item.actor.setFlag(MODULE_ID, "possessionDrain", list.filter((x) => x.condId !== item.id)).catch((e) => console.error(MODULE_ID, e));
+});
 Hooks.on("updateWorldTime", (now) => {
     if (!isGM()) return;
     const seen = new Set();
@@ -2641,18 +2656,20 @@ async function pickSize(title, sizes, extra = "") {
 }
 
 /** Store dialogs (Card Storage's deck, Phase Store's blows, Paper Seal's papers). */
-async function editStore(actor, key, { label, max, fields }) {
+async function editStore(actor, key, { label, max, fields, item = null, messageId = null }) {
     const list = storeOwner(actor).getFlag(MODULE_ID, key) ?? [];
     // (12-19, Astra round 20) a paid surge blow is shown locked (keep or discard); it goes back as a reference, so it keeps its dice
     const rows = Array.from({ length: max }, (_, i) => list[i]?.surge ? `<div class="form-group"><label>${i + 1}</label><span>${esc(list[i].where)}: surge blow (${esc(list[i].dice)}, paid)</span><label><input type="checkbox" name="discard${i}"> discard</label></div>` : `<div class="form-group"><label>${i + 1}</label>${fields.map((f) => f.options ? `<select name="${f.name}${i}">${f.options.map((o) => `<option value="${o}" ${list[i]?.[f.name] == o ? "selected" : ""}>${o}</option>`).join("")}</select>` : `<input type="text" name="${f.name}${i}" placeholder="${f.placeholder ?? ""}" value="${esc(list[i]?.[f.name] ?? "")}">`).join("")}</div>`).join("");
     const r = await promptForm(label, `<p>Leave a row's name empty to free it.</p>${rows}`);
     if (!r) return;
+    // (round 23) the Act may have changed while the editor was open: nothing is written (the GM checks the card again)
+    { const g = actGate(actor, item); if (g) return ui.notifications.warn(`${label}: ${g} Nothing was changed.`); }
     const out = [];
     for (let i = 0; i < max; i++) {
         if (list[i]?.surge) { if (!r[`discard${i}`]) out.push({ keep: i, where: list[i].where }); continue; }
         const e = Object.fromEntries(fields.map((f) => [f.name, r[`${f.name}${i}`]])); if (e[fields[0].name]) out.push(e);
     }
-    run("store", { actorUuid: actor.uuid, key, entries: out });
+    run("store", { actorUuid: actor.uuid, messageId, key, entries: out });
 }
 async function pickStored(actor, key, label, show) {
     const list = storeOwner(actor).getFlag(MODULE_ID, key) ?? [];
@@ -2829,7 +2846,7 @@ export function abilityButtons(item, actor, button, message = null) {
         case "card-storage-flick-a-card":
         case "card-storage-card-burst": {
             const cap = M.cardCap(lv), bulks = ["L", "1", "2", "3", "4", "6", "12"].filter((b) => bulkFits(b, lv));
-            if (["card-storage", "card-storage-store-or-draw"].includes(slug)) add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${cap} Bulk)`, max: 4, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: bulks }] }));
+            if (["card-storage", "card-storage-store-or-draw"].includes(slug)) add("Deck (store / pull out)", () => editStore(actor, "deck", { label: `Card Storage (cap ${cap} Bulk)`, max: 4, item, messageId: A.messageId, fields: [{ name: "name", placeholder: "object" }, { name: "bulk", options: bulks }] }));
             if (["card-storage", "card-storage-flick-a-card"].includes(slug)) add("Flick a card at target", async () => { const p = await pickStored(actor, "deck", "Which card?", (e) => `${e.name} (Bulk ${e.bulk}: ${M.cardDamage(e.bulk)})`); if (p) run("cardFlick", { ...A, targetIds: T(), ...p }); });
             if (["card-storage", "card-storage-card-burst"].includes(slug)) add("Card Burst at target (surge)", async () => { const p = await pickStored(actor, "deck", "Which card?", (e) => e.name); if (p) run("cardFlick", { ...A, targetIds: T(), ...p, surge: true }); }, 9);
             break;
@@ -2838,7 +2855,7 @@ export function abilityButtons(item, actor, button, message = null) {
         case "phase-store-store-a-blow":
         case "phase-store-surge-blow": {
             const showBlow = (e) => (e.surge ? `${e.where}: surge blow` : `${e.where}: ${e.dice} ${e.type}`);
-            if (slug !== "phase-store-surge-blow") add("Stored blows", () => editStore(actor, "phase", { label: "Phase Store", max: lv >= 17 ? 2 : 1, fields: [{ name: "where", placeholder: "object or surface" }, { name: "dice", placeholder: "weapon dice, e.g. 2d8" }, { name: "type", options: ["bludgeoning", "piercing", "slashing", "force"] }] }));
+            if (slug !== "phase-store-surge-blow") add("Stored blows", () => editStore(actor, "phase", { label: "Phase Store", max: lv >= 17 ? 2 : 1, item, messageId: A.messageId, fields: [{ name: "where", placeholder: "object or surface" }, { name: "dice", placeholder: "weapon dice, e.g. 2d8" }, { name: "type", options: ["bludgeoning", "piercing", "slashing", "force"] }] }));
             if (slug === "phase-store-surge-blow") add("Store a surge blow (surge)", async () => { const r = await promptForm("Surge Blow: where?", `<div class="form-group"><input name="where" placeholder="object or surface"></div>`); if (r) run("phaseStoreSurge", { ...A, where: r.where || "an object" }); }, 5);
             add("Release on target", async () => { const p = await pickStored(actor, "phase", "Which blow?", showBlow); if (p) run("phaseRelease", { ...A, targetIds: T(), ...p }); });
             break;
@@ -2846,7 +2863,7 @@ export function abilityButtons(item, actor, button, message = null) {
         case "paper-seal":
         case "paper-seal-seal":
         case "paper-seal-unfold":
-            if (slug !== "paper-seal-unfold") add("Sealed papers", () => editStore(actor, "seals", { label: "Paper Seal", max: 6, fields: [{ name: "name", placeholder: "what's sealed" }, { name: "type", options: ["fire", "cold", "bludgeoning", "piercing", "slashing", "acid", "electricity", "sonic", "poison"] }] }));
+            if (slug !== "paper-seal-unfold") add("Sealed papers", () => editStore(actor, "seals", { label: "Paper Seal", max: 6, item, messageId: A.messageId, fields: [{ name: "name", placeholder: "what's sealed" }, { name: "type", options: ["fire", "cold", "bludgeoning", "piercing", "slashing", "acid", "electricity", "sonic", "poison"] }] }));
             if (slug !== "paper-seal-seal") {
                 add("Unfold at target(s)", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p }); });
                 add("Focused Unfold at one target", async () => { const p = await pickStored(actor, "seals", "Which paper?", (e) => `${e.name} (${e.type})`); if (p) run("unfold", { ...A, targetIds: T(), ...p, focused: true }); }, 9);

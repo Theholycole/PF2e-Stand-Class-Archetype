@@ -149,7 +149,8 @@ test("round 22: Possession's drained ends 1 day after leaving, only its own shar
     const drained = { slug: "drained", value: 5, async update(u) { this.value = u["system.value.value"]; }, async delete() { a.itemTypes.condition = []; } };
     const a = actor({ uuid: "Actor.d", name: "Host", type: "npc" }); a.itemTypes.condition = [drained];
     world();
-    await a.setFlag(MOD, "possessionDrain", [{ amount: 3, until: 1000 + 86400, by: "Actor.u" }]);
+    drained.id = "dr1";
+    await a.setFlag(MOD, "possessionDrain", [{ amount: 3, until: 1000 + 86400, by: "Actor.u", condId: "dr1" }]);
     assert.equal(await A.possessionDrainRecover(a, 1000 + 86399), 0);
     assert.equal(drained.value, 5);
     assert.equal(await A.possessionDrainRecover(a, 1000 + 86400), 3);
@@ -192,4 +193,71 @@ test("round 22: Hit Points lost to drained (a LoseHitPoints rule) aren't damage:
     assert.match(src, /if \(options\[`\$\{MODULE_ID\}-notDamage`\]\) return;/);
     assert.match(src, /key === "LoseHitPoints"/);
     assert.match(src, /!options\.damageTaken && !ctx && onlyHp && \(options\.render === false \|\| Date\.now\(\) - \(RULE_HP\.get\(actor\.uuid\) \?\? 0\) < 3000\)/);
+});
+
+/* ---------- round 23 (Astra round 22) ---------- */
+test("round 23: willingness needs the same known alliance; matching neutral dispositions with opposing alliances ask the GM", async () => {
+    for (const [answer, saves, effects] of [[false, 1, 0], [true, 0, 1]]) {
+        const w = world(), p = possWorld(w);
+        canvas.scene.tokens[0].disposition = 0;
+        p.u.alliance = "party"; p.h.alliance = "opposition";
+        let asked = 0; foundry.applications.api = { DialogV2: { confirm: async () => { asked++; return answer; } } };
+        await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true });
+        assert.deepEqual([asked, p.rolls.n, p.h.itemTypes.effect.length], [1, saves, effects], `GM answer ${answer}`);
+    }
+    // same known alliance: taken at its word; unknown alliance: asked
+    for (const [ua, ha, asks] of [["party", "party", 0], [null, null, 1], ["party", null, 1]]) {
+        const w = world(), p = possWorld(w); p.u.alliance = ua; p.h.alliance = ha;
+        let asked = 0; foundry.applications.api = { DialogV2: { confirm: async () => { asked++; return true; } } };
+        await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true });
+        assert.equal(asked, asks, `${ua}/${ha}`);
+    }
+    // unconscious: no save, no question
+    const w = world(), p = possWorld(w); p.u.alliance = "party"; p.h.alliance = "opposition";
+    p.h.itemTypes.condition = [{ slug: "unconscious" }];
+    let asked = 0; foundry.applications.api = { DialogV2: { confirm: async () => { asked++; return false; } } };
+    await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"] });
+    assert.deepEqual([asked, p.rolls.n, p.h.itemTypes.effect.length], [0, 0, 1]);
+});
+test("round 23: Possession's drained share belongs to its condition: a replacement drained survives; a cleared one retires the share", async () => {
+    const w = world(), p = possWorld(w);
+    const ht = canvas.scene.tokens[1]; w.actors.set(ht.uuid, ht);
+    const cond = (id, value = 1) => ({ id, slug: "drained", value, async update(u) { this.value = u["system.value.value"]; }, async delete() { p.h.itemTypes.condition = p.h.itemTypes.condition.filter((c) => c !== this); } });
+    await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"], willing: true } });
+    await p.h.itemTypes.effect[0].setFlag(MOD, "drained", 1);
+    p.h.itemTypes.condition = [cond("original")];
+    await w.send("leaveHost", { actorUuid: p.u.uuid });
+    assert.deepEqual(p.h.flags.possessionDrain.map((x) => [x.amount, x.condId]), [[1, "original"]]);
+    await p.h.itemTypes.condition[0].delete();
+    p.h.itemTypes.condition = [cond("replacement")];
+    assert.equal(await A.possessionDrainRecover(p.h, game.time.worldTime + 86401), 0);
+    assert.deepEqual(p.h.itemTypes.condition.map((c) => [c.id, c.value]), [["replacement", 1]]);
+    // the share is never more than the condition still has (lowered by rest from 3 to 1, share 2): it goes, nothing else changes
+    p.h.flags.possessionDrain = [{ amount: 2, until: 0, condId: "replacement" }];
+    assert.equal(await A.possessionDrainRecover(p.h, 1), 1);
+    assert.deepEqual(p.h.itemTypes.condition, []);
+    const src = (await import("node:fs")).readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /Hooks\.on\("deleteItem", \(item\) => \{\n\s+if \(!isGM\(\) \|\| item\.type !== "condition" \|\| item\.slug !== "drained"/);
+});
+test("round 23: an inactive Act's store editor writes nothing: rechecked on submit, and the GM gates the store op by its card", async () => {
+    const w = world();
+    const abilities = ["flesh-spray", "paper-seal"].map((slug, i) => ({ name: slug, system: { slug, traits: { otherTags: ["stand-ability"] } }, grantedBy: i ? { system: { slug: "act-two" } } : null }));
+    const u = actor({ uuid: "Actor.e", name: "Evo", level: 9, feats: ["evolving-stand"], abilities }); w.actors.set(u.uuid, u);
+    u.flags.act = 2;
+    const item = JSON.parse((await import("node:fs")).readFileSync(new URL("../packs/_source/stand-abilities/paper-seal-seal.json", import.meta.url)));
+    const msg = { id: "seal", item }; game.messages.get = (id) => (id === msg.id ? msg : null);
+    let switchFirst = true;
+    foundry.applications.api = { DialogV2: { prompt: async () => { if (switchFirst) await w.send("switchAct", { actorUuid: u.uuid, act: 1 }); return { name0: "Lava", type0: "fire" }; } } };
+    let [btn] = A.abilityButtons(item, u, (label, click) => ({ label, click }), msg);
+    await btn.click(); await new Promise((r) => setTimeout(r, 15));
+    assert.equal(u.flags.seals, undefined);
+    assert.match(w.notices.join("\n"), /Paper Seal: paper-seal is Act Two; your stand is in Act One\. Switch Acts first \(1 action\)\. Nothing was changed\./);
+    // the GM's own gate, with the card (a client that skipped the recheck)
+    assert.match((await w.send("store", { actorUuid: u.uuid, messageId: "seal", key: "seals", entries: [{ name: "Lava", type: "fire" }] })).text, /Act Two; your stand is in Act One/);
+    assert.equal(u.flags.seals, undefined);
+    // a valid same-Act edit still saves
+    u.flags.act = 2; switchFirst = false;
+    [btn] = A.abilityButtons(item, u, (label, click) => ({ label, click }), msg);
+    await btn.click(); await new Promise((r) => setTimeout(r, 15));
+    assert.deepEqual(u.flags.seals, [{ name: "Lava", type: "fire" }]);
 });
