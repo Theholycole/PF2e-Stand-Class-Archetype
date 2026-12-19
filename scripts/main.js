@@ -20,6 +20,7 @@ import { registerStandVision, standSight } from "./stand-vision.js";
 import { registerStandAura } from "./stand-aura.js";
 import { registerStandPassives } from "./stand-passives.js";
 import { registerColonyFlank } from "./colony-flank.js";
+import { registerStandAlliance } from "./stand-alliance.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -40,6 +41,7 @@ registerStandAura();
 registerStandPassives();
 // (Colony, Many Hands) flanking from inside an enemy's space (scripts/colony-flank.js)
 registerColonyFlank();
+registerStandAlliance();
 
 Hooks.once("init", () => {
     const label = "Stand";
