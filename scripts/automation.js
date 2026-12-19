@@ -408,19 +408,32 @@ async function addTimer(t, slug, value, kind, user, extra = {}) {
     const list = combat.getFlag(MODULE_ID, "timers") ?? [];
     // (round 28) the value the creature had before this timed increase, and the condition item it raised: expiry puts that value back
     // on that same item (a removed or replaced condition is left alone). An earlier timer on the same condition passes its value on.
-    const older = slug ? list.find((x) => x.tokenId === t.id && x.slug === slug) : null;
+    const older = slug ? list.find((x) => sameTimer(x, { tokenId: t.id, slug })) : null;
     const cond = slug ? t.actor?.itemTypes?.condition?.find((c) => c.slug === slug) : null;
     extra = { prev: older?.prev ?? extra.prev ?? 0, condId: cond?.id ?? null, ...(({ prev, ...rest }) => rest)(extra) };
     const cur = combat.combatant?.actor;
     const who = kind === "end-turn" ? combat.combatant?.id ?? null : user?.uuid ?? null;
     const skip = kind === "end-user" && cur && (cur.uuid === who || cur.id === standActor(user)?.id) ? 1 : 0;
     // (12-17 book) "start-own" set at the start of the creature's own turn must outlast that turn's start
-    if (kind === "start-own") return addTimerEntry(combat, list, { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who: null, skip: 0, until: null, ...extra });
-    const entry = { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who, skip, until: kind === "minute" ? game.time.worldTime + 60 : null, ...extra };
-    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === t.id && x.slug === slug)), entry] }, quietOpts());
+    const entry = kind === "start-own"
+        ? { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who: null, skip: 0, until: null, ...extra }
+        : { id: foundry.utils.randomID(), tokenId: t.id, slug, value: value ?? 1, kind, who, skip, until: kind === "minute" ? game.time.worldTime + 60 : null, ...extra };
+    return addTimerEntry(combat, list, entry);
 }
+/** (round 29) one identity rule for both insertion paths: a condition timer is replaced only by a timer for the same creature and
+ *  condition; reminders and fold endings (no condition) never replace each other. */
+const sameTimer = (x, e) => !!x.slug && !!e.slug && x.tokenId === e.tokenId && x.slug === e.slug;
+/** (round 29) a module-owned increase extended by a second use keeps the longer expiry (a minute outlasts a round) and its first
+ *  baseline (prev and condId come from the older timer). */
+const timerSpan = (x) => (x.kind === "minute" ? (x.until ?? 0) - game.time.worldTime : 6 * (1 + (x.skip ?? 0)));
 async function addTimerEntry(combat, list, entry) {
-    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !(x.tokenId === entry.tokenId && x.slug === entry.slug && x.slug)), entry] }, quietOpts());
+    const older = list.find((x) => sameTimer(x, entry));
+    let keep = entry;
+    if (older) {
+        const longer = timerSpan(older) > timerSpan(entry) ? older : entry;
+        keep = { ...longer, value: Math.max(older.value ?? 1, entry.value ?? 1), prev: older.prev ?? entry.prev ?? 0, condId: older.condId ?? entry.condId ?? null };
+    }
+    await combat.update({ [flagKey("timers")]: [...list.filter((x) => !sameTimer(x, entry)), keep] }, quietOpts());
 }
 /** Take a timed condition off (not if it has since gone higher than the value the timer put on). */
 async function endTimer(scene, x) {
@@ -518,7 +531,9 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         }
         // (12-19, Astra round 20) a condition the creature already had at that value or higher came from elsewhere: no timer takes it off
         const pre = new Map((t.actor.itemTypes?.condition ?? []).map((c) => [c.slug, c.value ?? 1]));
-        o.timers = (o.timers ?? []).filter(([x]) => !(pre.has(x) && pre.get(x) >= ((o.conditions ?? []).find((c) => c[0] === x)?.[1] ?? 1)));
+        // (round 29) unless a module timer already owns it on this creature: then the new use extends that timer (longer expiry kept)
+        const owned = new Set((game.combat?.getFlag?.(MODULE_ID, "timers") ?? []).filter((x) => x.tokenId === t.id && x.slug).map((x) => x.slug));
+        o.timers = (o.timers ?? []).filter(([x]) => !x || owned.has(x) || !(pre.has(x) && pre.get(x) >= ((o.conditions ?? []).find((c) => c[0] === x)?.[1] ?? 1)));
         for (const [slug, v] of o.conditions ?? []) if (immuneTo(t.actor, slug)) { (o.notes ??= []).push(`immune to ${slug}`); o.timers = (o.timers ?? []).filter(([x]) => x !== slug); } else await addCondition(t.actor, slug, v);
         if (o.conditions) o.conditions = o.conditions.filter(([slug]) => !immuneTo(t.actor, slug));
         for (const [slug, by, max] of o.increase ?? []) await raiseCondition(t.actor, slug, by, max);
@@ -2999,7 +3014,16 @@ export function abilityButtons(item, actor, button, message = null) {
             });
             break;
         case "paper-seal-fold-away":
-            add("Fold Away up to 2 frightened targets (1 Stand Point)", () => run("foldAway", { ...A, targetIds: T() }));
+            add(`Fold Away up to ${lvOf(linkUser(actor) ?? actor) >= 17 ? 3 : 2} frightened targets (1 Stand Point)`, async () => {
+                // (round 29) no token to measure from: a player asks the GM; the GM rules on the range
+                let gmRuling = false;
+                if (!sourceToken(linkUser(actor) ?? actor)) {
+                    if (!game.user.isGM) return ui.notifications.warn(`Fold Away needs your stand's token (or yours) on the scene to measure ${abilityFt(actor, 30)} ft. Ask the GM.`);
+                    gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Fold Away" }, content: `<p>Neither the stand nor its user has a token on this scene, so the ${abilityFt(actor, 30)}-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>` });
+                    if (!gmRuling) return;
+                }
+                run("foldAway", { ...A, targetIds: T(), gmRuling });
+            });
             break;
         case "paper-seal":
         case "paper-seal-seal":
@@ -3351,15 +3375,21 @@ OPS.fleshSeal = async ({ actorUuid, targetIds, part, messageId }) => {
         return card(user, `Flesh Spray: Seal (${part})`, lines.length ? lines : ["No visible targets were affected."]);
     });
 };
-OPS.foldAway = async ({ actorUuid, targetIds, messageId }) => {
+OPS.foldAway = async ({ actorUuid, targetIds, messageId, gmRuling = false, from = null }) => {
     const actor = actorFrom(actorUuid), user = linkUser(actor) ?? actor;
     const T = toks(targetIds);
-    if (!T.length) return refuse("Fold Away: target up to two frightened creatures within range.");
-    if (T.length > 2) return refuse("Fold Away: at most two creatures.");
+    // (round 29) up to three creatures from 17th (the ability's 17th-level line)
+    const cap = lvOf(user) >= 17 ? 3 : 2, capWord = cap === 3 ? "three" : "two";
+    if (!T.length) return refuse(`Fold Away: target up to ${capWord} frightened creatures within range.`);
+    if (T.length > cap) return refuse(`Fold Away: at most ${capWord} creatures${cap === 2 ? " (three from 17th level)" : ""}.`);
     const src = sourceToken(user), range = abilityFt(actor, 30);
+    // (round 29) no stand or user token to measure from: only the GM can rule on the range
+    const fromGM = !from || !!game.users?.get?.(from)?.isGM;
+    if (!src && !(gmRuling && fromGM)) return refuse(`Fold Away needs your stand's token (or yours) on the scene to measure ${range} ft. Ask the GM.`);
     const notScared = T.filter((t) => !t.actor?.itemTypes?.condition?.some((c) => c.slug === "frightened"));
     if (notScared.length) return refuse(`Fold Away works only on frightened creatures: ${notScared.map((t) => shownName(t)).join(", ")} ${notScared.length > 1 ? "aren't" : "isn't"}.`);
-    if (src) { const far = T.filter((t) => M.tokenDistance(sq(src), sq(t)) > range); if (far.length) return refuse(`Fold Away: ${far.map((t) => shownName(t)).join(", ")} ${far.length > 1 ? "are" : "is"} farther than ${range} ft.`); }
+    // (round 29) measured in 3D (elevation counts, PF2e's alternating diagonals), before anything is paid
+    if (src) { const far = T.filter((t) => dist3(src, t) > range); if (far.length) return refuse(`Fold Away: ${far.map((t) => shownName(t)).join(", ")} ${far.length > 1 ? "are" : "is"} farther than ${range} ft.`); }
     const noWill = T.filter((t) => !hasSave(t.actor, "will"));
     if (noWill.length) return refuse(noSave(noWill.map((t) => shownName(t)).join(", "), "Will", "Fold Away"));
     return paidResolve(actor, messageId, "Fold Away", async () => {
@@ -3375,10 +3405,15 @@ OPS.foldAway = async ({ actorUuid, targetIds, messageId }) => {
             if (game.combat?.started) await addTimer(t, null, 1, "start-user", user, { unfold: true, owner: user.uuid });
         }
         const actions = folded.map((t) => ({ label: `Unfold ${shownName(t)} now`, op: "unfoldSealed", args: { tokenId: t.id }, who: "gm" }));
-        const tail = folded.length ? [game.combat?.started ? "Folded creatures reappear at the start of your next turn, where the paper is (move the token if the paper moved)." : "Out of combat: unfold it by hand after 1 round (the button), where the paper is."] : [];
-        return card(user, "Paper Seal: Fold Away", [...(lines.length ? lines : ["No visible targets were affected."]), ...tail], { actions });
+        const tail = folded.length ? [game.combat?.started ? "Folded creatures reappear at the start of your next turn, where the paper is (move the token if the paper moved)." : lvOf(user) >= 17 ? "Out of combat: it stays sealed until someone unfolds the paper (the button)." : "Out of combat: unfold it by hand after 1 round (the button), where the paper is."] : [];
+        return card(user, "Paper Seal: Fold Away", [...(lines.length ? lines : ["No visible targets were affected."]), ...tail, ...(!src ? ["Range: GM's ruling (no stand or user token on the scene)."] : [])], { actions });
     });
 };
+/** (round 29) token-to-token distance in feet counting elevation */
+function dist3(a, b) {
+    const h = M.tokenDistance(sq(a), sq(b)), v = Math.abs((a.elevation ?? 0) - (b.elevation ?? 0));
+    return v ? M.feetFor(Math.round(h / 5), Math.round(v / 5)) : h;
+}
 async function unfoldToken(scene, tokenId) {
     const t = scene?.tokens.get(tokenId), a = t?.actor, f = a?.getFlag(MODULE_ID, "folded");
     if (!f) return null;

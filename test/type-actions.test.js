@@ -760,11 +760,11 @@ test("round 28: Seal asks eyes or mouth; failure 1 round, critical failure 2 rou
     assert.match((await x.w.send("fleshSeal", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /eyes or its mouth/);
     assert.equal(x.r.u.system.resources.focus.value, 2);
 });
-test("round 28: Fold Away needs frightened creatures (at most two, within 30 ft); failure stunned 2; critical failure folds it off the map for 1 round", async () => {
+test("round 28: Fold Away needs frightened creatures (at most two before 17th, within 30 ft); failure stunned 2; critical failure folds it off the map for 1 round", async () => {
     let x = actionWorld({ frightened: false });
     assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /only on frightened creatures/);
-    x = actionWorld({ foes: 3 });
-    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0", "f1", "f2"], messageId: "m1" })).text, /at most two/);
+    x = actionWorld({ foes: 3 }); x.r.u.level = 16;
+    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0", "f1", "f2"], messageId: "m1" })).text, /at most two creatures \(three from 17th level\)/);
     x = actionWorld({ at: [7] });
     assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /farther than 30 ft/);
     assert.equal(x.r.u.system.resources.focus.value, 2, "refusals cost nothing");
@@ -813,4 +813,72 @@ test("round 28: a held Slow Shot whose target is hidden now: the owner's whisper
     sec.x = 900;   // moved out of the line: same rule
     await A._delayed.landPending({ kind: "slow-shot", owner: r.u.uuid, from: { x: 0, y: 0, w: 1, h: 1 }, at: { x: 2, y: 0, w: 1, h: 1 }, targetId: "Secret", outcome: "success" }, game.combat);
     assert.ok(!w.messages.some((m) => !gmOnly(m) && /Secret/.test(m.content)));
+});
+
+test("round 29: Manipulate Body failure then critical failure (and the reverse) on separate cards: the minute wins, clumsy 1 comes back after it", async () => {
+    for (const order of [[1, 0], [0, 1]]) {
+        const x = actionWorld({ clumsy: 1 }), f = x.foes[0], id0 = x.cond(f, "clumsy").id;
+        for (const d of order) { f.deg = d; x.msg.flags = {}; x.r.u.system.resources.focus.value = 2; await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" }); }
+        const cl = x.timers.timers.filter((t) => t.slug === "clumsy");
+        assert.deepEqual(cl.map((t) => [t.kind, t.prev, t.condId]), [["minute", 1, id0]], order.join(">"));
+        assert.equal(x.timers.timers.filter((t) => t.note).length, 1, "one first-action reminder");
+        await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+        assert.equal(x.cond(f, "clumsy").value, 2, `${order.join(">")}: still 2 at your next turn`);
+        game.time.worldTime += 61;
+        await A._delayed.runTimers(game.combat, x.s, {});
+        assert.deepEqual([x.cond(f, "clumsy")?.value, x.cond(f, "clumsy")?.id], [1, id0], `${order.join(">")}: back to the earlier clumsy 1 after the minute`);
+        game.time.worldTime = 1000;
+    }
+    // replacement safety still holds for the extended timer
+    const x = actionWorld({ clumsy: 1 }), f = x.foes[0];
+    f.deg = 1; await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+    f.deg = 0; x.msg.flags = {}; await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+    await x.cond(f, "clumsy").delete(); f.mk("clumsy", 2);
+    game.time.worldTime += 61; await A._delayed.runTimers(game.combat, x.s, {}); game.time.worldTime = 1000;
+    assert.equal(x.cond(f, "clumsy").value, 2);
+});
+test("round 29: Manipulate Body's first-action reminder and Seal's mouth reminder on one creature both stay and each fires once at its own turn", async () => {
+    const x = actionWorld(), f = x.foes[0];
+    f.deg = 0; await x.w.send("manipulateBody", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+    f.deg = 1; x.msg.flags = {}; await x.w.send("fleshSeal", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1", part: "mouth" });
+    assert.deepEqual(x.timers.timers.filter((t) => t.note).map((t) => t.kind).sort(), ["start-own", "start-user"]);
+    const n0 = x.w.messages.length;
+    const fired = () => x.w.messages.slice(n0).map((m) => m.content ?? "").filter((c) => /you choose Foe0's first action|mouth opens again/.test(c));
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: f, token: x.s.tokens.get("f0") } });
+    assert.equal(fired().length, 1); assert.match(fired()[0], /first action/);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.equal(fired().length, 2); assert.match(fired()[1], /mouth opens again/);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: f, token: x.s.tokens.get("f0") } });
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.equal(fired().length, 2, "each fires once");
+});
+for (const sheet of ["user", "stand"]) test(`round 29: Fold Away at 17th from the ${sheet}'s card: three frightened foes at 5, 10 and 15 ft, three saves for one point; four refused; 16th refuses three`, async () => {
+    let x = actionWorld({ foes: 4, at: [1, 2, 3, 4] }), who = sheet === "user" ? x.r.u : x.r.st;
+    await x.w.send("foldAway", { actorUuid: who.uuid, targetIds: ["f0", "f1", "f2"], messageId: "m1" });
+    assert.deepEqual([x.foes.slice(0, 3).map((f) => f.rolls), x.r.u.system.resources.focus.value], [[1, 1, 1], 1]);
+    assert.match((await x.w.send("foldAway", { actorUuid: who.uuid, targetIds: ["f0", "f1", "f2", "f3"], messageId: "m1" })).text, /at most three/);
+    const ls = A.abilityButtons({ name: "fa", system: { slug: "paper-seal-fold-away", description: { value: "" } } }, who, (l) => l);
+    assert.ok(ls.some((l) => /up to 3 frightened/.test(l)));
+    x = actionWorld({ foes: 3, at: [1, 2, 3] }); x.r.u.level = 16; who = sheet === "user" ? x.r.u : x.r.st;
+    assert.match((await x.w.send("foldAway", { actorUuid: who.uuid, targetIds: ["f0", "f1", "f2"], messageId: "m1" })).text, /at most two/);
+    assert.deepEqual([x.foes.map((f) => f.rolls), x.r.u.system.resources.focus.value], [[0, 0, 0], 2]);
+});
+test("round 29: Fold Away measures in 3D before payment (30 ft; 60 with Long Arm) and needs an origin token unless the GM rules", async () => {
+    for (const [la, elev, ok] of [[false, 30, true], [false, 35, false], [false, 80, false], [true, 60, true], [true, 65, false]]) {
+        const x = actionWorld();
+        if (la) x.r.u.itemTypes.feat.push({ system: { slug: "long-arm" } });
+        x.s.tokens.get("f0").elevation = elev;   // one square over and elev feet up: 1 diagonal + the rest (30 up = 30 ft, 35 up = 35 ft)
+        const r = await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" });
+        assert.deepEqual([x.foes[0].rolls, x.r.u.system.resources.focus.value], ok ? [1, 1] : [0, 2], `LA ${la} up ${elev}`);
+        if (!ok) assert.match(r.text, new RegExp(`farther than ${la ? 60 : 30} ft`));
+    }
+    // no stand or user token: a player is refused at no cost; the GM's own ruling resolves
+    let x = actionWorld(); x.s.tokens.splice(0, 1);
+    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1" })).text, /needs your stand's token \(or yours\)/);
+    assert.match((await x.w.send("foldAway", { actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1", gmRuling: true })).text, /Ask the GM/, "a player's gmRuling flag isn't trusted");
+    assert.deepEqual([x.foes[0].rolls, x.r.u.system.resources.focus.value], [0, 2]);
+    game.users.get = (id) => (id === "gm" ? { isGM: true } : { isGM: false });
+    await A.autoFromSocket({ op: "foldAway", args: { from: "gm", actorUuid: x.r.u.uuid, targetIds: ["f0"], messageId: "m1", gmRuling: true } });
+    assert.deepEqual([x.foes[0].rolls, x.r.u.system.resources.focus.value], [1, 1]);
+    assert.match(JSON.stringify(x.w.messages.at(-1)), /GM's ruling/);
 });

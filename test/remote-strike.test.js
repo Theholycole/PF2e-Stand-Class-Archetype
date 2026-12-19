@@ -224,6 +224,6 @@ test("round 20: Pain Link records the user from either sheet; automatic damage a
     assert.match(src, /pickConditions\(linkUser\(actor\)\)/);
     assert.match(src, /holds\(actor\) \|\| holds\(standActor\(actor\)\)/);
     assert.match(src, /\["immobilized", "start-user"\]/);
-    assert.match(src, /o\.timers = \(o\.timers \?\? \[\]\)\.filter\(\(\[x\]\) => !\(pre\.has\(x\)/);
+    assert.match(src, /o\.timers = \(o\.timers \?\? \[\]\)\.filter\(\(\[x\]\) => !x \|\| owned\.has\(x\) \|\| !\(pre\.has\(x\)/);   // (round 29) a timer the module already owns is extended
     assert.match(src, /const d = await rollSave\(t\.actor, save, dc/);
 });
