@@ -99,3 +99,7 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Player-facing previews and results never name GM-hidden tokens; whispered rolls still show their header, so anonymize it.
   - Between a preview and the roll, recheck coverage; changes stop the roll and keep the action retryable.
   - Visibility claims need a real Player account check.
+- Round 17 (Astra round 16):
+  - An action with several parts settles every check and choice (coverage, newcomers, GM dialogs) before any part rolls. Recheck after any dialog.
+  - Hidden means everything: names, disarm notes, owner whispers, roll headers, and rolls that only land on hidden creatures. Read the Player's rendered chat, not message data.
+  - A selection must match exactly one valid choice. A shortcut (the only charge) applies only when nothing is selected.
