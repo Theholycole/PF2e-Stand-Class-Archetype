@@ -66,10 +66,10 @@ test("round 13: area flags on Freeze the Air, unfocused Paper Seal, zones, seeki
     assert.match(src, /spec\.saveMod \?\? 0, basic: true, area: true/);
     assert.match(src, /title: "Seeking bomb", area: true/);
     // overlapping bursts: extra dice join the token's one roll; no second applyParts per extra burst
-    assert.match(src, /title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra,/);
+    assert.match(src, /title: "Bomb Touch", area: true, split: false, damage: formula, save: "reflex", extra,/);
     assert.doesNotMatch(src, /extra burst\$\{more > 1/);
     // Paper Seal's persistent damage reads the real degree, not a line by name
-    assert.match(src, /degrees\.get\(t\) === 0\) await applyParts/);
+    assert.match(src, /degrees\.get\(t\) === 0\) await hiddenScope\(\[t\], \(\) => applyParts/);
     // Brute Force: the GM measures again (3D) or asks
     assert.match(src, /if \(args\.reachCheck\)/);
     assert.match(src, /DialogV2\.confirm\(\{ window: \{ title \}, content: `<p>The stand's token isn't on the scene/);
@@ -154,8 +154,9 @@ test("round 18: one user-owned store for both sheets, Bulk cap enforced, dedicat
     assert.match(src, /if \(!bulkFits\(card0\.bulk, lv\)\) return/);
     // refusals come before the Card Burst payment, and the object leaves the deck before the roll
     const flick = src.slice(src.indexOf("OPS.cardFlick"), src.indexOf("OPS.phaseRelease"));
-    assert.ok(flick.indexOf("nothing stored") < flick.indexOf("spendPoint("));
-    assert.ok(flick.indexOf("deck.splice(index, 1)") < flick.indexOf("await resolve("));
+    assert.ok(flick.indexOf("nothing stored") < flick.indexOf("spendReceipt("));
+    assert.ok(flick.indexOf('hasSave(t.actor, "reflex")') < flick.indexOf("spendReceipt("));
+    assert.ok(flick.indexOf("claimEntry(owner, \"deck\", index)") < flick.indexOf("await resolve("));
     assert.match(src, /case "card-storage-flick-a-card":\n\s+case "card-storage-card-burst": \{/);
     assert.match(src, /"card-storage", "card-storage-flick-a-card", "card-storage-card-burst"\]/);
     const { cardCap } = await import("../scripts/automation-math.js");
@@ -175,13 +176,31 @@ test("round 18: hidden results split by visibility for Pain Link, Redirect Misfo
     assert.match(src, /seen: cover\.map\(\(t\) => t\.id\), seenCounts \}/);
 });
 
-test("round 19 button pass: a GM-side refusal of a player's request is relayed to that player, hidden names scrubbed", async () => {
+test("round 19: refusals go back to their own requester (no global relay); stores claim before rolling and restore on no result", () => {
     const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
-    assert.match(src, /if \(args\?\.from\) REMOTE_RUNS\.set\(id, args\.from\)/);
-    assert.match(src, /finally \{ REMOTE_RUNS\.delete\(id\); \}/);
-    assert.match(src, /NOTICE_SENT\.add\(text\)/);
-    const body = src.slice(src.indexOf("export function scrubHidden"), src.indexOf("let remoteRunId")).replace("export ", "");
-    const scrubHidden = new Function(`const canvas = undefined; ${body}; return scrubHidden;`)();
-    const toks = [{ name: "Secret H", hidden: true }, { name: "Foe V", hidden: false }];
-    assert.equal(scrubHidden("Secret H has no Will save; Foe V does.", toks), "a creature has no Will save; Foe V does.");
+    assert.doesNotMatch(src, /REMOTE_RUNS|NOTICE_SENT|installRelay/);
+    assert.match(src, /const r = await OPS\[op\]\(args\);\n\s+if \(r instanceof Refusal\) toSender\(r\.text\);/);
+    assert.match(src, /if \(e instanceof SaveIncomplete\) \{ toSender\(e\.message\);/);
+    // every op refusal is returned (and so routed to its sender), none raised as a bare notification
+    const ops = src.split(/\n(?=OPS\.\w+ = async)/).slice(1).map((b) => b.slice(0, b.indexOf("\n};")));
+    for (const b of ops) assert.doesNotMatch(b, /return ui\.notifications\.warn\(/, b.slice(0, 40));
+    const body = src.slice(src.indexOf("export function scrubHidden"), src.indexOf("export async function autoFromSocket"));
+    const scrubHidden = new Function(`const canvas = undefined; ${body.replace("export ", "")}; return scrubHidden;`)();
+    assert.equal(scrubHidden("Secret H has no Will save; Foe V does.", [{ name: "Secret H", hidden: true }, { name: "Foe V", hidden: false }]), "a creature has no Will save; Foe V does.");
+    for (const [op, key] of [["cardFlick", "deck"], ["phaseRelease", "phase"], ["unfold", "seals"]]) {
+        assert.match(src, new RegExp(`OPS\\.${op} = async \\(args\\) => storeQueue\\(storeOwner\\(actorFrom\\(args\\.actorUuid\\)\\), "${key}"`));
+        const f = src.slice(src.indexOf(`async function ${op}Now`), src.indexOf("\n}\n", src.indexOf(`async function ${op}Now`)));
+        assert.ok(f.indexOf(`claimEntry(owner, "${key}", index)`) < f.indexOf("await resolve("), op);
+        assert.match(f, /await putBack\(\)/);
+    }
+});
+
+test("round 19: hidden rows leave resolve's public lines for a GM-only card; Pain Link's hidden host stays GM-only", () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /if \(!\(split && t\.hidden\)\) lines\.push\(line\);/);
+    assert.match(src, /`\$\{title\}: hidden creatures \(GM only\)`, gmRows, \{ gmOnly: true \}/);
+    assert.match(src, /hiddenScope\(\[t\], \(\) => applyParts\(t, \[\{ total: half, type: "untyped" \}\]\)\)/);
+    assert.match(src, /\{ gmOnly: !!t\.hidden \}\);/);
+    assert.match(src, /`A stored blow lands on \$\{shownName\(t\)\}`/);
+    assert.match(src, /if \(\(dg\.get\(t\) \?\? 3\) <= 1\)/);
 });

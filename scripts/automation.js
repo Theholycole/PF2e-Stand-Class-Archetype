@@ -442,7 +442,7 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
  * null (no save). basic: damage by degree. outcome(degree, t) → { conditions:[[slug, value]], increase:[[slug, by, max]], notes,
  * remove:[slug], mult } for extra rules. Returns the lines for the card.
  */
-async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null }) {
+async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null, split = true }) {
     const dc = standDC(actor);
     // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
     const degrees = new Map(), byToken = new Map();
@@ -467,7 +467,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
     const allHidden = tokens.length && tokens.every((t) => t?.hidden);
     if (roll && allHidden) await card(actor, `${title}: damage (GM only)`, [`${esc(roll.formula)} = ${roll.total}`], { gmOnly: true });
     else if (roll) await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${title}: damage (applied below)` });
-    const lines = [];
+    const lines = [], gmRows = [];
     for (const t of tokens) {
         if (!t?.actor) continue;
         const degree = save ? degrees.get(t) : null;
@@ -499,10 +499,14 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         if (conds.length) bits.push(conds.join(", "));
         if (o.notes?.length) bits.push(o.notes.join("; "));
         const line = `${esc(t.name)}: ${bits.join(" · ") || "no effect"}`;
-        lines.push(line);
+        // (12-19, Astra round 19) a GM-hidden creature's row goes on a GM-only card here; callers' public cards get visible rows only
+        // (split: false for the callers that sort rows themselves, such as Bomb Touch's blast cards)
+        if (!(split && t.hidden)) lines.push(line);
+        else gmRows.push(line);
         byToken.set(t, line);
     }
-    return { lines, roll, dc, degrees, byToken };
+    if (gmRows.length) await card(actor, `${title}: hidden creatures (GM only)`, gmRows, { gmOnly: true });
+    return { lines, roll, dc, degrees, byToken, gmRows };
     } finally { hiddenHere.forEach((id) => HIDDEN_SPEAKERS.delete(id)); }
 }
 
@@ -523,36 +527,28 @@ export function run(op, args = {}) {
     if (!game.users.activeGM) return ui.notifications.warn("A GM must be logged in for this.");
     game.socket.emit(SOCKET, { type: "auto", op, args: { ...args, from: game.user.id } });
 }
-/* (12-19, button pass round 19) a refusal raised on the GM's client while it runs a player's request reaches that player too:
-   warnings raised while exactly one player's request is running are relayed to that player (notice() relays its own). */
-const REMOTE_RUNS = new Map(), NOTICE_SENT = new Set();
-let relayInstalled = false;
-function installRelay() {
-    if (relayInstalled || !ui?.notifications) return;
-    relayInstalled = true;
-    for (const k of ["warn", "error", "info"]) {
-        if (typeof ui.notifications[k] !== "function") continue;
-        const orig = ui.notifications[k].bind(ui.notifications);
-        ui.notifications[k] = (text, ...rest) => {
-            const froms = [...new Set(REMOTE_RUNS.values())];
-            if (froms.length === 1 && typeof text === "string" && !NOTICE_SENT.has(text) && froms[0] !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: froms[0], text: scrubHidden(text) });
-            return orig(text, ...rest);
-        };
-    }
-}
+/* (12-19, Astra round 19) an operation's refusal goes to the player who asked, and only to them: an op refuses by returning
+   refuse(text), and the GM's socket handler sends that returned value to the request's own sender (no global relay, so concurrent
+   requests and unrelated GM notifications stay apart). A save without a result (SaveIncomplete) goes back the same way. */
+export class Refusal { constructor(text) { this.text = text; } }
+function refuse(text) { ui.notifications?.warn?.(text); return new Refusal(text); }
 /** A relayed text never names a GM-hidden token on the scene. */
 export function scrubHidden(text, tokens = canvas?.scene?.tokens ?? []) {
     let out = String(text);
     for (const t of tokens) if (t?.hidden && t.name && !tokens.some((o) => !o.hidden && o.name === t.name)) out = out.split(t.name).join("a creature");
     return out;
 }
-let remoteRunId = 0;
 export async function autoFromSocket({ op, args }) {
     if (!OPS[op]) return;
-    installRelay();
-    const id = ++remoteRunId;
-    if (args?.from) REMOTE_RUNS.set(id, args.from);
-    try { return await OPS[op](args); } finally { REMOTE_RUNS.delete(id); }
+    const from = args?.from, toSender = (text) => { if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text: scrubHidden(text) }); };
+    try {
+        const r = await OPS[op](args);
+        if (r instanceof Refusal) toSender(r.text);
+        return r;
+    } catch (e) {
+        if (e instanceof SaveIncomplete) { toSender(e.message); return new Refusal(e.message); }
+        throw e;
+    }
 }
 const toks = (ids, scene = canvas.scene) => (ids ?? []).map((id) => scene?.tokens.get(id)).filter(Boolean);
 const actorFrom = (uuid) => (uuid ? fromUuidSync(uuid) : null);
@@ -580,7 +576,7 @@ async function addPending(entry) {
 OPS.slowShot = async ({ actorUuid, targetIds }) => {
     const actor = actorFrom(actorUuid), user = tokenOf(actor);
     const target = toks(targetIds)[0];
-    if (!target || !user) return ui.notifications.warn("Target the creature you shot first.");
+    if (!target || !user) return refuse("Target the creature you shot first.");
     // the held attack: this actor's last attack roll
     const msg = game.messages.contents.findLast((m) => m.actor?.id === actor.id && m.flags.pf2e?.context?.type === "attack-roll");
     const ok = await addPending({ kind: "slow-shot", owner: actorUuid, turns: 1, from: sq(user), at: sq(target), targetId: target.id, messageId: msg?.id ?? null, outcome: msg?.flags.pf2e.context.outcome ?? null });
@@ -592,8 +588,8 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
     // (12-17 book) 17th: you may split it between two creatures within 10 ft of each other (each takes the split dice, no slowing)
     const picked = toks(targetIds).slice(0, split && lv >= 17 ? 2 : 1);
     const target = picked[0];
-    if (!target) return ui.notifications.warn("Target the creature first.");
-    if (split && (picked.length < 2 || M.tokenDistance(sq(picked[0]), sq(picked[1])) > 10)) return ui.notifications.warn("A split Volley needs two targeted creatures within 10 ft of each other.");
+    if (!target) return refuse("Target the creature first.");
+    if (split && (picked.length < 2 || M.tokenDistance(sq(picked[0]), sq(picked[1])) > 10)) return refuse("A split Volley needs two targeted creatures within 10 ft of each other.");
     const marked = split ? picked : canvas.scene.tokens.filter((t) => t.actor && (t.id === target.id || (!isAlly(t, actor) && !isUserSide(t, actor) && M.tokenDistance(sq(target), sq(t)) <= 5)));
     const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, marks: marked.map((t) => ({ id: t.id, ...sq(t) })) });
     if (ok) await card(actor, `Slow volley loosed at ${names(picked)}${split ? " (split)" : ""}`, [`Lands at the start of your next turn on: ${names(marked)}.`, "A creature that moves more than 10 ft before then takes half."]);
@@ -734,10 +730,10 @@ async function landPending(entry, combat) {
 OPS.timeStop = async ({ actorUuid, mode, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     if (mode === "stop" || mode === "surge") {
-        if (actor.getFlag(MODULE_ID, "timeStop")) return ui.notifications.warn("Time is already stopped.");
+        if (actor.getFlag(MODULE_ID, "timeStop")) return refuse("Time is already stopped.");
         if (mode === "stop") {
             const r = actor.getResource?.("time-stop");
-            if (!r || r.value < 1) return ui.notifications.warn("No Time Stop charges left (they come back after 10 minutes of rest).");
+            if (!r || r.value < 1) return refuse("No Time Stop charges left (they come back after 10 minutes of rest).");
             await actor.updateResource("time-stop", r.value - 1);
         } else if (!(await spendPoint(actor, 1, messageId))) return;
         await actor.setFlag(MODULE_ID, "timeStop", { at: Date.now() });
@@ -747,7 +743,7 @@ OPS.timeStop = async ({ actorUuid, mode, messageId }) => {
     }
     if (mode === "resume") {
         const st = actor.getFlag(MODULE_ID, "timeStop");
-        if (!st) return ui.notifications.warn("Time isn't stopped.");
+        if (!st) return refuse("Time isn't stopped.");
         await actor.unsetFlag(MODULE_ID, "timeStop");
         const stand = standActor(actor);
         const held = game.messages.contents.filter((m) => m.timestamp >= st.at && [actor.id, stand?.id].includes(m.actor?.id) && m.flags.pf2e?.context?.type === "attack-roll");
@@ -810,13 +806,13 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
     const actor = actorFrom(actorUuid), owner = bombOwner(actor), lv = lvOf(owner), b = M.bomb(lv);
     if (creature) {
         const t = toks(targetIds)[0];
-        if (!t) return ui.notifications.warn("Target the creature your stand touched.");
-        if (!hasSave(t.actor, "fortitude")) return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch"));
+        if (!t) return refuse("Target the creature your stand touched.");
+        if (!hasSave(t.actor, "fortitude")) return refuse(noSave(t.name, "Fortitude", "Bomb Touch"));
         // (12-17 book) from 13th, arming a creature costs no Stand Point (still 1 action)
         const pay = lv < 13 ? await spendReceipt(actor, 1, messageId) : null;
         if (pay && !pay.ok) return;
         const d = await rollSave(t.actor, "fortitude", standDC(owner), { quiet: !!t.hidden, label: "Bomb Touch" });
-        if (d === null) { const back = await refundAttempt(pay, { label: "Bomb Touch", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.hidden ? "the creature" : t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
+        if (d === null) { const back = await refundAttempt(pay, { label: "Bomb Touch", from: msgFrom(messageId) }); return refuse(noSave(t.hidden ? "the creature" : t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
         // (12-19, Astra round 17) a GM-hidden creature: every outcome is GM-only (its save already posts nothing)
         if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"], { gmOnly: !!t.hidden });
         // (12-17 book) Detonate Creature rolls its own dice: half on a successful arming save, full on a failure, double on a critical failure
@@ -868,7 +864,7 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
     const formula = `(${b.dice}d6)[force]`;
     if (which === "touch") {
         const t = toks(touchIds)[0];
-        if (!t) return ui.notifications.warn("Target the creature your stand hit.");
+        if (!t) return refuse("Target the creature your stand hit.");
         const { lines } = await resolve({ actor, tokens: [t], title: "Killer Queen's touch", damage: formula });
         return card(actor, "The touched creature detonates (no save)", lines);
     }
@@ -922,7 +918,7 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
     for (let i = creatures.length - 1; i >= 0; i--) if (!armedEffect(creatures[i].t?.actor, owner)) creatures.splice(i, 1);
     const cpub = [], cgm = [];
     for (const { t, e } of creatures) {
-        const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
+        const r = await resolve({ actor, tokens: [t], title: "Creature bomb",  split: false,damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
         (t.hidden ? cgm : cpub).push(...r.lines);
         await e.delete();
     }
@@ -941,7 +937,7 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
         extra[t.id] = partsOf(r);
         extraNote.set(t.id, `${esc(t.name)}: in ${more + 1} bursts, +${more}d6 (${r.total}) in the same roll`);
     }
-    const res = hit.length ? await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { byToken: new Map() };
+    const res = hit.length ? await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, split: false, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { byToken: new Map() };
     for (const p of going) await disarm(owner, { kind: "object", p });
     return blastCards(actor, `${owner.name} detonates ${going.length > 1 ? "every bomb" : "a bomb"} (${going.map((p) => `${p.burst ?? 5}-ft`).join(", ")} burst)`, { hit, spared, byToken: res.byToken, extraNote });
 };
@@ -1031,7 +1027,7 @@ OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], ch
         const newcomers = seen ? cover.filter((t) => !seen.includes(t.id)) : [];
         if (newcomers.length) return notice(from, `Seeking bomb: ${names(newcomers)} came into the burst after the preview. Nothing was rolled; press the button again.`);
         const hit = cover.filter((t) => !spareIds.includes(t.id)), spared = cover.filter((t) => spareIds.includes(t.id));
-        const res = hit.length ? await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { byToken: new Map() };
+        const res = hit.length ? await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, split: false, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { byToken: new Map() };
         // done: remembered here and on the user; the release card shows it and loses its button
         SEEKING_FINISHED.add(releaseId);
         await actor.setFlag?.(MODULE_ID, "seekingDone", [...(actor.getFlag(MODULE_ID, "seekingDone") ?? []), releaseId].slice(-20));
@@ -1043,7 +1039,7 @@ OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], ch
 /* Loop's bomb in a willing ally: goes off on the first enemy that Strikes or targets it. */
 OPS.loopPlant = async ({ actorUuid, targetIds }) => {
     const actor = actorFrom(actorUuid), t = toks(targetIds)[0];
-    if (!t || !isAlly(t, actor)) return ui.notifications.warn("Target the willing ally to hide the bomb in.");
+    if (!t || !isAlly(t, actor)) return refuse("Target the willing ally to hide the bomb in.");
     for (const tok of canvas.scene.tokens) { const e = effectOn(tok.actor, "Effect: Loop Bomb", actor.uuid); if (e) await e.delete(); }
     await putEffect(t.actor, "Effect: Loop Bomb", { flags: { origin: actor.uuid } });
     await card(actor, `${actor.name} plants Loop's bomb in ${t.name}`, ["The first enemy that Strikes or targets them sets it off."], { whisperGM: true });
@@ -1081,15 +1077,15 @@ OPS.painLink = async ({ actorUuid, targetIds }) => {
     const linked = canvas.scene.tokens.filter((t) => effectOn(t.actor, "Effect: Pain Link", actor.uuid));
     const lines = [];
     for (const t of toks(targetIds)) {
-        if (linked.length >= max) { lines.push(`${esc(t.name)}: you can link only ${max} creature${max > 1 ? "s" : ""}.`); continue; }
-        const { lines: l, } = await resolve({ actor, tokens: [t], title: "Pain Link", damage: `(${M.painLinkDice(lv)}d6)[mental]`, save: "will", outcome: (d) => (d <= 1 ? { notes: ["linked for 1 minute"] } : {}) });  // (12-17 book)
+        if (linked.length >= max) { lines.push(`${esc(shownName(t))}: you can link only ${max} creature${max > 1 ? "s" : ""}.`); continue; }
+        const { lines: l, degrees: dg } = await resolve({ actor, tokens: [t], title: "Pain Link", damage: `(${M.painLinkDice(lv)}d6)[mental]`, save: "will", outcome: (d) => (d <= 1 ? { notes: ["linked for 1 minute"] } : {}) });  // (12-17 book)
         lines.push(...l);
-        if (/failure/.test(l[0]) && !/success/.test(l[0])) {
+        if ((dg.get(t) ?? 3) <= 1) {
             await putEffect(t.actor, "Effect: Pain Link", { flags: { origin: actor.uuid }, extraRules: lv >= 13 ? [{ key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] }] : [] });
             linked.push(t);
         }
     }
-    return card(actor, `${actor.name} reaches for a Pain Link`, lines);
+    return card(actor, `${actor.name} reaches for a Pain Link`, lines.length ? lines : ["The GM resolves it."]);
 };
 
 /** When a user loses Hit Points: Pain Link hurts the hosts, and Shared Fate / Redirect Misfortune offer their reactions. */
@@ -1107,14 +1103,15 @@ async function onUserDamaged(actor, loss, { stand = false } = {}) {
         const e = effectOn(t.actor, "Effect: Pain Link", actor.uuid);
         if (!e) continue;
         const half = Math.floor(loss / 2);
-        const dealt = await applyParts(t, [{ total: half, type: "untyped" }]);
+        // (12-19, Astra round 19) a host the GM has hidden (even after linking): its damage and stun stay GM-only
+        const dealt = await hiddenScope([t], () => applyParts(t, [{ total: half, type: "untyped" }]));
         const lines = [`${esc(t.name)} takes ${dealt} (half of ${loss})`];
         if (lv >= 17 && e.getFlag(MODULE_ID, "stunRound") !== round) {
-            await addCondition(t.actor, "stunned", 1);
+            await hiddenScope([t], () => addCondition(t.actor, "stunned", 1));
             await e.setFlag(MODULE_ID, "stunRound", round);
             lines.push(`${esc(t.name)} is stunned 1 (first time this round)`);
         }
-        await card(actor, `Pain Link: ${actor.name} took ${loss}`, lines);
+        await card(actor, `Pain Link: ${actor.name} took ${loss}${t.hidden ? " (hidden host, GM only)" : ""}`, lines, { gmOnly: !!t.hidden });
     }
     const used = (k) => combat?.getFlag(MODULE_ID, `round.${actor.id}.${k}`) === round;
     if (!stand && has("shared-fate") && !used("shared-fate")) {
@@ -1139,10 +1136,10 @@ async function markRound(actor, key) {
 
 OPS.sharedFate = async ({ actorUuid, amount, loss, targetIds, halfBack }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), list = toks(targetIds).slice(0, lv >= 13 ? 2 : 1);
-    if (!list.length) return ui.notifications.warn("Target the creature to share with.");
+    if (!list.length) return refuse("Target the creature to share with.");
     if (halfBack) {
         const used = actor.getFlag(MODULE_ID, "sharedFateHalves") ?? 0;
-        if (used >= M.sharedFateHalves(lv)) return ui.notifications.warn("No \"take only half\" uses left today.");
+        if (used >= M.sharedFateHalves(lv)) return refuse("No \"take only half\" uses left today.");
         await actor.setFlag(MODULE_ID, "sharedFateHalves", used + 1);
     }
     await markRound(actor, "shared-fate");
@@ -1160,13 +1157,13 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
     const actor = actorFrom(actorUuid), c = (conditions ?? [])[0];
     const hosts = canvas.scene.tokens.filter((t) => effectOn(t.actor, "Effect: Pain Link", actor.uuid));
     const t = toks(targetIds).find((x) => hosts.includes(x)) ?? hosts[0];
-    if (!t) return ui.notifications.warn("You have no Pain Link host on this scene.");
-    if (!c) return ui.notifications.warn("Pick a condition to move.");
-    if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Pain Link"));
+    if (!t) return refuse("You have no Pain Link host on this scene.");
+    if (!c) return refuse("Pick a condition to move.");
+    if (!hasSave(t.actor, "will")) return refuse(noSave(t.name, "Will", "Pain Link"));
     const pay = await spendReceipt(actor, 1, messageId);
     if (!pay.ok) return;
     const d = await rollSave(t.actor, "will", standDC(actor), { quiet: !!t.hidden, label: "Pain Link" });
-    if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(shownName(t, "the host"), "Will", "Pain Link") + giveBackText(back)); }
+    if (d === null) { const back = await refundAttempt(pay, { label: "Pain Link", from: msgFrom(messageId) }); return refuse(noSave(shownName(t, "the host"), "Will", "Pain Link") + giveBackText(back)); }
     // (12-19, Astra round 18) a GM-hidden host: the GM gets its name and degree; players read what happened to their condition
     const moved = d <= 1;
     if (moved) await hiddenScope([t], async () => { await removeCondition(actor, c.slug); await addCondition(t.actor, c.slug, c.value ?? 1); });
@@ -1181,7 +1178,7 @@ OPS.painTransfer = async ({ actorUuid, targetIds, conditions, messageId }) => {
 /** Share Wounds, Share Conditions (5th surge) and Deep Share (17th), as the 12-17 book has them. */
 OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), list = toks(targetIds).slice(0, lv >= 13 ? 2 : 1);
-    if (!list.length) return ui.notifications.warn("Target the creature to share your wounds with.");
+    if (!list.length) return refuse("Target the creature to share your wounds with.");
     if (surge && !(await spendPoint(actor, 1, messageId))) return;
     const hp = actor.system.attributes.hp;
     const capRoll = await rollDamage(`(${M.woundCapDice(lv, deep && lv >= 17)}d6)[force]`);
@@ -1202,8 +1199,8 @@ OPS.woundShare = async ({ actorUuid, targetIds, surge, deep, conditions, message
 };
 OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), t = toks(targetIds)[0];
-    if (!t) return ui.notifications.warn("Target the creature to redirect to.");
-    if (!hasSave(t.actor, "will")) return ui.notifications.warn(noSave(t.name, "Will", "Redirect Misfortune"));
+    if (!t) return refuse("Target the creature to redirect to.");
+    if (!hasSave(t.actor, "will")) return refuse(noSave(t.name, "Will", "Redirect Misfortune"));
     const roundWas = game.combat?.getFlag(MODULE_ID, `round.${actor.id}.redirect-misfortune`) ?? null;
     const cost = await useFree(actor, "redirect-misfortune");
     if (!cost.ok) return;
@@ -1212,7 +1209,7 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
     if (d === null) {
         const back = await refundAttempt(cost.pay, { label: "Redirect Misfortune" });
         await uncount(cost.counted); await unmarkRound(actor, "redirect-misfortune", game.combat?.round, roundWas);
-        return ui.notifications.warn(noSave(shownName(t), "Will", "Redirect Misfortune") + " Its use this round was given back." + giveBackText(back)); }
+        return refuse(noSave(shownName(t), "Will", "Redirect Misfortune") + " Its use this round was given back." + giveBackText(back)); }
     // (12-19, Astra round 18) a GM-hidden target: names and its degree on a GM-only card; its damage message GM-only too
     const nm = (x) => esc(x === t ? (t.hidden ? "the creature" : t.name) : x.name);
     const lines = [`${nm(t)}: ${t.hidden ? "resolved by the GM" : DEGREE[d]} (${cost.text})`], gmLines = [`${esc(t.name)}: ${DEGREE[d]}`];
@@ -1237,7 +1234,7 @@ OPS.redirect = async ({ actorUuid, loss, targetIds, conditions }) => {
 OPS.ironBlood = async ({ actorUuid, targetIds, surge, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     const list = toks(targetIds).slice(0, surge && lv >= 13 ? 2 : 1);
-    if (!list.length) return ui.notifications.warn("Target the creature first.");
+    if (!list.length) return refuse("Target the creature first.");
     if (surge && !(await spendPoint(actor, 1, messageId))) return;
     const formula = surge ? `(${M.ironSurge(lv)})[slashing]` : `{(${M.dice.D(lv)}d6)[slashing]}`;  // (12-17 book) surge table
     const { lines } = await resolve({
@@ -1289,7 +1286,7 @@ OPS.puppetMark = async ({ actorUuid, targetIds, limbs }) => {
 OPS.wrench = async ({ actorUuid, targetIds }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     const marked = toks(targetIds).filter((t) => effectOn(t.actor, "Effect: Puppet Marks", actor.uuid));
-    if (!marked.length) return ui.notifications.warn("Target a creature with one of your marks.");
+    if (!marked.length) return refuse("Target a creature with one of your marks.");
     const { lines } = await resolve({ actor, tokens: marked.slice(0, 1), title: "Wrench", damage: `(${M.wrenchDice(lv)}d6)[bludgeoning]`, save: "fortitude", outcome: (d) => (d <= 1 ? { conditions: [["prone", 1], ["off-guard", 1], ...(d === 0 ? [["stunned", 1]] : [])], timers: [["off-guard", "start-user"]], notes: ["off-guard until the start of your next turn (comes off by itself)"] } : {}) });
     return card(actor, "Wrench", lines);
 };
@@ -1343,17 +1340,31 @@ const storeOwner = (actor) => bombOwner(actor);
 const STORE_MAX = { deck: () => 4, phase: (lv) => (lv >= 17 ? 2 : 1), seals: () => 6 };
 const bulkValue = (b) => (b === "L" ? 0.1 : Number(b));
 const bulkFits = (b, lv) => Number.isFinite(bulkValue(b)) && bulkValue(b) <= M.cardCap(lv);
-OPS.store = async ({ actorUuid, key, entries }) => {
+OPS.store = async ({ actorUuid, key, entries, from = null }) => {
     const owner = storeOwner(actorFrom(actorUuid)), lv = lvOf(owner);
     if (!STORE_MAX[key]) return;
     let list = (entries ?? []).slice(0, STORE_MAX[key](lv));
     if (key === "deck") {
         const over = list.filter((e) => !bulkFits(e.bulk, lv));
-        if (over.length) ui.notifications.warn(`Card Storage: ${esc(over.map((e) => e.name).join(", "))} is over your ${M.cardCap(lv)}-Bulk cap and wasn't stored.`);
+        if (over.length) notice(from, `Card Storage: ${esc(over.map((e) => e.name).join(", "))} is over your ${M.cardCap(lv)}-Bulk cap and wasn't stored.`);
         list = list.filter((e) => bulkFits(e.bulk, lv));
     }
     await owner.setFlag(MODULE_ID, key, list);
 };
+/** (12-19, Astra round 19) uses of one user's store run one at a time, so two requests can't both find the same entry; the entry is
+ *  taken out before rolling and put back if the resolution doesn't complete. */
+const STORE_CHAIN = new Map();
+function storeQueue(owner, key, fn) {
+    const id = `${owner?.uuid}:${key}`, run = (STORE_CHAIN.get(id) ?? Promise.resolve()).then(fn);
+    STORE_CHAIN.set(id, run.catch(() => {}));
+    return run;
+}
+async function claimEntry(owner, key, index) {
+    const list = [...(owner.getFlag(MODULE_ID, key) ?? [])];
+    const [taken] = list.splice(index, 1);
+    await owner.setFlag(MODULE_ID, key, list);
+    return async () => { const now = [...(owner.getFlag(MODULE_ID, key) ?? [])]; now.splice(Math.min(index, now.length), 0, taken); await owner.setFlag(MODULE_ID, key, now); };
+}
 /** The entry picked on a client, found again on the GM: same index and contents, else the first matching one, else null. */
 function storedEntry(list, index, entry) {
     const same = (e) => e && entry && Object.keys(entry).every((k) => String(e[k] ?? "") === String(entry[k] ?? ""));
@@ -1361,64 +1372,80 @@ function storedEntry(list, index, entry) {
     if (same(list[index])) return index;
     return list.findIndex(same);
 }
-OPS.cardFlick = async ({ actorUuid, targetIds, index, entry, surge, messageId }) => {
+OPS.cardFlick = async (args) => storeQueue(storeOwner(actorFrom(args.actorUuid)), "deck", () => cardFlickNow(args));
+async function cardFlickNow({ actorUuid, targetIds, index, entry, surge, messageId }) {
     const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), deck = owner.getFlag(MODULE_ID, "deck") ?? [];
     const t = toks(targetIds)[0];
-    if (!t) return ui.notifications.warn("Target the creature first.");
-    if (surge && lv < 9) return ui.notifications.warn("Card Burst comes at 9th level.");
+    if (!t) return refuse("Target the creature first.");
+    if (surge && lv < 9) return refuse("Card Burst comes at 9th level.");
     // (12-19, Astra round 18) the picked object must still be in the deck and within the cap; refusals come before any payment
     index = storedEntry(deck, index, entry);
     const card0 = deck[index];
-    if (!card0) return ui.notifications.warn(deck.length ? "That object is no longer in the deck (pick again)." : "Card Storage: nothing stored.");
-    if (!bulkFits(card0.bulk, lv)) return ui.notifications.warn(`Card Storage: ${esc(card0.name)} is over your ${M.cardCap(lv)}-Bulk cap.`);
-    if (surge && !(await spendPoint(actor, 1, messageId))) return;
-    // take it out before rolling, so a second click can't use it again
-    deck.splice(index, 1);
-    await owner.setFlag(MODULE_ID, "deck", deck);
+    if (!card0) return refuse(deck.length ? "That object is no longer in the deck (pick again)." : "Card Storage: nothing stored.");
+    if (!bulkFits(card0.bulk, lv)) return refuse(`Card Storage: ${esc(card0.name)} is over your ${M.cardCap(lv)}-Bulk cap.`);
+    // (12-19, Astra round 19) no Reflex save: refused before the point or the object is touched
+    if (!hasSave(t.actor, "reflex")) return refuse(noSave(shownName(t), "Reflex", surge ? "Card Burst" : "Card Storage"));
+    let pay = null;
+    if (surge) { pay = await spendReceipt(actor, 1, messageId); if (!pay.ok) return; }
+    // take it out before rolling, so a second click can't use it again; put back (and this attempt's payment given back) if no result
+    const putBack = await claimEntry(owner, "deck", index);
     const formula = surge ? `(${M.dice.S(lv)}d6)[bludgeoning]` : `(${M.cardDamage(card0.bulk)})[bludgeoning]`;
-    const { lines } = await resolve({ actor, tokens: [t], title: surge ? "Card Burst" : "Card Storage", damage: formula, save: "reflex" });
-    const title = `A card bursts open at ${t.name}: ${esc(card0.name)}${surge ? " (Card Burst)" : ""}`;
-    if (t.hidden) { await card(actor, `${title} (GM only)`, lines, { gmOnly: true }); return card(actor, `A card bursts open: ${esc(card0.name)}`, ["The GM resolves it.", "The object lands next to the target."]); }
-    return card(actor, title, [...lines, "The object lands next to the target."]);
-};
-OPS.phaseRelease = async ({ actorUuid, targetIds, index, entry }) => {
+    let lines;
+    try { ({ lines } = await resolve({ actor, tokens: [t], title: surge ? "Card Burst" : "Card Storage", damage: formula, save: "reflex" })); }
+    catch (e) {
+        if (!(e instanceof SaveIncomplete)) throw e;
+        await putBack();
+        const back = pay ? await refundAttempt(pay, { label: "Card Burst", from: msgFrom(messageId) }) : 0;
+        return refuse(`${e.message} ${esc(card0.name)} is back in the deck.${giveBackText(back)}`);
+    }
+    return card(actor, `A card bursts open at ${shownName(t)}: ${esc(card0.name)}${surge ? " (Card Burst)" : ""}`, [...lines, "The object lands next to the target."]);
+}
+OPS.phaseRelease = async (args) => storeQueue(storeOwner(actorFrom(args.actorUuid)), "phase", () => phaseReleaseNow(args));
+async function phaseReleaseNow({ actorUuid, targetIds, index, entry }) {
     const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), list = owner.getFlag(MODULE_ID, "phase") ?? [];
     index = storedEntry(list, index, entry);
     const blow = list[index], t = toks(targetIds)[0];
-    if (!blow || !t) return ui.notifications.warn("Pick a stored blow and target the creature that touched it.");
+    if (!blow || !t) return refuse("Pick a stored blow and target the creature that touched it.");
     // (12-17 book) a stored Strike adds 6 at 5th, 10 at 13th, 12 at 17th; the surge blow is 5d6+8 … 12d6+18 bludgeoning
     const flat = M.phaseFlat(lv);
     const formula = blow.surge ? `(${M.phaseSurge(lv)})[bludgeoning]` : `(${blow.dice}${flat ? `+${flat}` : ""})[${blow.type || "bludgeoning"}]`;
-    const { lines } = await resolve({ actor, tokens: [t], title: "Phase Store", damage: formula, save: "reflex", outcome: (d) => (d === 0 && lv >= 5 ? { conditions: [["off-guard", 1], ...(lv >= 17 ? [["immobilized", 1]] : [])], timers: [["off-guard", "end-user"]], notes: ["thrown off its footing: off-guard until the end of your next turn (comes off by itself)"] } : {}) });
-    list.splice(index, 1);
-    await owner.setFlag(MODULE_ID, "phase", list);
-    return card(actor, `A stored blow lands on ${t.name}`, lines);
-};
-OPS.unfold = async ({ actorUuid, targetIds, index, entry, focused }) => {
+    if (!hasSave(t.actor, "reflex")) return refuse(noSave(shownName(t), "Reflex", "Phase Store"));
+    const putBack = await claimEntry(owner, "phase", index);
+    let lines;
+    try { ({ lines } = await resolve({ actor, tokens: [t], title: "Phase Store", damage: formula, save: "reflex", outcome: (d) => (d === 0 && lv >= 5 ? { conditions: [["off-guard", 1], ...(lv >= 17 ? [["immobilized", 1]] : [])], timers: [["off-guard", "end-user"]], notes: ["thrown off its footing: off-guard until the end of your next turn (comes off by itself)"] } : {}) }));
+    } catch (e) { if (e instanceof SaveIncomplete) { await putBack(); return refuse(`${e.message} The blow stays stored.`); } throw e; }
+    return card(actor, `A stored blow lands on ${shownName(t)}`, lines.length ? lines : ["The GM resolves it."]);
+}
+OPS.unfold = async (args) => storeQueue(storeOwner(actorFrom(args.actorUuid)), "seals", () => unfoldNow(args));
+async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
     const actor = actorFrom(actorUuid), owner = storeOwner(actor), lv = lvOf(owner), list = owner.getFlag(MODULE_ID, "seals") ?? [];
     index = storedEntry(list, index, entry);
     const seal = list[index], tokens = toks(targetIds);
-    if (!seal || !tokens.length) return ui.notifications.warn("Pick a sealed paper and target the creature (from 5th, every creature in the 10-ft burst).");
+    if (!seal || !tokens.length) return refuse("Pick a sealed paper and target the creature (from 5th, every creature in the 10-ft burst).");
     const type = seal.type || "fire";
     // (12-17 book) 1d6, 2d6 at 9th; from 9th a Focused Unfold on one creature: 4d6, 5d6 at 13th, 6d6 at 17th
     const focus = !!focused && lv >= 9;
     const n = M.unfoldDice(lv, focus);
     const hit = lv >= 5 && !focus ? tokens : tokens.slice(0, 1);
-    const { lines, degrees } = await resolve({
-        actor, tokens: hit, title: focus ? "Paper Seal (focused)" : "Paper Seal", damage: `(${n}d6)[${type}]`, save: "reflex", area: lv >= 5 && !focus,
-        outcome: (d) => (d === 1 ? { conditions: [["frightened", 1]] } : d === 0 ? { conditions: [["frightened", 2]], notes: [`1d6 persistent ${type}`] } : {}),
-    });
-    for (const t of hit) if (degrees.get(t) === 0) await applyParts(t, [{ persistent: true, formula: "1d6", type }]);
-    list.splice(index, 1);
-    await owner.setFlag(MODULE_ID, "seals", list);
-    return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines);
-};
+    const noRef = hit.find((x) => !hasSave(x.actor, "reflex"));
+    if (noRef) return refuse(noSave(shownName(noRef), "Reflex", "Paper Seal"));
+    const putBack = await claimEntry(owner, "seals", index);
+    let lines, degrees;
+    try {
+        ({ lines, degrees } = await resolve({
+            actor, tokens: hit, title: focus ? "Paper Seal (focused)" : "Paper Seal", damage: `(${n}d6)[${type}]`, save: "reflex", area: lv >= 5 && !focus,
+            outcome: (d) => (d === 1 ? { conditions: [["frightened", 1]] } : d === 0 ? { conditions: [["frightened", 2]], notes: [`1d6 persistent ${type}`] } : {}),
+        }));
+    } catch (e) { if (e instanceof SaveIncomplete) { await putBack(); return refuse(`${e.message} The paper stays sealed.`); } throw e; }
+    for (const t of hit) if (degrees.get(t) === 0) await hiddenScope([t], () => applyParts(t, [{ persistent: true, formula: "1d6", type }]));
+    return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines.length ? lines : ["The GM resolves it."]);
+}
 
 /* Free uses and quickened (Time Skip, Accelerate, Rage Field's 17th-level free surge). */
 OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     const actor = actorFrom(actorUuid);
     const r = await useFree(actor, key, { surge: key !== "accelerate-quicken", messageId });
-    if (!r.ok) return ui.notifications.warn(`${label}: ${r.text}.`);
+    if (!r.ok) return refuse(`${label}: ${r.text}.`);
     const lines = [r.text];
     if (key === "accelerate-quicken") {
         const stand = standActor(actor);
@@ -1451,7 +1478,7 @@ OPS.freezeAir = async ({ actorUuid, messageId }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), f = M.freezeAir(lv);
     if (!f) return;
     const w = iceWearer(actor);
-    if (!w) return ui.notifications.warn("The ice's wearer (you or your stand) needs a token on the scene.");
+    if (!w) return refuse("The ice's wearer (you or your stand) needs a token on the scene.");
     if (!(await spendPoint(actor, 1, messageId))) return;
     const inside = canvas.scene.tokens.filter((t) => t.actor && t.id !== w.id && M.inEmanation(sq(w), sq(t), f.radius));
     const friendly = new Set(inside.filter((t) => isAlly(t, actor) || isUserSide(t, actor)).map((t) => t.id));
@@ -1625,7 +1652,7 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     const standT = tokenOf(standActor(actor)), userT = tokenOf(actor);
     const reach = lv >= 9 ? 30 : 20;
     if (mode === "self") {
-        if (!standT || !userT) return ui.notifications.warn("Both you and your stand need tokens on the scene.");
+        if (!standT || !userT) return refuse("Both you and your stand need tokens on the scene.");
         const dest = M.pullDestination(sq(standT), sq(userT), reach);  // (12-17 book) "your pulls reach 30 ft" at 9th
         await displace(scene, [{ id: userT.id, ...dest }]);
         return card(actor, `${actor.name} erases the space to the stand`, [`Pulled up to ${reach} ft toward the stand.`]);
@@ -1646,7 +1673,7 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
 };
 OPS.push = async ({ actorUuid }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), scene = canvas.scene, me = tokenOf(actor);
-    if (!me) return ui.notifications.warn("Your token isn't on the scene.");
+    if (!me) return refuse("Your token isn't on the scene.");
     const radius = lv >= 13 ? 20 : 10, dist = lv >= 9 ? 10 : 5;
     const near = scene.tokens.filter((t) => t.actor && t.id !== me.id && M.inEmanation(sq(me), sq(t), radius));
     const lines = [], moves = [];
@@ -1687,9 +1714,9 @@ async function drawArea({ label, point, radius, square = false, user, follow = n
 OPS.zone = async ({ actorUuid, slug, point, size, intense }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), spec = M.zoneSpec(slug, lv, size), combat = game.combat;
     if (!spec) return;
-    if (!combat?.started) return ui.notifications.warn("Zones are tracked in a running combat.");
+    if (!combat?.started) return refuse("Zones are tracked in a running combat.");
     const src = sourceToken(actor);
-    if (spec.shape === "emanation" && !src) return ui.notifications.warn("Your stand (or you) needs a token on the scene.");
+    if (spec.shape === "emanation" && !src) return refuse("Your stand (or you) needs a token on the scene.");
     const zones = (combat.getFlag(MODULE_ID, "zones") ?? []).filter((z) => !(z.owner === actorUuid && z.slug === slug && slug !== "virus"));
     for (const z of combat.getFlag(MODULE_ID, "zones") ?? []) if (z.owner === actorUuid && z.slug === slug && slug !== "virus" && z.region) await canvas.scene.regions.get(z.region)?.delete();
     const region = await drawArea({ label: spec.label, point, radius: spec.radius, user: actor, follow: spec.shape === "emanation" ? src.id : null });
@@ -1811,9 +1838,9 @@ OPS.spawn = async ({ actorUuid, kind }) => {
     const user = actorFrom(actorUuid), scene = canvas.scene, g = scene.grid.size;
     const { a, s } = await minionActor(user, kind);
     const mine = scene.tokens.filter((t) => t.actor?.getFlag(MODULE_ID, "minionKind") === kind && t.actor?.getFlag(MODULE_ID, "minionOf") === user.id);
-    if (mine.length >= s.max) return ui.notifications.warn(`${user.name} already has ${s.max} ${s.name}${s.max > 1 ? "s" : ""} (the most at this level).`);
+    if (mine.length >= s.max) return refuse(`${user.name} already has ${s.max} ${s.name}${s.max > 1 ? "s" : ""} (the most at this level).`);
     const near = sourceToken(user) ?? tokenOf(user);
-    if (!near) return ui.notifications.warn("Your stand (or you) needs a token on the scene.");
+    if (!near) return refuse("Your stand (or you) needs a token on the scene.");
     const taken = new Set(scene.tokens.map((t) => `${sq(t).x},${sq(t).y}`));
     const ring = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [0, 2], [-2, 0], [0, -2]];
     const base = sq(near);
@@ -2600,20 +2627,20 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
     const stand = resolvedStand(actor);
-    if (!stand) return ui.notifications.warn("Overwhelm needs a linked stand (the link is missing or doesn't resolve).");
+    if (!stand) return refuse("Overwhelm needs a linked stand (the link is missing or doesn't resolve).");
     const user = actor?.type === "character" ? actor : userActor(actor) ?? actor;
     const lv = lvOf(user), radius = M.overwhelmRadius(lv);
     const scene = canvas.scene;
     // (12-19, Astra P5) measured from the stand's own token, never the user's; no token only with the GM's ruling
     const src = tokenOf(stand);
-    if (!src && !gmRuling) return ui.notifications.warn("Overwhelm needs the stand's token on the scene.");
-    if (src && M.tokenDistance(point, sq(src)) > 30) return ui.notifications.warn("Overwhelm's burst must be centred within 30 feet of your stand.");
+    if (!src && !gmRuling) return refuse("Overwhelm needs the stand's token on the scene.");
+    if (src && M.tokenDistance(point, sq(src)) > 30) return refuse("Overwhelm's burst must be centred within 30 feet of your stand.");
     // the stand's own primary Strike, with everything on it (runes, Power, item bonuses): PF2e's prepared strike formula
     const strike = stand.system?.actions?.find((a) => a.type === "strike") ?? null;
     let damage = null;
     try { damage = strike ? M.strikeFormula(String(await strike.damage({ getFormula: true }))) : null; } catch { damage = null; }
     if (!damage) { const s2 = standStrike(user); damage = s2 ? `(${s2.damage})[${s2.damageType ?? "bludgeoning"}]` : null; }
-    if (!damage) return ui.notifications.warn("Your stand has no Strike to overwhelm with.");
+    if (!damage) return refuse("Your stand has no Strike to overwhelm with.");
     await drawArea({ label: `Overwhelm (${radius}-ft burst)`, point, radius, user });
     const tokens = scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), radius) && t.actor.id !== stand.id);  // "everyone there, allies included": the user too, not the stand itself
     const n = await countAttack(stand);
@@ -2624,8 +2651,7 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
 };
 /** (12-19, Astra round 6) a GM-side refusal: told to the GM, and to the player who sent the request */
 function notice(from, text, { gm = true } = {}) {
-    NOTICE_SENT.add(text);
-    try { if (gm) ui.notifications?.warn?.(text); } finally { NOTICE_SENT.delete(text); }
+    if (gm) ui.notifications?.warn?.(text);
     if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text });
 }
 /* (12-19, Astra round 6) First uses resolve one at a time per user and ability on the GM's client. Before anything is rolled the GM
