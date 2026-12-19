@@ -668,3 +668,6 @@ const FIRST_USE_RULES = {
     ],
 };
 export const firstUseRules = (key, lv, first) => FIRST_USE_RULES[key]?.(lv, first) ?? null;
+
+/** (12-19, Astra round 12) whether a card's damage is area damage: it names a burst, cone, emanation or line. */
+export const isAreaText = (html) => /\b\d+-(?:foot|ft\.?) (?:burst|cone|emanation|line)\b|\b(?:burst|cone|emanation|line) (?:of|within)\b/i.test(String(html ?? "").replace(/<[^>]+>/g, " "));

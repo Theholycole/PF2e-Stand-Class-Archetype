@@ -213,6 +213,9 @@ export function standStats(b) {
     };
 }
 
+/** (12-19, Astra rounds 11-12) Colony's weakness to area damage: half your level (minimum 1), halved again by Endless Colony. */
+export const colonyAreaWeakness = (lv, endless = false) => { const w = Math.max(1, Math.floor(lv / 2)); return endless ? Math.max(1, Math.floor(w / 2)) : w; };
+
 /** (12-19, Astra round 11) Remote Strike: a long-range stand gains it for free at 8th level. */
 export const remoteStrike = (b, lv) => b?.type === "long-range-stand" && lv >= 8;
 

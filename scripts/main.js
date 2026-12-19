@@ -392,6 +392,18 @@ Hooks.once("ready", () => {
     }
 });
 
+// (12-19, Astra round 12) feats the build reads (Endless Colony's halved area weakness): gaining or losing one recalculates the stand
+const BUILD_FEATS = ["endless-colony"];
+for (const hook of ["createItem", "deleteItem"])
+    Hooks.on(hook, (item, options, userId) => {
+        const actor = item.parent;
+        if (actor?.type !== "character" || !BUILD_FEATS.includes(item.slug ?? item.system?.slug)) return;
+        const stand = standOf(actor);
+        if (!runsHere(userId, actor, stand)) return;
+        const build = stand?.getFlag(MODULE_ID, "build");
+        if (stand && build) applyBuild(actor, build, { stand, linkStand }).catch((e) => console.error(MODULE_ID, e));
+    });
+
 // When the user levels up, the GM recalculates the stand from its saved build.
 Hooks.on("updateActor", (actor, changes, options, userId) => {
     if (foundry.utils.getProperty(changes, "system.details.level.value") === undefined) return;

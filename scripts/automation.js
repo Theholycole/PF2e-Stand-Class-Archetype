@@ -78,7 +78,10 @@ async function rollDamage(formula) {
 const partsOf = (roll) => roll.instances.map((i) => ({ total: i.total, type: i.type, persistent: !!i.persistent, formula: i.head?.formula ?? i.formula }));
 
 /** Apply rolled parts to a token at a multiplier (basic saves: 2, 1, ½, 0). Persistent parts land only at full or double. */
-async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield = null } = {}) {
+// (12-19, Astra round 12) area damage (bursts, emanations, cones, lines) carries PF2e's area options, so area weakness and area
+// exceptions (Worn Stand, Colony) apply
+const AREA_OPTIONS = ["area-damage", "area-effect"];
+async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield = null, area = false } = {}) {
     if (!t?.actor || mult <= 0) return 0;
     const bits = [];
     let total = 0;
@@ -91,7 +94,7 @@ async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield =
     }
     if (!bits.length) return 0;
     const roll = await rollDamage(bits.length === 1 ? bits[0] : `{${bits.join(",")}}`);
-    await t.actor.applyDamage({ damage: roll, token: t });
+    await t.actor.applyDamage({ damage: roll, token: t, ...(area ? { rollOptions: new Set(AREA_OPTIONS) } : {}) });
     return total;
 }
 
@@ -401,7 +404,7 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
  * null (no save). basic: damage by degree. outcome(degree, t) → { conditions:[[slug, value]], increase:[[slug, by, max]], notes,
  * remove:[slug], mult } for extra rules. Returns the lines for the card.
  */
-async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null }) {
+async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false }) {
     const dc = standDC(actor);
     // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
     const degrees = new Map();
@@ -427,7 +430,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         if (o.mult !== undefined) mult = o.mult;
         if (perToken?.[t.id] !== undefined) mult *= perToken[t.id];
         const shield = resist?.[t.id] ? { left: resist[t.id] } : null;
-        const dealt = parts.length ? await applyParts(t, parts, mult, { persistent: o.persistent ?? (save ? degree <= 1 : true), shield }) : 0;
+        const dealt = parts.length ? await applyParts(t, parts, mult, { persistent: o.persistent ?? (save ? degree <= 1 : true), shield, area }) : 0;
         if (shield) {
             const used = resist[t.id] - shield.left;
             resist[t.id] = shield.left;
@@ -627,18 +630,18 @@ async function landPending(entry, combat) {
         if (entry.surge) {
             const s = M.meteorSurge(lv, entry.openSky, entry.wide !== false);
             const half = Math.ceil(s.dice / 2), rest = s.dice - half;
-            ({ lines } = await resolve({ actor, tokens: hit, title: "Meteor (surge)", damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 || (entry.openSky && d <= 1) ? [["prone", 1]] : []), ...(entry.openSky && d <= 1 ? [["dazzled", 1]] : [])], timers: entry.openSky && d <= 1 ? [["dazzled", "start-user"]] : [] }) }));
+            ({ lines } = await resolve({ actor, tokens: hit, title: "Meteor (surge)", area: true, damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 || (entry.openSky && d <= 1) ? [["prone", 1]] : []), ...(entry.openSky && d <= 1 ? [["dazzled", 1]] : [])], timers: entry.openSky && d <= 1 ? [["dazzled", "start-user"]] : [] }) }));
             if (lv >= 17) lines.push("A second meteor lands too: each creature in it takes half the first's damage again, on the same save (apply it by hand).");
         } else {
             const n = M.meteorDice(lv, entry.size, entry.openSky);
             const half = Math.ceil(n / 2), rest = n - half;
-            ({ lines } = await resolve({ actor, tokens: hit, title: "Meteorite", damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 && entry.openSky ? [["prone", 1]] : [])] }) }));
+            ({ lines } = await resolve({ actor, tokens: hit, title: "Meteorite", area: true, damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 && entry.openSky ? [["prone", 1]] : [])] }) }));
             // splash on creatures within 5 ft of the square, allies included (not you: your meteors burn up before you)
             const splash = M.meteorSplash(lv);
             const near = scene.tokens.filter((t) => t.actor && !hit.includes(t) && !isUserSide(t, actor) && M.tokenDistance({ x: point.x, y: point.y }, sq(t)) <= 5);
             for (const t of near) {
                 const shield = resist[t.id] ? { left: resist[t.id] } : null;
-                const dealt = await applyParts(t, [{ total: splash, type: "fire" }], 1, { shield });
+                const dealt = await applyParts(t, [{ total: splash, type: "fire" }], 1, { shield, area: true });
                 if (shield) resist[t.id] = shield.left;
                 lines.push(`${esc(t.name)}: ${dealt} fire splash${shield && dealt < splash ? ` (Meteor aura resisted ${splash - dealt})` : ""}`);
             }
@@ -748,7 +751,7 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
     const all = [...count.keys()].map((id) => scene.tokens.get(id));
     const spared = all.filter((t) => isAlly(t, actor) || isUserSide(t, actor));
     const hit = all.filter((t) => !spared.includes(t));
-    const { lines } = await resolve({ actor, tokens: hit, title: "Bomb Touch", damage: formula, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
+    const { lines } = await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) });
     if (spared.length) lines.push(`Spared (you choose): ${names(spared)}`);
     // (12-17 book) a creature in several bursts: the damage once, +1d6 per extra burst, same save
     for (const t of hit) {
@@ -758,7 +761,7 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce }) => {
         if (!l || /critical success/.test(l)) continue;
         const r = await rollDamage(`(${more}d6)[force]`);
         const mult = /critical failure/.test(l) ? 2 : /failure/.test(l) ? 1 : 0.5;
-        const dealt = await applyParts(t, partsOf(r), mult);
+        const dealt = await applyParts(t, partsOf(r), mult, { area: true });
         lines.push(`${esc(t.name)}: ${more} extra burst${more > 1 ? "s" : ""}, +${dealt} force`);
     }
     const left = bombs.filter((p) => !going.includes(p));
@@ -1678,7 +1681,16 @@ OPS.standTargetSet = async ({ standUuid, values }) => {
 };
 Hooks.on("targetToken", (user) => { if (user === game.user) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
 // a rebuilt Stand Power effect (Update stand, a level-up) or a newly placed token (Manifest) starts from the current target
-Hooks.on("createItem", (item) => { if (item.type === "effect" && item.getFlag?.(MODULE_ID, "power") && game.user.targets?.size) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
+Hooks.on("createItem", (item) => {
+    if (item.type !== "effect" || !item.getFlag?.(MODULE_ID, "power")) return;
+    // (12-19, Astra round 12) a rebuilt effect starts from the builder's defaults: the GM recomputes Point-Blank Power and Sub-Stand
+    // from the scene right away, and each client its target toggles
+    if (isGM()) {
+        const stand = item.actor, user = stand ? userActor(stand) : null, t = (stand && tokenOf(stand)) ?? (user && tokenOf(user));
+        (t ? standPower(t) : setPowerOptions(stand, { "stand-power-down": !!user?.rollOptions?.all?.["sub-stand-out"] })).catch((e) => console.error(MODULE_ID, e));
+    }
+    if (game.user.targets?.size) standTargetOptions().catch((e) => console.error(MODULE_ID, e));
+});
 Hooks.on("createToken", () => { if (game.user.targets?.size) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
 Hooks.on("updateToken", (token, changes) => {
     if ((!("x" in changes) && !("y" in changes) && !("elevation" in changes)) || !game.user.targets?.size) return;
@@ -2097,7 +2109,7 @@ export function abilityButtons(item, actor, button, message = null) {
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
     const ownResolver = ["overwhelm-burst", "restore-surge"];  // (12-19) its own button already rolls the save and damage
-    if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button("Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
+    if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
 
@@ -2139,6 +2151,15 @@ export function firstUseOf(item, actor, messageId = null) {
 async function resolveDialog(item, actor, parsed, message = null) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
+    // (12-19, Astra round 12) Brute Force: one creature in the stand's reach
+    let reachNote = "";
+    if (item.system.slug === "bizarre-trick") {
+        if (T.length !== 1) return ui.notifications.warn("Brute Force: target exactly one creature in your stand's reach.");
+        const stand = resolvedStand(actor), st = stand ? tokenOf(stand) : null;
+        const reach = Math.max(5, ...(stand?.itemTypes?.melee ?? []).flatMap((m) => m.system.traits.value).map((tr) => Number(tr.match(/^reach-(\d+)$/)?.[1] ?? 0)));
+        if (st) { const d = M.tokenDistance(sq(st), sq(T[0].document ?? T[0])); if (d > reach) return ui.notifications.warn(`Brute Force: ${T[0].name} is ${d} feet from your stand (reach ${reach} feet).`); }
+        else reachNote = `<p style="font-size:var(--font-size-12)">Your stand's token isn't on the scene, so its reach couldn't be measured: the GM confirms ${esc(T[0].name)} is within it.</p>`;
+    }
     const lv = lvOf(actor);
     // (12-19, Astra round 4) incapacitation comes with the chosen save (its traits:incapacitation), the same data as the card's inline check.
     // (12-19, Astra round 5) a first use (Pull Across) is one decision for the save, the stun and the price: available until a resolution
@@ -2201,10 +2222,11 @@ async function resolveDialog(item, actor, parsed, message = null) {
     }).join("");
     const mentionLinks = mention.length ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(mention.map((o) => `@UUID[Compendium.pf2e.conditionitems.Item.${o.id}]{${o.slug}${o.value > 1 ? ` ${o.value}` : ""}}`).join(", ")) : "";
     const choose = /\b(creatures you choose|foes|enemies|enemy)\b/i.test(item.system.description?.value ?? "") && !/allies included|including allies/i.test(item.system.description?.value ?? "");
-    const html = `<p>${esc(item.name)} on: ${esc(names(T))}. DC ${standDC(actor)}.</p>
+    const html = `<p>${esc(item.name)} on: ${esc(names(T))}. DC ${standDC(actor)}.</p>${reachNote}
         <div class="form-group"><label>Save</label><select name="save">${opt("none", "no save")}${saves.join("")}</select></div>
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
+        <div class="form-group"><label>Area damage (burst, cone, emanation, line)</label><input type="checkbox" name="area" ${M.isAreaText(item.system.description?.value) ? "checked" : ""}></div>
         <div class="form-group"><label>Or type the damage</label><input type="text" name="customDamage" placeholder="e.g. 2d6+4 bludgeoning" value=""></div>
         ${item.system.slug === "bizarre-trick" ? `<p style="font-size:var(--font-size-12)"><strong>Brute Force:</strong> type your Stand Ability's at-will damage above (from its card), basic Fortitude. Off-guard on a failure lasts until the end of this turn. On a critical failure, also push the creature 10 feet away from your stand by hand. Long Reach, Steady Hands and Snatch are done by hand; the same trick can't be used twice in one encounter.</p>` : ""}
         ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th style="text-align:left">Applies on</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}</tr>${rows}</table>` : ""}
@@ -2249,7 +2271,7 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r,
     const results = strikeLike ? Object.fromEntries(T.map((t) => [t.id, r[`res_${t.id}`] || "hit"])) : null;
     const targets = (on(r.skipAllies) ? T.filter((t) => !isAlly(t, user)) : T).filter((t) => !results || results[t.id] !== "miss");
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
-    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark });
+    await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results, traits, firstUseMark, area: on(r.area) });
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
@@ -2271,7 +2293,7 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     await drawArea({ label: `Overwhelm (${radius}-ft burst)`, point, radius, user });
     const tokens = scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), radius) && t.actor.id !== stand.id);  // "everyone there, allies included": the user too, not the stand itself
     const n = await countAttack(stand);
-    const { lines } = await resolve({ actor: user, tokens, title: "Overwhelm", damage, save: "reflex", basic: true });
+    const { lines } = await resolve({ actor: user, tokens, title: "Overwhelm", damage, save: "reflex", basic: true, area: true });
     return card(user, `Overwhelm (${radius}-ft burst)`, [...(lines.length ? lines : ["No creature in the burst."]),
         `Counts as one attack toward the multiple attack penalty you and your stand share (the save ignores it). ${M.mapGuide(n)}`,
         ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
@@ -2411,12 +2433,12 @@ OPS.resolveGeneric = async (args) => {
         throw e;
     }
 };
-async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer }) {
+async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer, area = false }) {
     const actor = actorFrom(actorUuid);
     // (older clients send fail/crit/timer: failure list, critical-failure list, one timer)
     if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
     const { lines } = await resolve({
-        actor, tokens: toks(targetIds), title, damage, save, basic, traits,
+        actor, tokens: toks(targetIds), title, damage, save, basic, traits, area: !!area && !strike,
         outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);

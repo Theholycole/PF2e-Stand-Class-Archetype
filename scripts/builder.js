@@ -2,7 +2,7 @@
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
 import { standSight } from "./stand-vision.js";
-import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, outOfSightHp, standStats, strikeOverridesApply } from "./stand-math.js";
+import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, colonyAreaWeakness, outOfSightHp, standStats, strikeOverridesApply } from "./stand-math.js";
 
 export const MODULE_ID = "pf2e-stand-class-archetype";
 const SIZES = { tiny: "Tiny", sm: "Small", med: "Medium", lg: "Large" };
@@ -246,9 +246,10 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
             resistances: [{ type: "all-damage", value: stats.resistance, exceptions: ["force", "ghost-touch", "spirit"] },
                 // (12-19, Astra round 11) Colony, Spread Thin (7th): resistance to bludgeoning, piercing and slashing a quarter of your
                 // level (minimum 1) higher, area damage included
-                ...(b.type === "colony-stand" && stats.level >= 7 ? ["bludgeoning", "piercing", "slashing"].map((type) => ({ type, value: stats.resistance + Math.max(1, Math.floor(stats.level / 4)) })) : [])],
+                ...(b.type === "colony-stand" && stats.level >= 7 ? ["bludgeoning", "piercing", "slashing"].map((type) => ({ type, value: stats.resistance + Math.max(1, Math.floor(stats.level / 4)), exceptions: ["ghost-touch"] })) : [])],
             // (12-19, Astra round 11) Colony, Many Hands: weakness to area damage equal to half your level (minimum 1)
-            ...(b.type === "colony-stand" ? { weaknesses: [{ type: "area-damage", value: Math.max(1, Math.floor(stats.level / 2)) }] } : {}) },
+            // (12-19, Astra round 12) Endless Colony (16th feat) halves it
+            ...(b.type === "colony-stand" ? { weaknesses: [{ type: "area-damage", value: colonyAreaWeakness(stats.level, user.items.some((i) => i.slug === "endless-colony")) }] } : {}) },
         perception: { mod: stats.perception, senses },
         saves: { fortitude: { value: stats.saves.fortitude }, reflex: { value: stats.saves.reflex }, will: { value: stats.saves.will } },
         skills: skills(user, stats, b.type),

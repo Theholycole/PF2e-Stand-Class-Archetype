@@ -43,3 +43,18 @@ test("Brute Force: 'until the end of your turn' reads as this turn's timer; Biza
     assert.equal(og.timer, "end-turn");
     assert.deepEqual(og.degrees, [1, 0]);
 });
+
+test("Colony area weakness: half the level (min 1), halved by Endless Colony", async () => {
+    const { colonyAreaWeakness } = await import("../scripts/stand-math.js");
+    assert.equal(colonyAreaWeakness(7), 3);
+    assert.equal(colonyAreaWeakness(16), 8);
+    assert.equal(colonyAreaWeakness(16, true), 4);
+    assert.equal(colonyAreaWeakness(1, true), 1);
+});
+
+test("isAreaText: bursts, cones, emanations and lines are area damage", async () => {
+    const { isAreaText } = await import("../scripts/automation-math.js");
+    assert.equal(isAreaText("<p>Each creature in a 10-foot burst takes 2d6 fire</p>"), true);
+    assert.equal(isAreaText("<p>a 15-foot cone</p>"), true);
+    assert.equal(isAreaText("<p>One creature in your stand's reach takes damage</p>"), false);
+});
