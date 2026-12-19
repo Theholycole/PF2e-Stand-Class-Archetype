@@ -1698,9 +1698,16 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     }
     if (!t?.actor || !mt) return refuse("Possession: target the adjacent creature (or name a held object).");
     // (round 22) adjacent in 3D: next to you on the grid and within 5 feet of your elevation
-    const dz = Math.abs((mt.elevation ?? 0) - (t.elevation ?? 0));
-    if (M.tokenDistance(sq(mt), sq(t)) > 5 || dz > 5) return refuse(`Possession: ${shownName(t)} isn't adjacent${dz > 5 ? ` (${dz} feet ${(t.elevation ?? 0) > (mt.elevation ?? 0) ? "above" : "below"} you)` : ""}.`);
-    if (hostEffect(t.actor)) return refuse(`Possession: ${shownName(t)} already carries a stand.`);
+    // (round 24) checked again after the GM's willingness question: either token may have moved, or the host may have been taken
+    const reach = () => {
+        if (!scene.tokens?.get?.(t.id) && !(scene.tokens ?? []).includes?.(t)) return `Possession: ${shownName(t)} is gone.`;
+        if (riderEffect(me)) return "Possession: you're already inside a host (Leave Host first).";
+        const dz = Math.abs((mt.elevation ?? 0) - (t.elevation ?? 0));
+        if (M.tokenDistance(sq(mt), sq(t)) > 5 || dz > 5) return `Possession: ${shownName(t)} isn't adjacent${dz > 5 ? ` (${dz} feet ${(t.elevation ?? 0) > (mt.elevation ?? 0) ? "above" : "below"} you)` : ""}.`;
+        if (hostEffect(t.actor)) return `Possession: ${shownName(t)} already carries a stand.`;
+        return null;
+    };
+    { const r = reach(); if (r) return refuse(r); }
     const imm = t.actor.getFlag(MODULE_ID, "possessionImmune");
     if (imm && imm.until > game.time.worldTime && imm.by === me.uuid) return refuse(`Possession: ${shownName(t)} resisted you today and is immune for 1 day.`);
     const unconscious = t.actor.itemTypes?.condition?.some((c) => c.slug === "unconscious");
@@ -1711,6 +1718,8 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     let isWilling = false;
     if (willing && !unconscious) isWilling = ally || byGM || !!(await foundry.applications?.api?.DialogV2?.confirm?.({ window: { title: "Possession" }, content: `<p>${esc(me.name)} says ${esc(t.name)} is willing to be possessed. Is it willing (no save)? No: it rolls Will.</p>`, rejectClose: false }));
     const noSaveNeeded = unconscious || isWilling;
+    // (round 24) the question took time: nothing is rolled or applied unless the host is still there and adjacent (try again)
+    { const r = reach(); if (r) return refuse(`${r} Nothing happened: try again.`); }
     const lines = [];
     if (!noSaveNeeded) {
         if (!hasSave(t.actor, "will")) return refuse(noSave(shownName(t), "Will", "Possession"));
@@ -1736,9 +1745,15 @@ async function eject(me, { stun = false, why = "" } = {}) {
     const he = hostEffect(host?.actor);
     if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) {
         // (round 22) Price: the drained this possession gave ends 1 day after the rider leaves (only this source's share)
-        const n = Number(he.getFlag(MODULE_ID, "drained") ?? 0), cond = host.actor.itemTypes?.condition?.find((c) => c.slug === "drained");
         // (round 23) the share belongs to this drained condition: if it's removed, the share is retired with it
-        if (n > 0 && cond) await host.actor.setFlag(MODULE_ID, "possessionDrain", [...(host.actor.getFlag(MODULE_ID, "possessionDrain") ?? []), { amount: Math.min(n, cond.value ?? n), until: game.time.worldTime + DAY, by: me.uuid, condId: cond.id }]);
+        // (round 24) the shares were recorded when each hour's drained was applied (condition id + the actual increase);
+        // a condition cleared while inside took its share with it, so a replacement is never scheduled
+        const out = [];
+        for (const x of he.getFlag(MODULE_ID, "shares") ?? []) {
+            const cond = host.actor.itemTypes?.condition?.find((c) => c.slug === "drained" && c.id === x.condId);
+            if (cond && x.amount > 0) out.push({ amount: Math.min(x.amount, cond.value ?? x.amount), until: game.time.worldTime + DAY, by: me.uuid, condId: cond.id });
+        }
+        if (out.length) await host.actor.setFlag(MODULE_ID, "possessionDrain", [...(host.actor.getFlag(MODULE_ID, "possessionDrain") ?? []), ...out]);
         await he.delete();
     }
     await e.delete();
@@ -1776,7 +1791,7 @@ async function splitHostDamage(host, loss, tempLoss = 0) {
     const t = tokenOf(host);
     await card(rider, `Possession: the hit is split${t?.hidden ? " (hidden host, GM only)" : ""}`, [`${esc(t ? (t.hidden ? t.name : shownName(t)) : host.name)} takes ${hostTakes}; ${esc(rider.name)} takes ${riderTakes} (of ${loss}).`], { gmOnly: !!t?.hidden });
 }
-async function possessionTurnEnd(pt) {
+export async function possessionTurnEnd(pt) {
     const he = hostEffect(pt.actor);
     if (!he?.getFlag(MODULE_ID, "unwilling")) return;
     const me = actorFrom(he.getFlag(MODULE_ID, "rider"));
@@ -1812,6 +1827,9 @@ Hooks.on("deleteItem", (item) => {
     if (!isGM() || item.type !== "condition" || item.slug !== "drained" || !item.actor) return;
     const list = item.actor.getFlag(MODULE_ID, "possessionDrain") ?? [];
     if (list.some((x) => x.condId === item.id)) item.actor.setFlag(MODULE_ID, "possessionDrain", list.filter((x) => x.condId !== item.id)).catch((e) => console.error(MODULE_ID, e));
+    // (round 24) and the active share of a possession still going on (its elapsed hours stay: past hours aren't applied again)
+    const he = hostEffect(item.actor), sh = he?.getFlag(MODULE_ID, "shares") ?? [];
+    if (sh.some((x) => x.condId === item.id)) he.setFlag(MODULE_ID, "shares", sh.filter((x) => x.condId !== item.id)).catch((e) => console.error(MODULE_ID, e));
 });
 Hooks.on("updateWorldTime", (now) => {
     if (!isGM()) return;
@@ -1827,7 +1845,18 @@ Hooks.on("updateWorldTime", (now) => {
         const living = !t.actor.traits?.has?.("undead") && !t.actor.traits?.has?.("construct") && t.actor.type !== "vehicle";
         const hours = Math.floor((now - (he.getFlag(MODULE_ID, "since") ?? now)) / 3600), done = he.getFlag(MODULE_ID, "drained") ?? 0;
         if (!living || hours <= done) continue;
-        (async () => { await he.setFlag(MODULE_ID, "drained", hours); await raiseCondition(t.actor, "drained", hours - done); await card(actorFrom(he.getFlag(MODULE_ID, "rider")), `Possession's Price: ${shownName(t, "the host")} is drained`, [`${hours} hour${hours > 1 ? "s" : ""} carried: drained ${hours - done} more.`], { gmOnly: !!t.hidden }); })().catch((e) => console.error(MODULE_ID, e));
+        (async () => {
+            // "drained" counts the hours already charged; "shares" records which condition got how much (the actual increase)
+            await he.setFlag(MODULE_ID, "drained", hours);
+            const before = t.actor.itemTypes.condition.find((c) => c.slug === "drained"), b = before?.value ?? 0;
+            await raiseCondition(t.actor, "drained", hours - done);
+            const after = t.actor.itemTypes.condition.find((c) => c.slug === "drained"), add = (after?.value ?? 0) - (after?.id === before?.id ? b : 0);
+            if (after && add > 0) {
+                const sh = [...(he.getFlag(MODULE_ID, "shares") ?? [])], x = sh.find((y) => y.condId === after.id);
+                if (x) x.amount += add; else sh.push({ condId: after.id, amount: add });
+                await he.setFlag(MODULE_ID, "shares", sh);
+            }
+            await card(actorFrom(he.getFlag(MODULE_ID, "rider")), `Possession's Price: ${shownName(t, "the host")} is drained`, [`${hours} hour${hours > 1 ? "s" : ""} carried: drained ${hours - done} more.`], { gmOnly: !!t.hidden }); })().catch((e) => console.error(MODULE_ID, e));
     }
 });
 

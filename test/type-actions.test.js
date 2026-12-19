@@ -3,7 +3,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const MOD = "pf2e-stand-class-archetype";
-globalThis.Hooks ??= { on() {}, once() {}, off() {} };
+// (round 24) hooks are recorded so a test can fire them (deleteItem, updateWorldTime)
+const HOOKS = {};
+globalThis.Hooks ??= { on(k, f) { (HOOKS[k] ??= []).push(f); }, once() {}, off() {} };
+const fire = async (k, ...a) => { for (const f of HOOKS[k] ?? []) await f(...a); await new Promise((r) => setTimeout(r, 15)); };
 const A = await import("../scripts/automation.js");
 
 function actor({ uuid, name, type = "character", level = 7, feats = [], actions = [], abilities = [], items = [] }) {
@@ -225,6 +228,7 @@ test("round 23: Possession's drained share belongs to its condition: a replaceme
     const cond = (id, value = 1) => ({ id, slug: "drained", value, async update(u) { this.value = u["system.value.value"]; }, async delete() { p.h.itemTypes.condition = p.h.itemTypes.condition.filter((c) => c !== this); } });
     await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"], willing: true } });
     await p.h.itemTypes.effect[0].setFlag(MOD, "drained", 1);
+    await p.h.itemTypes.effect[0].setFlag(MOD, "shares", [{ condId: "original", amount: 1 }]);
     p.h.itemTypes.condition = [cond("original")];
     await w.send("leaveHost", { actorUuid: p.u.uuid });
     assert.deepEqual(p.h.flags.possessionDrain.map((x) => [x.amount, x.condId]), [[1, "original"]]);
@@ -260,4 +264,90 @@ test("round 23: an inactive Act's store editor writes nothing: rechecked on subm
     [btn] = A.abilityButtons(item, u, (label, click) => ({ label, click }), msg);
     await btn.click(); await new Promise((r) => setTimeout(r, 15));
     assert.deepEqual(u.flags.seals, [{ name: "Lava", type: "fire" }]);
+});
+
+/* ---------- round 24 (Astra round 23) ---------- */
+test("round 24: the host moves away during the GM's willingness question: nothing is rolled or applied, and a retry works", async () => {
+    for (const answer of [true, false]) {
+        const w = world(), p = possWorld(w); p.u.alliance = "party"; p.h.alliance = "opposition";
+        foundry.applications.api = { DialogV2: { confirm: async () => { canvas.scene.tokens[1].x = 1300; return answer; } } };
+        assert.match((await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true })).text, /isn't adjacent\. Nothing happened: try again\./);
+        assert.deepEqual([p.h.itemTypes.effect.length, p.u.itemTypes.effect.length, p.rolls.n, !!p.h.flags.possessionImmune], [0, 0, 0, false], `GM ${answer}`);
+        // back next to the rider: the retry goes through
+        canvas.scene.tokens[1].x = 100;
+        foundry.applications.api = { DialogV2: { confirm: async () => answer } };
+        await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true });
+        assert.equal(p.rolls.n, answer ? 0 : 1);
+    }
+    // gone up 20 feet while asked: refused too
+    const w = world(), p = possWorld(w); p.u.alliance = "party"; p.h.alliance = "opposition";
+    foundry.applications.api = { DialogV2: { confirm: async () => { canvas.scene.tokens[1].elevation = 20; return true; } } };
+    assert.match((await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true })).text, /20 feet above you\)\. Nothing happened/);
+    assert.equal(p.h.itemTypes.effect.length, 0);
+});
+async function possDrainWorld() {
+    const w = world(), p = possWorld(w), ht = canvas.scene.tokens[1]; w.actors.set(ht.uuid, ht);
+    let n = 0;
+    const cond = (id, value = 1) => ({ id, actor: p.h, type: "condition", slug: "drained", value,
+        async update(u) { this.value = u["system.value.value"]; },
+        async delete() { p.h.itemTypes.condition = p.h.itemTypes.condition.filter((c) => c !== this); await fire("deleteItem", this); } });
+    p.h.itemTypes.condition = [];
+    p.h.increaseCondition = async (slug) => { p.h.itemTypes.condition.push(cond(`hourly${++n}`)); };
+    p.u.increaseCondition = async () => {};
+    p.cond = cond;
+    p.hour = async () => { game.time.worldTime += 3600; await fire("updateWorldTime", game.time.worldTime); };
+    p.drained = () => p.h.itemTypes.condition.map((c) => `${c.id}:${c.value}`);
+    return { w, p };
+}
+test("round 24: a drained condition cleared and replaced WHILE inside: the replacement is never scheduled or removed; elapsed hours aren't charged again", async () => {
+    // voluntary exit
+    let { w, p } = await possDrainWorld();
+    await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"], willing: true } });
+    await p.hour();
+    assert.deepEqual(p.drained(), ["hourly1:1"]);
+    assert.deepEqual(p.h.itemTypes.effect[0].getFlag(MOD, "shares"), [{ condId: "hourly1", amount: 1 }]);
+    await p.h.itemTypes.condition[0].delete();
+    assert.deepEqual(p.h.itemTypes.effect[0].getFlag(MOD, "shares"), []);
+    p.h.itemTypes.condition = [p.cond("replacement")];
+    await w.send("leaveHost", { actorUuid: p.u.uuid });
+    assert.equal((p.h.flags.possessionDrain ?? []).length, 0);
+    await A.possessionDrainRecover(p.h, game.time.worldTime + 86401);
+    assert.deepEqual(p.drained(), ["replacement:1"]);
+    // another hour carried after the replacement: only that hour's increase is Possession's
+    ({ w, p } = await possDrainWorld());
+    await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"], willing: true } });
+    await p.hour();
+    await p.h.itemTypes.condition[0].delete();
+    p.h.itemTypes.condition = [p.cond("replacement")];
+    await p.hour();
+    assert.deepEqual(p.drained(), ["replacement:2"]);
+    assert.deepEqual(p.h.itemTypes.effect[0].getFlag(MOD, "shares"), [{ condId: "replacement", amount: 1 }]);
+    await w.send("leaveHost", { actorUuid: p.u.uuid });
+    assert.deepEqual(p.h.flags.possessionDrain.map((x) => [x.condId, x.amount]), [["replacement", 1]]);
+    await A.possessionDrainRecover(p.h, game.time.worldTime + 86401);
+    assert.deepEqual(p.drained(), ["replacement:1"]);
+});
+test("round 24: replaced while inside, then ejected; and the 3 -> 1 control", async () => {
+    let { w, p } = await possDrainWorld();
+    p.h.saves.will.roll = async () => { p.rolls.n++; return { degreeOfSuccess: 1 }; };
+    await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"] } });
+    await p.hour();
+    await p.h.itemTypes.condition[0].delete();
+    p.h.itemTypes.condition = [p.cond("replacement")];
+    p.h.saves.will.roll = async () => ({ degreeOfSuccess: 2 });
+    await A.possessionTurnEnd(canvas.scene.tokens[1]);
+    assert.equal(p.u.itemTypes.effect.filter((e) => /Possessing/.test(e.name)).length, 0);
+    assert.equal((p.h.flags.possessionDrain ?? []).length, 0);
+    await A.possessionDrainRecover(p.h, game.time.worldTime + 86401);
+    assert.deepEqual(p.drained(), ["replacement:1"]);
+    // control: drained 1 from elsewhere, 2 hours carried (3), leave, a day later back to 1
+    ({ w, p } = await possDrainWorld());
+    p.h.itemTypes.condition = [p.cond("other")];
+    await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"], willing: true } });
+    await p.hour(); await p.hour();
+    assert.deepEqual(p.drained(), ["other:3"]);
+    await w.send("leaveHost", { actorUuid: p.u.uuid });
+    assert.deepEqual(p.h.flags.possessionDrain.map((x) => [x.condId, x.amount]), [["other", 2]]);
+    await A.possessionDrainRecover(p.h, game.time.worldTime + 86401);
+    assert.deepEqual(p.drained(), ["other:1"]);
 });
