@@ -128,6 +128,26 @@ export function enrichLine(raw, opts = {}) {
     return t.replace(/\u0000(\d+)\u0000/g, (_m, i) => keep[Number(i)]);
 }
 
+/** (12-19, Astra round 4) Incapacitation belongs to the save it's written with, the same data for the inline check and the resolver:
+ * every save of a line whose own lead parenthetical says incapacitation ("**Surge** [one-action] (1 action, 1 Stand Point;
+ * incapacitation)", "**17:** **Freeze** (2 actions; incapacitation)"), and a save written right beside it ("{Will} save
+ * (incapacitation)", "({Will}; incapacitation)", "{Will}, incapacitation"). "No incapacitation trait" marks nothing. A first-use-only
+ * trait ("Your first … each combat … has the incapacitation trait") gets its own first-use save link next to those words. */
+const INCAP_LEAD = /^(?:\*\*\d+:\*\*\s*)?(?:\*\*[^*]+\*\*\s*)?(?:\[[a-z-]+\]\s*)?\(([^()]*)\)/;
+const withIncap = (inner) => (/traits:/.test(inner)
+    ? inner.replace(/traits:([^|]*)/, (m, t) => (/\bincapacitation\b/.test(t) ? m : `traits:${t},incapacitation`))
+    : `${inner}|traits:incapacitation`);
+export function markIncap(raw, html) {
+    const all = /\bincapacitation\b/i.test(raw.match(INCAP_LEAD)?.[1] ?? "");
+    html = html.replace(/@Check\[((?:fortitude|reflex|will)\|[^\]]*)\](\{[^}]*\})?(\s*save)?(\s*(?:\(|;|,)\s*incapacitation\b)?/g,
+        (m, inner, label, save, beside) => (all || beside ? `@Check[${withIncap(inner)}]${label ?? ""}${save ?? ""}${beside ?? ""}` : m));
+    if (/\bfirst\b[^.]*\beach combat\b[^.]*\bincapacitation trait\b/i.test(raw)) {
+        const save = html.match(/@Check\[(fortitude|reflex|will)\|/)?.[1];
+        if (save) html = html.replace(/\bthe incapacitation trait\b/, `the incapacitation trait (first use: @Check[${save}|against:stand|traits:incapacitation]{${save[0].toUpperCase()}${save.slice(1)}})`);
+    }
+    return html;
+}
+
 /** Markdown block (paragraphs and "- " bullets) -> HTML. */
 export function enrichBlock(md, opts = {}) {
     // (2026-12-09 Cole 22:08Z: indented "- " lines nest under the item above them — a step's further features, and a "Choose one:"
@@ -150,10 +170,10 @@ export function enrichBlock(md, opts = {}) {
                 if (w > ind[d]) { out.push("<ul>"); ind.push(w); depth++; }  // shallower than the list just closed, deeper than its parent: a new list under the same item
                 else out.push("</li>");
             }
-            out.push(`<li>${enrichLine(l.slice(2), opts)}`);
+            out.push(`<li>${markIncap(l.slice(2), enrichLine(l.slice(2), opts))}`);
         } else {
             close(-1);
-            out.push(`<p>${enrichLine(l, opts)}</p>`);
+            out.push(`<p>${markIncap(l, enrichLine(l, opts))}</p>`);
         }
     }
     close(-1);

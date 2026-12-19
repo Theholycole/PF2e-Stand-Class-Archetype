@@ -412,8 +412,9 @@ export function parseAbility(html, level) {
             if (!b) continue;
             const [save, ...opts] = b.body.split("|");
             if (!["fortitude", "reflex", "will"].includes(save)) continue;
-            const c = { save, basic: opts.includes("basic"), level: at };
-            if (!checks.some((x) => x.save === c.save && x.basic === c.basic)) checks.push(c);
+            // (12-19, Astra round 4) incapacitation is the save's own (traits:incapacitation), never the whole description's
+            const c = { save, basic: opts.includes("basic"), level: at, incap: opts.some((o) => /^traits:.*\bincapacitation\b/.test(o)) };
+            if (!checks.some((x) => x.save === c.save && x.basic === c.basic && x.incap === c.incap)) checks.push(c);
         }
         for (let i = text.indexOf("@Damage["); i >= 0; i = text.indexOf("@Damage[", i + 1)) {
             const b = bracketed(text, i + 7);
@@ -628,3 +629,6 @@ export function incapTraits(itemTraits = [], html = "") {
 
 /** (12-19, Astra round 3 P4) the first Surge part that isn't this one (keeps the two 17th-level pickers apart) */
 export const otherPart = (part) => Object.keys(SURGE_PARTS).find((k) => k !== part);
+
+/** (12-19, Astra round 4) "Your first Pull Across each combat … has the incapacitation trait": incapacitation on the first use only */
+export const firstUseIncap = (html) => /\bfirst\b[^.]*\beach combat\b[^.]*\bincapacitation trait\b/i.test(String(html ?? "").replace(/<[^>]+>/g, " "));

@@ -1970,8 +1970,10 @@ async function resolveDialog(item, actor, parsed) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
     const lv = lvOf(actor);
-    // (12-19, Astra round 3 P4) incapacitation from the item's traits or its own cost line ("(1 action, 1 Stand Point; incapacitation)")
-    const traits = M.incapTraits(item.system.traits?.value, item.system.description?.value);
+    // (12-19, Astra round 4) incapacitation comes with the chosen save (its traits:incapacitation), the same data as the card's inline check.
+    // A first-use-only trait (Pull Across) defaults to the incapacitation save until it's been used in this combat.
+    const firstUse = M.firstUseIncap(item.system.description?.value);
+    const usedThisCombat = firstUse && !!game.combat && actor.getFlag(MODULE_ID, `incapUsed.${item.system.slug}`) === game.combat.id;
     // (12-19, Astra/crew review) Restore's Reassemble and Reassembling Strike: Reassemble's own outcomes plus its passives
     // (off-guard on a failure from 5th, clumsy 1 from 9th). The Strike resolves Reassemble on a hit with no extra actions.
     let outs, cubeNote = "", written = null;
@@ -2009,7 +2011,8 @@ async function resolveDialog(item, actor, parsed) {
     } else outs = M.conditionOutcomes(item.system.description?.value, lv);
     const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
-    const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.level ? ` (${c.level}th line)` : ""}`, i === parsed.checks.length - 1));
+    const pickSave = firstUse ? parsed.checks.findIndex((c) => c.incap === !usedThisCombat) : -1;
+    const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.incap ? (firstUse ? ", incapacitation (first use this combat)" : ", incapacitation") : ""}${c.level ? ` (${c.level}th line)` : ""}`, pickSave >= 0 ? i === pickSave : i === parsed.checks.length - 1));
     const dmg = parsed.damage.map((d, i) => { let f; try { f = readable(damageFormula(d.formula, actor)); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${d.level}th line)` : ""}`, i === parsed.damage.length - 1); });
     const saveDegrees = [0, 1, 2, 3];
     // (12-19, Astra P4) a card with a save resolves by save degrees; "when your Strike hits" is its prerequisite, not its degrees
@@ -2035,8 +2038,11 @@ async function resolveDialog(item, actor, parsed) {
         ${cubeNote ? `<p style="font-size:var(--font-size-12)">${esc(cubeNote)}</p>` : ""}
         <div class="form-group"><label>Skip allies among the targets</label><input type="checkbox" name="skipAllies" ${choose ? "checked" : ""}></div>
         <p style="font-size:var(--font-size-11)">Cover and "the GM decides": target only who it really hits. Immune creatures don't get a condition.</p>`;
-    const r = await promptForm(`Resolve: ${item.name}`, html + (traits.includes("incapacitation") ? `<p style="font-size:var(--font-size-11)"><strong>Incapacitation:</strong> a creature of higher level than ${esc((userActor(actor) ?? actor)?.name ?? "the user")} (level ${lvOf(userActor(actor) ?? actor)}) treats its save as one degree better; PF2e applies this on the roll.</p>` : ""), { width: 520 });
+    const r = await promptForm(`Resolve: ${item.name}`, html + (parsed.checks.some((c) => c.incap) ? `<p style="font-size:var(--font-size-11)"><strong>Incapacitation</strong> (saves marked so): a creature of higher level than ${esc((userActor(actor) ?? actor)?.name ?? "the user")} (level ${lvOf(userActor(actor) ?? actor)}) treats its save as one degree better; PF2e applies this on the roll.${firstUse ? ` Only the first use each combat has it${usedThisCombat ? " (already used in this combat)" : ""}.` : ""}</p>` : ""), { width: 520 });
     if (!r) return;
+    const chosen = r.save === "none" ? null : parsed.checks[Number(r.save)];
+    const traits = chosen?.incap ? ["incapacitation"] : [];
+    if (firstUse && chosen?.incap && game.combat) await actor.setFlag(MODULE_ID, `incapUsed.${item.system.slug}`, game.combat.id).catch(() => {});
     try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
 }

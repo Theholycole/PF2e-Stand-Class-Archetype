@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point; once per Strike; trigger: your stand's Strike damages a creature): the creature attempts a @Check[will|against:stand]{Will} save (incapacitation). On a failure, it becomes a dinosaur for 2 rounds; on a critical failure, for 1 minute. A dinosaur keeps its level, HP, AC, saves and Perception, but it drops held items, can't cast spells or use manipulate actions, and its only Strikes are jaws (its best Strike's attack bonus and damage, finesse) and talon (same bonus, damage dice one size smaller, agile). Its Speed becomes 40 feet and it's @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} from its animal mind. It attacks the nearest creature, including its own allies.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge</strong> <span class=\"action-glyph\">F</span> (free action, 1 Stand Point; once per Strike; trigger: your stand's Strike damages a creature): the creature attempts a @Check[will|against:stand|traits:incapacitation]{Will} save (incapacitation). On a failure, it becomes a dinosaur for 2 rounds; on a critical failure, for 1 minute. A dinosaur keeps its level, HP, AC, saves and Perception, but it drops held items, can't cast spells or use manipulate actions, and its only Strikes are jaws (its best Strike's attack bonus and damage, finesse) and talon (same bonus, damage dice one size smaller, agile). Its Speed becomes 40 feet and it's @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{stupefied 2} from its animal mind. It attacks the nearest creature, including its own allies.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

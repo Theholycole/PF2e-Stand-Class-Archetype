@@ -17,7 +17,8 @@
       "value": [
         "concentrate",
         "occult",
-        "stand"
+        "stand",
+        "incapacitation"
       ],
       "rarity": "common",
       "otherTags": [
@@ -25,7 +26,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xJhZhPKLvl5GJ7Lg]{Heat Theft}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Brain Stem</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; once per day): the flyers mass at a creature's brain stem, and it attempts a @Check[fortitude|against:stand]{Fortitude} save (incapacitation). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} for 1 minute.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xJhZhPKLvl5GJ7Lg]{Heat Theft}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Brain Stem</strong> <span class=\"action-glyph\">1</span> (1 action, 1 Stand Point; once per day): the flyers mass at a creature's brain stem, and it attempts a @Check[fortitude|against:stand|traits:incapacitation]{Fortitude} save (incapacitation). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{stunned 1}. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{unconscious} for 1 minute.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

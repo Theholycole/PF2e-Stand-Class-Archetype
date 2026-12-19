@@ -172,11 +172,12 @@ function abilityActions(abilityName) {
         const label = a.name === abilityName ? a.name : `${abilityName}: ${a.name}`;
         const [actionType, actions] = TOKEN[a.token];
         const link = `@UUID[${uuidFor(P, slugify(abilityName))}]{${abilityName}}`;
-        // (12-19, Astra round 3 P4) "(1 action, 1 Stand Point; incapacitation)": the action's own cost line gives the trait,
-        // and its saves get it too, so PF2e adjusts a higher-level creature's save
-        const incap = a.parts.some((p) => /\bincapacitation\b/i.test((p.text.match(/^(?:\*\*[^*]+\*\*\s*)?(?:\[[^\]]+\]\s*)?\(([^()]*)\)/) ?? [])[1] ?? ""));
-        const body0 = a.parts.map((p) => `<p><strong>${ord(p.level)} level.</strong></p>\n${MANUAL_ACTIONS[abilityName] ? enrichBlock(p.text, { type: DAMAGE_TYPE[abilityName] }).replace(/\[(one-action|two-actions)\]/g, (_m, t) => `<span class="action-glyph">${t === "one-action" ? 1 : 2}</span>`) : enrichAction(p.text, abilityName)}`).join("\n");
-        const body = incap ? body0.replace(/@Check\[((?:fortitude|reflex|will)\|[^\]]*?)\]/g, (m, inner) => (/traits:/.test(inner) ? m : `@Check[${inner}|traits:incapacitation]`)) : body0;
+        const body = a.parts.map((p) => `<p><strong>${ord(p.level)} level.</strong></p>\n${MANUAL_ACTIONS[abilityName] ? enrichBlock(p.text, { type: DAMAGE_TYPE[abilityName] }).replace(/\[(one-action|two-actions)\]/g, (_m, t) => `<span class="action-glyph">${t === "one-action" ? 1 : 2}</span>`) : enrichAction(p.text, abilityName)}`).join("\n");
+        // (12-19, Astra round 4) the action has the trait when every save it rolls has it (markIncap gives each save its own)
+        const saves = body.match(/@Check\[(?:fortitude|reflex|will)\|[^\]]*\]/g) ?? [];
+        // …or its own cost line says so (an action with no save, like Rewrite Pages, keeps the trait too)
+        const costIncap = a.parts.some((p) => /\bincapacitation\b/i.test((p.text.match(/^(?:\*\*[^*]+\*\*\s*)?(?:\[[^\]]+\]\s*)?\(([^()]*)\)/) ?? [])[1] ?? ""));
+        const incap = costIncap || (saves.length > 0 && saves.every((c) => /traits:[^|\]]*\bincapacitation\b/.test(c)));
         return {
             level: a.level,
             item: action(P, {
