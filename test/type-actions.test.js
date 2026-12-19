@@ -1065,7 +1065,7 @@ test("round 32: Absolute Fix's 9th- and 17th-level lines are on Surge: Absolute 
     assert.match(builtCard("cursed-wealth-crushing-wealth"), /A creature that willingly accepts the coin[^<]*This does not remove the save against Crushing Wealth\./);
     assert.match(builtCard("vine-divination-read-thoughts"), /<p>A Spirit Picture can be a live window/);
     // a closing sentence about every use ("Each use leaves you prone…") stays on every action the line names
-    for (const slug of ["body-rain-heavy-rain", "body-rain-surge-downpour"]) assert.match(builtCard(slug), /Each use leaves you prone unless you spend 1 action to Stand afterward\.<\/p>/, slug);
+    for (const slug of ["body-rain-heavy-rain", "body-rain-surge-downpour"]) assert.match(builtCard(slug).replace(/@UUID\[[^\]]+\]\{([^}]*)\}/g, "$1"), /Each use leaves you prone unless you spend 1 action to Stand afterward\.<\/p>/, slug);
     assert.doesNotMatch(builtCard("body-rain-heavy-rain"), /The sideways Downpour deals/);
 });
 test("round 32: the standalone Volley card and Grid Teleport's card use their own controls on both sheets, never generic Resolve; Erased Moment pays only through its button", () => {
