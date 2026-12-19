@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Still Rain"
+      "grantedBy": "Still Rain",
+      "pointCost": 1
     }
   },
   "ownership": {

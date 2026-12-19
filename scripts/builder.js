@@ -145,7 +145,7 @@ function readForm(form, user) {
 }
 
 function problems(b, user) {
-    const out = gradeProblems(b.type, b.grades);
+    const out = gradeProblems(b.type, b.grades, user?.level ?? 1);
     if (user && !userChoices(user).abilities.length && !b.ability) out.push("Choose a Stand Ability.");
     for (const [at, picks] of Object.entries(b.boosts)) if (picks.length !== 4) out.push(`Pick exactly 4 boosts at ${at}th level.`);
     return out;

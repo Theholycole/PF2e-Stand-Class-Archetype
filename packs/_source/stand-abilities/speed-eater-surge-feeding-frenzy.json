@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Jhmkbxg80Q1WIYaC]{Speed Eater}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Feeding Frenzy</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): Stride twice toward a creature that moved since your last turn, then Strike it. On a hit, it's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} until the end of your next turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Jhmkbxg80Q1WIYaC]{Speed Eater}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Surge: Feeding Frenzy</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride} twice toward a creature that moved since your last turn, then Strike it. On a hit, it's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} until the end of your next turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Speed Eater"
+      "grantedBy": "Speed Eater",
+      "pointCost": 1
     }
   },
   "ownership": {

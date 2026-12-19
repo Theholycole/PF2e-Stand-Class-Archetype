@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6De33Q3OJetyAn76]{Web Control}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Snapping Disarm</strong> (passive): A creature that fails or critically fails its save against Snap Shut also drops an item it holds.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.6De33Q3OJetyAn76]{Web Control}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Snapping @UUID[Compendium.pf2e.actionspf2e.Item.Dt6B1slsBy8ipJu9]{Disarm}</strong> (passive): A creature that fails or critically fails its save against Snap Shut also drops an item it holds.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

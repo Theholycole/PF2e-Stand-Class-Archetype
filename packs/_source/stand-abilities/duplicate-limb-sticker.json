@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Limb sticker</strong> (passive): a duplicate limb sprouts. On you or a willing creature, the creature is @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened}, and it can use the extra action only to Strike or Stride. On an enemy, by the limb you pick: hands, @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 1}; arms, @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1}; legs, a –10-foot status penalty to Speeds.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.7g16fDg8MKNL5HI0]{Duplicate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Limb sticker</strong> (passive): a duplicate limb sprouts. On you or a willing creature, the creature is @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened}, and it can use the extra action only to Strike or @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride}. On an enemy, by the limb you pick: hands, @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{clumsy 1}; arms, @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{enfeebled 1}; legs, a –10-foot status penalty to Speeds.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

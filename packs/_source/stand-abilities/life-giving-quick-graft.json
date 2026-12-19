@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Life-Giving"
+      "grantedBy": "Life-Giving",
+      "pointCost": 1
     }
   },
   "ownership": {

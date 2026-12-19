@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Living Performance</strong> (passive): Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to Create a Diversion.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.kpSIJhHXbgSp0BE0]{Storybook}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Living Performance</strong> (passive): Outside a fight, a character you pull from a well-known fairy tale can put on a show for 1 minute: you gain a +2 circumstance bonus to Performance, or you can use the show to @UUID[Compendium.pf2e.actionspf2e.Item.GkmbTGfg8KcgynOA]{Create a Diversion}.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

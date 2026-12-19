@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5]{Fix in Place}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Stored Momentum</strong> (passive): a stopped object stores the force of every blow. Each Strike or Shove against it hits or succeeds automatically, doesn't harm or move it, and adds 1 momentum (up to 3). You, your stand and anyone else can add momentum this way. Launching or releasing the object spends all its momentum.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1NPPrSMeBpdYNGY5]{Fix in Place}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Stored Momentum</strong> (passive): a stopped object stores the force of every blow. Each Strike or @UUID[Compendium.pf2e.actionspf2e.Item.7blmbDrQFNfdT731]{Shove} against it hits or succeeds automatically, doesn't harm or move it, and adds 1 momentum (up to 3). You, your stand and anyone else can add momentum this way. Launching or releasing the object spends all its momentum.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

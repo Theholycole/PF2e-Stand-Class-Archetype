@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Calamity"
+      "grantedBy": "Calamity",
+      "pointCost": 1
     }
   },
   "ownership": {

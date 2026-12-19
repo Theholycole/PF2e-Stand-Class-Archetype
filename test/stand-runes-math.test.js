@@ -31,3 +31,24 @@ test("rules: potency, striking dice, forceful per die, energy, AC, saves", () =>
     assert.ok(r.some((x) => x.damageType === "fire"));
     assert.ok(r.some((x) => x.selector === "ac" && x.value === 1) && r.some((x) => x.selector === "saving-throw" && x.value === 2));
 });
+
+// (12-19, Astra review) rune edge cases
+import { standRunes as SR, runeRules as RR, runeSlug } from "../scripts/stand-runes-math.js";
+test("camelCase property runes (PF2e 8.x) are read", () => {
+    assert.equal(runeSlug("greaterFlaming"), "greater-flaming");
+    const b = SR({ items: [{ slug: "handwraps-of-mighty-blows", type: "weapon", invested: true, worn: true, runes: { potency: 2, striking: 1, property: ["greaterFlaming"] } }] });
+    assert.deepEqual(b.energy, [["fire", "d6", "greater-flaming"]]);
+});
+test("spare armor in a pack never masks the armor worn", () => {
+    const b = SR({ items: [
+        { slug: "chain-mail", type: "armor", worn: true, equipped: false, runes: { potency: 2, resilient: 1 } },
+        { slug: "leather-armor", type: "armor", worn: true, equipped: true, runes: { potency: 1, resilient: 0 } }] });
+    assert.equal(b.ac, 1);
+    assert.equal(b.saves, 0);
+});
+test("holy deals 1d4 spirit, 2d4 against unholy targets, never both", () => {
+    const b = SR({ items: [{ slug: "handwraps-of-mighty-blows", type: "weapon", invested: true, worn: true, runes: { potency: 1, property: ["holy"] } }] });
+    const dice = RR(b).filter((r) => r.damageType === "spirit");
+    assert.equal(dice.length, 2);
+    assert.deepEqual(dice.map((d) => [d.diceNumber, JSON.stringify(d.predicate)]), [[1, '[{"not":"target:trait:unholy"}]'], [2, '["target:trait:unholy"]']]);
+});

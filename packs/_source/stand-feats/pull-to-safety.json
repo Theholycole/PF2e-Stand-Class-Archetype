@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p>Your stand yanks an ally within 15 feet of it to a space adjacent to the stand; this movement doesn't trigger reactions. If the ally is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained}, it first attempts to Escape using your stand's Athletics modifier.</p>",
+      "value": "<p>Your stand yanks an ally within 15 feet of it to a space adjacent to the stand; this movement doesn't trigger reactions. If the ally is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained}, it first attempts to @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape} using your stand's Athletics modifier.</p>",
       "gm": ""
     },
     "publication": {

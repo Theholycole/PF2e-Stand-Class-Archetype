@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Card Storage"
+      "grantedBy": "Card Storage",
+      "pointCost": 1
     }
   },
   "ownership": {

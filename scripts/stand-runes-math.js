@@ -14,6 +14,10 @@ export const ENERGY_RUNES = {
     thundering: ["sonic", "d6"], "greater-thundering": ["sonic", "d6"],
     holy: ["spirit", "d4"], unholy: ["spirit", "d4"],
 };
+/** (12-19, Astra review; PF2e 8.6 RUNE_DATA) holy and unholy: 1d4 spirit, 2d4 against a target of the opposed trait. */
+export const OPPOSED = { holy: "unholy", unholy: "holy" };
+/** PF2e 8.x stores property runes camelCase (greaterFlaming); the tables here are kebab-case. */
+export const runeSlug = (p) => String(p ?? "").replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
 const BANDS = { "bands-of-force": 1, "bands-of-force-greater": 2, "bands-of-force-major": 3 };
 const HANDWRAPS = /^handwraps-of-mighty-blows/;
 
@@ -28,9 +32,10 @@ export function standRunes({ items = [] } = {}) {
         .sort((a, b) => (runes(b).potency ?? 0) - (runes(a).potency ?? 0) || (runes(b).striking ?? 0) - (runes(a).striking ?? 0))[0];
     const strikeItem = wraps ?? held ?? null;
     const r = strikeItem ? runes(strikeItem) : {};
-    const props = (r.property ?? []).filter(Boolean);
+    const props = (r.property ?? []).filter(Boolean).map(runeSlug);
     const energy = props.filter((p) => ENERGY_RUNES[p]).map((p) => [...ENERGY_RUNES[p], p]);
-    const armor = items.find((i) => i.type === "armor" && i.worn);
+    // (12-19, Astra review) the armor actually worn as armor: carried spare armor never masks it
+    const armor = items.find((i) => i.type === "armor" && (i.equipped ?? i.worn));
     const bands = items.filter((i) => BANDS[i.slug] && i.invested && i.worn).map((i) => BANDS[i.slug]).reduce((a, b) => Math.max(a, b), 0);
     const armorAC = armor ? runes(armor).potency ?? 0 : 0;
     const armorSaves = armor ? runes(armor).resilient ?? 0 : 0;
@@ -59,7 +64,12 @@ export function runeRules(b, forceful = []) {
         rules.push({ key: "RollOption", domain: "all", option: `stand-dice:${1 + b.striking}` });
         for (const f of forceful) rules.push({ ...JSON.parse(JSON.stringify(f)), slug: `${f.slug}-dice`, value: Number(f.value) * (1 + b.striking) });
     }
-    for (const [type, die, rune] of b.energy) rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: die, damageType: type, label: rune });
+    for (const [type, die, rune] of b.energy) {
+        const opp = OPPOSED[rune];
+        if (!opp) { rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: die, damageType: type, label: rune }); continue; }
+        rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: die, damageType: type, label: rune, predicate: [{ not: `target:trait:${opp}` }] });
+        rules.push({ key: "DamageDice", selector: "strike-damage", diceNumber: 2, dieSize: die, damageType: type, label: `${rune} (against ${opp})`, predicate: [`target:trait:${opp}`] });
+    }
     if (b.ac) rules.push({ key: "FlatModifier", selector: "ac", type: "item", value: b.ac, label: `Armor potency (${b.defenseSource})` });
     if (b.saves) rules.push({ key: "FlatModifier", selector: "saving-throw", type: "item", value: b.saves, label: `Resilient (${b.defenseSource})` });
     return rules;

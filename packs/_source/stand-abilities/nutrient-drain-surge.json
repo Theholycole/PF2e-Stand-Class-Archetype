@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Nutrient Drain"
+      "grantedBy": "Nutrient Drain",
+      "pointCost": 1
     }
   },
   "ownership": {

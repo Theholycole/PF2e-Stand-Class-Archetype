@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Doom Mark"
+      "grantedBy": "Doom Mark",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p><strong>Requirements</strong> your stand has Precision A</p>\n<p>In 10 minutes (1 minute from 8th level), your stand draws an exact picture of something you glimpsed or saw in a blurry image, like Star Platinum drawing a fly from a photo. Using the picture gives a +2 circumstance bonus to Recall Knowledge, to Seek or investigate the subject, and to forging an image of it.</p>",
+      "value": "<p><strong>Requirements</strong> your stand has Precision A</p>\n<p>In 10 minutes (1 minute from 8th level), your stand draws an exact picture of something you glimpsed or saw in a blurry image, like Star Platinum drawing a fly from a photo. Using the picture gives a +2 circumstance bonus to @UUID[Compendium.pf2e.actionspf2e.Item.1OagaWtBpVXExToo]{Recall Knowledge}, to @UUID[Compendium.pf2e.actionspf2e.Item.BlAOM2X92SI6HMtJ]{Seek} or investigate the subject, and to forging an image of it.</p>",
       "gm": ""
     },
     "publication": {

@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Liquid Ground"
+      "grantedBy": "Liquid Ground",
+      "pointCost": 1
     }
   },
   "ownership": {

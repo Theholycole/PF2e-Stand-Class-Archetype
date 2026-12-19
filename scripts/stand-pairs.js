@@ -1,0 +1,62 @@
+// (12-19, Astra review, Cole's play notes) A player who owns a character must also own its stand, or the stand's automation (shared
+// HP, surges, its own sheet) silently stops working for them. The GM is asked, never changed silently: once at login for every
+// pair, and whenever a character's or stand's ownership changes. Links that don't point both ways are listed too, without changes.
+import { missingOwners, reciprocal, withOwners } from "./stand-pairs-math.js";
+
+const MODULE_ID = "pf2e-stand-class-archetype";
+let api = null;
+const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
+
+function pairs() {
+    const out = [];
+    for (const user of game.actors.filter((a) => a.type === "character")) {
+        const stand = api.standOf(user);
+        if (stand) out.push({ user, stand });
+    }
+    return out;
+}
+
+function problems(list) {
+    const owners = [], broken = [];
+    for (const { user, stand } of list) {
+        if (!reciprocal(user.uuid, stand.getFlag(MODULE_ID, "user"), user.getFlag(MODULE_ID, "stand"), stand.uuid)) { broken.push({ user, stand }); continue; }
+        const ids = missingOwners(user._source.ownership, stand._source.ownership).filter((id) => game.users.get(id) && !game.users.get(id).isGM);
+        if (ids.length) owners.push({ user, stand, ids });
+    }
+    return { owners, broken };
+}
+
+let asking = false;
+async function check(list) {
+    if (asking || game.user !== game.users.activeGM) return;
+    const { owners, broken } = problems(list);
+    if (!owners.length && !broken.length) return;
+    asking = true;
+    try {
+        const rows = owners.map(({ user, stand, ids }) => `<li><strong>${esc(user.name)}</strong> is owned by ${ids.map((id) => esc(game.users.get(id).name)).join(", ")}, who can't control <strong>${esc(stand.name)}</strong>.</li>`).join("");
+        const bad = broken.map(({ user, stand }) => `<li><strong>${esc(user.name)}</strong> points at <strong>${esc(stand.name)}</strong>, but the stand isn't linked back. Drop the stand on the character's sheet to relink it.</li>`).join("");
+        const content = (rows ? `<p>Stand automation only works for players who own both sheets:</p><ul>${rows}</ul>` : "") + (bad ? `<p>Links that don't point both ways (shared HP is off for these):</p><ul>${bad}</ul>` : "");
+        if (!owners.length) { ChatMessage.create({ content: `<p><strong>Stand links</strong></p>${content}`, whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id) }); return; }
+        const ok = await foundry.applications.api.DialogV2.confirm({
+            window: { title: "Stand ownership" },
+            content: content + "<p>Give those players Owner on their stands?</p>",
+            yes: { label: "Give Owner" }, no: { label: "Leave as is" },
+        });
+        if (!ok) return;
+        for (const { stand, ids } of owners) await stand.update({ ownership: withOwners(stand._source.ownership, ids) }, { diff: false, recursive: false });
+        ui.notifications.info(`Stand ownership updated for ${owners.length} stand${owners.length === 1 ? "" : "s"}.`);
+    } finally { asking = false; }
+}
+
+export function registerStandPairs(fns) {
+    api = fns;
+    Hooks.once("ready", () => setTimeout(() => check(pairs()).catch((e) => console.error(MODULE_ID, "stand pairs", e)), 1500));
+    Hooks.on("updateActor", (actor, changes) => {
+        if (!("ownership" in changes) || game.user !== game.users.activeGM) return;
+        const user = actor.type === "character" ? actor : api.userOf(actor);
+        const stand = user ? api.standOf(user) : null;
+        if (user && stand) check([{ user, stand }]).catch((e) => console.error(MODULE_ID, "stand pairs", e));
+    });
+}
+
+export { problems as pairProblems };

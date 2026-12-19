@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p>Your stand can Interact, and can attempt Thievery or Medicine checks, using its Precision bonus.</p>",
+      "value": "<p>Your stand can @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact}, and can attempt Thievery or Medicine checks, using its Precision bonus.</p>",
       "gm": ""
     },
     "publication": {

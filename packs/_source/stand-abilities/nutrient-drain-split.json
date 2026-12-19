@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Split</strong> <span class=\"action-glyph\">1</span> (1 action): your stand splits into many flat footprints, or pulls back together. While split, it has resistance to physical damage equal to half your level, it can move through any gap 1 inch wide, and it counts as flanking any creature it's adjacent to. While split, it goes only for the creature whose scent it holds: it can Stride toward it, drain it or Strike it.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.h0OHWMHD4qxuLATg]{Nutrient Drain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Split</strong> <span class=\"action-glyph\">1</span> (1 action): your stand splits into many flat footprints, or pulls back together. While split, it has resistance to physical damage equal to half your level, it can move through any gap 1 inch wide, and it counts as flanking any creature it's adjacent to. While split, it goes only for the creature whose scent it holds: it can @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride} toward it, drain it or Strike it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

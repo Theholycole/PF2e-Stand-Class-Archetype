@@ -35,7 +35,7 @@
       ]
     },
     "description": {
-      "value": "<p><strong>Requirements</strong> your stand has Precision B or better</p>\n<p>Your stand makes a Strike at a held item or a weak point, at a -2 penalty. On a hit, choose one: the target drops one held item (as a successful Disarm), or the Strike ignores 5 points of Hardness or resistance.</p>",
+      "value": "<p><strong>Requirements</strong> your stand has Precision B or better</p>\n<p>Your stand makes a Strike at a held item or a weak point, at a -2 penalty. On a hit, choose one: the target drops one held item (as a successful @UUID[Compendium.pf2e.actionspf2e.Item.Dt6B1slsBy8ipJu9]{Disarm}), or the Strike ignores 5 points of Hardness or resistance.</p>",
       "gm": ""
     },
     "publication": {

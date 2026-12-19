@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Dinosaurify"
+      "grantedBy": "Dinosaurify",
+      "pointCost": 1
     }
   },
   "ownership": {

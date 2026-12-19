@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Sand Shaping"
+      "grantedBy": "Sand Shaping",
+      "pointCost": 1
     }
   },
   "ownership": {

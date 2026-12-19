@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Cursed Wealth"
+      "grantedBy": "Cursed Wealth",
+      "pointCost": 1
     }
   },
   "ownership": {

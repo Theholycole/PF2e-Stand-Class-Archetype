@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Face Blindness"
+      "grantedBy": "Face Blindness",
+      "pointCost": 1
     }
   },
   "ownership": {

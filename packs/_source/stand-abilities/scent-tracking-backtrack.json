@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Scent Tracking"
+      "grantedBy": "Scent Tracking",
+      "pointCost": 1
     }
   },
   "ownership": {

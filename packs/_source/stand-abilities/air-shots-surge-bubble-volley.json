@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Air Shots"
+      "grantedBy": "Air Shots",
+      "pointCost": 1
     }
   },
   "ownership": {

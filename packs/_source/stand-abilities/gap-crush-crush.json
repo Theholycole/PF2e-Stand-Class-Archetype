@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Gap Crush"
+      "grantedBy": "Gap Crush",
+      "pointCost": 1
     }
   },
   "ownership": {

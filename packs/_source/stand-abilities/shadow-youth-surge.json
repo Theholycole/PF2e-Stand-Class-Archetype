@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Shadow Youth"
+      "grantedBy": "Shadow Youth",
+      "pointCost": 2
     }
   },
   "ownership": {

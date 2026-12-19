@@ -10,6 +10,9 @@ import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
 import { registerStandDC, syncStandDC } from "./stand-dc.js";
 import { registerStandLink, standPointPool } from "./stand-link.js";
+import { registerStandPairs } from "./stand-pairs.js";
+import { reciprocal } from "./stand-pairs-math.js";
+import { pointCost } from "./cost-math.js";
 import { registerStandRunes, syncStandRunes } from "./stand-runes.js";
 import { registerEffectLock } from "./effect-lock.js";
 import { registerStandVision, standSight } from "./stand-vision.js";
@@ -24,7 +27,8 @@ registerLinkSpells();
 // (0.5.28) the stand actor carries its user's stand DC (scripts/stand-dc.js)
 registerStandDC();
 // (0.5.28) open the linked sheet, link by drag and drop, the user's Stand Points on the stand's sheet (scripts/stand-link.js)
-registerStandLink({ linkStand, standOf, userOf });
+registerStandLink({ linkStand, standOf, userOf, setOutOfSight });
+registerStandPairs({ standOf, userOf });
 // (0.5.28) the stand picks up its user's runes (scripts/stand-runes.js)
 registerStandRunes();
 registerEffectLock();
@@ -208,17 +212,32 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     row.className = "stand-buttons";
     row.style.cssText = "display:flex;gap:4px;margin-top:4px;flex-wrap:wrap";
 
-    // (0.5.28 link option 3) a stand's card spends its user's Stand Points
+    // (0.5.28 link option 3) a stand's card spends its user's Stand Points. (12-19, Astra review) the cost is the one stored on the
+    // item at build (cost-math.js), else read from its bracket; a card pays once: the message remembers the spend, and the button
+    // becomes a note, so a re-render, a double click or a second viewer can't charge again.
     const pool = standPointPool(actor);
-    if (pool.isOwner && /surge/i.test(item.system.description?.value ?? "") && pool.system.resources?.focus) {
-        // (a surge that costs 2 says so in its "(1 action, 2 Stand Points)" bracket)
-        const cost = item.type !== "action" ? 1 : Number(String(item.system.description.value).match(/\([^)]*\b(\d) Stand Points?\b/i)?.[1] ?? 1);
-        row.append(button(`Spend ${cost} Stand Point${cost > 1 ? "s" : ""}`, async () => {
-            const focus = pool.system.resources.focus;
-            if (focus.value < cost) return ui.notifications.warn(focus.value ? `This costs ${cost} Stand Points.` : "No Stand Points left.");
-            await pool.update({ "system.resources.focus.value": focus.value - cost });
-            ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends ${cost} Stand Point${cost > 1 ? "s" : ""}${pool !== actor ? ` of ${pool.name}'s` : ""} (${focus.value - cost} left).</p>` });
-        }));
+    const cost = item.getFlag(MODULE_ID, "pointCost") ?? pointCost(item.system.description?.value, { name: item.name }).cost;
+    if (cost && pool.system.resources?.focus) {
+        const spent = message.getFlag(MODULE_ID, "spent");
+        if (spent) {
+            const note = document.createElement("span");
+            note.style.cssText = "flex:1 1 auto;text-align:center;opacity:.8";
+            note.textContent = `${spent} Stand Point${spent > 1 ? "s" : ""} spent`;
+            row.append(note);
+        } else if (pool.isOwner) {
+            let busy = false;
+            row.append(button(`Spend ${cost} Stand Point${cost > 1 ? "s" : ""}`, async () => {
+                if (busy || message.getFlag(MODULE_ID, "spent")) return;
+                busy = true;
+                try {
+                    const focus = pool.system.resources.focus;
+                    if (focus.value < cost) return ui.notifications.warn(focus.value ? `This costs ${cost} Stand Points.` : "No Stand Points left.");
+                    await pool.update({ "system.resources.focus.value": focus.value - cost });
+                    if (message.isOwner) await message.setFlag(MODULE_ID, "spent", cost).catch(() => {});
+                    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${actor.name} spends ${cost} Stand Point${cost > 1 ? "s" : ""}${pool !== actor ? ` of ${pool.name}'s` : ""} (${focus.value - cost} left).</p>` });
+                } finally { busy = false; }
+            }));
+        }
     }
     if (owner && item.system.slug === "manifest-stand") {
         const stand = standOf(actor);
@@ -255,10 +274,40 @@ Hooks.on("updateActor", (actor, changes, options, userId) => {
     const value = foundry.utils.getProperty(changes, "system.attributes.hp.value");
     if (value === undefined) return;
     const other = standOf(actor) ?? userOf(actor);
+    // (12-19, Astra review) only a link that points both ways shares HP: a stale or one-way link never writes to a third actor
+    const [u, st] = actor.type === "character" ? [actor, other] : [other, actor];
+    if (!u || !st || !reciprocal(u.uuid, st.getFlag(MODULE_ID, "user"), u.getFlag(MODULE_ID, "stand"), st.uuid)) return;
+    // Relentless Program: an automatic stand out of its user's sight keeps its own Hit Points
+    if (st.getFlag(MODULE_ID, "outOfSight")) return;
     if (!runsHere(userId, other)) return;
     if (!other || other.system.attributes.hp.value === value) return;
     other.update({ "system.attributes.hp.value": Math.min(value, other.system.attributes.hp.max) });
 });
+
+/** (12-19) Relentless Program (automatic stand, 7th): out of the user's sight the stand has its own HP (5 × level), damage to it doesn't
+ *  reach the user, and it gains +2 to saves. Back in sight it shares the user's Hit Points again. */
+async function setOutOfSight(stand, away) {
+    const user = userOf(stand);
+    if (!user || !stand.isOwner) return;
+    const fx = stand.items.filter((i) => i.getFlag(MODULE_ID, "outOfSight"));
+    if (away) {
+        const hp = stand.system.attributes.hp;
+        await stand.setFlag(MODULE_ID, "outOfSight", { max: hp.max });
+        const own = 5 * user.level;
+        await stand.update({ "system.attributes.hp.max": own, "system.attributes.hp.value": own });
+        if (!fx.length) await stand.createEmbeddedDocuments("Item", [{ name: "Relentless Program (out of sight)", type: "effect", img: "icons/svg/eye.svg",
+            system: { slug: "relentless-program-out-of-sight", description: { value: `<p>Out of ${foundry.utils.escapeHTML(user.name)}'s sight: own Hit Points, damage doesn't reach ${foundry.utils.escapeHTML(user.name)}, +2 to saves. Uncheck "Out of your sight" on the stand's sheet when it's back in sight.</p>` },
+                duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, tokenIcon: { show: true },
+                rules: [{ key: "FlatModifier", selector: "saving-throw", value: 2, label: "Relentless Program" }] },
+            flags: { [MODULE_ID]: { outOfSight: true } } }]);
+    } else {
+        const saved = stand.getFlag(MODULE_ID, "outOfSight");
+        await stand.unsetFlag(MODULE_ID, "outOfSight");
+        const uhp = user.system.attributes.hp;
+        await stand.update({ "system.attributes.hp.max": saved?.max ?? uhp.max, "system.attributes.hp.value": Math.min(uhp.value, saved?.max ?? uhp.max) });
+        if (fx.length) await stand.deleteEmbeddedDocuments("Item", fx.map((i) => i.id));
+    }
+}
 
 /* -------------------------------------------- */
 /* Stand builder                                */
@@ -374,6 +423,18 @@ async function doSync(user) {
 }
 Hooks.on("createItem", (item, options, userId) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor, userId); });
 Hooks.on("deleteItem", (item, options, userId) => { if (isStandAction(item) && item.actor) syncStandActions(item.actor, userId); });
+// (12-19, Astra review) a changed user action (refresh after an update, an edited description, new uses) updates its copy on the stand
+Hooks.on("updateItem", (item, changes, options, userId) => {
+    if (!isStandAction(item) || item.actor?.type !== "character" || options?.standMirror) return;
+    const stand = standOf(item.actor);
+    if (!stand || !runsHere(userId, item.actor, stand)) return;
+    const copy = stand.items.find((i) => i.getFlag(MODULE_ID, "mirror") === item.id);
+    if (!copy) return;
+    const data = item.toObject();
+    delete data._id; delete data.flags?.pf2e?.grantedBy;
+    foundry.utils.setProperty(data, `flags.${MODULE_ID}.mirror`, item.id);
+    copy.update(data, { standMirror: true, diff: true }).catch((e) => console.error(MODULE_ID, "stand mirror update", e));
+});
 // at login: the GM catches every stand up; with no GM, a player catches up their own character's
 Hooks.once("ready", () => {
     for (const a of game.actors) {

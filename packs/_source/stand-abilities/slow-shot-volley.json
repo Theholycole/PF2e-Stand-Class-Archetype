@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Slow Shot"
+      "grantedBy": "Slow Shot",
+      "pointCost": 1
     }
   },
   "ownership": {

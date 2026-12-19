@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Fortune Directions"
+      "grantedBy": "Fortune Directions",
+      "pointCost": 1
     }
   },
   "ownership": {

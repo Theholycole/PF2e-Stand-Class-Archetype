@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Fog Puppets"
+      "grantedBy": "Fog Puppets",
+      "pointCost": 1
     }
   },
   "ownership": {

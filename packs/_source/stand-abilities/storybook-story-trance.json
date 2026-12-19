@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Storybook"
+      "grantedBy": "Storybook",
+      "pointCost": 1
     }
   },
   "ownership": {

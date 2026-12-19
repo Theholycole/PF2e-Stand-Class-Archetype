@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Shared Fate"
+      "grantedBy": "Shared Fate",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Devouring Flesh"
+      "grantedBy": "Devouring Flesh",
+      "pointCost": 1
     }
   },
   "ownership": {

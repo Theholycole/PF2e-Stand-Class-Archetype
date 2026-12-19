@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1FLt8fHOV653YUkf]{Ghost Objects}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Ghost Walls</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): ghost walls close around a creature within 30 feet (@Check[reflex|against:stand]{Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 2 rounds (it can Escape against your stand DC).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.1FLt8fHOV653YUkf]{Ghost Objects}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Ghost Walls</strong> <span class=\"action-glyph\">1</span> (surge: 1 action, 1 Stand Point): ghost walls close around a creature within 30 feet (@Check[reflex|against:stand]{Reflex}). On a failure, it's @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{grabbed} for 1 round. On a critical failure, it's @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{restrained} for 2 rounds (it can @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape} against your stand DC).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Ghost Objects"
+      "grantedBy": "Ghost Objects",
+      "pointCost": 1
     }
   },
   "ownership": {

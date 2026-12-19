@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Folded Distance"
+      "grantedBy": "Folded Distance",
+      "pointCost": 1
     }
   },
   "ownership": {

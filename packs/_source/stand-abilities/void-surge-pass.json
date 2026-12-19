@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Void"
+      "grantedBy": "Void",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -37,7 +37,8 @@ export const TYPES = {
         sizes: ["med"], attacks: [["Many Hands", "bludgeoning"], ["Tiny Weapons", "piercing"]],
         // (2026-12-07 book: Speed takes the A; Power D or lower, C from 11th)
         rule: "Speed must take the A. Power can't be above D (C from 11th level).",
-        check: (g) => g.speed === "A" && ["D", "E"].includes(g.power),
+        // (12-19, Astra review: Manifest Will p. 6 allows Power C from 11th; the check had no level)
+        check: (g, level = 1) => g.speed === "A" && (level >= 11 ? ["C", "D", "E"] : ["D", "E"]).includes(g.power),
     },
     "bound-stand": {
         label: "Bound", attrs: { con: 2, int: 0, wis: 1, cha: 0 }, skills: ["crafting", "thievery"], senses: ["low-light-vision"],
@@ -98,7 +99,7 @@ const DUR_RESIST = { A: 2, B: 1 };
 const POTENTIAL = { A: [2, 0], B: [1, 1], C: [1, 0], D: [0, 1], E: [0, 0] };
 
 /** Problems with a grade spread for a stand type (empty when legal). */
-export function gradeProblems(type, grades) {
+export function gradeProblems(type, grades, level = 1) {
     const out = [];
     const given = STATS.map((s) => grades[s]).filter(Boolean);
     if (given.length < STATS.length) out.push("Grade all six stats.");
@@ -106,7 +107,7 @@ export function gradeProblems(type, grades) {
     const spread = t?.spread ?? SPREAD;
     if (given.length === STATS.length && [...given].sort().join("") !== [...spread].sort().join("")) out.push(t?.spread ? `Use exactly ${spread.join(", ")}.` : "Use exactly one A, one B, two C, one D and one E.");
     if (!t) out.push("Choose a stand type.");
-    else if (given.length === STATS.length && !t.check(grades)) out.push(`${t.label}: ${t.rule}`);
+    else if (given.length === STATS.length && !t.check(grades, level)) out.push(`${t.label}: ${t.rule}`);
     return out;
 }
 

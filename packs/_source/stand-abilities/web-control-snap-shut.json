@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Web Control"
+      "grantedBy": "Web Control",
+      "pointCost": 1
     }
   },
   "ownership": {

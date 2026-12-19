@@ -12,6 +12,8 @@ export function gearOf(user) {
         name: i.name, slug: i.slug ?? null, type: i.type,
         runes: { potency: i.system.runes?.potency ?? 0, striking: i.system.runes?.striking ?? 0, resilient: i.system.runes?.resilient ?? 0, property: [...(i.system.runes?.property ?? [])] },
         invested: !!i.isInvested, worn: !!(i.isWorn ?? i.isEquipped), held: !!i.isHeld,
+        // armor counts only in its armor slot (a spare suit in a pack is "worn" for carrying but not equipped)
+        equipped: i.type === "armor" ? !!(i.system.equipped?.inSlot ?? i.isEquipped) : undefined,
     })) };
 }
 
@@ -52,7 +54,8 @@ export async function syncStandRunes(user, { userId = null } = {}) {
     const still = extra.filter((e) => stand.items.has(e.id));
     if (still.length) await stand.deleteEmbeddedDocuments("Item", still.map((e) => e.id)).catch(() => {});
     if (!rules.length) { if (keep && stand.items.has(keep.id)) await keep.delete().catch(() => {}); return; }
-    const key = JSON.stringify(rules);
+    // (12-19, Astra review) the hand-applied runes are part of the key, so a changed property rune rewrites the effect's text
+    const key = JSON.stringify([rules, b.otherRunes, b.strikeSource, b.defenseSource]);
     const others = b.otherRunes.length ? ` Other runes (${b.otherRunes.join(", ")}) apply by hand where they can apply to the stand's unarmed attacks.` : "";
     const description = { value: `<p>From ${foundry.utils.escapeHTML(user.name)}'s gear (Gear and Your Eidolon): Strikes ${b.strikeSource ?? "none"}, AC and saves ${b.defenseSource ?? "none"}.${others} Kept up to date by the Stand module.</p>` };
     if (!keep) {

@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Shapeshift"
+      "grantedBy": "Shapeshift",
+      "pointCost": 1
     }
   },
   "ownership": {

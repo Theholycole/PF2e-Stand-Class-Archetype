@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Whirlpool"
+      "grantedBy": "Whirlpool",
+      "pointCost": 1
     }
   },
   "ownership": {

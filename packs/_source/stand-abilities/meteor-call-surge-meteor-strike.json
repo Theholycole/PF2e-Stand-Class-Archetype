@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Meteor Call"
+      "grantedBy": "Meteor Call",
+      "pointCost": 1
     }
   },
   "ownership": {

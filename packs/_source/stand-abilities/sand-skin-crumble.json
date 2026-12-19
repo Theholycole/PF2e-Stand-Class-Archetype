@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Sand Skin"
+      "grantedBy": "Sand Skin",
+      "pointCost": 1
     }
   },
   "ownership": {

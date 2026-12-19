@@ -92,6 +92,8 @@ const TYPES = [
         initial: ["Many Hands", "The stand can share spaces with other creatures, flank from inside an enemy's space, and Interact twice with a single action as long as both are within its reach. It has weakness to area damage equal to half your level (minimum 1). From 7th level, Spread Thin: the stand's ghostly resistance against bludgeoning, piercing and slashing damage (area damage included) increases by a quarter of your level (minimum 1)."],
         seventh: ["Overwhelm", "The stand fills a 10-foot burst within 30 feet of it and its Strike hits everyone there, allies included (basic Reflex instead of an attack roll). It counts as one attack for the multiple attack penalty you and your stand share, but the penalty doesn't apply to the save."],
         thirteenth: ["Swarm Tide", "Overwhelm's burst grows to 15 feet."],
+        // (12-19, Cole: "Overwhelm ... no action costs apparent"; the working sim plays it as 2 actions, classes.js 866–872; Astra's ruling)
+        actions: [["overwhelm", 7]],
     },
     {
         name: "Bound Stand",
@@ -295,6 +297,13 @@ const ACTIONS = {
         traits: ["stand"],
         frequency: { max: 1, per: "day" },
         description: enrichBlockNoDice("**Frequency** once per day\n\n**Trigger** You or an ally within 30 feet of the stand is hit by a Strike, or your own Strike misses.\n\nThe stand rewinds the moment: the Strike is made again from the start, and the target gets a +2 circumstance bonus to AC against it. If it was your Strike that missed, the stand nudges the shot instead: reroll it at a –2 penalty, keeping the new result."),
+    }),
+    overwhelm: action(P, {
+        name: "Overwhelm",
+        actions: 2,
+        category: "offensive",
+        traits: ["stand"],
+        description: enrichBlockNoDice("**Requirements** You have a colony stand.\n\nChoose a point within 30 feet of your stand. Your stand's Strike hits each creature in a 10-foot burst there, allies included: each takes your stand's Strike damage with a basic Reflex save against your stand DC instead of an attack roll. It counts as one attack for the multiple attack penalty you and your stand share, but the penalty doesn't apply to the save.\n\n**Swarm Tide (13th)** The burst grows to 15 feet."),
     }),
     possession: action(P, {
         name: "Possession",

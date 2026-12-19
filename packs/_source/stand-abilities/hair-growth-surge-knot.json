@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Hair Growth"
+      "grantedBy": "Hair Growth",
+      "pointCost": 1
     }
   },
   "ownership": {

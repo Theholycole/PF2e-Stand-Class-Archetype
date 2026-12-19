@@ -26,7 +26,8 @@ function headerButtons(sheet, buttons) {
     const other = otherOf(actor);
     if (!other || !other.testUserPermission(game.user, "LIMITED")) return;
     buttons.unshift({
-        label: actor.type === "character" ? "Stand" : "User",
+        // (12-19, Astra review: the bare chain icon read as "repair link") names the sheet it opens
+        label: `Open ${other.name}`,
         class: "stand-open-linked",
         icon: "fa-solid fa-link",
         onclick: () => other.sheet.render(true),
@@ -43,6 +44,9 @@ async function dropLink(target, data) {
     if (!user.isOwner || !stand.isOwner) { ui.notifications.warn("To link them you must own both the character and the stand."); return false; }
     if (api.standOf(user) === stand) { ui.notifications.info(`${stand.name} is already ${user.name}'s stand.`); return false; }
     const prevStand = api.standOf(user), prevUser = api.userOf(stand);
+    // (12-19, Astra review) no partial relinks: if an old partner can't be edited, its flag would keep pointing here
+    const locked = [prevStand && prevStand !== stand && !prevStand.isOwner ? prevStand : null, prevUser && prevUser !== user && !prevUser.isOwner ? prevUser : null].filter(Boolean);
+    if (locked.length) { ui.notifications.warn(`Can't relink: you don't own ${locked.map((a) => a.name).join(" and ")}, which is still linked. Ask the GM.`); return false; }
     const note = [prevStand ? `${user.name}'s current stand, ${prevStand.name}, will be unlinked.` : "", prevUser && prevUser !== user ? `${stand.name} is now ${prevUser.name}'s stand; it will be unlinked from them.` : ""].filter(Boolean).join(" ");
     const ok = await foundry.applications.api.DialogV2.confirm({
         window: { title: "Link stand" },
@@ -56,6 +60,9 @@ async function dropLink(target, data) {
 }
 
 function standPointsBar(sheet, html) {
+    // (12-19, Cole: "it created a whole column ... the rest of the content had to be squished") The NPC sheet's form is a flex row
+    // (sidebar | body): anything prepended to it becomes a third column. The points now sit inside the sidebar, under Hit Points,
+    // styled as one of its subsections; without a sidebar (another sheet), at the top of the sheet body.
     const stand = sheet.actor;
     if (stand?.type === "character") return;
     const user = api.userOf(stand);
@@ -63,20 +70,41 @@ function standPointsBar(sheet, html) {
     const root = el(html);
     if (!focus || !root) return;
     root.querySelectorAll(".stand-points-bar").forEach((n) => n.remove());
-    const bar = document.createElement("div");
-    bar.className = "stand-points-bar";
-    bar.style.cssText = "display:flex;align-items:center;gap:6px;padding:3px 8px;margin:2px 0;border:1px solid var(--color-border-light-tertiary,#999);border-radius:4px;font-weight:bold";
+    const box = document.createElement("div");
+    box.className = "subsection stand-points-bar";
+    box.title = `${user.name}'s Stand Points: your stand's surges spend them.`;
     const can = user.isOwner;
-    bar.innerHTML = `<i class="fa-solid fa-star"></i><span>Stand Points (${foundry.utils.escapeHTML(user.name)}): ${focus.value} / ${focus.max}</span>` +
-        (can ? `<span style="flex:1"></span><button type="button" data-d="-1" style="flex:0 0 26px;line-height:18px">−</button><button type="button" data-d="1" style="flex:0 0 26px;line-height:18px">+</button>` : "");
-    bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", async (ev) => {
+    const btn = (d, label) => `<button type="button" data-d="${d}" aria-label="${label}" style="flex:0 0 22px;height:20px;line-height:16px;padding:0">${d < 0 ? "−" : "+"}</button>`;
+    box.innerHTML = `<h4 style="margin:0">Stand Points</h4>` +
+        `<div style="display:flex;align-items:center;gap:4px">` +
+        (can ? btn(-1, "Spend a Stand Point") : "") +
+        `<span style="flex:1;text-align:center;font-weight:bold">${focus.value} / ${focus.max}</span>` +
+        (can ? btn(1, "Regain a Stand Point") : "") + `</div>`;
+    box.querySelectorAll("button").forEach((b) => b.addEventListener("click", async (ev) => {
         ev.preventDefault();
         const f = user.system.resources.focus;
         const next = Math.clamp(f.value + Number(b.dataset.d), 0, f.max);
         if (next !== f.value) await user.update({ "system.resources.focus.value": next });
     }));
-    const content = root.querySelector(".window-content form") ?? root.querySelector(".window-content") ?? root;
-    content.prepend(bar);
+    // (12-19, Astra review: "shared HP can damage the wrong actor") an automatic stand from 7th: Relentless Program's out-of-sight switch
+    const build = stand.getFlag(MODULE_ID, "build") ?? user.getFlag(MODULE_ID, "build");
+    if (build?.type === "automatic-stand" && user.level >= 7) {
+        const away = !!stand.getFlag(MODULE_ID, "outOfSight");
+        const row = document.createElement("label");
+        row.style.cssText = "display:flex;align-items:center;gap:4px;margin-top:4px;font-size:var(--font-size-12)";
+        row.title = `Relentless Program: out of ${user.name}'s sight the stand has its own ${5 * user.level} Hit Points (damage to it doesn't reach ${user.name}) and +2 to saves.`;
+        row.innerHTML = `<input type="checkbox" ${away ? "checked" : ""} ${can ? "" : "disabled"}> Out of your sight`;
+        row.querySelector("input").addEventListener("change", (ev) => api.setOutOfSight?.(stand, ev.currentTarget.checked));
+        box.append(row);
+    }
+    const sidebar = root.querySelector("section.sidebar");
+    if (sidebar) {
+        const after = sidebar.querySelector(".subsection.health") ?? sidebar.querySelector(".subsection.armor-class");
+        if (after) after.after(box); else sidebar.append(box);
+        return;
+    }
+    const body = root.querySelector(".npc-body, .sheet-body") ?? root.querySelector(".window-content") ?? root;
+    body.prepend(box);
 }
 
 export function registerStandLink(fns) {

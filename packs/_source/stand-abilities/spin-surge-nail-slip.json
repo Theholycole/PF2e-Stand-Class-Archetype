@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Spin"
+      "grantedBy": "Spin",
+      "pointCost": 1
     }
   },
   "ownership": {

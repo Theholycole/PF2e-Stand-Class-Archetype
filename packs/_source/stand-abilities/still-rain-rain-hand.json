@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Rain Hand</strong> <span class=\"action-glyph\">1</span> (1 action): send a hand or your mouth out as rain up to 30 ft away, to Interact or speak there until the end of your turn.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.3VD4bIL9BhUUryhh]{Still Rain}, gained at 9th level.</em></p><hr />\n<p><strong>9th level.</strong></p>\n<p><strong>Rain Hand</strong> <span class=\"action-glyph\">1</span> (1 action): send a hand or your mouth out as rain up to 30 ft away, to @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact} or speak there until the end of your turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

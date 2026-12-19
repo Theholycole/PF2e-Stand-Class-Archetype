@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Hands From the Gap</strong> <span class=\"action-glyph\">1</span> (1 action; Interact): your stand can also Interact from a gap as if adjacent, taking, moving or carrying off a light object beside it.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.242hHLfIaHPQldB8]{Gap Crush}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Hands From the Gap</strong> <span class=\"action-glyph\">1</span> (1 action; @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact}): your stand can also Interact from a gap as if adjacent, taking, moving or carrying off a light object beside it.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

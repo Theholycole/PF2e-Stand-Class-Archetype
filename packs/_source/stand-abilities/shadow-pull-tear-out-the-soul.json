@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Shadow Pull"
+      "grantedBy": "Shadow Pull",
+      "pointCost": 1
     }
   },
   "ownership": {

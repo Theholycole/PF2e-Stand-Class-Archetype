@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p><strong>Frequency</strong> once per day</p>\n<p>At the start of a round, before anyone acts: rewrite the initiative order however you like for the rest of the fight. For this round, the first attack, spell or ability each enemy uses returns to zero (actions spent, no effect), and you and your allies are @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} (extra action: Stride, Strike or Step).</p>",
+      "value": "<p><strong>Frequency</strong> once per day</p>\n<p>At the start of a round, before anyone acts: rewrite the initiative order however you like for the rest of the fight. For this round, the first attack, spell or ability each enemy uses returns to zero (actions spent, no effect), and you and your allies are @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} (extra action: @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride}, Strike or Step).</p>",
       "gm": ""
     },
     "publication": {

@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Weather"
+      "grantedBy": "Weather",
+      "pointCost": 2
     }
   },
   "ownership": {

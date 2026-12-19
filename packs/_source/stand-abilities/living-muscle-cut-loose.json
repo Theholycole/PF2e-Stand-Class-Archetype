@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xDrI7cIgaGsKUBYL]{Living Muscle}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Cut Loose</strong> <span class=\"action-glyph\">1</span> (1 action): vibrate a blade or edge you hold against something tied or wrapped around you or an adjacent ally. You or the ally can then Escape with a +2 circumstance bonus, and an ordinary rope, wire or string is cut.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.xDrI7cIgaGsKUBYL]{Living Muscle}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Cut Loose</strong> <span class=\"action-glyph\">1</span> (1 action): vibrate a blade or edge you hold against something tied or wrapped around you or an adjacent ally. You or the ally can then @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape} with a +2 circumstance bonus, and an ordinary rope, wire or string is cut.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

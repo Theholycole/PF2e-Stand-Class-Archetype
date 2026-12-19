@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Y0TAQfOu6MukDLBs]{Mold}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Detached Hand</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): for 1 minute, one of your hands can detach and move on its own up to 20 feet away from you, held to you by mold. It's Tiny, has a Speed of 10 feet, and can Interact but not Strike. It reattaches when the minute ends.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Y0TAQfOu6MukDLBs]{Mold}, gained at 13th level.</em></p><hr />\n<p><strong>13th level.</strong></p>\n<p><strong>Surge: Detached Hand</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): for 1 minute, one of your hands can detach and move on its own up to 20 feet away from you, held to you by mold. It's Tiny, has a Speed of 10 feet, and can @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact} but not Strike. It reattaches when the minute ends.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Mold"
+      "grantedBy": "Mold",
+      "pointCost": 1
     }
   },
   "ownership": {

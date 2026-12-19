@@ -6,6 +6,7 @@ import { standFeats } from "../content/feats.mjs";
 import { standEffects } from "../content/effects.mjs";
 import { standUserClass } from "../content/class.mjs";
 import { standItems } from "../content/items.mjs";
+import { pointCost } from "../scripts/cost-math.js";
 
 const root = new URL("../packs/_source/", import.meta.url).pathname;
 const packs = {
@@ -22,6 +23,11 @@ for (const [pack, items] of Object.entries(packs)) {
     for (const item of items) {
         if (seen.has(item._id)) throw new Error(`${pack}: duplicate id for ${item.name}`);
         seen.add(item._id);
+        // (12-19) the Stand Point cost, stored once on each action (the spend button reads it)
+        if (item.type === "action") {
+            const { cost } = pointCost(item.system.description?.value, { name: item.name });
+            if (cost) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost } };
+        }
         fs.writeFileSync(`${root}${pack}/${item.system.slug}.json`, JSON.stringify(item, null, 2) + "\n");
     }
     console.log(`${pack}: ${items.length}`);

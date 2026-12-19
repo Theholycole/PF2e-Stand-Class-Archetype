@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Vector Arrows"
+      "grantedBy": "Vector Arrows",
+      "pointCost": 1
     }
   },
   "ownership": {

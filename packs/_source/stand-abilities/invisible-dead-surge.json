@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Invisible Dead"
+      "grantedBy": "Invisible Dead",
+      "pointCost": 1
     }
   },
   "ownership": {

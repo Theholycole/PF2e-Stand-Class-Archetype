@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Pain Link"
+      "grantedBy": "Pain Link",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -78,3 +78,11 @@ test("Dex key, finesse attack, Power E and the user's effects", () => {
     assert.deepEqual(s.user, { initiative: 2, guard: 1, standDC: 0 });
     assert.deepEqual(s.potential, [0, 1]);
 });
+
+// (12-19, Astra review) Manifest Will p. 6: a colony stand's Power can be C from 11th
+test("Colony Power C is legal from 11th, not before", () => {
+    const g = { power: "C", speed: "A", precision: "B", durability: "C", range: "D", potential: "E" };
+    assert.match(gradeProblems("colony-stand", g, 10).join(), /Colony/);
+    assert.deepEqual(gradeProblems("colony-stand", g, 11), []);
+    assert.match(gradeProblems("colony-stand", { ...g, power: "B", precision: "C" }, 20).join(), /Colony/);
+});

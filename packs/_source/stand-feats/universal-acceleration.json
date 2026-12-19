@@ -32,7 +32,7 @@
       ]
     },
     "description": {
-      "value": "<p><strong>Cost</strong> 1 Mythic Point</p>\n<p>For 1 minute you're @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} (Stride, Strike or a stand action), and foes within 60 feet can't take reactions against you.</p>",
+      "value": "<p><strong>Cost</strong> 1 Mythic Point</p>\n<p>For 1 minute you're @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{quickened} (@UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride}, Strike or a stand action), and foes within 60 feet can't take reactions against you.</p>",
       "gm": ""
     },
     "publication": {

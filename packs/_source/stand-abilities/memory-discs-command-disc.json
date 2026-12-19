@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Memory Discs"
+      "grantedBy": "Memory Discs",
+      "pointCost": 1
     }
   },
   "ownership": {

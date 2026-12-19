@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe]{Inflate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Inflate and Pop</strong> <span class=\"action-glyph\">1</span> (1 action): your stand can inflate and pop a lock, latch or hinge it touches, breaking it open (as a success to Force Open).</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.11aedo3lmEb86lKe]{Inflate}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Inflate and Pop</strong> <span class=\"action-glyph\">1</span> (1 action): your stand can inflate and pop a lock, latch or hinge it touches, breaking it open (as a success to @UUID[Compendium.pf2e.actionspf2e.Item.SjmKHgI7a5Z9JzBx]{Force Open}).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

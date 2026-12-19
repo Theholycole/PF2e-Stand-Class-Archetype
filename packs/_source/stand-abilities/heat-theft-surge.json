@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Heat Theft"
+      "grantedBy": "Heat Theft",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Replay"
+      "grantedBy": "Replay",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Camouflage</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): camouflage your whole body and your stand for 1 minute. You and your stand become hidden, and each of you can Sneak without cover with a +2 circumstance bonus to Stealth. Each of you stays camouflaged until it attacks.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.wUkGJBOc1WkgIapy]{Sand Skin}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Surge: Camouflage</strong> <span class=\"action-glyph\">2</span> (2 actions, 1 Stand Point): camouflage your whole body and your stand for 1 minute. You and your stand become hidden, and each of you can @UUID[Compendium.pf2e.actionspf2e.Item.VMozDqMMuK5kpoX4]{Sneak} without cover with a +2 circumstance bonus to Stealth. Each of you stays camouflaged until it attacks.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",
@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Sand Skin"
+      "grantedBy": "Sand Skin",
+      "pointCost": 1
     }
   },
   "ownership": {

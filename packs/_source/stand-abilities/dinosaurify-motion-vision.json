@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Motion Vision</strong> (passive): in raptor form your stand's vision always tracks motion: it gets a +1 circumstance bonus to Perception against creatures that moved this turn, but it can't Seek by sight a creature that hasn't moved since your last turn.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.CZTNkbFzqs2Wblau]{Dinosaurify}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Motion Vision</strong> (passive): in raptor form your stand's vision always tracks motion: it gets a +1 circumstance bonus to Perception against creatures that moved this turn, but it can't @UUID[Compendium.pf2e.actionspf2e.Item.BlAOM2X92SI6HMtJ]{Seek} by sight a creature that hasn't moved since your last turn.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY]{Parasite}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Hear and Speak Through It</strong> (passive): you always hear what the parasite hears and can speak through its mouth, and it can take simple Interact actions within the host's reach, each costing you 1 action <span class=\"action-glyph\">1</span> (snatch a dagger, knock over a lamp, plant an item on the host).</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.lRT5L8fT8KMUOjhY]{Parasite}, gained at 5th level.</em></p><hr />\n<p><strong>5th level.</strong></p>\n<p><strong>Hear and Speak Through It</strong> (passive): you always hear what the parasite hears and can speak through its mouth, and it can take simple @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{Interact} actions within the host's reach, each costing you 1 action <span class=\"action-glyph\">1</span> (snatch a dagger, knock over a lamp, plant an item on the host).</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

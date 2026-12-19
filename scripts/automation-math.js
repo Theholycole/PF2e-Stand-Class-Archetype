@@ -446,3 +446,51 @@ export function damageParts(body) {
         return m ? { formula: m[1], type: m[2] } : { formula: p, type: "untyped" };
     });
 }
+
+/* (12-19, Astra review: "the parser collects references without modeling application, prevention, removal or duration")
+ * Each condition link in the reached lines, sorted into what the card does with it:
+ *   kind "apply" with the degrees it applies on ([0..3]: critical failure … critical success; "hit"/"crit" for Strikes),
+ *   or kind "mention" (removed, prevented, a requirement or an immunity: shown as a link, never applied),
+ *   and the duration the text gives it (a TIMER_CHOICES key, or null). */
+const DEGREE_WORDS = [
+    [/\bcritical failure\b/i, [0]], [/\bcritical success\b/i, [3]], [/\bcritically fails\b/i, [0]], [/\bcritically succeeds\b/i, [3]],
+    [/\bfailure\b|\bfails\b/i, [1, 0]], [/\bsuccess\b|\bsucceeds\b/i, [2]],
+    [/\bcritical hit\b|\bcritically hits\b/i, ["crit"]], [/\bon a hit\b|\bhits\b/i, ["hit", "crit"]],
+];
+const MENTION = /\b(ends?|end the|removes?|remove|loses?|reduces?|reduced|immune|immunity|can't|cannot|isn't|aren't|without|instead of|unless|already|no longer|suppress(?:es)?|counteracts?|requirements?|while you're|while it's|if it's|if you're|is not|doesn't)\b[^.]{0,40}$/i;
+const DURATIONS = [
+    [/until the start of your next turn|for 1 round|until the start of the stand's next turn/i, "start-user"],
+    [/until the end of your next turn/i, "end-user"],
+    [/until the end of (?:its|their) (?:next )?turn/i, "end-own"],
+    [/for 1 minute|for a minute/i, "minute"],
+];
+export function conditionOutcomes(html, level = 20) {
+    const parsed = parseAbility(html, level);
+    const src = String(html ?? "");
+    const out = [];
+    for (const m of src.matchAll(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.(\w+)\]\{([^}]*)\}/g)) {
+        const label = m[2].trim();
+        const value = Number(label.match(/(\d+)$/)?.[1] ?? 1);
+        const slug = label.replace(/\s*\d+$/, "").toLowerCase().replace(/\s+/g, "-");
+        if (!parsed.conditions.some((c) => c.slug === slug)) continue;  // a line not reached yet
+        const before = src.slice(0, m.index).replace(/<[^>]+>/g, " ");
+        const sentStart = Math.max(before.lastIndexOf(". "), before.lastIndexOf(": "), before.lastIndexOf("; "), 0);
+        const lead = before.slice(Math.max(before.lastIndexOf(". "), 0));  // the whole sentence so far: "On a failure, … and"
+        const clause = before.slice(sentStart);
+        const after = src.slice(m.index + m[0].length).replace(/<[^>]+>/g, " ");
+        const rest = after.slice(0, Math.max(0, after.search(/\.(\s|$)/)) || 120);
+        const kind = MENTION.test(clause) ? "mention" : "apply";
+        const deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
+        const timer = DURATIONS.find(([re]) => re.test(rest))?.[1] ?? null;
+        const prev = out.find((o) => o.slug === slug && o.value === value && o.kind === kind);
+        if (prev) { for (const d of deg ?? []) if (!prev.degrees.includes(d)) prev.degrees.push(d); prev.timer ??= timer; continue; }
+        out.push({ id: m[1], slug, value, kind, degrees: deg ? [...deg] : [], timer });
+    }
+    // a "critical failure" entry is the worse result: a condition listed only for failure also applies on a critical failure,
+    // unless the critical failure lists the same condition at another value (frightened 1 / frightened 2)
+    for (const o of out) if (o.degrees.includes(1) && out.some((x) => x !== o && x.slug === o.slug && x.degrees.includes(0) && !x.degrees.includes(1))) o.degrees = o.degrees.filter((d) => d !== 0);
+    return out;
+}
+
+/** (12-19) Colony Overwhelm's burst: 10 ft, 15 ft from 13th (Swarm Tide). */
+export const overwhelmRadius = (level) => (level >= 13 ? 15 : 10);

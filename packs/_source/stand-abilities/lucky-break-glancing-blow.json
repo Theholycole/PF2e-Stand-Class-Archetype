@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Lucky Break"
+      "grantedBy": "Lucky Break",
+      "pointCost": 1
     }
   },
   "ownership": {

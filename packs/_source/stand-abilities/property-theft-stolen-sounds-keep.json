@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IvLL0Gjk0GA1UFne]{Property Theft}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Stolen Sounds Keep</strong> (passive): a stolen sound or smell stays in its bubble for up to 1 minute. With <strong>Pop Bubble</strong> <span class=\"action-glyph\">1</span> (1 action), you pop the bubble anywhere within its float range to release it there, letting you Create a Diversion from that spot.</p>"
+      "value": "<p><em>A passive from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.IvLL0Gjk0GA1UFne]{Property Theft}, gained at 1st level.</em></p><hr />\n<p><strong>1st level.</strong></p>\n<p><strong>Stolen Sounds Keep</strong> (passive): a stolen sound or smell stays in its bubble for up to 1 minute. With <strong>Pop Bubble</strong> <span class=\"action-glyph\">1</span> (1 action), you pop the bubble anywhere within its float range to release it there, letting you @UUID[Compendium.pf2e.actionspf2e.Item.GkmbTGfg8KcgynOA]{Create a Diversion} from that spot.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

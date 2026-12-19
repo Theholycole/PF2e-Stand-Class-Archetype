@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Possessing Blade"
+      "grantedBy": "Possessing Blade",
+      "pointCost": 1
     }
   },
   "ownership": {

@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Book Pages"
+      "grantedBy": "Book Pages",
+      "pointCost": 1
     }
   },
   "ownership": {

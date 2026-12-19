@@ -4,8 +4,11 @@
 import fs from "node:fs";
 
 const CONDITIONS = JSON.parse(fs.readFileSync(new URL("../../content/conditions.json", import.meta.url), "utf8"));
+// (12-19, Astra QA: 308 basic-action references added by hand) basic actions named in rules text link to PF2e's own action, once per line
+const ACTIONS = JSON.parse(fs.readFileSync(new URL("../../content/actions.json", import.meta.url), "utf8"));
+const ACTION_NAMES = Object.keys(ACTIONS).sort((a, b) => b.length - a.length);
 const COND_NAMES = Object.keys(CONDITIONS)
-    .filter((n) => !["Persistent Damage", "Hidden", "Broken", "Helpful", "Friendly", "Indifferent", "Unfriendly", "Hostile", "Observed", "Unnoticed", "Cursebound", "Encumbered", "Dying", "Wounded", "Doomed", "Controlled"].includes(n))
+    .filter((n) => !["Persistent Damage", "Hidden", "Broken", "Helpful", "Friendly", "Indifferent", "Unfriendly", "Hostile", "Observed", "Unnoticed", "Cursebound", "Encumbered", "Dying", "Wounded", "Doomed"].includes(n))
     .sort((a, b) => b.length - a.length);
 
 export const FORMULA = {
@@ -109,6 +112,16 @@ export function enrichLine(raw, opts = {}) {
     for (const name of COND_NAMES) {
         const re = new RegExp(`\\b(${name.toLowerCase().replace("-", "\\-")})( \\d)?\\b`, "g");
         t = t.replace(re, (m) => hold(conditionLink(name, m)));
+    }
+
+    // basic actions: "Stride", "Interact", "Take Cover" (capitalized, as the rules name them; not a bold heading's own name)
+    for (const name of ACTION_NAMES) {
+        let done = false;
+        t = t.replace(new RegExp(`(\\*\\*)?\\b${name}\\b(?![-\\w])`, "g"), (m, bold) => {
+            if (done || bold) return m;
+            done = true;
+            return hold(`@UUID[Compendium.pf2e.actionspf2e.Item.${ACTIONS[name]}]{${name}}`);
+        });
     }
 
     t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");

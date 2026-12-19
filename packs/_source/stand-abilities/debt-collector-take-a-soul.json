@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Debt Collector"
+      "grantedBy": "Debt Collector",
+      "pointCost": 1
     }
   },
   "ownership": {

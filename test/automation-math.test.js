@@ -177,3 +177,23 @@ test("12-17 book: level tables for automated dice", () => {
     assert.equal(M.COMBAT_LIMIT["time-skip"](1), 1);
     assert.deepEqual([5, 9].map(M.FREE_USES["erased-moment"]), [0, 1]);
 });
+
+// (12-19, Astra review) conditions by degree, removals and mentions apart, durations
+test("conditions are sorted by degree and kind", () => {
+    const L = (id, label) => `@UUID[Compendium.pf2e.conditionitems.Item.${id}]{${label}}`;
+    const html = `<p>Snap Shut: 9d6 slashing (@Check[reflex|against:stand|basic]{basic Reflex}). On a failure, ${L("a", "slowed 1")} until the start of your next turn. On a critical failure, ${L("b", "immobilized")} until the start of your next turn.</p>`;
+    const o = conditionOutcomesT(html);
+    assert.deepEqual(o.map((x) => [x.slug, x.kind, x.degrees, x.timer]), [["slowed", "apply", [1, 0], "start-user"], ["immobilized", "apply", [0], "start-user"]]);
+    const v = conditionOutcomesT(`<p>On a failure, ${L("f", "frightened 1")}. On a critical failure, ${L("f", "frightened 2")} and ${L("o", "off-guard")} for 1 minute.</p>`);
+    assert.deepEqual(v.map((x) => [x.slug, x.value, x.degrees]), [["frightened", 1, [1]], ["frightened", 2, [0]], ["off-guard", 1, [0]]]);
+    const r = conditionOutcomesT(`<p>Your touch ends ${L("p", "paralyzed")} on an ally. A creature already ${L("s", "slowed")} is immune.</p>`);
+    assert.deepEqual(r.map((x) => [x.slug, x.kind]), [["paralyzed", "mention"], ["slowed", "mention"]]);
+    const h = conditionOutcomesT(`<p>On a critical hit, the target is ${L("s", "stupefied 2")} for 1 round.</p>`);
+    assert.deepEqual(h.map((x) => [x.degrees, x.timer]), [[["crit"], "start-user"]]);
+});
+import { conditionOutcomes as conditionOutcomesT } from "../scripts/automation-math.js";
+
+test("Overwhelm's burst: 10 ft, 15 ft from 13th", async () => {
+    const { overwhelmRadius } = await import("../scripts/automation-math.js");
+    assert.deepEqual([7, 12, 13, 20].map(overwhelmRadius), [10, 10, 15, 15]);
+});

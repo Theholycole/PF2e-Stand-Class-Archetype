@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Restore"
+      "grantedBy": "Restore",
+      "pointCost": 1
     }
   },
   "ownership": {

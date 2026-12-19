@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Lightning"
+      "grantedBy": "Lightning",
+      "pointCost": 1
     }
   },
   "ownership": {

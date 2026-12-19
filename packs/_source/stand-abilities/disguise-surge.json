@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Disguise"
+      "grantedBy": "Disguise",
+      "pointCost": 1
     }
   },
   "ownership": {

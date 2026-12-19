@@ -41,7 +41,8 @@
   },
   "flags": {
     "pf2e-stand-class-archetype": {
-      "grantedBy": "Iron Blood"
+      "grantedBy": "Iron Blood",
+      "pointCost": 1
     }
   },
   "ownership": {

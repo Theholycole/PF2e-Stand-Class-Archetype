@@ -25,7 +25,7 @@
       ]
     },
     "description": {
-      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Gy8VAQ61eFMjtRyh]{Living Graffiti}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Painted Doorway</strong> <span class=\"action-glyph\">1</span> (1 action): paint a doorway within 120 ft of your stand; until the end of your next turn, you and allies adjacent to your stand can Stride into a doorway beside your stand and out of the painted one.</p>"
+      "value": "<p><em>An action from the Stand Ability @UUID[Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Gy8VAQ61eFMjtRyh]{Living Graffiti}, gained at 17th level.</em></p><hr />\n<p><strong>17th level.</strong></p>\n<p><strong>Painted Doorway</strong> <span class=\"action-glyph\">1</span> (1 action): paint a doorway within 120 ft of your stand; until the end of your next turn, you and allies adjacent to your stand can @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride} into a doorway beside your stand and out of the painted one.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

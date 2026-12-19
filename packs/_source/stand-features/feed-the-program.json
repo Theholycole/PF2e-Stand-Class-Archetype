@@ -22,7 +22,7 @@
       "otherTags": []
     },
     "description": {
-      "value": "<p><strong>Frequency</strong> once per turn</p>\n<p><strong>Requirements</strong> Your automatic stand (or sub-stand) is manifested.</p>\n<p>The stand's end-of-turn action becomes 2 actions this turn (for example Stride and Strike). Its program actions are your shared actions.</p>"
+      "value": "<p><strong>Frequency</strong> once per turn</p>\n<p><strong>Requirements</strong> Your automatic stand (or sub-stand) is manifested.</p>\n<p>The stand's end-of-turn action becomes 2 actions this turn (for example @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6]{Stride} and Strike). Its program actions are your shared actions.</p>"
     },
     "publication": {
       "title": "PF2e Stand Class Archetype (homebrew)",

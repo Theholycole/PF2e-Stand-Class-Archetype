@@ -80,11 +80,17 @@ async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield =
     return total;
 }
 
+/** (12-19, Astra review) a creature immune to a condition never gets it (PF2e immunities by condition slug, or "<slug>" traits). */
+function immuneTo(actor, slug) {
+    const imm = actor?.system?.attributes?.immunities ?? actor?.attributes?.immunities ?? [];
+    return imm.some((i) => (i.type ?? i) === slug || ((i.type ?? i) === "fear-effects" && slug === "frightened"));
+}
 async function addCondition(actor, slug, value = 1) {
-    if (!actor) return;
+    if (!actor || immuneTo(actor, slug)) return false;
     let cur = actor.itemTypes.condition.find((c) => c.slug === slug);
     if (!cur) { await actor.increaseCondition(slug); cur = actor.itemTypes.condition.find((c) => c.slug === slug); }
     if (cur && cur.value !== null && cur.value !== undefined && value > cur.value) await cur.update({ "system.value.value": value });
+    return true;
 }
 async function raiseCondition(actor, slug, by, max = 99) {
     const cur = actor?.itemTypes.condition.find((c) => c.slug === slug);
@@ -262,7 +268,8 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
             // a meteor the aura takes to 0 brings none of its conditions
             if (!dealt && mult > 0) { o.conditions = []; o.increase = []; o.timers = []; }
         }
-        for (const [slug, v] of o.conditions ?? []) await addCondition(t.actor, slug, v);
+        for (const [slug, v] of o.conditions ?? []) if (immuneTo(t.actor, slug)) { (o.notes ??= []).push(`immune to ${slug}`); o.timers = (o.timers ?? []).filter(([x]) => x !== slug); } else await addCondition(t.actor, slug, v);
+        if (o.conditions) o.conditions = o.conditions.filter(([slug]) => !immuneTo(t.actor, slug));
         for (const [slug, by, max] of o.increase ?? []) await raiseCondition(t.actor, slug, by, max);
         for (const slug of o.remove ?? []) await removeCondition(t.actor, slug);
         for (const u of o.untilEnd ?? []) { const [slug, v] = Array.isArray(u) ? u : [u, 1]; await addTimer(t, slug, v, "end-own", actor); }
@@ -1782,6 +1789,14 @@ export function abilityButtons(item, actor, button) {
         case "gravity-flip":
             add("Push everyone near you", () => run("push", A));
             break;
+        // (12-19) Colony Overwhelm: 2 actions, a 10-ft burst (15 ft from 13th) within 30 ft of the stand, allies included, the stand's
+        // Strike damage with a basic Reflex save; one attack toward the shared multiple attack penalty, which the save ignores
+        case "overwhelm":
+            add(`Overwhelm (${lv >= 13 ? 15 : 10}-ft burst, allies included)`, async () => {
+                const point = await burstCentre("Click the burst's centre (within 30 ft of your stand)");
+                if (point) run("overwhelm", { ...A, point });
+            }, 7);
+            break;
         case "ice-armor":
             add("Freeze the air (surge)", () => run("freezeAir", A), 5);
             break;
@@ -1811,39 +1826,85 @@ function damageFormula(body, actor) {
     return parts.length > 1 ? `{${parts.join(",")}}` : parts[0];
 }
 const TIMER_CHOICES = [["", "no timer (by hand)"], ["end-own", "until the end of its turn"], ["start-user", "for 1 round / until the start of your next turn"], ["end-user", "until the end of your next turn"], ["minute", "for 1 minute"]];
+const DEGREE_LABEL = { 3: "crit. success", 2: "success", 1: "failure", 0: "crit. failure", hit: "hit", crit: "critical hit" };
+/** (12-19, Astra review) The resolver: a save and damage from the reached lines, and every condition the text applies with the degrees
+ *  it applies on (ticked from the text, editable), its value and its duration. Conditions the text only removes, prevents or
+ *  mentions are listed as links and never applied. Allies can be skipped; immune creatures are never given a condition. */
 async function resolveDialog(item, actor, parsed) {
     const T = targetsNow();
     if (!T.length) return ui.notifications.warn("Target the creatures first.");
+    const lv = lvOf(actor);
+    const outs = M.conditionOutcomes(item.system.description?.value, lv);
+    const apply = outs.filter((o) => o.kind === "apply"), mention = outs.filter((o) => o.kind === "mention");
     const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? "selected" : ""}>${esc(l)}</option>`;
     const saves = parsed.checks.map((c, i) => opt(String(i), `${c.basic ? "basic " : ""}${c.save[0].toUpperCase()}${c.save.slice(1)}${c.level ? ` (${c.level}th line)` : ""}`, i === parsed.checks.length - 1));
     const dmg = parsed.damage.map((d, i) => { let f; try { f = damageFormula(d.formula, actor); } catch { f = d.formula; } return opt(String(i), `${f}${d.level ? ` (${d.level}th line)` : ""}`, i === parsed.damage.length - 1); });
-    const conds = (tag) => parsed.conditions.map((c, i) => `<label style="display:inline-block;margin-right:8px"><input type="checkbox" name="${tag}${i}"> ${esc(c.slug)}${c.value > 1 ? ` ${c.value}` : ""}</label>`).join("");
+    const saveDegrees = [0, 1, 2, 3];
+    const strikeLike = apply.some((o) => o.degrees.some((d) => d === "hit" || d === "crit"));
+    const cols = strikeLike ? ["hit", "crit"] : saveDegrees;
+    const rows = apply.map((o, i) => {
+        const deg = o.degrees.length ? o.degrees : strikeLike ? ["hit", "crit"] : [1, 0];
+        return `<tr><td>${esc(o.slug)}</td><td><input type="number" name="v${i}" value="${o.value}" min="1" max="4" style="width:3em"></td>` +
+            cols.map((d) => `<td style="text-align:center"><input type="checkbox" name="d${i}_${d}" ${deg.includes(d) ? "checked" : ""}></td>`).join("") +
+            `<td><select name="t${i}">${TIMER_CHOICES.map(([v, l]) => opt(v, l, v === (o.timer ?? ""))).join("")}</select></td></tr>`;
+    }).join("");
+    const mentionLinks = mention.length ? await foundry.applications.ux.TextEditor.implementation.enrichHTML(mention.map((o) => `@UUID[Compendium.pf2e.conditionitems.Item.${o.id}]{${o.slug}${o.value > 1 ? ` ${o.value}` : ""}}`).join(", ")) : "";
+    const choose = /\b(creatures you choose|foes|enemies|enemy)\b/i.test(item.system.description?.value ?? "") && !/allies included|including allies/i.test(item.system.description?.value ?? "");
     const html = `<p>${esc(item.name)} on: ${esc(names(T))}. DC ${standDC(actor)}.</p>
         <div class="form-group"><label>Save</label><select name="save">${opt("none", "no save")}${saves.join("")}</select></div>
         <div class="form-group"><label>Basic save (damage by degree)</label><input type="checkbox" name="basic" ${parsed.checks.at(-1)?.basic ? "checked" : ""}></div>
         <div class="form-group"><label>Damage</label><select name="damage">${opt("none", "no damage")}${dmg.join("")}</select></div>
-        ${parsed.conditions.length ? `<p><strong>On a failure</strong> (and a critical failure, unless you tick some below)</p><div>${conds("f")}</div><p><strong>On a critical failure</strong></p><div>${conds("c")}</div>
-        <div class="form-group"><label>Conditions last</label><select name="timer">${TIMER_CHOICES.map(([v, l]) => opt(v, l)).join("")}</select></div>` : ""}
-        <p style="font-size:var(--font-size-11)">Allies in the area, foes only, cover and "the GM decides": target only who it really hits.</p>`;
+        ${apply.length ? `<table style="width:100%;font-size:var(--font-size-12)"><tr><th>Applies</th><th>Value</th>${cols.map((d) => `<th>${DEGREE_LABEL[d]}</th>`).join("")}<th>Lasts</th></tr>${rows}</table>` : ""}
+        ${mention.length ? `<p style="font-size:var(--font-size-12)">Mentioned, not applied (removed, prevented or a requirement): ${mentionLinks}</p>` : ""}
+        <div class="form-group"><label>Skip allies among the targets</label><input type="checkbox" name="skipAllies" ${choose ? "checked" : ""}></div>
+        <p style="font-size:var(--font-size-11)">Cover and "the GM decides": target only who it really hits. Immune creatures don't get a condition.</p>`;
     const r = await promptForm(`Resolve: ${item.name}`, html);
     if (!r) return;
     const check = r.save === "none" ? null : parsed.checks[Number(r.save)];
     let damage = null;
     if (r.damage !== "none") { try { damage = damageFormula(parsed.damage[Number(r.damage)].formula, actor); } catch (e) { return ui.notifications.error(`Couldn't read the damage: ${e.message}`); } }
-    const pick = (tag) => parsed.conditions.filter((_, i) => r[`${tag}${i}`]).map((c) => [c.slug, c.value]);
-    run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: T.map((t) => t.id), save: check?.save ?? null, basic: !!r.basic, damage, fail: pick("f"), crit: pick("c"), timer: r.timer || null });
+    const byDegree = {};
+    apply.forEach((o, i) => { for (const d of cols) if (r[`d${i}_${d}`]) (byDegree[d] ??= []).push([o.slug, Math.max(1, Number(r[`v${i}`]) || o.value), r[`t${i}`] || null]); });
+    const user = userActor(actor) ?? actor;
+    const targets = r.skipAllies ? T.filter((t) => !isAlly(t, user)) : T;
+    if (!targets.length) return ui.notifications.warn("Every target is an ally: nothing to resolve.");
+    run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: !!r.basic, damage, byDegree, strike: strikeLike });
 }
-OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, fail, crit, timer }) => {
+OPS.overwhelm = async ({ actorUuid, point }) => {
     const actor = actorFrom(actorUuid);
+    const user = actor?.type === "character" ? actor : userActor(actor) ?? actor;
+    const stand = standActor(user) ?? actor;
+    const lv = lvOf(user), radius = M.overwhelmRadius(lv);
+    const scene = canvas.scene;
+    const src = sourceToken(user);
+    if (src && M.tokenDistance(point, sq(src)) > 30) return ui.notifications.warn("Overwhelm's burst must be centred within 30 feet of your stand.");
+    // the stand's own primary Strike, with everything on it (runes, Power, item bonuses): PF2e's prepared strike formula
+    const strike = stand.system?.actions?.find((a) => a.type === "strike") ?? null;
+    let damage = null;
+    try { damage = strike ? String(await strike.damage({ getFormula: true })) : null; } catch { damage = null; }
+    if (!damage) { const s2 = standStrike(user); damage = s2 ? `(${s2.damage})[${s2.damageType ?? "bludgeoning"}]` : null; }
+    if (!damage) return ui.notifications.warn("Your stand has no Strike to overwhelm with.");
+    await drawArea({ label: `Overwhelm (${radius}-ft burst)`, point, radius, user });
+    const tokens = scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), radius) && t.actor.id !== stand.id);  // "everyone there, allies included": the user too, not the stand itself
+    await countAttack(stand);
+    const { lines } = await resolve({ actor: user, tokens, title: "Overwhelm", damage, save: "reflex", basic: true });
+    return card(user, `Overwhelm (${radius}-ft burst)`, [...(lines.length ? lines : ["No creature in the burst."]), "Counts as one attack toward the multiple attack penalty you and your stand share; the save ignores it."]);
+};
+OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, fail, crit, timer }) => {
+    const actor = actorFrom(actorUuid);
+    // (older clients send fail/crit/timer: failure list, critical-failure list, one timer)
+    if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
     const { lines } = await resolve({
         actor, tokens: toks(targetIds), title, damage, save, basic,
         outcome: (d) => {
-            const c = !save || d === 1 ? fail : d === 0 ? (crit?.length ? crit : fail) : [];
-            return c?.length ? { conditions: c, timers: timer ? c.map(([slug]) => [slug, timer]) : [] } : {};
+            // no save: a Strike-like card applies its "hit" list (the GM targets only creatures hit); otherwise the failure list
+            const key = save ? d : strike ? "hit" : 1;
+            const c = byDegree[key] ?? [];
+            return c.length ? { conditions: c.map(([s, v]) => [s, v]), timers: c.filter(([, , t]) => t).map(([s, , t]) => [s, t]) } : {};
         },
     });
-    const t = TIMER_CHOICES.find(([v]) => v === timer)?.[1];
-    return card(actor, `${title}: resolved on the targets`, [...lines, ...(t && (fail?.length || crit?.length) ? [`Conditions last ${t} (they come off by themselves).`] : [])]);
+    const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);
+    return card(actor, `${title}: resolved on the targets`, [...lines, ...(lasting.length ? ["Timed conditions come off by themselves."] : [])]);
 };
 
 // (2026-12-12 Cole 14:17Z "in the module can you make boost eidolon apply the damage bonus") Boost Eidolon cast from Link Spells: PF2e's
