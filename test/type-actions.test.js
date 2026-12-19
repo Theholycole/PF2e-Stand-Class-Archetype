@@ -1158,3 +1158,19 @@ test("round 32: the stand's Aging Gas card raises the user's gas aura (owner, le
     await x.w.send("endZone", { actorUuid: x.r.st.uuid, slug: "aging" });
     assert.equal((store.zones ?? []).length, 0);
 });
+test("round 32: Volley checks everything before it pays: outside combat or without a target, no charge; a manual Spend on its card means no second charge", async () => {
+    const x = actionWorld({ frightened: false });
+    x.msg.item = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/slow-shot-volley.json", import.meta.url), "utf8"));
+    x.r.u.system.resources.focus.value = 2;
+    game.combat.started = false;
+    await x.w.send("slowVolley", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1", pay: true });
+    assert.equal(x.r.u.system.resources.focus.value, 2, "outside combat: refused, nothing paid");
+    game.combat.started = true;
+    await x.w.send("slowVolley", { actorUuid: x.r.st.uuid, targetIds: [], messageId: "m1", pay: true });
+    assert.equal(x.r.u.system.resources.focus.value, 2, "no target: refused, nothing paid");
+    await A.payAsGM({ actorUuid: x.r.u.uuid, messageId: "m1", cost: 1 });
+    assert.equal(x.r.u.system.resources.focus.value, 1, "the manual Spend");
+    await x.w.send("slowVolley", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1", pay: true });
+    assert.equal(x.r.u.system.resources.focus.value, 1, "the volley uses that payment");
+    assert.equal(x.timers.pending?.length, 1);
+});

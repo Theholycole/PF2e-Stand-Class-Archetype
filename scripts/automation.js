@@ -662,7 +662,7 @@ OPS.slowShot = async ({ actorUuid, targetIds }) => {
     if (ok) await card(actor, `Slow Shot hangs in the air toward ${shownName(target)}`, [`It lands at the start of ${actor.name}'s next turn if ${shownName(target)} is still in the shot's line.`, msg ? `Held result: ${msg.flags.pf2e.context.outcome ?? "?"}.` : "Roll the Strike now; the card at your next turn reads its result."]);
 };
 
-OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
+OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId, pay = false }) => {
     // (round 32) from either sheet the volley is the user's (its DC, its owner at landing)
     const actor = linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid), lv = lvOf(actor);
     actorUuid = actor.uuid;
@@ -672,6 +672,9 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
     if (!target) return refuse("Target the creature first.");
     if (split && (picked.length < 2 || M.tokenDistance(sq(picked[0]), sq(picked[1])) > 10)) return refuse("A split Volley needs two targeted creatures within 10 ft of each other.");
     const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (!isAlly(t, actor) && !isUserSide(t, actor) && M.tokenDistance(sq(target), sq(t)) <= 5)));
+    // (round 32) every check first (a running combat included), then one payment from the card (a manual Spend on it counts)
+    if (!game.combat?.started) return refuse("Delayed effects need a running combat.");
+    if (pay) { const p = await payOrRefuse(actor, 1, messageId, "Volley"); if (p instanceof Refusal) return p; }
     const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, marks: marked.map((t) => ({ id: t.id, ...sq(t) })) });
     // (round 27) players see visible creatures only; the full list goes to the GM
     if (ok) {
@@ -2257,6 +2260,8 @@ OPS.endZone = async ({ actorUuid, slug }) => {
     actorUuid = (linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid))?.uuid ?? actorUuid;
     const combat = game.combat;
     const zones = combat?.getFlag(MODULE_ID, "zones") ?? [];
+    // (round 32) nothing to end: say so instead of doing nothing
+    if (!zones.some((x) => x.owner === actorUuid && (!slug || x.slug === slug))) return refuse("You have no such aura or zone up.");
     for (const z of zones.filter((x) => x.owner === actorUuid && (!slug || x.slug === slug))) if (z.region) await canvas.scene.regions.get(z.region)?.delete();
     await combat?.update({ [flagKey("zones")]: zones.filter((x) => !(x.owner === actorUuid && (!slug || x.slug === slug))) }, quietOpts());
     if (slug === "fog-puppets" || !slug) await refreshFog(combat);
@@ -2857,8 +2862,8 @@ export function abilityButtons(item, actor, button, message = null) {
         }, 9);
     };
     const volleyButtons = () => {
-        add(`Slow volley at target (surge; lands next turn, ${M.volleyDice(lv)}d6)`, async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T() }); }, 5);
-        add(`Split volley at 2 targets (surge; lands next turn, ${M.volleyDice(lv, true)}d6 each, no slowing)`, async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
+        add(`Slow volley at target (surge; lands next turn, ${M.volleyDice(lv)}d6)`, () => run("slowVolley", { ...A, targetIds: T(), pay: true }), 5);
+        add(`Split volley at 2 targets (surge; lands next turn, ${M.volleyDice(lv, true)}d6 each, no slowing)`, () => run("slowVolley", { ...A, targetIds: T(), split: true, pay: true }), 17);
     };
     // (round 32) Teleport Object's uses, on its own card and on Grid Teleport's
     const teleportButtons = () => {
