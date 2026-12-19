@@ -43,10 +43,10 @@ for (const [pack, items] of Object.entries(packs)) {
         if (item.type === "action") {
             // (round 31) the action's own cost: the text before any later-level section printed on its card
             const own = String(item.system.description?.value ?? "").split(/(?=<p><strong>\d+(?:st|nd|rd|th) level\.<\/strong><\/p>)/).slice(0, 2).join("");
-            const { cost } = pointCost(own, { name: item.name });
+            const { cost, steps } = pointCost(own, { name: item.name });
             // (round 31) an action whose own control pays (Rewind the Round: the daily rewind, 2 points, 1 from 13th) gets no stored
             // cost, so its card has no second Spend path
-            if (cost && !OWN_PAY.has(item.system.slug)) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost } };
+            if (cost && !OWN_PAY.has(item.system.slug)) item.flags = { ...(item.flags ?? {}), "pf2e-stand-class-archetype": { ...(item.flags?.["pf2e-stand-class-archetype"] ?? {}), pointCost: cost, ...(steps ? { pointCostSteps: steps } : {}) } };
         }
         const owner = item.flags?.["pf2e-stand-class-archetype"]?.grantedBy ?? item.flags?.grantedBy;
         const fam = pack === "stand-abilities" && owner ? REMINDERS[owner] : null;

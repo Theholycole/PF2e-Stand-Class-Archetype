@@ -400,7 +400,8 @@ async function useFree(actor, key, { surge = true, messageId = null } = {}) {
     const pay = await spendReceipt(actor, 1, messageId);
     if (!pay.ok) return { ok: false, text: "no Stand Points" };
     await count();
-    return { ok: true, counted, pay, text: "1 Stand Point spent" };
+    // (round 33) the receipt says what the payment did
+    return { ok: true, counted, pay, text: pay.free ? "no Stand Point spent (this card is free)" : pay.already ? "paid with this card's earlier Spend" : "1 Stand Point spent" };
 }
 
 /**
@@ -554,7 +555,13 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         if (o.conditions) o.conditions = o.conditions.filter(([slug]) => !immuneTo(t.actor, slug));
         for (const [slug, by, max] of o.increase ?? []) await raiseCondition(t.actor, slug, by, max);
         for (const slug of o.remove ?? []) await removeCondition(t.actor, slug);
-        for (const u of o.untilEnd ?? []) { const [slug, v] = Array.isArray(u) ? u : [u, 1]; await addTimer(t, slug, v, "end-own", actor); }
+        // (round 33) "until the end of its turn" keeps the same baselines as other timers: a condition it already had at that value or
+        // higher stays (fatigued), and a raised one goes back to its earlier value (enfeebled 1)
+        for (const u of o.untilEnd ?? []) {
+            const [slug, v] = Array.isArray(u) ? u : [u, 1];
+            if (!owned.has(slug) && pre.has(slug) && pre.get(slug) >= v) continue;
+            await addTimer(t, slug, v, "end-own", actor, { prev: pre.get(slug) ?? 0 });
+        }
         for (const tm of o.timers ?? []) { const [slug, kind, opts = {}] = tm; await addTimer(t, slug, (o.conditions ?? []).find((c) => c[0] === slug)?.[1] ?? 1, kind, actor, { prev: pre.get(slug) ?? 0, ...opts }); }
         const bits = [];
         if (degree !== null) bits.push(DEGREE[degree]);
@@ -670,12 +677,21 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId, pay = false })
     const picked = toks(targetIds).slice(0, split && lv >= 17 ? 2 : 1);
     const target = picked[0];
     if (!target) return refuse("Target the creature first.");
-    if (split && (picked.length < 2 || M.tokenDistance(sq(picked[0]), sq(picked[1])) > 10)) return refuse("A split Volley needs two targeted creatures within 10 ft of each other.");
-    const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (!isAlly(t, actor) && !isUserSide(t, actor) && M.tokenDistance(sq(target), sq(t)) <= 5)));
+    // (round 33) every check before the payment: foes only, within 100 ft of you (doubled by Long Arm, elevation counted), split spacing
+    const foe = (t) => !isAlly(t, actor) && !isUserSide(t, actor);
+    const notFoe = picked.filter((t) => !foe(t));
+    if (notFoe.length) return refuse(`Volley's shots hit only foes: ${notFoe.map((t) => shownName(t)).join(", ")} ${notFoe.length > 1 ? "aren't foes" : "isn't a foe"}.`);
+    const from = tokenOf(actor), range = abilityFt(actor, 100);
+    if (!from) return refuse("Volley needs your token on the scene to measure its 100 ft.");
+    const far = picked.filter((t) => dist3(from, t) > range);
+    if (far.length) return refuse(`Volley: ${far.map((t) => shownName(t)).join(", ")} ${far.length > 1 ? "are" : "is"} farther than ${range} ft from you.`);
+    if (split && (picked.length < 2 || dist3(picked[0], picked[1]) > 10)) return refuse("A split Volley needs two targeted foes within 10 ft of each other.");
+    const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (foe(t) && M.tokenDistance(sq(target), sq(t)) <= 5)));
     // (round 32) every check first (a running combat included), then one payment from the card (a manual Spend on it counts)
     if (!game.combat?.started) return refuse("Delayed effects need a running combat.");
     if (pay) { const p = await payOrRefuse(actor, 1, messageId, "Volley"); if (p instanceof Refusal) return p; }
-    const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, marks: marked.map((t) => ({ id: t.id, ...sq(t) })) });
+    // (round 33) the burst stays where it was placed: its centre is the target's square now; each mark counts how far it travels
+    const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, centre: sq(target), marks: marked.map((t) => ({ id: t.id, ...sq(t), travel: 0 })) });
     // (round 27) players see visible creatures only; the full list goes to the GM
     if (ok) {
         const seenPicked = picked.filter((t) => !t.hidden), seenMarked = marked.filter((t) => !t.hidden), hidden = marked.filter((t) => t.hidden);
@@ -791,8 +807,12 @@ async function landPending(entry, combat) {
         for (const m of entry.marks) {
             const t = scene.tokens.get(m.id);
             if (!t || !onMap(t)) continue;   // (round 27) gone, or scattered since it was marked
+            // (round 33) an ordinary Volley lands on its fixed 5-foot burst: a marked foe that left it is missed (late arrivals were
+            // never marked); a split Volley follows its two creatures
+            if (!entry.split && entry.centre && M.tokenDistance(entry.centre, sq(t)) > 5) continue;
             tokens.push(t);
-            if (M.tokenDistance(m, sq(t)) > 10) half[t.id] = 0.5;
+            // (round 33) the distance travelled since the shot, not the net displacement: 15 ft out and back still halves
+            if (Math.max(m.travel ?? 0, M.tokenDistance(m, sq(t))) > 10) half[t.id] = 0.5;
         }
         // (12-17 book) a failure: slowed 1 for 1 round and off-guard to the end of this turn; a split Volley: off-guard on a critical failure only, never slowed
         const outcome = (d) => {
@@ -1963,7 +1983,8 @@ OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     if (!r.ok) return refuse(`${label}: ${r.text}.`);
     const lines = [r.text];
     // (round 32) the card that took the free use stays free: a later Spend on it takes nothing
-    if (r.ok && !r.pay && messageId && game.combat?.started) await keepFreeReceipt(firstUseOwner(actor) ?? actor, messageId, actor);
+    // (round 33) only on the action's own card: a receipt on a card with other paid actions would waive them too
+    if (r.ok && !r.pay && messageId && game.combat?.started && COMBAT_FREE_CARDS[game.messages.get(messageId)?.item?.system?.slug] === key) await keepFreeReceipt(firstUseOwner(actor) ?? actor, messageId, actor);
     if (key === "accelerate-quicken") {
         const stand = standActor(actor);
         if (stand) await putEffect(stand, "Effect: Accelerated", { flags: { origin: actor.uuid } });
@@ -2234,14 +2255,15 @@ async function drawArea({ label, point, radius, square = false, user, follow = n
     }
 }
 
-OPS.zone = async ({ actorUuid, slug, point, size, intense }) => {
+OPS.zone = async ({ actorUuid, slug, point, size, intense, origin = null }) => {
     // (round 32) from the stand's sheet (the standalone Aging Gas card) the zone is the user's: its level, its owner, its stand's token
     actorUuid = (linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid))?.uuid ?? actorUuid;
     const actor = actorFrom(actorUuid), lv = lvOf(actor), spec = M.zoneSpec(slug, lv, size), combat = game.combat;
     if (!spec) return;
     if (!combat?.started) return refuse("Zones are tracked in a running combat.");
-    const src = sourceToken(actor);
-    if (spec.shape === "emanation" && !src) return refuse("Your stand (or you) needs a token on the scene.");
+    // (round 33) a chosen origin (Aging Gas: you or your stand) is followed as chosen; otherwise the stand's token, else yours
+    const src = origin === "user" ? tokenOf(actor) : origin === "stand" ? tokenOf(standActor(actor)) : sourceToken(actor);
+    if (spec.shape === "emanation" && !src) return refuse(origin === "user" ? "You need a token on the scene to release the gas." : origin === "stand" ? "Your stand needs a token on the scene to release the gas (or release it yourself)." : "Your stand (or you) needs a token on the scene.");
     const zones = (combat.getFlag(MODULE_ID, "zones") ?? []).filter((z) => !(z.owner === actorUuid && z.slug === slug && slug !== "virus"));
     for (const z of combat.getFlag(MODULE_ID, "zones") ?? []) if (z.owner === actorUuid && z.slug === slug && slug !== "virus" && z.region) await canvas.scene.regions.get(z.region)?.delete();
     const region = await drawArea({ label: spec.label, point, radius: spec.radius, user: actor, follow: spec.shape === "emanation" ? src.id : null });
@@ -2275,11 +2297,15 @@ function zoneHas(z, t, lv) {
     return M.inBurst(z.point.x, z.point.y, sq(t), spec.radius);
 }
 
+/** (round 33) Aging Gas spares its user and the stand, whichever of them released it. */
+const zoneExempt = (z, t, user) => z.slug === "aging" && !!t.actor && (t.actor.id === user?.id || t.actor.id === standActor(user)?.id);
 /** One creature in one zone at the start or end of its turn. NPCs roll at once; a player's creature gets a button. */
 async function zoneTick(z, t) {
     const actor = actorFrom(z.owner), lv = lvOf(actor), spec = M.zoneSpec(z.slug, lv, z.size);
     if (!actor || !t.actor) return;
     const ally = isAlly(t, actor) || isUserSide(t, actor);
+    // (round 33) "each creature except you and your stand": neither the user nor the stand is ever asked to save
+    if (zoneExempt(z, t, actor)) return;
     if (spec.who === "enemies" && ally) return;
     if (z.slug === "mold" && ally && lv >= 13) return;
     if (t.actor.hasPlayerOwner && !game.user.isGM) return;
@@ -2294,6 +2320,7 @@ OPS.zoneSave = async ({ zoneId, tokenId }) => {
     const actor = actorFrom(z.owner), lv = lvOf(actor), spec = M.zoneSpec(z.slug, lv, z.size);
     // (round 27) an old save button for a creature that has since scattered (Undying Remnant): nothing to roll
     if (!onMap(t)) return refuse(`${spec.label}: ${shownName(t)} has left the map (scattered); nothing was rolled.`);
+    if (zoneExempt(z, t, actor)) return refuse(`${spec.label}: you and your stand are never affected by your own gas.`);
     const ally = isAlly(t, actor) || isUserSide(t, actor);
     let o0;
     const { lines } = await resolve({
@@ -2529,6 +2556,7 @@ Hooks.on("updateToken", (token, changes, options) => {
     lastSquare.set(token.uuid, sq(at));
     if (!isGM() || options?.[MODULE_ID]?.rewind) return;
     checkShotsOnMove(token, from, sq(at));
+    if (from) volleyTravel(token, from, sq(at)).catch((e) => console.error(MODULE_ID, e));
     standGuard(token, at).catch((e) => console.error(MODULE_ID, e));
     standPower(token, at).catch((e) => console.error(MODULE_ID, e));
 });
@@ -2861,6 +2889,11 @@ export function abilityButtons(item, actor, button, message = null) {
             if (points.length) run("hangShots", { ...A, points });
         }, 9);
     };
+    /** (round 33) a button that posts one of this ability's action cards from the same sheet */
+    const actionCard = (actionSlug, label, at = 1) => {
+        const it = actor?.items?.find?.((i) => i.system?.slug === actionSlug);
+        if (it) add(`Use ${label}… (posts its card)`, async () => { await it.toMessage(); }, at);
+    };
     const volleyButtons = () => {
         add(`Slow volley at target (surge; lands next turn, ${M.volleyDice(lv)}d6)`, () => run("slowVolley", { ...A, targetIds: T(), pay: true }), 5);
         add(`Split volley at 2 targets (surge; lands next turn, ${M.volleyDice(lv, true)}d6 each, no slowing)`, () => run("slowVolley", { ...A, targetIds: T(), split: true, pay: true }), 17);
@@ -3088,7 +3121,8 @@ export function abilityButtons(item, actor, button, message = null) {
             break;
         case "time-skip":
             add("Skip (1 Stand Point, once per combat)", () => run("freeUse", { ...A, key: "time-skip", label: "Time Skip" }));
-            add(`Erased-moment Strike${lv >= 9 ? " (first each combat free)" : ""}`, () => run("freeUse", { ...A, key: "erased-moment", label: "Erased-moment Strike" }), 5);
+            // (round 33) the parent card's own payment is Skip's: Erased Moment pays from the pool, never with (or as) this card's receipt
+            add(`Erased-moment Strike${lv >= 9 ? " (first each combat free)" : ""}`, () => run("freeUse", { ...A, messageId: null, key: "erased-moment", label: "Erased-moment Strike" }), 5);
             break;
         case "accelerate":
             add("Quicken the stand (once per combat)", () => run("freeUse", { ...A, key: "accelerate-quicken", label: "Accelerate" }));
@@ -3097,7 +3131,11 @@ export function abilityButtons(item, actor, button, message = null) {
         // group 5
         // (round 32) the standalone Aging Gas card is the same aura (its zone math reads the level: drained +2 on a failure from 5th)
         case "aging-aging-gas":
-        case "aging": add("Gas aura (zone)", async () => { const r = await pickSize("Aging Gas", M.zoneSpec("aging", lv).sizes, lv >= 17 ? `<div class="form-group"><label>Intensify</label><input type="checkbox" name="intense"></div>` : ""); if (r) run("zone", { ...A, slug: "aging", size: r.size, intense: !!r.intense }); }); add("End the aura", () => run("endZone", { ...A, slug: "aging" })); break;
+        // (round 33) you or your stand releases the gas: the emanation follows whichever you choose (the card's sheet by default)
+        case "aging": add("Gas aura (zone)", async () => { const fromStand = actor?.type !== "character"; const origin = `<div class="form-group"><label>Released by</label><select name="origin"><option value="user"${fromStand ? "" : " selected"}>you</option><option value="stand"${fromStand ? " selected" : ""}>your stand</option></select></div>`; const r = await pickSize("Aging Gas", M.zoneSpec("aging", lv).sizes, origin + (lv >= 17 ? `<div class="form-group"><label>Intensify</label><input type="checkbox" name="intense"></div>` : "")); if (r) run("zone", { ...A, slug: "aging", size: r.size, intense: !!r.intense, origin: r.origin ?? (fromStand ? "stand" : "user") }); }); add("End the aura", () => run("endZone", { ...A, slug: "aging" }));
+            // (round 33) the parent card's other moves open their own cards (their own Resolve), instead of a mixed Resolve here
+            if (slug === "aging") { actionCard("aging-withering-grip", "Withering Grip"); actionCard("aging-surge", "Surge", 5); }
+            break;
         case "mold": add("Release mold (zone)", () => run("zone", { ...A, slug: "mold" })); add("End the mold", () => run("endZone", { ...A, slug: "mold" })); break;
         case "false-sun": add("Rise as a sun (zone)", () => run("zone", { ...A, slug: "false-sun" })); add("Set the sun", () => run("endZone", { ...A, slug: "false-sun" })); break;
         case "rage-field":
@@ -3179,7 +3217,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["aging-aging-gas", "grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["aging", "slow-shot", "aging-aging-gas", "grid-teleport", "slow-shot-volley", "grid-teleport-teleport-object", "flesh-spray-surge-manipulate-body", "flesh-spray-surge-seal", "paper-seal-fold-away", "slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -3202,7 +3240,7 @@ function damageFormula(body, actor) {
     });
     return parts.length > 1 ? `{${parts.join(",")}}` : parts[0];
 }
-const TIMER_CHOICES = [["", "no timer (by hand)"], ["end-turn", "until the end of this turn"], ["end-own", "until the end of its turn"], ["start-user", "for 1 round / until the start of your next turn"], ["end-user", "until the end of your next turn"], ["minute", "for 1 minute"]];
+const TIMER_CHOICES = [["", "no timer (by hand)"], ["end-turn", "until the end of this turn"], ["end-own", "until the end of its turn"], ["start-user", "for 1 round / until the start of your next turn"], ["rounds2", "for 2 rounds"], ["end-user", "until the end of your next turn"], ["minute", "for 1 minute"]];
 const DEGREE_LABEL = { 3: "Crit. success", 2: "Success", 1: "Failure", 0: "Crit. failure", hit: "Hit", crit: "Critical hit" };
 const VALUED = new Set(["clumsy", "doomed", "drained", "dying", "enfeebled", "frightened", "sickened", "slowed", "stunned", "stupefied", "wounded"]);
 /** "(9d6)[slashing]" / "{(2d6+3)[bludgeoning],(1d6)[fire]}" as a reader sees it: "9d6 slashing", "2d6+3 bludgeoning + 1d6 fire" */
@@ -3404,7 +3442,8 @@ OPS.teleportObject = async ({ actorUuid, targetIds, mode }) => {
     if (!need) return refuse("Teleport Object: choose what it teleports.");
     if (lv < need) return refuse(`Teleport Object can do that from ${M.ordinal(need)} level.`);
     // (round 32) a hidden user teleporting itself: the whole card (speaker included) is the GM's
-    if (mode === "self") { const own = [tokenOf(user), tokenOf(standActor(user))].filter(Boolean); return card(user, "Grid Teleport: Teleport Object", [`${user.name} teleports to another square of the grid: move the token there.`], { gmOnly: own.length > 0 && own.every((t) => t.hidden) }); }
+    // (round 33) the user is the one teleporting: its own token decides, whatever the stand's visibility
+    if (mode === "self") { const own = [tokenOf(user), tokenOf(standActor(user))].filter(Boolean); return card(user, "Grid Teleport: Teleport Object", [`${user.name} teleports to another square of the grid: move the token there.`], { gmOnly: tokenOf(user) ? !!tokenOf(user).hidden : own.length > 0 && own.every((t) => t.hidden) }); }
     const T = toks(targetIds);
     if (T.length !== 1) return refuse("Teleport Object: target exactly one creature in the grid.");
     const t = T[0], save = mode === "creature" ? "will" : "reflex";
@@ -3503,6 +3542,15 @@ OPS.foldAway = async ({ actorUuid, targetIds, messageId, gmRuling = false, from 
 function dist3(a, b) {
     const h = M.tokenDistance(sq(a), sq(b)), v = Math.abs((a.elevation ?? 0) - (b.elevation ?? 0));
     return v ? M.feetFor(Math.round(h / 5), Math.round(v / 5)) : h;
+}
+/** (round 33) a creature marked by a pending Volley adds each move's distance to its travel */
+async function volleyTravel(token, from, to) {
+    const combat = game.combat, list = combat?.getFlag(MODULE_ID, "pending") ?? [];
+    if (!list.some((p) => p.kind === "slow-volley" && p.marks?.some((m) => m.id === token.id))) return;
+    const d = M.tokenDistance(from, to);
+    if (!d) return;
+    const next = list.map((p) => (p.kind === "slow-volley" ? { ...p, marks: p.marks.map((m) => (m.id === token.id ? { ...m, travel: (m.travel ?? 0) + d } : m)) } : p));
+    await combat.update({ [flagKey("pending")]: next }, quietOpts());
 }
 async function unfoldToken(scene, tokenId) {
     const t = scene?.tokens.get(tokenId), a = t?.actor, f = a?.getFlag(MODULE_ID, "folded");

@@ -4,6 +4,7 @@
 // short card: the action, its trigger, what just happened and a button that posts the action. Reminders never spend
 // anything or roll anything; the player decides. Which events each action listens for is in scripts/reminder-math.js.
 import { contextLines } from "./context-math.js";
+import { costAt } from "./cost-math.js";
 import { tokenDistance } from "./automation-math.js";
 import { TRIGGER_FALLBACK, firstMatch, rulesFor, standPointCost, triggerText, whyLine } from "./reminder-math.js";
 
@@ -102,7 +103,7 @@ async function remind(holder, entry, ev, names, key) {
     // nothing left to spend: no reminder
     const freq = sys.frequency;
     if (freq && Number.isFinite(freq.value) && freq.value <= 0) return;
-    const cost = item.getFlag?.(MODULE_ID, "pointCost") ?? standPointCost(sys.description?.value);
+    const cost = item.flags?.[MODULE_ID]?.pointCost !== undefined ? costAt(item.flags[MODULE_ID], holder?.level ?? 1) : standPointCost(sys.description?.value);
     const focus = holder.system?.resources?.focus;
     if (cost && focus && focus.value < cost) return;
 

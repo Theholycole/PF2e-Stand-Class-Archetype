@@ -43,6 +43,12 @@
     "pf2e-stand-class-archetype": {
       "grantedBy": "Shadow Youth",
       "pointCost": 2,
+      "pointCostSteps": [
+        [
+          13,
+          1
+        ]
+      ],
       "reminder": {
         "ability": "Shadow Youth",
         "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.Or3Bzsm4E6MjbVFc",

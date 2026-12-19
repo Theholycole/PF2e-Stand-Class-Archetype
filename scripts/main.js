@@ -13,7 +13,7 @@ import { registerStandLink, standPointPool } from "./stand-link.js";
 import { registerStandPairs } from "./stand-pairs.js";
 import { registerActionContext } from "./action-context.js";
 import { reciprocal } from "./stand-pairs-math.js";
-import { pointCost } from "./cost-math.js";
+import { pointCost, costAt } from "./cost-math.js";
 import { registerStandRunes, syncStandRunes } from "./stand-runes.js";
 import { registerEffectLock } from "./effect-lock.js";
 import { registerStandVision, standSight } from "./stand-vision.js";
@@ -267,7 +267,8 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     // never get a Spend button. The GM records the payment (payCard), so this button, the card's automation buttons, a re-render, a
     // double click and a second viewer all share one payment.
     const pool = standPointPool(actor);
-    const cost = item.getFlag(MODULE_ID, "pointCost") ?? 0;
+    // (round 33) a cost that drops at a level (Shadow Youth's Surge: 1 from 13th) is read at the user's level
+    const cost = costAt(item.flags?.[MODULE_ID], pool?.level ?? actor?.level ?? 1);
     // (round 22) an evolving stand's card from an Act that isn't current gets no Spend button (the GM refuses its payment too)
     if (cost && pool.system.resources?.focus && !actGate(actor, item)) {
         const spent = message.getFlag(MODULE_ID, "spent");

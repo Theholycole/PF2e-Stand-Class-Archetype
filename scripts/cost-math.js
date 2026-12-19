@@ -13,7 +13,9 @@ export function pointCost(html, { name = null } = {}) {
     const m = text.match(/\(([^()]*?)\b(\d+|one|two|three) Stand Points?\b([^()]*)\)/i);
     if (m) {
         const word = { one: 1, two: 2, three: 3 }[m[2].toLowerCase()];
-        return { cost: word ?? Number(m[2]) };
+        // (round 33) "2 Stand Points, reduced to 1 Stand Point at 13th level": the later cost from that level
+        const steps = [...m[3].matchAll(/reduced to (\d+|one|two|three|no) Stand Points? at (\d+)(?:st|nd|rd|th) level/gi)].map((x) => [Number(x[2]), { one: 1, two: 2, three: 3, no: 0 }[x[1].toLowerCase()] ?? Number(x[1])]);
+        return { cost: word ?? Number(m[2]), ...(steps.length ? { steps } : {}) };
     }
     // (12-19, Astra S4) a cost stated in prose: "It costs 1 Stand Point." (Time Skip: Skip)
     const prose = text.match(/\b(?:It|This|Each use|A use|Each Skip|The Skip) costs (\d+|one|two|three) Stand Points?\b/);
@@ -31,4 +33,11 @@ export function payDecision({ spent = 0, used = false, cost, use = false, paying
     if (paying) return { act: "refuse", text: "That card is already being paid." };
     if (!focus || focus < cost) return { act: "refuse", text: focus ? `This costs ${cost} Stand Points.` : "No Stand Points left." };
     return { act: "charge", markUsed: use };
+}
+
+/** (round 33) The cost of a built card at a level: its stored cost, or a later step's ("reduced to 1 Stand Point at 13th level"). */
+export function costAt(flags, level) {
+    let cost = flags?.pointCost ?? 0;
+    for (const [at, c] of flags?.pointCostSteps ?? []) if (level >= at) cost = c;
+    return cost;
 }

@@ -477,11 +477,13 @@ export function damageParts(body) {
  *   or kind "mention" (removed, prevented, a requirement or an immunity: shown as a link, never applied),
  *   and the duration the text gives it (a TIMER_CHOICES key, or null). */
 const DEGREE_WORDS = [
+    // (round 33) a degree label ("Critical success: … Success: … Failure: … Critical failure: …") is that degree only
+    [/\bCritical failure:/, [0]], [/(?:^|[^\w])Failure:/, [1]],
     [/\bcritical failure\b/i, [0]], [/\bcritical success\b/i, [3]], [/\bcritically fails\b/i, [0]], [/\bcritically succeeds\b/i, [3]],
     [/\bfailure\b|\bfails\b/i, [1, 0]], [/\bsuccess\b|\bsucceeds\b/i, [2]],
     [/\bcritical hit\b|\bcritically hits\b/i, ["crit"]], [/\bon a hit\b|\bhits\b/i, ["hit", "crit"]],
 ];
-const MENTION = /\b(ends?|end the|removes?|remove|loses?|reduces?|reduced|immune|immunity|can't|cannot|isn't|aren't|without|instead of|unless|already|no longer|suppress(?:es)?|counteracts?|requirements?|while you're|while it's|if it's|if you're|is not|doesn't)\b[^.]{0,40}$/i;
+const MENTION = /\b(maximum|ends?|end the|removes?|remove|loses?|reduces?|reduced|immune|immunity|can't|cannot|isn't|aren't|without|instead of|unless|already|no longer|suppress(?:es)?|counteracts?|requirements?|while you're|while it's|if it's|if you're|is not|doesn't)\b[^.]{0,40}$/i;
 const DURATIONS = [
     [/until the start of your next turn|for 1 round|until the start of the stand's next turn/i, "start-user"],
     [/until the end of your next turn/i, "end-user"],
@@ -489,12 +491,15 @@ const DURATIONS = [
     [/until the end of (?:your|this) turn/i, "end-turn"],
     [/until the end of (?:its|their) (?:next )?turn/i, "end-own"],
     [/for 1 minute|for a minute/i, "minute"],
+    // (round 33) two rounds: the start-user timer that skips one start
+    [/for 2 rounds/i, "rounds2"],
 ];
 export function conditionOutcomes(html, level = 20) {
     const parsed = parseAbility(html, level);
     // (round 31) only the text the actor has reached: a later line's condition is neither applied nor mentioned
     const src = reachedLines(html, level).map((l) => l.text).join("\n");
     const out = [];
+    const asFailure = /Critical failure:\s*(?:<[^>]+>\s*)*(?:as|the same as) (?:a |on a )?failure\b/i.test(src);
     for (const m of src.matchAll(/@UUID\[Compendium\.pf2e\.conditionitems\.Item\.(\w+)\]\{([^}]*)\}/g)) {
         const label = m[2].trim();
         const value = Number(label.match(/(\d+)$/)?.[1] ?? 1);
@@ -508,8 +513,12 @@ export function conditionOutcomes(html, level = 20) {
         const rest = after.slice(0, Math.max(0, after.search(/\.(\s|$)/)) || 120);
         // (12-19, Astra P4) "the target is off-guard against it": a condition of this Strike only, a prerequisite, never applied after
         const kind = MENTION.test(clause) || /^\s*against (?:it|this|that)\b/i.test(after) ? "mention" : "apply";
-        const deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
-        const timer = DURATIONS.find(([re]) => re.test(rest))?.[1] ?? null;
+        let deg = DEGREE_WORDS.find(([re]) => re.test(lead))?.[1] ?? null;
+        // (round 33) "Critical failure: as a failure, but …": the failure label's conditions also apply on a critical failure
+        if (deg?.length === 1 && deg[0] === 1 && asFailure) deg = [1, 0];
+        // (round 33) the nearest printed duration after the condition, not the first pattern in the list ("paralyzed for 2 rounds and
+        // immobilized for 1 minute"; "dazzled for 1 minute; on a critical failure it's blinded for 1 round")
+        const timer = DURATIONS.map(([re, k]) => [rest.search(re), k]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
         const prev = out.find((o) => o.slug === slug && o.value === value && o.kind === kind);
         // (round 32) the same condition with a different printed duration on a narrower degree is its own row ("On a failure, off-guard
         // for 1 round. On a critical failure, … off-guard for 1 minute"): those degrees leave the earlier row. The same degrees again
@@ -592,7 +601,8 @@ export const strikeMult = (result) => (result === "crit" ? 2 : result === "miss"
 export function genericOutcome({ save, strike, results, byDegree }, degree, targetId) {
     const key = save ? degree : strike ? (results?.[targetId] ?? "hit") : 1;
     const c = byDegree?.[key] ?? [];
-    const o = c.length ? { conditions: c.map(([s, v]) => [s, v]), timers: c.filter(([, , t]) => t).map(([s, , t]) => [s, t]) } : {};
+    // (round 33) "rounds2": for 2 rounds, a start-user timer that skips one start
+    const o = c.length ? { conditions: c.map(([s, v]) => [s, v]), timers: c.filter(([, , t]) => t).map(([s, , t]) => (t === "rounds2" ? [s, "start-user", { skip: 1 }] : [s, t])) } : {};
     if (!save && strike) o.mult = strikeMult(key);
     return o;
 }
