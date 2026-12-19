@@ -242,7 +242,7 @@ async function putEffect(actor, name, { badge = null, extraRules = [], data = {}
     const [made] = await actor.createEmbeddedDocuments("Item", [src]);
     return made;
 }
-const effectOn = (actor, name, origin) => actor?.itemTypes.effect.find((e) => e.name === name && (!origin || e.getFlag(MODULE_ID, "origin") === origin)) ?? null;
+const effectOn = (actor, name, origin) => actor?.itemTypes?.effect?.find((e) => e.name === name && (!origin || e.getFlag(MODULE_ID, "origin") === origin)) ?? null;
 
 /** Foundry's "displace" movement (no path, no animation). */
 async function displace(scene, moves) {
