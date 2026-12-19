@@ -37,3 +37,9 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Picker text names each choice's own effect; speed text only beside Legs.
   - Inline handlers in dialog HTML are stripped: wire listeners in promptForm's render callback.
   - Repeat player-account checks for resolver abilities (Cube a Part).
+- Round 5 (Astra round 4):
+  - Incapacitation belongs to a save, not to the ability: mark a save only when its own line or its own parenthetical says so; a parent ability never inherits it from a later step (Freeze, Surge). The action trait needs the cost line or every save marked.
+  - Inline @Check and the resolver must agree save by save (test every built save against parseAbility).
+  - "First use each combat" incapacitation is a separate save option, chosen by default until used in that combat (flag per combat).
+  - Level labels use ordinals ("1st-level line").
+  - Remove helpers the resolver no longer uses (incapTraits).
