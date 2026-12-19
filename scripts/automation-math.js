@@ -554,3 +554,9 @@ export function mergeOutcomes(outs, extras) {
     }
     return out;
 }
+
+/** (12-19, Astra P5) What the next Strike's multiple attack penalty is after an attack counted as the n-th this turn. */
+export function mapGuide(n) {
+    if (!Number.isFinite(n)) return "Your next Strike this turn (yours or your stand's) uses the next multiple attack penalty tier.";
+    return n >= 2 ? "Your next Strike this turn (yours or your stand's) uses the third tier: –10 (–8 agile)." : "Your next Strike this turn (yours or your stand's) uses the second tier: –5 (–4 agile).";
+}

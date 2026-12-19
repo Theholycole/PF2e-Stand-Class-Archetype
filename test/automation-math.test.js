@@ -243,3 +243,12 @@ test("(Astra P4) Cube a Part: one part, Fortitude degrees (value 1 on failure, 2
     assert.deepEqual(M.cubeOutcomes("head").map((o) => [o.slug, o.value, o.degrees]), [["stupefied", 1, [1]], ["stupefied", 2, [0]]]);
     assert.deepEqual(M.cubeOutcomes("legs").map((o) => [o.slug, o.degrees]), [["prone", [1, 0]]]);
 });
+
+test("(Astra P5) Overwhelm tells the next Strike's shared MAP tier", async () => {
+    const M = await import("../scripts/automation-math.js");
+    assert.match(M.mapGuide(1), /second tier: –5 \(–4 agile\)/);
+    assert.match(M.mapGuide(2), /third tier/);
+    assert.match(M.mapGuide(null), /next multiple attack penalty tier/);
+    assert.equal(M.overwhelmRadius(12), 10);
+    assert.equal(M.overwhelmRadius(13), 15);
+});

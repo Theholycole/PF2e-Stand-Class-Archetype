@@ -1135,7 +1135,19 @@ const turnKey = () => (game.combat?.started ? `${game.combat.id}.${game.combat.r
 async function countAttack(actor) {
     const user = actor?.type === "character" ? actor : userActor(actor);
     const stand = standActor(user);
-    if (!user || !stand || (user.id !== actor.id && stand.id !== actor.id)) return;
+    if (!user || !stand || (user.id !== actor.id && stand.id !== actor.id)) return null;
+    // (12-19, Astra P5) the shared count, Forceful or not: returns this attack's number this turn (null outside an encounter)
+    const key0 = turnKey();
+    let count = null;
+    if (key0) {
+        const prev0 = user.getFlag(MODULE_ID, "mapCount");
+        count = (prev0?.key === key0 ? prev0.n : 0) + 1;
+        await user.setFlag(MODULE_ID, "mapCount", { key: key0, n: count });
+    }
+    await countForceful(stand);
+    return count;
+}
+async function countForceful(stand) {
     const effect = powerEffectOf(stand);
     if (!effect?.system.rules.some((r) => r.option === "stand-forceful-second")) return;
     const key = turnKey();
@@ -1859,8 +1871,16 @@ export function abilityButtons(item, actor, button, message = null) {
         // Strike damage with a basic Reflex save; one attack toward the shared multiple attack penalty, which the save ignores
         case "overwhelm-burst":
             add(`Overwhelm (${lv >= 13 ? 15 : 10}-ft burst, allies included)`, async () => {
+                // (12-19, Astra P5) the range is measured from the stand's own token; without one only the GM can rule on it
+                const user = actor.type === "character" ? actor : userActor(actor) ?? actor;
+                let gmRuling = false;
+                if (!tokenOf(standActor(user) ?? actor)) {
+                    if (!game.user.isGM) return ui.notifications.warn("Overwhelm needs your stand's token on the scene (its burst is centred within 30 feet of the stand). Ask the GM.");
+                    gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Overwhelm" }, content: "<p>The stand has no token on this scene, so the 30-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>" });
+                    if (!gmRuling) return;
+                }
                 const point = await burstCentre("Click the burst's centre (within 30 ft of your stand)");
-                if (point) run("overwhelm", { ...A, point });
+                if (point) run("overwhelm", { ...A, point, gmRuling });
             }, 7);
             break;
         case "ice-armor":
@@ -1984,13 +2004,15 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r)
     if (!targets.length) return ui.notifications.warn("No target left to resolve (allies skipped, misses left out).");
     await run("resolveGeneric", { actorUuid: actor.uuid, title: item.name, targetIds: targets.map((t) => t.id), save: check?.save ?? null, basic: on(r.basic), damage, byDegree, strike: strikeLike, results });
 }
-OPS.overwhelm = async ({ actorUuid, point }) => {
+OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
     const user = actor?.type === "character" ? actor : userActor(actor) ?? actor;
     const stand = standActor(user) ?? actor;
     const lv = lvOf(user), radius = M.overwhelmRadius(lv);
     const scene = canvas.scene;
-    const src = sourceToken(user);
+    // (12-19, Astra P5) measured from the stand's own token, never the user's; no token only with the GM's ruling
+    const src = tokenOf(stand);
+    if (!src && !gmRuling) return ui.notifications.warn("Overwhelm needs the stand's token on the scene.");
     if (src && M.tokenDistance(point, sq(src)) > 30) return ui.notifications.warn("Overwhelm's burst must be centred within 30 feet of your stand.");
     // the stand's own primary Strike, with everything on it (runes, Power, item bonuses): PF2e's prepared strike formula
     const strike = stand.system?.actions?.find((a) => a.type === "strike") ?? null;
@@ -2000,9 +2022,11 @@ OPS.overwhelm = async ({ actorUuid, point }) => {
     if (!damage) return ui.notifications.warn("Your stand has no Strike to overwhelm with.");
     await drawArea({ label: `Overwhelm (${radius}-ft burst)`, point, radius, user });
     const tokens = scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), radius) && t.actor.id !== stand.id);  // "everyone there, allies included": the user too, not the stand itself
-    await countAttack(stand);
+    const n = await countAttack(stand);
     const { lines } = await resolve({ actor: user, tokens, title: "Overwhelm", damage, save: "reflex", basic: true });
-    return card(user, `Overwhelm (${radius}-ft burst)`, [...(lines.length ? lines : ["No creature in the burst."]), "Counts as one attack toward the multiple attack penalty you and your stand share; the save ignores it."]);
+    return card(user, `Overwhelm (${radius}-ft burst)`, [...(lines.length ? lines : ["No creature in the burst."]),
+        `Counts as one attack toward the multiple attack penalty you and your stand share (the save ignores it). ${M.mapGuide(n)}`,
+        ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
 };
 OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, fail, crit, timer }) => {
     const actor = actorFrom(actorUuid);
