@@ -531,6 +531,7 @@ function installRelay() {
     if (relayInstalled || !ui?.notifications) return;
     relayInstalled = true;
     for (const k of ["warn", "error", "info"]) {
+        if (typeof ui.notifications[k] !== "function") continue;
         const orig = ui.notifications[k].bind(ui.notifications);
         ui.notifications[k] = (text, ...rest) => {
             const froms = [...new Set(REMOTE_RUNS.values())];
