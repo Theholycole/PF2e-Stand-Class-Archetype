@@ -48,3 +48,8 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Conditions written in the first-use sentence apply only on that use's ordinary failure; other uses and the first use's critical failure follow the full rules (include later-level critical failures). Ticks and written rules follow the chosen save.
   - A free use shows Free, not Spend, and payment refuses it, also after it's resolved; the next card costs one, once.
   - Live checks for resolver abilities use failed saves, from the GM and a Player client.
+- Round 7 (Astra round 6):
+  - The GM decides: a GM operation rechecks what a dialog assumed (targets still on the scene with an actor, the same combat, the same first-use state) before rolling anything, and refuses a stale request with a notice to the GM and the player.
+  - One-per-combat uses are claimed before the roll, inside a queue per user and ability, and given back if the resolution throws. Test two requests together and one after the other.
+  - A free card keeps its free receipt on the message, so it can't be charged after the combat; new cards outside a combat cost normally.
+  - Open every screenshot before handing it off (chat cards need the chat sidebar expanded and the card scrolled into view).
