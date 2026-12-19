@@ -146,3 +146,60 @@ test("Pull Across: free card (Spend refused, paid use free), still free after re
     game.combat = { id: "c2" };
     assert.equal(A.firstUseOf(t.messages.get("m1").item, t.user, "m3").available, true, "a new combat has its own first use");
 });
+
+// (12-19, Astra round 7) interruptions around the first use
+for (const change of ["targets", "combat"]) test(`Pull Across: the ${change} change while the claim is being written: nothing rolled, the use given back, a notice`, async () => {
+    const t = pullSetup();
+    const write = t.user.setFlag;
+    let once = true;
+    t.user.setFlag = async (...a) => { await write(...a); if (once) { once = false; if (change === "targets") t.canvas.scene.tokens.clear(); else game.combat = { id: "c2" }; } };
+    await t.send(t.args("m1"));
+    assert.deepEqual(t.rolls, []);
+    assert.equal(t.receipts.length, 0);
+    assert.equal(t.flags["firstUse.pull-across"] ?? null, null);
+    assert.match(t.notices.at(-1), change === "targets" ? /still available/ : /combat changed/);
+});
+
+test("Pull Across: a save with no result applies nothing and gives the use back; a real critical failure still counts", async () => {
+    const t = pullSetup();
+    const target = t.canvas.scene.tokens.get("diego").actor;
+    const applied = [];
+    target.saves.will.roll = async () => null;
+    target.increaseCondition = async (slug) => applied.push(slug);
+    await t.send(t.args("m1"));
+    assert.deepEqual(applied, []);
+    assert.equal(t.receipts.length, 0);
+    assert.equal(t.flags["firstUse.pull-across"] ?? null, null);
+    assert.ok(t.notices.some((n) => /gave no result/.test(n)));
+    target.saves.will.roll = async () => ({ degreeOfSuccess: 0 });
+    await t.send(t.args("m1"));
+    assert.equal(t.flags["firstUse.pull-across"].messageId, "m1", "degree 0 is a result");
+    assert.equal(t.receipts.length, 1);
+});
+
+test("Pull Across: the free receipt kept on the user when the card's flag can't be written: not chargeable after the combat", async () => {
+    const t = pullSetup({ focus: 2 });
+    t.messages.get("m1").setFlag = async () => { throw new Error("receipt failed"); };
+    await t.send(t.args("m1"));
+    delete game.combat;
+    assert.equal((await A.payAsGM({ actorUuid: "Actor.user", messageId: "m1", cost: 1 })).ok, false);
+    assert.equal(t.user.system.resources.focus.value, 2);
+    assert.equal(A.freeReceipt(t.messages.get("m1"), t.user), true);
+    assert.equal(A.freeReceipt(t.messages.get("m2"), t.user), false);
+});
+
+test("Pull Across: a result card that fails to post keeps the rolled use spent, warns, and is posted with the next result", async () => {
+    const t = pullSetup();
+    const post = ChatMessage.create;
+    ChatMessage.create = async () => { throw new Error("post failed"); };
+    await t.send(t.args("m1"));
+    ChatMessage.create = post;
+    assert.equal(t.flags["firstUse.pull-across"].messageId, "m1", "the use stays spent");
+    assert.equal(t.messages.get("m1").flags.free, true);
+    assert.match(t.notices.at(-1), /couldn't be posted/);
+    await t.send(t.args("m2"));                                     // stale: the first use is spent; no second incapacitation roll
+    assert.deepEqual(t.rolls, [true]);
+    await t.send(t.args("m2", false));                              // the next (paid) use: its card and the missed one are both posted
+    assert.deepEqual(t.rolls, [true, false]);
+    assert.equal(t.receipts.length, 2);
+});

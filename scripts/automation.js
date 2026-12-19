@@ -119,14 +119,21 @@ async function removeCondition(actor, slug) {
 }
 
 /** Roll a creature's save against a DC. Returns the degree of success (0 critical failure … 3 critical success). */
-export async function rollSave(actor, save, dc, { mod = 0, label = "Stand", traits = [], origin = null } = {}) {
+export async function rollSave(actor, save, dc, opts = {}) {
+    return (await rollSaveResult(actor, save, dc, opts)) ?? 1;
+}
+/** (12-19, Astra round 7) the same, but null when no save was rolled (no such statistic, no roll): the resolver never treats that as a failure */
+export async function rollSaveResult(actor, save, dc, { mod = 0, label = "Stand", traits = [], origin = null } = {}) {
     const stat = actor?.saves?.[save];
-    if (!stat) return 1;
+    if (!stat) return null;
     const modifiers = mod ? [new game.pf2e.Modifier({ label, modifier: mod, type: "circumstance" })] : [];
     const roll = await stat.roll({ dc: { value: dc }, skipDialog: true, modifiers, extraRollOptions: ["stand", ...traits.map((t) => `item:trait:${t}`)], ...(origin ? { origin } : {}) });
     // (12-19, Astra round 3 P4) with the origin given, PF2e's own incapacitation rule compares the saver's level with the origin's
-    return roll?.degreeOfSuccess ?? 1;
+    const d = roll?.degreeOfSuccess;
+    return Number.isInteger(d) && d >= 0 && d <= 3 ? d : null;
 }
+/** (12-19, Astra round 7) a requested save that produced no result: nothing of the resolution is applied */
+export class SaveIncomplete extends Error {}
 const DEGREE = ["critical failure", "failure", "success", "critical success"];
 const BASIC = [2, 1, 0.5, 0];
 
@@ -229,7 +236,7 @@ async function payNow({ actorUuid, messageId, cost, use = false }) {
     const before = pool?.system?.resources?.focus?.value;
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
-    if (fu?.free || message.getFlag(MODULE_ID, "free")) return use ? { ok: true, free: true } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
+    if (fu?.free || freeReceipt(message, actorFrom(actorUuid))) return use ? { ok: true, free: true } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
     if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
@@ -328,13 +335,25 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
  */
 async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null }) {
     const dc = standDC(actor);
+    // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
+    const degrees = new Map();
+    if (save) for (const t of tokens) {
+        if (!t?.actor) continue;
+        const d = await rollSaveResult(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor });
+        if (d === null) {
+            const text = `${title}: ${t.name}'s ${save} save gave no result, so nothing was applied.`;
+            ui.notifications?.warn?.(text);
+            throw new SaveIncomplete(text);
+        }
+        degrees.set(t, d);
+    }
     const roll = damage ? await rollDamage(damage) : null;
     const parts = roll ? partsOf(roll) : [];
     if (roll) await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${title}: damage (applied below)` });
     const lines = [];
     for (const t of tokens) {
         if (!t?.actor) continue;
-        const degree = save ? await rollSave(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor }) : null;
+        const degree = save ? degrees.get(t) : null;
         const o = outcome ? (outcome(degree, t) ?? {}) : {};
         let mult = save && basic ? BASIC[degree] : save ? (degree <= 1 ? 1 : 0) : noSaveMult;
         if (o.mult !== undefined) mult = o.mult;
@@ -2114,8 +2133,8 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
         ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
 };
 /** (12-19, Astra round 6) a GM-side refusal: told to the GM, and to the player who sent the request */
-function notice(from, text) {
-    ui.notifications?.warn?.(text);
+function notice(from, text, { gm = true } = {}) {
+    if (gm) ui.notifications?.warn?.(text);
     if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text });
 }
 /* (12-19, Astra round 6) First uses resolve one at a time per user and ability on the GM's client. Before anything is rolled the GM
@@ -2135,28 +2154,77 @@ export function firstUseStale(mark, record, combatId) {
     if (!first && available) return "this is now the free first use";
     return null;
 }
+/** (12-19, Astra round 7) the cards a user's first use made free: the message's own flag, and a copy on the user in case that write fails */
+export function freeReceipt(message, actor) {
+    if (!message) return false;
+    if (message.getFlag?.(MODULE_ID, "free")) return true;
+    const owner = firstUseOwner(actor ?? message.actor);
+    return !!owner?.getFlag?.(MODULE_ID, "freeCards")?.includes?.(message.id);
+}
+async function keepFreeReceipt(owner, messageId, from) {
+    const results = await Promise.allSettled([
+        game.messages.get(messageId)?.setFlag(MODULE_ID, "free", true) ?? Promise.reject(new Error("card not found")),
+        owner.setFlag(MODULE_ID, "freeCards", [...(owner.getFlag(MODULE_ID, "freeCards") ?? []).filter((id) => id !== messageId), messageId].slice(-50)),
+    ]);
+    const failed = results.filter((r) => r.status === "rejected");
+    if (failed.length === 2) notice(from, `The free first use was resolved, but its card's free receipt couldn't be saved (${failed[0].reason?.message}). Don't charge that card.`);
+    else if (failed.length) console.warn(MODULE_ID, "free receipt: one copy couldn't be saved", failed[0].reason);
+}
+/* (12-19, Astra round 7) A result card that fails to post never undoes a completed resolution: it is retried, and if it still fails
+ * the GM gets its lines and it's tried again with the next card. */
+const PENDING_CARDS = [];
+async function postResult(actor, title, lines, from) {
+    PENDING_CARDS.push({ actor, title, lines });
+    while (PENDING_CARDS.length) {
+        const c = PENDING_CARDS[0];
+        try { await card(c.actor, c.title, c.lines); PENDING_CARDS.shift(); }
+        catch (e) {
+            console.error(MODULE_ID, "result card", e);
+            notice(from, `${c.title} was applied, but its result card couldn't be posted (it will be posted with the next result): ${c.lines.map((l) => String(l).replace(/<[^>]+>/g, "")).join("; ")}`);
+            return null;
+        }
+    }
+    return true;
+}
+const liveTargets = (ids) => toks(ids).filter((t) => t.actor);
 OPS.resolveGeneric = async (args) => {
     const { targetIds, title, firstUseMark: mark = null, from = null } = args;
     // (12-19, Astra round 6) only targets still on the scene, with an actor; none left: nothing is rolled, posted or used up
-    if (!toks(targetIds).some((t) => t.actor)) {
-        notice(from, `${title}: none of its targets is on the scene any more. Nothing was rolled${mark && mark.first !== false ? "; the free first use is still available" : ""}.`);
-        return null;
+    const gone = (extra = "") => notice(from, `${title}: none of its targets is on the scene any more. Nothing was rolled${extra}.`);
+    if (!liveTargets(targetIds).length) { gone(mark && mark.first !== false ? "; the free first use is still available" : ""); return null; }
+    const finish = async (done) => (done ? postResult(done.actor, done.title, done.lines, from) : null);
+    try {
+        if (!mark) return await finish(await resolveGenericNow(args));
+        const done = await firstUseQueue(`${mark.ownerUuid}:${mark.key}`, async () => {
+            const owner = actorFrom(mark.ownerUuid), path = `firstUse.${mark.key}`;
+            const before = owner?.getFlag(MODULE_ID, path) ?? null;
+            const stale = firstUseStale(mark, before, game.combat?.id ?? null);
+            if (stale) { notice(from, `${title}: ${stale}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`); return null; }
+            const first = mark.first !== false && !!mark.combat;
+            if (first) await owner.setFlag(MODULE_ID, path, { combat: mark.combat, messageId: mark.messageId ?? null });
+            const giveBack = async () => { if (first) await owner.setFlag(MODULE_ID, path, before).catch(() => {}); };
+            // (12-19, Astra round 7) recheck right before resolving: the claim's write takes time, and the combat or targets can change in it
+            const again = firstUseStale(mark, first ? before : owner?.getFlag(MODULE_ID, path) ?? null, game.combat?.id ?? null);
+            const live = liveTargets(targetIds);
+            if (again || !live.length) {
+                await giveBack();
+                if (again) notice(from, `${title}: ${again}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`);
+                else gone(first ? "; the free first use is still available" : "");
+                return null;
+            }
+            let res;
+            try { res = await resolveGenericNow({ ...args, targetIds: live.map((t) => t.id) }); }
+            catch (e) { await giveBack(); throw e; }
+            // the rolls are made: the use stays spent whatever happens to the receipts and the result card
+            if (first && mark.messageId) await keepFreeReceipt(owner, mark.messageId, from);
+            return res;
+        });
+        return await finish(done);
+    } catch (e) {
+        // the GM was already warned by resolve(); the player who asked hears it too
+        if (e instanceof SaveIncomplete) { notice(from, `${e.message}${mark && mark.first !== false ? " The free first use is still available." : ""}`, { gm: false }); return null; }
+        throw e;
     }
-    if (!mark) return resolveGenericNow(args);
-    return firstUseQueue(`${mark.ownerUuid}:${mark.key}`, async () => {
-        const owner = actorFrom(mark.ownerUuid), path = `firstUse.${mark.key}`;
-        const before = owner?.getFlag(MODULE_ID, path) ?? null;
-        const stale = firstUseStale(mark, before, game.combat?.id ?? null);
-        if (stale) { notice(from, `${title}: ${stale}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`); return null; }
-        const first = mark.first !== false && !!mark.combat;
-        if (first) await owner.setFlag(MODULE_ID, path, { combat: mark.combat, messageId: mark.messageId ?? null });
-        let done;
-        try { done = await resolveGenericNow(args); }
-        catch (e) { if (first) await owner.setFlag(MODULE_ID, path, before).catch(() => {}); throw e; }
-        // the card it came from keeps its free receipt, also after the combat ends
-        if (first && mark.messageId) await game.messages.get(mark.messageId)?.setFlag(MODULE_ID, "free", true).catch(() => {});
-        return done;
-    });
 };
 async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer }) {
     const actor = actorFrom(actorUuid);
@@ -2167,7 +2235,8 @@ async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, dam
         outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);
-    return card(actor, `${title}: resolved on the targets`, [...lines, ...(lasting.length ? ["Timed conditions come off by themselves."] : [])]);
+    // (12-19, Astra round 7) the result card is posted by the caller, after the resolution counts as done
+    return { actor, title: `${title}: resolved on the targets`, lines: [...lines, ...(lasting.length ? ["Timed conditions come off by themselves."] : [])] };
 }
 
 // (2026-12-12 Cole 14:17Z "in the module can you make boost eidolon apply the damage bonus") Boost Eidolon cast from Link Spells: PF2e's

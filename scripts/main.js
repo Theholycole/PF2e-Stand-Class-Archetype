@@ -4,7 +4,7 @@ import { registerLinkSpells } from "./link-spells.js";
 import { applyBuild, openBuilder } from "./builder.js";
 import { calculatorMenuClass, openCalculator } from "./price-calculator.js";
 import { requestRewind, rewindButtons, rewindFromSocket, runRewind } from "./rewind.js";
-import { abilityButtons, autoButtons, autoFromSocket, firstUseOf, payCard, payReply, run as runAuto } from "./automation.js";
+import { abilityButtons, autoButtons, autoFromSocket, firstUseOf, freeReceipt, payCard, payReply, run as runAuto } from "./automation.js";
 import { registerReminderSettings } from "./reminders.js";
 import { refreshAll, regrant, registerItemRefresh } from "./item-refresh.js";
 import { repairAll as repairGrants } from "./grant-repair.js";
@@ -196,7 +196,7 @@ async function toggleStand(userUuid) {
 const redrawFirstUseCards = () => {
     for (const m of game.messages.contents.slice(-60)) if (m.item && firstUseOf(m.item, m.actor ?? m.item.actor)) ui.chat?.updateMessage?.(m);
 };
-Hooks.on("updateActor", (actor, changes) => { if (changes?.flags?.[MODULE_ID]?.firstUse !== undefined) redrawFirstUseCards(); });
+Hooks.on("updateActor", (actor, changes) => { { const f = changes?.flags?.[MODULE_ID]; if (f?.firstUse !== undefined || f?.freeCards !== undefined) redrawFirstUseCards(); } });
 for (const h of ["createCombat", "deleteCombat"]) Hooks.on(h, () => redrawFirstUseCards());
 Hooks.on("updateCombat", (combat, changes) => { if ("active" in (changes ?? {})) redrawFirstUseCards(); });
 Hooks.on("renderChatMessageHTML", (message, html) => {
@@ -239,7 +239,7 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         const spent = message.getFlag(MODULE_ID, "spent");
         // (12-19, Astra round 5) the first use each combat costs no Stand Point (Pull Across): no Spend button on that card
         const fu = firstUseOf(item, actor, message.id);
-        if (!spent && (fu?.free || message.getFlag(MODULE_ID, "free"))) {
+        if (!spent && (fu?.free || freeReceipt(message, actor))) {
             const note = document.createElement("span");
             note.style.cssText = "flex:1 1 auto;text-align:center;opacity:.8";
             note.textContent = fu?.available ? "Free: first use this combat" : "Free: first use (resolved)";
