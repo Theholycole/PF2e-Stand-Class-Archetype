@@ -1208,8 +1208,19 @@ Hooks.on("deleteToken", (token) => {
 
 /** The stand's "Effect: Stand Power" (made by the builder). */
 const powerEffectOf = (stand) => stand?.itemTypes?.effect.find((e) => e.getFlag(MODULE_ID, "power")) ?? null;
-/** Set several of the effect's toggles in one update; only the ones that change. */
-async function setPowerOptions(stand, values) {
+/** Set several of the effect's toggles in one update; only the ones that change.
+ *  (12-19, Astra round 11) one writer at a time per stand, each reading the rules when it runs, so Point-Blank Power, Sub-Stand and
+ *  the target toggles never overwrite each other; on a player's client the target toggles go to the GM (standTargetSet), so the GM
+ *  is the only writer while one is logged in. */
+const POWER_CHAIN = new Map();
+function setPowerOptions(stand, values) {
+    if (!stand) return Promise.resolve();
+    const key = stand.uuid ?? stand.id;
+    const run = (POWER_CHAIN.get(key) ?? Promise.resolve()).then(() => setPowerOptionsNow(stand, values));
+    POWER_CHAIN.set(key, run.catch(() => {}));
+    return run;
+}
+async function setPowerOptionsNow(stand, values) {
     const effect = powerEffectOf(stand);
     if (!effect) return;
     const rules = effect.toObject().system.rules;
@@ -1617,7 +1628,7 @@ Hooks.on("preUpdateToken", (token, changes) => {
     lastSquare.set(token.uuid, sq(token));
 });
 /** Where a token is going: Foundry 14 still reports the old x/y on the document while it animates the move. */
-const movedTo = (token, changes) => ({ id: token.id, x: changes.x ?? token.x, y: changes.y ?? token.y, width: changes.width ?? token.width, height: changes.height ?? token.height, parent: token.parent, actor: token.actor, name: token.name, disposition: token.disposition });
+const movedTo = (token, changes) => ({ id: token.id, x: changes.x ?? token.x, y: changes.y ?? token.y, elevation: changes.elevation ?? token.elevation, width: changes.width ?? token.width, height: changes.height ?? token.height, parent: token.parent, actor: token.actor, name: token.name, disposition: token.disposition });
 Hooks.on("updateToken", (token, changes, options) => {
     if (!("x" in changes) && !("y" in changes)) return;
     const from = lastSquare.get(token.uuid) ?? null, at = movedTo(token, changes);
@@ -1653,13 +1664,24 @@ async function targetOptionsNow(moved = null) {
         const user = userActor(stand), ut = user ? tokenOf(user, scene) : null;
         const t = targets.find((x) => x.id !== ut?.id && x.id !== st.id);
         if (!ut || !t) continue;
-        const adjacent = M.tokenDistance(sq(pos(ut)), sq(pos(t))) <= 5;
-        await setPowerOptions(stand, { "stand-target-adjacent": adjacent, "stand-target-not-adjacent": !adjacent });
+        // adjacent: next to the user on the grid and within 5 feet of its elevation (a flyer 20 feet up isn't adjacent)
+        const adjacent = M.tokenDistance(sq(pos(ut)), sq(pos(t))) <= 5 && Math.abs((pos(ut).elevation ?? 0) - (pos(t).elevation ?? 0)) <= 5;
+        const values = { "stand-target-adjacent": adjacent, "stand-target-not-adjacent": !adjacent };
+        if (!game.user.isGM && game.users.activeGM) game.socket.emit(SOCKET, { type: "auto", op: "standTargetSet", args: { standUuid: stand.uuid, values } });
+        else await setPowerOptions(stand, values);
     }
 }
+OPS.standTargetSet = async ({ standUuid, values }) => {
+    const stand = actorFrom(standUuid);
+    const ok = Object.keys(values ?? {}).every((k) => TARGET_OPTIONS.includes(k));
+    if (stand && ok) await setPowerOptions(stand, values);
+};
 Hooks.on("targetToken", (user) => { if (user === game.user) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
+// a rebuilt Stand Power effect (Update stand, a level-up) or a newly placed token (Manifest) starts from the current target
+Hooks.on("createItem", (item) => { if (item.type === "effect" && item.getFlag?.(MODULE_ID, "power") && game.user.targets?.size) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
+Hooks.on("createToken", () => { if (game.user.targets?.size) standTargetOptions().catch((e) => console.error(MODULE_ID, e)); });
 Hooks.on("updateToken", (token, changes) => {
-    if ((!("x" in changes) && !("y" in changes)) || !game.user.targets?.size) return;
+    if ((!("x" in changes) && !("y" in changes) && !("elevation" in changes)) || !game.user.targets?.size) return;
     standTargetOptions(movedTo(token, changes)).catch((e) => console.error(MODULE_ID, e));
 });
 
