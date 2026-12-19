@@ -46,7 +46,39 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "standApex",
+        "prompt": "Stand Apex: the stat graded A that becomes A+ (rebuild your stand afterwards)",
+        "choices": [
+          {
+            "value": "power",
+            "label": "Power"
+          },
+          {
+            "value": "speed",
+            "label": "Speed"
+          },
+          {
+            "value": "range",
+            "label": "Range"
+          },
+          {
+            "value": "durability",
+            "label": "Durability"
+          },
+          {
+            "value": "precision",
+            "label": "Precision"
+          },
+          {
+            "value": "potential",
+            "label": "Potential"
+          }
+        ]
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {

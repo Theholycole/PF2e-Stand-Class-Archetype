@@ -46,7 +46,348 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.athletics.rank",
+        "value": 2,
+        "predicate": [
+          "feature:automatic-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 2,
+        "predicate": [
+          "feature:automatic-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.crafting.rank",
+        "value": 2,
+        "predicate": [
+          "feature:bound-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.thievery.rank",
+        "value": 2,
+        "predicate": [
+          "feature:bound-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.athletics.rank",
+        "value": 2,
+        "predicate": [
+          "feature:close-range-power-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.intimidation.rank",
+        "value": 2,
+        "predicate": [
+          "feature:close-range-power-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.acrobatics.rank",
+        "value": 2,
+        "predicate": [
+          "feature:colony-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.thievery.rank",
+        "value": 2,
+        "predicate": [
+          "feature:colony-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.occultism.rank",
+        "value": 2,
+        "predicate": [
+          "feature:evolving-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.acrobatics.rank",
+        "value": 2,
+        "predicate": [
+          "feature:integrated-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.athletics.rank",
+        "value": 2,
+        "predicate": [
+          "feature:integrated-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 2,
+        "predicate": [
+          "feature:long-range-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.survival.rank",
+        "value": 2,
+        "predicate": [
+          "feature:long-range-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.intimidation.rank",
+        "value": 2,
+        "predicate": [
+          "feature:suicidal-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.stealth.rank",
+        "value": 2,
+        "predicate": [
+          "feature:suicidal-stand"
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.diplomacy.rank",
+        "value": 2,
+        "predicate": [
+          "feature:useless-stand"
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "standExpertiseSkill",
+        "prompt": "Stand Expertise: the skill you chose for your stand type",
+        "choices": {
+          "config": "skills"
+        },
+        "predicate": [
+          {
+            "or": [
+              "feature:evolving-stand",
+              "feature:useless-stand"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.{item|flags.pf2e.rulesSelections.standExpertiseSkill}.rank",
+        "value": 2,
+        "predicate": [
+          {
+            "or": [
+              "feature:evolving-stand",
+              "feature:useless-stand"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ChoiceSet",
+        "flag": "standExpertiseMaster",
+        "rollOption": "stand-expertise-master",
+        "prompt": "Stand Expertise: the skill you'll be master in from 14th level",
+        "choices": [
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": [
+              "feature:automatic-stand"
+            ]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": [
+              "feature:automatic-stand"
+            ]
+          },
+          {
+            "value": "crafting",
+            "label": "Crafting",
+            "predicate": [
+              "feature:bound-stand"
+            ]
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery",
+            "predicate": [
+              "feature:bound-stand"
+            ]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": [
+              "feature:close-range-power-stand"
+            ]
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation",
+            "predicate": [
+              "feature:close-range-power-stand"
+            ]
+          },
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": [
+              "feature:colony-stand"
+            ]
+          },
+          {
+            "value": "thievery",
+            "label": "Thievery",
+            "predicate": [
+              "feature:colony-stand"
+            ]
+          },
+          {
+            "value": "occultism",
+            "label": "Occultism",
+            "predicate": [
+              "feature:evolving-stand"
+            ]
+          },
+          {
+            "value": "chosen",
+            "label": "The skill you chose for your stand type",
+            "predicate": [
+              "feature:evolving-stand"
+            ]
+          },
+          {
+            "value": "acrobatics",
+            "label": "Acrobatics",
+            "predicate": [
+              "feature:integrated-stand"
+            ]
+          },
+          {
+            "value": "athletics",
+            "label": "Athletics",
+            "predicate": [
+              "feature:integrated-stand"
+            ]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": [
+              "feature:long-range-stand"
+            ]
+          },
+          {
+            "value": "survival",
+            "label": "Survival",
+            "predicate": [
+              "feature:long-range-stand"
+            ]
+          },
+          {
+            "value": "intimidation",
+            "label": "Intimidation",
+            "predicate": [
+              "feature:suicidal-stand"
+            ]
+          },
+          {
+            "value": "stealth",
+            "label": "Stealth",
+            "predicate": [
+              "feature:suicidal-stand"
+            ]
+          },
+          {
+            "value": "diplomacy",
+            "label": "Diplomacy",
+            "predicate": [
+              "feature:useless-stand"
+            ]
+          },
+          {
+            "value": "chosen",
+            "label": "The skill you chose for your stand type",
+            "predicate": [
+              "feature:useless-stand"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.{item|flags.pf2e.rulesSelections.standExpertiseSkill}.rank",
+        "value": 3,
+        "predicate": [
+          "stand-expertise-master:chosen",
+          {
+            "gte": [
+              "self:level",
+              14
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.{item|flags.pf2e.rulesSelections.standExpertiseMaster}.rank",
+        "value": 3,
+        "predicate": [
+          {
+            "not": "stand-expertise-master:chosen"
+          },
+          {
+            "gte": [
+              "self:level",
+              14
+            ]
+          }
+        ]
+      }
+    ],
     "subfeatures": {
       "keyOptions": [],
       "languages": {
