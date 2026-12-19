@@ -77,7 +77,8 @@
         "exceptions": [
           "force",
           "ghost-touch",
-          "spirit"
+          "spirit",
+          "area-damage"
         ]
       }
     ]

@@ -29,3 +29,9 @@ test("Stand Power effect: Distant Precision and Point-Blank Fury rules are built
     assert.match(src, /close-range-power-stand" && lv >= 7/);
     assert.match(src, /predicate: \[\{ gt: \["target:distance", 60\] \}\]/);
 });
+
+test("Worn Stand: merged ghostly resistance excludes force, spirit, ghost touch and area damage (book Integrated line)", () => {
+    const f = JSON.parse(readFileSync(new URL("../packs/_source/stand-effects/effect-worn-stand.json", import.meta.url)));
+    const r = f.system.rules.find((x) => x.key === "Resistance");
+    assert.deepEqual(r.exceptions, ["force", "ghost-touch", "spirit", "area-damage"]);
+});
