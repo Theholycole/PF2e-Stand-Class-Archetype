@@ -1336,3 +1336,88 @@ test("round 33: Shadow Youth's Surge costs 2 Stand Points at 12th and 1 from 13t
     assert.equal(pay.ok, true); assert.equal(x.r.u.system.resources.focus.value, 0);
     assert.match(fs.readFileSync(new URL("../scripts/main.js", import.meta.url), "utf8"), /costAt\(item\.flags\?\.\[MODULE_ID\]/, "the Spend button reads the level's cost");
 });
+
+/* (round 34, Astra round 33) */
+const outRows = (slug, lv) => M.conditionOutcomes(builtCard(slug), lv).filter((o) => o.kind === "apply").map((o) => [o.slug, [...o.degrees].sort(), o.timer]);
+test("round 34: Ghost Walls: grabbed on a failure and restrained 2 rounds on a critical failure at 8th; from 9th a failure restrains for 1 round instead", () => {
+    assert.deepEqual(outRows("ghost-objects-ghost-walls", 8), [["grabbed", [1], "start-user"], ["restrained", [0], "rounds2"]]);
+    for (const lv of [9, 17]) assert.deepEqual(outRows("ghost-objects-ghost-walls", lv).sort(), [["restrained", [0], "rounds2"], ["restrained", [1], "start-user"]], `level ${lv}`);
+});
+// the Resolve dialog's defaults: each applied row on its degrees, with its timer
+const fromCard = (slug, lv) => { const by = {}; for (const o of M.conditionOutcomes(builtCard(slug), lv).filter((o) => o.kind === "apply")) for (const d of o.degrees.length ? o.degrees : [1, 0]) (by[d] ??= []).push([o.slug, o.value, o.timer]); return by; };
+test("round 34: Ghost Walls at 9th really expire: a failure's restraint at your next turn, a critical failure's one turn later", async () => {
+    const x = actionWorld({ frightened: false, foes: 2 }); x.foes[0].deg = 1; x.foes[1].deg = 0;
+    await x.w.send("resolveGeneric", { actorUuid: x.r.u.uuid, title: "Ghost Walls", targetIds: ["f0", "f1"], save: "reflex", basic: false, damage: null, byDegree: fromCard("ghost-objects-ghost-walls", 9) });
+    assert.ok(x.cond(x.foes[0], "restrained") && x.cond(x.foes[1], "restrained"));
+    assert.equal(x.cond(x.foes[0], "grabbed"), undefined, "restrained, not also grabbed");
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.deepEqual([!!x.cond(x.foes[0], "restrained"), !!x.cond(x.foes[1], "restrained")], [false, true]);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.equal(x.cond(x.foes[1], "restrained"), undefined);
+});
+test("round 34: Seal Breathing at 17th applies slowed 1 (1 round on a failure, 2 on a critical failure) and says it can't speak", async () => {
+    assert.deepEqual(outRows("flesh-spray-seal-breathing", 17), [["slowed", [1], "start-user"], ["slowed", [0], "rounds2"]]);
+    const notes = M.degreeNotes(builtCard("flesh-spray-seal-breathing"), 17);
+    assert.deepEqual(notes, { 1: ["can't speak (by hand)"], 0: ["can't speak for 1 round (by hand)"] });
+    const x = actionWorld({ frightened: false }); x.foes[0].deg = 0;
+    await x.w.send("resolveGeneric", { actorUuid: x.r.u.uuid, title: "Seal Breathing", targetIds: ["f0"], save: "fortitude", basic: false, damage: null, byDegree: { 0: [["slowed", 1, "rounds2"]] }, degreeNotes: notes });
+    assert.ok(x.cond(x.foes[0], "slowed"));
+    assert.match(x.w.messages.at(-1).content, /slowed.*can't speak for 1 round/);
+});
+test("round 34: Tear Out the Soul prints Longer Unconsciousness at 17th: unconscious 1 round at 16th, 1 minute from 17th", () => {
+    assert.match(builtCard("shadow-pull-tear-out-the-soul").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "), /17th level\. Longer Unconsciousness \(passive\): the unconsciousness from Tear Out the Soul lasts 1 minute\./);
+    assert.deepEqual(outRows("shadow-pull-tear-out-the-soul", 16).find(([s]) => s === "unconscious"), ["unconscious", [0], "start-user"]);
+    assert.deepEqual(outRows("shadow-pull-tear-out-the-soul", 17).find(([s]) => s === "unconscious"), ["unconscious", [0], "minute"]);
+});
+test("round 34: Volley refuses a selection of the wrong size before anything is spent: two for a normal volley, three for a split", async () => {
+    for (const [split, ids] of [[false, ["f0", "f1"]], [true, ["f0", "f1", "f2"]], [true, ["f0"]]]) {
+        const x = actionWorld({ frightened: false, foes: 3, at: [3, 4] }); x.r.u.level = 17; x.r.u.system.resources.focus.value = 2;
+        game.combat.started = true;
+        await x.w.send("slowVolley", { actorUuid: x.r.u.uuid, targetIds: ids, split, messageId: null, pay: true });
+        assert.deepEqual([x.r.u.system.resources.focus.value, (x.timers.pending ?? []).length], [2, 0], `${split ? "split" : "normal"} with ${ids.length}`);
+    }
+});
+test("round 34: Volley's burst is 3D at marking and at landing; a Large creature's 5-ft steps and a climb count as travel", async () => {
+    const { w, r, s, rolls, flags } = delayedWorld();
+    const rem = s.tokens.find((t) => t.id === "Remnant"), sec = s.tokens.find((t) => t.id === "Secret");
+    sec.hidden = false; sec.elevation = 80;
+    await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"] });
+    assert.deepEqual(flags.pending[0].marks.map((m) => m.id), ["Remnant"], "80 ft above the next square isn't in the burst");
+    rem.elevation = 60;
+    await A._delayed.landPending(flags.pending[0], game.combat);
+    assert.deepEqual(rolls, [], "the target rose 60 ft out of the burst");
+    // travel: a 2x2 creature three squares out and back, one square at a time, then a 20-ft climb
+    assert.equal(M.pointFeet({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }), 5);
+    rem.elevation = 0; rem.width = 2; rem.height = 2;
+    await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"] });
+    const p = (t) => ({ x: t.x / 100, y: t.y / 100, w: t.width, h: t.height, z: t.elevation ?? 0 });
+    for (const dx of [100, 100, 100, -100, -100, -100]) { const from = p(rem); rem.x += dx; await A._delayed.volleyTravel(rem, from, p(rem)); }
+    assert.equal(flags.pending.at(-1).marks.find((m) => m.id === "Remnant").travel, 30);
+    const from = p(rem); rem.elevation = 20; await A._delayed.volleyTravel(rem, from, p(rem));
+    assert.equal(flags.pending.at(-1).marks.find((m) => m.id === "Remnant").travel, 50);
+});
+test("round 34: Time Skip: Skip from either card shares one use per combat and 1 point; from 9th the targeted creature is off-guard to the end of your next turn", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 9; x.r.u.system.resources.focus.value = 2;
+    const store = {}; game.combat.getFlag = (m, k) => store[k] ?? x.timers[k]; game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) { const key = k.replace(/^flags\.[^.]+\./, ""); store[key] = v; x.timers[key.split(".").pop()] = v; } };
+    game.combat.started = true;
+    await x.w.send("freeUse", { actorUuid: x.r.u.uuid, key: "erased-moment", label: "Erased-moment Strike", messageId: null });
+    assert.equal(x.r.u.system.resources.focus.value, 2, "the free Erased Moment");
+    await x.w.send("skip", { actorUuid: x.r.st.uuid, targetIds: ["f0"], messageId: "m1" });
+    assert.equal(x.r.u.system.resources.focus.value, 1);
+    assert.ok(x.cond(x.foes[0], "off-guard"));
+    assert.ok((x.timers.timers ?? []).some((t) => t.slug === "off-guard" && t.kind === "end-user"));
+    await x.w.send("skip", { actorUuid: x.r.u.uuid, targetIds: [], messageId: null });
+    assert.equal(x.r.u.system.resources.focus.value, 1, "one Skip per combat, from either card");
+});
+test("round 34: the Time Skip parent and the Skip card offer named controls, no mixed Resolve, and Skip stores no card cost", () => {
+    const x = actionWorld();
+    for (const [slug, lv] of [["time-skip", 17], ["time-skip-skip", 17], ["time-skip-skip", 1]]) for (const who of [x.r.u, x.r.st]) {
+        x.r.u.level = lv;
+        const item = { name: slug, system: { slug, description: { value: builtCard(slug) } } };
+        const ls = A.abilityButtons(item, who, (l) => l).filter((l) => typeof l === "string");
+        assert.ok(!ls.includes("Resolve on targets…"), `${slug}: ${ls.join(" | ")}`);
+        assert.ok(ls.some((l) => /^Skip \(1 Stand Point, once per combat/.test(l)), `${slug} ${lv}: ${ls.join(" | ")}`);
+    }
+    const flags = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/time-skip-skip.json", import.meta.url), "utf8")).flags?.["pf2e-stand-class-archetype"] ?? {};
+    assert.equal(flags.pointCost, undefined);
+});
