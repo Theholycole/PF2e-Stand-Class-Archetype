@@ -35,3 +35,11 @@ test("Worn Stand: merged ghostly resistance excludes force, spirit, ghost touch 
     const r = f.system.rules.find((x) => x.key === "Resistance");
     assert.deepEqual(r.exceptions, ["force", "ghost-touch", "spirit", "area-damage"]);
 });
+
+test("Brute Force: 'until the end of your turn' reads as this turn's timer; Bizarre Trick's off-guard gets it", async () => {
+    const M = await import("../scripts/automation-math.js");
+    const d = JSON.parse(readFileSync(new URL("../packs/_source/stand-feats/bizarre-trick.json", import.meta.url))).system.description.value;
+    const og = M.conditionOutcomes(d, 12).find((o) => o.slug === "off-guard");
+    assert.equal(og.timer, "end-turn");
+    assert.deepEqual(og.degrees, [1, 0]);
+});
