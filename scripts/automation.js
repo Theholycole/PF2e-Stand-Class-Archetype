@@ -2529,14 +2529,15 @@ Hooks.on("deleteCombat", async (combat) => {
     // place, same 30 feet, same Hit Points; the day's use stays spent), unless it's still in another running encounter
     await reformAfterCombat(combat);
 });
+/** Is this actor in a running encounter (other than one being deleted)? */
+const inRunningCombat = (a, except = null) => (game.combats?.contents ?? (game.combat ? [game.combat] : [])).some((c) => c && c.id !== except && c.started && (c.combatants ?? []).some((x) => x.actor === a || (x.actor && x.actor.uuid === a?.uuid)));
 export async function reformAfterCombat(combat) {
-    const busy = (a) => (game.combats?.contents ?? []).some((c) => c.id !== combat.id && c.started && c.combatants.some((x) => x.actor === a));
-    const seen = new Set();
-    for (const c of combat.combatants ?? []) {
-        const a = c.actor;
-        if (!a || seen.has(a.uuid)) continue;
+    // the encounter's combatants, and any scattered remnant on the scene or in the world (a token removed from the tracker counts too)
+    const seen = new Set(), all = [...(combat?.combatants ?? []).map((c) => c.actor), ...(canvas.scene?.tokens ?? []).map((t) => t.actor), ...(game.actors?.contents ?? [])];
+    for (const a of all) {
+        if (!a || seen.has(a.uuid) || !a.getFlag?.(MODULE_ID, "undyingRemnant")?.scattered) continue;
         seen.add(a.uuid);
-        if (!busy(a)) await undyingReady(a, "The encounter is over: click a square within 30 feet of where it scattered.");
+        if (!inRunningCombat(a, combat?.id)) await undyingReady(a, "The encounter is over: click a square within 30 feet of where it scattered.");
     }
 }
 
@@ -3489,7 +3490,8 @@ export async function undyingReady(actor, why = "Start of its turn: click a squa
 OPS.reform = async ({ actorUuid, point }) => {
     const actor = actorFrom(actorUuid), f = actor?.getFlag(MODULE_ID, "undyingRemnant");
     if (!f?.scattered) return refuse("Undying Remnant: you aren't scattered.");
-    if (!f.scattered.ready) return refuse("Undying Remnant: you reform at the start of your next turn.");
+    // (round 25) outside any running encounter there is no next turn to wait for: the reform is open (a missed encounter end too)
+    if (!f.scattered.ready && inRunningCombat(actor)) return refuse("Undying Remnant: you reform at the start of your next turn.");
     const t = tokenOf(actor), at = f.scattered.at;
     if (!point || !t) return refuse("Undying Remnant: click a square on the scene (your token must be on it).");
     const s = sq(t);

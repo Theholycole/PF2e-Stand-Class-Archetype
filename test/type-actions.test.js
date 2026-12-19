@@ -363,6 +363,7 @@ test("Undying Remnant (13th): once a day a drop to 0 scatters instead; reform at
     Object.assign(game.combat, { getFlag: () => null, async update() {}, combatant: null });
     const r = actor({ uuid: "Actor.r", name: "Remnant", level: 13, feats: ["suicidal-stand", "undying-remnant"] }); w.actors.set(r.uuid, r);
     r.increaseCondition = async () => {};
+    game.combat.combatants = [{ actor: r }];   // (round 25) the remnant is in the running encounter
     const tok = { id: "r", actor: r, parent: canvas.scene, name: "Remnant", uuid: "Token.r", x: 300, y: 300, width: 1, height: 1, elevation: 0, hidden: false, async update(u) { Object.assign(this, u); } };
     canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
     // a 12th-level remnant (or anyone without the feature) just drops
@@ -486,4 +487,17 @@ test("round 25: the rider's token is removed during the GM's willingness questio
     foundry.applications.api = { DialogV2: { confirm: async () => { canvas.scene.tokens.shift(); return true; } } };
     assert.match((await w.send("possess", { actorUuid: p.u.uuid, targetIds: ["h"], willing: true })).text, /your token isn't on the scene any more\. Nothing happened/);
     assert.deepEqual([p.h.itemTypes.effect.length, p.u.itemTypes.effect.length, p.rolls.n], [0, 0, 0]);
+});
+test("round 25: the reform opens with no running encounter even when the ended encounter didn't list the remnant", async () => {
+    const w = world(); utilsPaths();
+    const r = actor({ uuid: "Actor.r2", name: "Remnant", level: 13, feats: ["suicidal-stand", "undying-remnant"] }); w.actors.set(r.uuid, r);
+    const tok = { id: "r2", actor: r, parent: canvas.scene, name: "Remnant", x: 300, y: 300, width: 1, height: 1, async update(u) { Object.assign(this, u); } };
+    canvas.scene.tokens.push(tok); canvas.scene.updateEmbeddedDocuments = async () => {};
+    game.combat.combatants = [{ actor: r }]; game.combats = { contents: [game.combat] };
+    await A.scatter(r);
+    assert.match((await w.send("reform", { actorUuid: r.uuid, point: { x: 4, y: 3 } })).text, /start of your next turn/);
+    const old = game.combat; old.getFlag = () => null; old.combatants = []; game.combat = null; game.combats = { contents: [] };
+    await fire("deleteCombat", old);
+    await w.send("reform", { actorUuid: r.uuid, point: { x: 4, y: 3 } });
+    assert.deepEqual([tok.hidden, r.system.attributes.hp.value], [false, 30]);
 });
