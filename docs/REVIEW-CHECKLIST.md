@@ -82,3 +82,8 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Resistances an ability increases inherit the original's exceptions (ghost touch).
   - Feats that change a built value rebuild on being gained or lost.
   - Premade checks use a fresh build; a world reused for level tests isn't evidence.
+- Round 14 (Astra round 13):
+  - Every damage path of an area ability (dedicated buttons, zones, bursts after a point is picked) passes area; grep each resolve/applyParts call when area handling changes.
+  - One creature, one damage roll: extra dice from overlapping areas join that roll before halving and IWR.
+  - Read degrees from the resolver, never from chat lines by name.
+  - A reach/range limit checked on the client is checked again by the GM before rolling, in 3D; unmeasurable → the GM rules.
