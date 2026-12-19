@@ -1714,13 +1714,14 @@ Hooks.on("updateToken", (doc, changes, options) => {
     const rt = fromUuidSync(he.getFlag(MODULE_ID, "riderToken") ?? "");
     if (rt && rt.parent?.id === doc.parent?.id) placeAt(rt, changes.x ?? doc.x, changes.y ?? doc.y).catch((e) => console.error(MODULE_ID, e));
 });
-async function splitHostDamage(host, loss) {
+async function splitHostDamage(host, loss, tempLoss = 0) {
     const he = hostEffect(host);
     const rider = he ? actorFrom(he.getFlag(MODULE_ID, "rider")) : null;
     if (!rider) return;
     const hostTakes = Math.floor(loss / 2), riderTakes = loss - hostTakes;
-    const hp = host.system.attributes.hp;
-    await host.update({ "system.attributes.hp.value": Math.min(hp.max, hp.value + riderTakes) }, QUIET);
+    // the rider's half goes back to the pools the hit took from (Hit Points first, then temporary Hit Points)
+    const hp = host.system.attributes.hp, hpBack = Math.min(riderTakes, loss - tempLoss), tempBack = riderTakes - hpBack;
+    await host.update({ "system.attributes.hp.value": hp.value + hpBack, "system.attributes.hp.temp": (hp.temp ?? 0) + tempBack }, QUIET);
     const rh = rider.system.attributes.hp, fromTemp = Math.min(rh.temp ?? 0, riderTakes);
     await rider.update({ "system.attributes.hp.temp": (rh.temp ?? 0) - fromTemp, "system.attributes.hp.value": Math.max(0, rh.value - (riderTakes - fromTemp)) });
     const t = tokenOf(host);
@@ -2186,7 +2187,7 @@ Hooks.on("updateActor", (actor, changes, options) => {
     // (12-19, round 21) Vessel Guard's trigger (the last hit a bound user took) and Possession's split (a host's damage)
     if (loss > 0 && actor.type === "character" && actor.itemTypes?.action?.some((i) => i.system.slug === "vessel-guard"))
         actor.setFlag(MODULE_ID, "lastHit", { loss, tempLoss: Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0)), round: roundKey(), at: Date.now(), guarded: false }).catch((e) => console.error(MODULE_ID, e));
-    if (loss > 0 && hostEffect(actor)) splitHostDamage(actor, loss).catch((e) => console.error(MODULE_ID, e));
+    if (loss > 0 && hostEffect(actor)) splitHostDamage(actor, loss, Math.max(0, (options[`${MODULE_ID}-temp`] ?? 0) - (hp?.temp ?? 0))).catch((e) => console.error(MODULE_ID, e));
     const holds = (a) => a?.itemTypes?.feat?.some((i) => ["pain-link", "shared-fate", "redirect-misfortune"].includes(i.system.slug));
     if (loss > 0 && actor.type === "character" && (holds(actor) || holds(standActor(actor))))
         onUserDamaged(actor, loss).catch((e) => console.error(MODULE_ID, e));

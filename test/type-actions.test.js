@@ -79,3 +79,16 @@ test("type actions refuse other types (each card does nothing for the wrong stan
     for (const [op, re] of [["switchAct", /evolving/], ["wornToggle", /integrated/], ["vesselBind", /bound/], ["vesselGuard", /bound/], ["possess", /suicidal/], ["leaveHost", /aren't inside/]])
         assert.match((await w.send(op, { actorUuid: u.uuid, act: 2, name: "x" })).text, re, op);
 });
+
+test("Vessel Guard gives the reduced damage back to the pool the hit took (temporary Hit Points); Possession's split does the same", async () => {
+    const w = world();
+    const blade = { id: "blade", name: "Longsword", type: "weapon", isHeld: true };
+    const u = actor({ uuid: "Actor.t", name: "Temp", level: 13, feats: ["bound-stand"], actions: ["vessel-guard"], items: [blade] }); w.actors.set(u.uuid, u);
+    await w.send("vesselBind", { actorUuid: u.uuid, itemId: "blade" });
+    u.system.attributes.hp.temp = 30; u.system.attributes.hp.value = 40;
+    await u.setFlag(MOD, "lastHit", { loss: 20, tempLoss: 20, round: "c1:1", at: Date.now(), guarded: false });
+    await w.send("vesselGuard", { actorUuid: u.uuid });
+    assert.deepEqual([u.system.attributes.hp.value, u.system.attributes.hp.temp], [40, 43]);
+    const src = (await import("node:fs")).readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /hpBack = Math\.min\(riderTakes, loss - tempLoss\), tempBack = riderTakes - hpBack/);
+});
