@@ -59,3 +59,7 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A receipt that matters for payment has a second copy (on the user); payment and the label read either, and losing both is told to the GM.
   - Posting a summary is not part of the action: a failed post never undoes or repeats a completed roll; warn and post it later.
   - Test interruptions: make each write or post throw, or change the scene while it's pending.
+- Round 9 (Astra round 8):
+  - Never announce a recovery you haven't confirmed: reread the record after a give-back; if it didn't take, tell the GM and the requester how to correct it.
+  - A fix to a shared helper covers every caller: when a fallback is removed (rollSave's missing result), check each direct caller and stop before its effects (check the save exists before taking a price).
+  - Queues have one consumer: each entry carries its own requester, a failed entry is reported once to that requester, retried on its own and never blocks later entries; test concurrent and sequential submissions and a recovery.
