@@ -39,6 +39,14 @@ function userActor(stand) {
     const uuid = stand?.getFlag(MODULE_ID, "user");
     return uuid ? fromUuidSync(uuid) : null;
 }
+/** (12-19, Astra round 2 P5) The stand itself, resolved: a stand actor acting for itself, or the user's linked stand. Never the user
+ *  standing in for a missing or unresolved link. */
+export function resolvedStand(actor) {
+    if (!actor) return null;
+    if (actor.type !== "character") return actor.getFlag(MODULE_ID, "user") ? actor : null;
+    const s = standActor(actor);
+    return s && s !== actor && s.type !== "character" ? s : null;
+}
 /** Ranges are measured from the stand: its token if it's on the scene, else the user's. */
 const sourceToken = (user) => tokenOf(standActor(user)) ?? tokenOf(user);
 const standDC = (actor) => actor?.getStatistic?.("stand")?.dc?.value ?? 10 + (actor?.level ?? 0);
@@ -1885,9 +1893,11 @@ export function abilityButtons(item, actor, button, message = null) {
         case "overwhelm-burst":
             add(`Overwhelm (${lv >= 13 ? 15 : 10}-ft burst, allies included)`, async () => {
                 // (12-19, Astra P5) the range is measured from the stand's own token; without one only the GM can rule on it
-                const user = actor.type === "character" ? actor : userActor(actor) ?? actor;
+                // (12-19, Astra round 2 P5) a real stand first: a missing or unresolved link never falls back to the character
+                const stand = resolvedStand(actor);
+                if (!stand) return ui.notifications.warn("Overwhelm needs a linked stand: this character's stand link is missing or doesn't resolve. Relink the stand first.");
                 let gmRuling = false;
-                if (!tokenOf(standActor(user) ?? actor)) {
+                if (!tokenOf(stand)) {
                     if (!game.user.isGM) return ui.notifications.warn("Overwhelm needs your stand's token on the scene (its burst is centred within 30 feet of the stand). Ask the GM.");
                     gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Overwhelm" }, content: "<p>The stand has no token on this scene, so the 30-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>" });
                     if (!gmRuling) return;
@@ -2032,8 +2042,9 @@ async function resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r)
 }
 OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     const actor = actorFrom(actorUuid);
+    const stand = resolvedStand(actor);
+    if (!stand) return ui.notifications.warn("Overwhelm needs a linked stand (the link is missing or doesn't resolve).");
     const user = actor?.type === "character" ? actor : userActor(actor) ?? actor;
-    const stand = standActor(user) ?? actor;
     const lv = lvOf(user), radius = M.overwhelmRadius(lv);
     const scene = canvas.scene;
     // (12-19, Astra P5) measured from the stand's own token, never the user's; no token only with the GM's ruling
