@@ -213,3 +213,12 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A parent card with several actions offers named controls (or links to the action cards), never a mixed Resolve.
   - A cost that changes with level is stored with its steps and read at the user's level on both sheets, including with exactly the lower cost in the pool.
   - Live harness: GM steps carry a per-step nonce (identical code twice in a row was dropped by the flag diff), and GM token moves bypass Foundry's movement-cost limit, or a move silently doesn't happen.
+- Round 34 (Astra round 33):
+  - A later level line that changes one action's condition replaces that condition on the degrees it names, even when an earlier row is narrower; a generic "fails" leaves an explicit critical-failure row alone. Apply this only on one action's own card (an ability's card mixes actions). Test both sides of the level and the actual expiry.
+  - The stronger hold wins: on a degree that restrains, grabbed isn't also applied.
+  - A negation covers its own verb only ("can't speak and is slowed 1" applies slowed). What the text says beyond conditions ("can't speak") goes on the result line.
+  - A passive that changes an action ("the unconsciousness from Tear Out the Soul lasts 1 minute") is printed on that action's card at its level and changes the actual timer.
+  - Validate the whole selection before trimming, filtering or paying: exactly one target, or exactly two for a split.
+  - Areas and travel are 3D: check burst membership with elevation when marking and at landing, count elevation-only moves, and measure travel by one fixed point of the token (a Large token's squares overlap during a step).
+  - Every timer's "your turn" is the user's, whichever sheet set it: a timer from the stand's card must still run out (test the expiry from both sheets).
+  - A parent card with several actions offers each action's own control (shared limit and payment) or a link to its card, never a mixed Resolve; the standalone card gets the same control and no second payment path.
