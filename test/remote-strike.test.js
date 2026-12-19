@@ -83,6 +83,21 @@ test("round 14: Bomb Touch actions route to their own buttons; seeking bomb boun
     }
     assert.match(src, /SEEKING_BUSY\.has\(releaseId\) \|\| seekingDone\(releaseId, actor\)/);
     assert.match(src, /if \(!M\.inBurst\(point\.x, point\.y, sq\(chased\), burst\)\)/);
-    assert.match(src, /spareIds \? spareIds\.includes\(t\.id\)/);
+    assert.match(src, /const spareSet = new Set\(spareIds \?\? /);
     assert.match(src, /Everyone in the blast was spared/);
+});
+
+test("round 15: bombs belong to the user, share one limit, pick one creature; Creature Bomb free from 13th; hidden creatures stay GM-only", async () => {
+    const src = readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /const bombOwner = \(actor\) => \(actor\?\.type === "character" \? actor : userActor\(actor\) \?\? actor\)/);
+    assert.match(src, /while \(armed\.length >= max\)/);
+    assert.match(src, /armedCreatures\.filter\(\(x\) => \(creatureIds \?\? \[\]\)\.includes\(x\.t\.id\)\)\.slice\(0, 1\)/);
+    assert.match(src, /moved into the blast after you looked\. Nothing was rolled/);
+    assert.match(src, /game\.user\.isGM \|\| !t\.hidden/);
+    assert.match(src, /HIDDEN_SPEAKERS\.has\(id\)/);
+    assert.match(src, /alias: "A hidden creature"/);
+    assert.match(src, /gmOnly: true/);
+    const main = readFileSync(new URL("../scripts/main.js", import.meta.url), "utf8");
+    assert.match(main, /const waived = waivedCost\(item, actor\)/);
+    assert.match(src, /if \(waivedCost\(message\.item, actorFrom\(actorUuid\)\)\)/);
 });

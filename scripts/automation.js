@@ -207,6 +207,15 @@ export async function rollSaveResult(actor, save, dc, { mod = 0, label = "Stand"
 /** (12-19, Astra round 7) a requested save that produced no result: nothing of the resolution is applied */
 export class SaveIncomplete extends Error {}
 const DEGREE = ["critical failure", "failure", "success", "critical success"];
+/** (12-19, Astra round 15) tokens the GM has hidden: while the module resolves them, their save and damage messages are GM-only. */
+const HIDDEN_SPEAKERS = new Set();
+Hooks.on("preCreateChatMessage", (doc) => {
+    const id = doc.speaker?.token;
+    if (!id || !HIDDEN_SPEAKERS.has(id)) return;
+    // a whispered roll still shows players its header ("<name> rolled privately"): the roll's speaker becomes anonymous; the GM-only
+    // result card names the creature
+    doc.updateSource({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), ...(doc.rolls?.length ? { speaker: { scene: doc.speaker.scene, actor: null, token: null, alias: "A hidden creature" } } : {}) });
+});
 const BASIC = [2, 1, 0.5, 0];
 
 async function effectSource(name) {
@@ -247,11 +256,12 @@ async function displace(scene, moves) {
 }
 
 /** Whisper to the GM and the user's owners, or post publicly. */
-async function card(actor, title, lines, { actions = [], whisperGM = false, html = "" } = {}) {
+async function card(actor, title, lines, { actions = [], whisperGM = false, gmOnly = false, html = "" } = {}) {
     let content = `<p><strong>${title}</strong></p>${lines.length ? `<ul>${lines.map((l) => `<li>${l}</li>`).join("")}</ul>` : ""}${html}`;
     content = await foundry.applications.ux.TextEditor.implementation.enrichHTML(content, { rollData: actor?.getRollData?.() ?? {} });
     const data = { content, speaker: actor ? ChatMessage.getSpeaker({ actor }) : undefined, flags: { [MODULE_ID]: { auto: actions } } };
-    if (whisperGM) data.whisper = [...new Set([...ChatMessage.getWhisperRecipients("GM"), ...game.users.filter((u) => actor?.testUserPermission(u, "OWNER"))].map((u) => u.id))];
+    if (gmOnly) data.whisper = ChatMessage.getWhisperRecipients("GM").map((u) => u.id);
+    else if (whisperGM) data.whisper = [...new Set([...ChatMessage.getWhisperRecipients("GM"), ...game.users.filter((u) => actor?.testUserPermission(u, "OWNER"))].map((u) => u.id))];
     return ChatMessage.create(data);
 }
 
@@ -308,6 +318,7 @@ async function payNow({ actorUuid, messageId, cost, use = false, receipt = false
     const before = pool?.system?.resources?.focus?.value;
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
+    if (waivedCost(message.item, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "No Stand Point to spend: arming a creature bomb is free from 13th level." };
     if (fu?.free || freeReceipt(message, actorFrom(actorUuid))) return use ? { ok: true, free: true, ...(receipt ? { messageId, prevUsed: !!message.getFlag(MODULE_ID, "used") } : {}) } : { ok: false, text: "This card is the free first use: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
@@ -414,7 +425,10 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
 async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null }) {
     const dc = standDC(actor);
     // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
-    const degrees = new Map();
+    const degrees = new Map(), byToken = new Map();
+    const hiddenHere = tokens.filter((t) => t?.hidden && !HIDDEN_SPEAKERS.has(t.id)).map((t) => t.id);
+    hiddenHere.forEach((id) => HIDDEN_SPEAKERS.add(id));
+    try {
     if (save) for (const t of tokens) {
         if (!t?.actor) continue;
         const d = await rollSaveResult(t.actor, save, dc, { mod, label: title, traits, origin: userActor(actor) ?? actor });
@@ -459,9 +473,12 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         const conds = [...(o.conditions ?? []).map(([s, v]) => `${s}${v > 1 || ["frightened", "sickened", "clumsy", "enfeebled", "drained", "stupefied", "slowed", "stunned"].includes(s) ? ` ${v}` : ""}`), ...(o.increase ?? []).map(([s, by]) => `${s} +${by}`)];
         if (conds.length) bits.push(conds.join(", "));
         if (o.notes?.length) bits.push(o.notes.join("; "));
-        lines.push(`${esc(t.name)}: ${bits.join(" · ") || "no effect"}`);
+        const line = `${esc(t.name)}: ${bits.join(" · ") || "no effect"}`;
+        lines.push(line);
+        byToken.set(t, line);
     }
-    return { lines, roll, dc, degrees };
+    return { lines, roll, dc, degrees, byToken };
+    } finally { hiddenHere.forEach((id) => HIDDEN_SPEAKERS.delete(id)); }
 }
 
 /* ==================================================================== */
@@ -704,34 +721,90 @@ OPS.timeStop = async ({ actorUuid, mode, messageId }) => {
 };
 
 /* Bomb Touch. Object bombs are squares on the scene; creature bombs are an effect on the creature. */
+/* (12-19, Astra round 15) Bomb Touch's bombs belong to the user (the stand's mirror sheet reads the same ones): object bombs and armed
+   creatures share one limit (1, 2 from 9th), the oldest goes when a new one is armed past it. */
+const ARMED = "Effect: Armed (Bomb Touch)";
+const bombOwner = (actor) => (actor?.type === "character" ? actor : userActor(actor) ?? actor);
+function armedEffect(a, owner) {
+    const stand = standActor(owner);
+    return effectOn(a, ARMED, owner.uuid) ?? (stand ? effectOn(a, ARMED, stand.uuid) : null);
+}
+/** Armed bombs, oldest first: { kind: "object", p } or { kind: "creature", t, e }. */
+function armedBombs(owner) {
+    const objs = (owner.getFlag(MODULE_ID, "bombs") ?? []).map((p, i) => ({ kind: "object", p, at: p.at ?? i }));
+    const crs = (canvas.scene?.tokens ?? []).filter((t) => t.actor && armedEffect(t.actor, owner)).map((t) => { const e = armedEffect(t.actor, owner); return { kind: "creature", t, e, at: e.getFlag(MODULE_ID, "at") ?? 0 }; });
+    return [...objs, ...crs].sort((a, b) => a.at - b.at);
+}
+async function disarm(owner, bomb) {
+    if (bomb.kind === "creature") return bomb.e.delete().catch(() => {});
+    const left = (owner.getFlag(MODULE_ID, "bombs") ?? []).filter((p) => p !== bomb.p && !(p.x === bomb.p.x && p.y === bomb.p.y && p.at === bomb.p.at));
+    await owner.setFlag(MODULE_ID, "bombs", left);
+    if (bomb.p.region) await canvas.scene.regions.get(bomb.p.region)?.delete();
+    else { const regions = owner.getFlag(MODULE_ID, "bombRegions") ?? []; if (regions.length) { await canvas.scene.regions.get(regions[0])?.delete(); await owner.setFlag(MODULE_ID, "bombRegions", regions.slice(1)); } }
+}
+/** Room for one more bomb: disarm the oldest past the limit. Returns the names of what was disarmed. */
+async function makeRoom(owner, max) {
+    const out = [];
+    let armed = armedBombs(owner);
+    while (armed.length >= max) { const old = armed[0]; await disarm(owner, old); out.push(old.kind === "creature" ? old.t.name : "an object bomb"); armed = armedBombs(owner); }
+    return out;
+}
 OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor), b = M.bomb(lv);
+    const actor = actorFrom(actorUuid), owner = bombOwner(actor), lv = lvOf(owner), b = M.bomb(lv);
     if (creature) {
         const t = toks(targetIds)[0];
         if (!t) return ui.notifications.warn("Target the creature your stand touched.");
         if (!hasSave(t.actor, "fortitude")) return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch"));
+        // (12-17 book) from 13th, arming a creature costs no Stand Point (still 1 action)
         const pay = lv < 13 ? await spendReceipt(actor, 1, messageId) : null;
         if (pay && !pay.ok) return;
-        const d = await rollSave(t.actor, "fortitude", standDC(actor), { label: "Bomb Touch" });
+        const d = await rollSave(t.actor, "fortitude", standDC(owner), { label: "Bomb Touch" });
         if (d === null) { const back = await refundAttempt(pay, { label: "Bomb Touch", from: msgFrom(messageId) }); return ui.notifications.warn(noSave(t.name, "Fortitude", "Bomb Touch") + giveBackText(back)); }
         if (d === 3) return card(actor, `${t.name} shrugs off the creature bomb`, ["critical success: not armed"]);
         // (12-17 book) Detonate Creature rolls its own dice: half on a successful arming save, full on a failure, double on a critical failure
         const mult = d === 2 ? 0.5 : d === 0 ? 2 : 1;
-        await putEffect(t.actor, "Effect: Armed (Bomb Touch)", { flags: { origin: actor.uuid, mult } });
-        return card(actor, `${t.name} is armed as a bomb`, [`${DEGREE[d]}: detonating deals ${mult === 2 ? "twice" : mult === 0.5 ? "half" : "all of"} a ${M.creatureBombDice(lv)}d6 force roll, no save.`]);
+        const old = armedEffect(t.actor, owner);
+        if (old) await old.delete();
+        const gone = await makeRoom(owner, b.max);
+        await putEffect(t.actor, ARMED, { flags: { origin: owner.uuid, mult, at: Date.now() } });
+        return card(actor, `${t.name} is armed as a bomb`, [`${DEGREE[d]}: detonating deals ${mult === 2 ? "twice" : mult === 0.5 ? "half" : "all of"} a ${M.creatureBombDice(lv)}d6 force roll, no save.`, ...(gone.length ? [`Disarmed (only ${b.max} armed at a time): ${esc(gone.join(", "))}.`] : [])]);
     }
-    const bombs = actor.getFlag(MODULE_ID, "bombs") ?? [];
     // (12-17 book) each bomb keeps the burst chosen when it was armed
     const size = b.bursts.includes(Number(burst)) ? Number(burst) : b.bursts[0];
-    const keep = [...bombs, { ...point, burst: size }].slice(-b.max);
-    await actor.setFlag(MODULE_ID, "bombs", keep);
-    const region = await drawArea({ label: "Bomb", point, radius: 0, square: true, user: actor, alpha: 0.15 });
-    await card(actor, `${actor.name}'s stand arms a bomb (${size}-ft burst)`, [`${keep.length} of ${b.max} bomb${b.max > 1 ? "s" : ""} armed. ${bombs.length >= b.max ? "The oldest one is disarmed." : ""}`], { whisperGM: true });
-    if (region) await actor.setFlag(MODULE_ID, "bombRegions", [...(actor.getFlag(MODULE_ID, "bombRegions") ?? []), region.id].slice(-b.max));
+    const gone = await makeRoom(owner, b.max);
+    const region = await drawArea({ label: "Bomb", point, radius: 0, square: true, user: owner, alpha: 0.15 });
+    const keep = [...(owner.getFlag(MODULE_ID, "bombs") ?? []), { ...point, burst: size, at: Date.now(), ...(region ? { region: region.id } : {}) }];
+    await owner.setFlag(MODULE_ID, "bombs", keep);
+    await card(actor, `${owner.name}'s stand arms a bomb (${size}-ft burst)`, [`${armedBombs(owner).length} of ${b.max} bomb${b.max > 1 ? "s" : ""} armed (objects and creatures together).${gone.length ? ` Disarmed: ${esc(gone.join(", "))}.` : ""}`], { whisperGM: true });
 };
 
-OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds = null }) => {
-    const actor = actorFrom(actorUuid), lv = lvOf(actor), b = M.bomb(lv), scene = canvas.scene;
+/** The creatures a set of object bombs' bursts cover (token -> number of bursts). */
+function burstCover(going) {
+    const count = new Map();
+    for (const p of going) for (const t of canvas.scene.tokens) if (t.actor && M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)) count.set(t.id, (count.get(t.id) ?? 0) + 1);
+    return count;
+}
+/** (12-19, Astra round 15) Ask the GM about blast occupants the requester couldn't see (GM-hidden), privately. Returns ids to spare, or null. */
+async function gmSpareHidden(actor, list, title) {
+    if (!list.length) return [];
+    const rows = list.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><input type="checkbox" name="spare-${t.id}" ${isAlly(t, actor) || isUserSide(t, actor) ? "checked" : ""}><span>spare</span></div>`).join("");
+    const r = await promptForm(`${title}: hidden creatures in the blast (GM only)`, `<p>The player can't see these. Who does the blast spare?</p>${rows}`);
+    if (!r) return null;
+    return list.filter((t) => r[`spare-${t.id}`]).map((t) => t.id);
+}
+/** Post a blast's results: visible creatures on the public card, GM-hidden ones on a GM-only card. */
+async function blastCards(actor, title, { hit, spared, byToken, extraNote = new Map() }) {
+    const pub = [], gm = [];
+    for (const t of hit) { const to = t.hidden ? gm : pub; if (byToken?.get(t)) to.push(byToken.get(t)); if (extraNote.get(t.id)) to.push(extraNote.get(t.id)); }
+    const sv = spared.filter((t) => !t.hidden), sh = spared.filter((t) => t.hidden);
+    if (sv.length) pub.push(hit.some((t) => !t.hidden) ? `Spared (you chose): ${names(sv)}` : `Everyone in the blast was spared (you chose): ${names(sv)}`);
+    if (sh.length) gm.push(`Spared (hidden, GM chose): ${names(sh)}`);
+    await card(actor, title, pub.length ? pub : ["Nobody visible was in the blast."]);
+    if (gm.length) await card(actor, `${title}: hidden creatures (GM only)`, gm, { gmOnly: true });
+}
+
+OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds = null, seen = null, creatureIds = null, from = null }) => {
+    const actor = actorFrom(actorUuid), owner = bombOwner(actor), lv = lvOf(owner), b = M.bomb(lv), scene = canvas.scene;
     const formula = `(${b.dice}d6)[force]`;
     if (which === "touch") {
         const t = toks(touchIds)[0];
@@ -739,30 +812,39 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
         const { lines } = await resolve({ actor, tokens: [t], title: "Killer Queen's touch", damage: formula });
         return card(actor, "The touched creature detonates (no save)", lines);
     }
-    if (which === "creature") {
-        const armed = scene.tokens.filter((t) => effectOn(t.actor, "Effect: Armed (Bomb Touch)", actor.uuid));
-        if (!armed.length) return ui.notifications.warn("No armed creature on this scene.");
-        const lines = [];
-        for (const t of armed) {
-            const e = effectOn(t.actor, "Effect: Armed (Bomb Touch)", actor.uuid);
-            const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
-            lines.push(...r.lines);
-            await e.delete();
-        }
-        return card(actor, "Creature bomb detonates (no save)", lines);
+    const every = lv >= 17 && allAtOnce;
+    const armed = armedBombs(owner);
+    // (12-19, Astra round 15) Detonate Creature sets off the chosen charge (one), or every bomb at once from 17th
+    const armedCreatures = armed.filter((x) => x.kind === "creature");
+    const creatures = every ? armedCreatures : which === "creature" ? armedCreatures.filter((x) => (creatureIds ?? []).includes(x.t.id)).slice(0, 1) : [];
+    if (which === "creature" && !every && !creatures.length)
+        return notice(from, armedCreatures.length ? "Detonate Creature: choose which armed creature goes off." : "No armed creature on this scene.");
+    const objects = which === "creature" && !every ? [] : armed.filter((x) => x.kind === "object");
+    const going = every ? objects.map((x) => x.p) : objects.slice(0, 1).map((x) => x.p);
+    if (!going.length && !creatures.length) return notice(from, "No bomb is armed.");
+    const lines = [];
+    for (const { t, e } of creatures) {
+        const r = await resolve({ actor, tokens: [t], title: "Creature bomb", damage: `(${M.creatureBombDice(lv)}d6)[force]`, noSaveMult: e.getFlag(MODULE_ID, "mult") ?? 1 });
+        lines.push(...r.lines);
+        await e.delete();
     }
-    const bombs = actor.getFlag(MODULE_ID, "bombs") ?? [];
-    if (!bombs.length) return ui.notifications.warn("No object bomb is armed.");
-    // (12-17 book) from 17th you can detonate all your bombs at once
-    const going = lv >= 17 && allAtOnce ? bombs : [bombs[0]];
-    const count = new Map();
-    for (const p of going) for (const t of scene.tokens) if (t.actor && M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)) count.set(t.id, (count.get(t.id) ?? 0) + 1);
+    if (creatures.length) await card(actor, `Creature bomb${creatures.length > 1 ? "s" : ""} detonate${creatures.length > 1 ? "" : "s"} (no save)`, lines);
+    if (!going.length) return;
+    const count = burstCover(going);
     const all = [...count.keys()].map((id) => scene.tokens.get(id));
-    // (12-19, Astra round 14) the user chooses who the blast spares (the dialog's choice; allies by default without one)
-    const spared = all.filter((t) => (spareIds ? spareIds.includes(t.id) : isAlly(t, actor) || isUserSide(t, actor)));
-    const hit = all.filter((t) => !spared.includes(t));
-    // (12-17 book; 12-19 Astra round 13) a creature in several bursts takes the damage once plus 1d6 per extra burst: the extra dice
-    // join its one damage roll, so its save multiplier and IWR (area weakness) apply once
+    // (12-19, Astra round 15) the preview the user saw: a visible creature that came in since is asked about again (nothing rolled);
+    // GM-hidden ones the user couldn't see are the GM's choice, privately
+    if (seen) {
+        const newcomers = all.filter((t) => !t.hidden && !seen.includes(t.id));
+        if (newcomers.length) return notice(from, `Detonate: ${names(newcomers)} moved into the blast after you looked. Nothing was rolled and the bomb is still armed; press Detonate again to choose.`);
+    }
+    const unseenHidden = all.filter((t) => t.hidden && !(seen ?? []).includes(t.id));
+    const hiddenSpare = seen ? await gmSpareHidden(owner, unseenHidden, "Detonate") : [];
+    if (hiddenSpare === null) return notice(from, "Detonate: the GM cancelled. Nothing was rolled and the bomb is still armed.");
+    const spareSet = new Set(spareIds ?? all.filter((t) => isAlly(t, owner) || isUserSide(t, owner)).map((t) => t.id));
+    hiddenSpare.forEach((id) => spareSet.add(id));
+    const spared = all.filter((t) => spareSet.has(t.id)), hit = all.filter((t) => !spareSet.has(t.id));
+    // (12-17 book; 12-19 Astra round 13) a creature in several bursts takes the damage once plus 1d6 per extra burst, in its one roll
     const extra = {}, extraNote = new Map();
     for (const t of hit) {
         const more = count.get(t.id) - 1;
@@ -771,15 +853,9 @@ OPS.bombDetonate = async ({ actorUuid, which, touchIds, all: allAtOnce, spareIds
         extra[t.id] = partsOf(r);
         extraNote.set(t.id, `${esc(t.name)}: in ${more + 1} bursts, +${more}d6 (${r.total}) in the same roll`);
     }
-    const { lines } = hit.length ? await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { lines: [] };
-    lines.push(...extraNote.values());
-    if (spared.length) lines.push(hit.length ? `Spared (you chose): ${names(spared)}` : `Everyone in the blast was spared (you chose): ${names(spared)}`);
-    const left = bombs.filter((p) => !going.includes(p));
-    await actor.setFlag(MODULE_ID, "bombs", left);
-    const regions = actor.getFlag(MODULE_ID, "bombRegions") ?? [];
-    for (const id of regions.slice(0, going.length)) await scene.regions.get(id)?.delete();
-    await actor.setFlag(MODULE_ID, "bombRegions", regions.slice(going.length));
-    return card(actor, `${actor.name} detonates ${going.length > 1 ? "every bomb" : "a bomb"} (${going.map((p) => `${p.burst ?? 5}-ft`).join(", ")} burst)`, lines.length ? lines : ["Nobody was in the blast."]);
+    const res = hit.length ? await resolve({ actor, tokens: hit, title: "Bomb Touch", area: true, damage: formula, save: "reflex", extra, outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { byToken: new Map() };
+    for (const p of going) await disarm(owner, { kind: "object", p });
+    return blastCards(actor, `${owner.name} detonates ${going.length > 1 ? "every bomb" : "a bomb"} (${going.map((p) => `${p.burst ?? 5}-ft`).join(", ")} burst)`, { hit, spared, byToken: res.byToken, extraNote });
 };
 
 /* Bomb Touch's seeking bomb (13th surge). (12-19, Astra rounds 13-14) The user picks the burst at release (Bigger Bursts); the GM, who
@@ -803,15 +879,28 @@ function seekingCover(actor, point, burst, chasedId = null) {
 /** (12-19, Astra round 14) Detonate: who the next blast covers, with the user's spare choices (allies ticked; any creature, a neutral
  *  hostage included, can be ticked or unticked). Nobody covered: no dialog, the GM reports it. */
 async function pickDetonateSpares(actor, lv, allAtOnce) {
-    const bombs = actor.getFlag(MODULE_ID, "bombs") ?? [];
-    if (!bombs.length) return { spareIds: null };
+    const owner = bombOwner(actor);
+    const bombs = owner.getFlag(MODULE_ID, "bombs") ?? [];
+    if (!bombs.length) return { spareIds: null, seen: null };
     const going = lv >= 17 && allAtOnce ? bombs : [bombs[0]];
-    const cover = canvas.scene.tokens.filter((t) => t.actor && going.some((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)));
-    if (!cover.length) return { spareIds: [] };
-    const rows = cover.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><input type="checkbox" name="spare-${t.id}" ${isAlly(t, actor) || isUserSide(t, actor) ? "checked" : ""}><span>spare</span></div>`).join("");
+    // (12-19, Astra round 15) a player sees only creatures the GM hasn't hidden; the GM decides for hidden ones, privately
+    const cover = canvas.scene.tokens.filter((t) => t.actor && (game.user.isGM || !t.hidden) && going.some((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)));
+    if (!cover.length) return { spareIds: [], seen: [] };
+    const rows = cover.map((t) => `<div class="form-group"><label>${esc(t.name)}</label><input type="checkbox" name="spare-${t.id}" ${isAlly(t, owner) || isUserSide(t, owner) ? "checked" : ""}><span>spare</span></div>`).join("");
     const r = await promptForm("Detonate: the blast spares creatures you choose", `<p>The blast covers:</p>${rows}`);
     if (!r) return null;
-    return { spareIds: cover.filter((t) => r[`spare-${t.id}`]).map((t) => t.id) };
+    return { spareIds: cover.filter((t) => r[`spare-${t.id}`]).map((t) => t.id), seen: cover.map((t) => t.id) };
+}
+/** (12-19, Astra round 15) Detonate Creature: which armed creature goes off: the targeted one, the only one, or ask to target one. */
+async function pickArmedCreature(actor) {
+    const owner = bombOwner(actor);
+    const armed = armedBombs(owner).filter((x) => x.kind === "creature" && (game.user.isGM || !x.t.hidden));
+    if (!armed.length) { ui.notifications.warn("No armed creature on this scene."); return null; }
+    const tgt = targetsNow().map((t) => t.id), picked = armed.find((x) => tgt.includes(x.t.id));
+    if (picked) return [picked.t.id];
+    if (armed.length === 1) return [armed[0].t.id];
+    ui.notifications.warn(`Detonate Creature: target the one to set off (armed: ${names(armed.map((x) => x.t))}).`);
+    return null;
 }
 async function pickSeeking(args) {
     const actor = actorFrom(args.actorUuid), T = targetsNow();
@@ -825,13 +914,13 @@ async function pickSeeking(args) {
     const rows = cover.map(({ t, spare }) => `<div class="form-group"><label>${esc(t.name)}${t.id === chased.id ? " — the creature it chased (spare only on purpose)" : ""}</label><input type="checkbox" name="spare-${t.id}" ${spare ? "checked" : ""}><span>spare</span></div>`).join("");
     const r = await promptForm("Seeking bomb burst", `<p>${args.burst}-ft burst covers:</p>${rows}<p style="font-size:var(--font-size-12)">The user chooses who the blast spares (allies are ticked).</p>`);
     if (!r) return null;
-    return { point, chasedId: chased.id, spareIds: cover.filter(({ t }) => r[`spare-${t.id}`]).map(({ t }) => t.id) };
+    return { point, chasedId: chased.id, spareIds: cover.filter(({ t }) => r[`spare-${t.id}`]).map(({ t }) => t.id), seen: cover.map(({ t }) => t.id) };
 }
 const SEEKING_BUSY = new Set(), SEEKING_FINISHED = new Set();
 const seekingRelease = (releaseId) => (releaseId ? game.messages?.find?.((m) => (m.getFlag(MODULE_ID, "auto") ?? []).some((a) => a.args?.releaseId === releaseId) || m.getFlag(MODULE_ID, "seekingDone") === releaseId) ?? null : null);
 /** A release that exploded: this client saw it, the user's record (kept across reloads) or its card says so. */
 const seekingDone = (releaseId, actor = null) => !!releaseId && (SEEKING_FINISHED.has(releaseId) || !!actor?.getFlag?.(MODULE_ID, "seekingDone")?.includes?.(releaseId) || seekingRelease(releaseId)?.getFlag(MODULE_ID, "seekingDone") === releaseId);
-OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], chasedId = null, releaseId = null, from = null }) => {
+OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], chasedId = null, releaseId = null, seen = null, from = null }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor);
     if (!releaseId) return notice(from, "Seeking bomb: press the button on its release card.");
     if (SEEKING_BUSY.has(releaseId) || seekingDone(releaseId, actor)) return notice(from, "This seeking bomb has already exploded.");
@@ -842,14 +931,16 @@ OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], ch
     SEEKING_BUSY.add(releaseId);
     try {
         const cover = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
+        // (12-19, Astra round 15) a creature that came into the burst after the GM's preview: ask again (the release stays usable)
+        const newcomers = seen ? cover.filter((t) => !seen.includes(t.id)) : [];
+        if (newcomers.length) return notice(from, `Seeking bomb: ${names(newcomers)} came into the burst after the preview. Nothing was rolled; press the button again.`);
         const hit = cover.filter((t) => !spareIds.includes(t.id)), spared = cover.filter((t) => spareIds.includes(t.id));
-        const { lines } = hit.length ? await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { lines: [] };
-        if (spared.length) lines.push(hit.length ? `Spared (you chose): ${names(spared)}${spared.includes(chased) ? ` (including ${chased.name}, the creature it chased)` : ""}` : `Everyone in the blast was spared (you chose): ${names(spared)}`);
+        const res = hit.length ? await resolve({ actor, tokens: hit, title: "Seeking bomb", area: true, damage: `(${M.seekingBombDice(lv)}d6)[force]`, save: "reflex", outcome: (d) => (d === 0 ? { conditions: [["prone", 1]] } : {}) }) : { byToken: new Map() };
         // done: remembered here and on the user; the release card shows it and loses its button
         SEEKING_FINISHED.add(releaseId);
         await actor.setFlag?.(MODULE_ID, "seekingDone", [...(actor.getFlag(MODULE_ID, "seekingDone") ?? []), releaseId].slice(-20));
-        await release?.update({ [`flags.${MODULE_ID}.seekingDone`]: releaseId, [`flags.${MODULE_ID}.auto`]: [], content: `${release.content}<p><em>Exploded at ${esc(chased.name)}.</em></p>` });
-        return card(actor, `The seeking bomb reaches ${esc(chased.name)} and explodes (${burst}-ft burst)`, lines);
+        await release?.update({ [`flags.${MODULE_ID}.seekingDone`]: releaseId, [`flags.${MODULE_ID}.auto`]: [], content: `${release.content}<p><em>${chased.hidden ? "Exploded." : `Exploded at ${esc(chased.name)}.`}</em></p>` });
+        return blastCards(actor, `The seeking bomb ${chased.hidden ? "" : `reaches ${esc(chased.name)} and `}explodes (${burst}-ft burst)`, { hit, spared, byToken: res.byToken });
     } finally { SEEKING_BUSY.delete(releaseId); }
 };
 
@@ -2043,12 +2134,12 @@ export function abilityButtons(item, actor, button, message = null) {
         case "bomb-touch-detonate-creature":
         case "bomb-touch-surge-seeking-bomb": {
             const all = slug === "bomb-touch", is = (s) => all || slug === s;
-            const detonate = async (allAtOnce) => { const spare = await pickDetonateSpares(actor, lv, allAtOnce); if (spare) run("bombDetonate", { ...A, which: "object", all: allAtOnce, spareIds: spare.spareIds }); };
+            const detonate = async (allAtOnce) => { const spare = await pickDetonateSpares(actor, lv, allAtOnce); if (spare) run("bombDetonate", { ...A, which: "object", all: allAtOnce, spareIds: spare.spareIds, seen: spare.seen }); };
             if (all) add("Arm a bomb (click its square)", async () => { const r = await pickSize("Bomb burst", M.bomb(lv).bursts); if (!r) return; const p = await pickPoint("Click the armed object's square", { square: true }); if (p) run("bombArm", { ...A, point: p, burst: r.size }); });
             if (is("bomb-touch-detonate")) { add("Detonate", () => detonate(false)); add("Detonate every bomb at once", () => detonate(true), 17); }
             if (is("bomb-touch-killer-queens-touch")) add("Touch: detonate target (after a hit)", () => run("bombDetonate", { ...A, which: "touch", touchIds: T() }));
             if (is("bomb-touch-surge-creature-bomb")) add("Arm targeted creature (surge)", () => run("bombArm", { ...A, creature: true, targetIds: T() }), 5);
-            if (is("bomb-touch-detonate-creature")) add("Detonate armed creature", () => run("bombDetonate", { ...A, which: "creature" }), 5);
+            if (is("bomb-touch-detonate-creature")) add("Detonate armed creature", async () => { const ids = await pickArmedCreature(actor); if (ids) run("bombDetonate", { ...A, which: "creature", creatureIds: ids }); }, 5);
             if (is("bomb-touch-surge-seeking-bomb")) add("Seeking bomb (surge)", async () => { const r = await pickSize("Seeking bomb burst", M.bomb(lv).bursts); if (r) run("seekingRelease", { ...A, burst: r.size }); }, 13);
             break;
         }
@@ -2408,6 +2499,12 @@ export function firstUseStale(mark, record, combatId) {
     return null;
 }
 /** (12-19, Astra round 7) the cards a user's first use made free: the message's own flag, and a copy on the user in case that write fails */
+/** (12-19, Astra round 15) a card whose Stand Point cost the book waives at the actor's level: the note to show, else null. */
+export function waivedCost(item, actor) {
+    const lv = lvOf(bombOwner(actor));
+    if (item?.system?.slug === "bomb-touch-surge-creature-bomb" && lv >= 13) return "Free from 13th: arming a creature bomb costs no Stand Point (still 1 action)";
+    return null;
+}
 export function freeReceipt(message, actor) {
     if (!message) return false;
     if (message.getFlag?.(MODULE_ID, "free")) return true;
