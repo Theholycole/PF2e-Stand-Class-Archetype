@@ -46,7 +46,8 @@
         "ability": "Restore",
         "abilityUuid": "Compendium.pf2e-stand-class-archetype.stand-abilities.Item.5eECNABBa91wlaLX",
         "price": "Restore can’t heal you or your stand.",
-        "text": "Choose another creature. Restore cannot heal you or your Stand. Your Stand must touch the target. Once per turn. At levels 1, 9, 13 and 17 heal 1d6, 2d6, 4d6 and 5d6 respectively. From 9th level, you may also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1.",
+        "text": "Another creature your stand touches, never you or your stand. Once per turn.",
+        "later": "Healing 1d6, 2d6 at 9th, 4d6 at 13th and 5d6 at 17th. From 9th level, you can also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1.",
         "related": []
       }
     }

@@ -535,15 +535,17 @@
     "id": "ZtDstwzpjoiHzkkU"
    },
    "restore-mend-wound": {
-    "reminder": "Choose another creature. Restore cannot heal you or your Stand. Your Stand must touch the target. Once per turn. At levels 1, 9, 13 and 17 heal 1d6, 2d6, 4d6 and 5d6 respectively. From 9th level, you may also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1.",
-    "id": "d7huayTxkDHgt4Ct"
+    "reminder": "Another creature your stand touches, never you or your stand. Once per turn.",
+    "id": "d7huayTxkDHgt4Ct",
+    "later": "Healing 1d6, 2d6 at 9th, 4d6 at 13th and 5d6 at 17th. From 9th level, you can also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1."
    },
    "restore-surge": {
-    "reminder": "Choose another creature. Restore cannot heal you or your Stand. Choose ranged healing or Close Repair before rolling. Close Repair heals one creature your Stand touches for your current Mend Wound roll + 1d4. If it started at 0 HP and is now conscious and able, it can Stand immediately for free. You keep Mend Wound. From 9th level, you may also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1. From 13th level, the ranged option can heal up to two creatures at the same cost.",
+    "reminder": "Not you or your stand. One roll per Surge: Ranged heal (a creature within 30 feet) or Close Repair (a creature your stand touches: your Mend Wound dice plus 1d4; from 0 HP it can Stand for free). Close Repair keeps Mend Wound available. The buttons show your current dice.",
     "related": [
      "restore-mend-wound"
     ],
-    "id": "KAmdpJ9i5R9W1p9C"
+    "id": "KAmdpJ9i5R9W1p9C",
+    "later": "From 9th level, either heal can also end one source of persistent damage or reduce enfeebled, clumsy or drained by 1. From 13th level, Ranged heal can take two creatures for the same cost."
    },
    "restore-reassemble": {
     "reminder": "Use a broken object and a creature your Stand touches. From 5th level, a failed save also leaves the creature off-guard for 1 round. From 9th level, failure or critical failure also imposes clumsy 1 for 1 round.",

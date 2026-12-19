@@ -11,6 +11,16 @@ import { uuidFor } from "./lib/items.mjs";
 // (12-19, Astra/crew review "Stand actions in isolation") the parent's Price and a short point-of-use reminder for each child card.
 // Display only: stored in a flag and shown on the sheet, in chat and on trigger prompts; never written into the description,
 // so cost, roll, condition and trigger parsing read exactly what they read before.
+/** Replace the first @Damage[...]{...}? inline roll (brackets nest) with plain text. */
+export function plainFirstDamage(html, text) {
+    const i = html.indexOf("@Damage[");
+    if (i < 0) return html;
+    let depth = 0, j = i + "@Damage".length;
+    for (; j < html.length; j++) { if (html[j] === "[") depth++; else if (html[j] === "]" && --depth === 0) break; }
+    let end = j + 1;
+    if (html[end] === "{") end = html.indexOf("}", end) + 1;
+    return html.slice(0, i) + text + html.slice(end);
+}
 const REMINDERS = JSON.parse(fs.readFileSync(new URL("../content/reminders.json", import.meta.url), "utf8"));
 
 const root = new URL("../packs/_source/", import.meta.url).pathname;
@@ -43,8 +53,11 @@ for (const [pack, items] of Object.entries(packs)) {
                 return { uuid: uuidFor(pack, slug), name: items.find((i) => i.system.slug === slug)?.name ?? slug };
             });
             const M = "pf2e-stand-class-archetype";
-            item.flags = { ...(item.flags ?? {}), [M]: { ...(item.flags?.[M] ?? {}), reminder: { ability: owner, abilityUuid: uuidFor(pack, owner.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")), price: fam.price, text: card.reminder ?? "", related } } };
+            item.flags = { ...(item.flags ?? {}), [M]: { ...(item.flags?.[M] ?? {}), reminder: { ability: owner, abilityUuid: uuidFor(pack, owner.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")), price: fam.price, text: card.reminder ?? "", ...(card.later ? { later: card.later } : {}), related } } };
         }
+        // (12-19, Astra round 2) one route per healing option: Restore's Surge rolls from its two buttons, so its text keeps the dice as
+        // plain words instead of a second, inline roll
+        if (item.system.slug === "restore-surge") item.system.description.value = plainFirstDamage(item.system.description.value, "1d4");
         fs.writeFileSync(`${root}${pack}/${item.system.slug}.json`, JSON.stringify(item, null, 2) + "\n");
     }
     console.log(`${pack}: ${items.length}`);

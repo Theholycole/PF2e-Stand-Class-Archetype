@@ -46,3 +46,18 @@ test("Fly Home and Homing Repair link each other; Ride the Reassembly stays lega
     assert.deepEqual(by("restore-homing-repair").related.map((r) => r.name), ["Restore: Fly Home"]);
     assert.match(by("restore-ride-the-reassembly").text, /You can ride too/);
 });
+
+// (12-19, Astra round 2) higher-level tiers behind a disclosure; Restore Surge's text has no second inline roll
+test("context box: 'later' text sits in a closed 'At higher levels' disclosure", async () => {
+    const { contextBox } = await import("../scripts/context-math.js");
+    const html = contextBox({ text: "Now.", later: "Later." });
+    assert.match(html, /<details><summary>At higher levels<\/summary><p>Later\.<\/p><\/details>/);
+    assert.ok(html.indexOf("Now.") < html.indexOf("At higher levels"));
+});
+test("Restore Surge's built text has no inline @Damage roll (its buttons roll); Mend Wound keeps its own", async () => {
+    const fs = await import("node:fs");
+    const surge = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/restore-surge.json", import.meta.url), "utf8"));
+    assert.doesNotMatch(surge.system.description.value, /@Damage\[/);
+    assert.match(surge.system.description.value, /for 1d4 Hit Points/);
+    assert.ok(surge.flags["pf2e-stand-class-archetype"].reminder.later);
+});

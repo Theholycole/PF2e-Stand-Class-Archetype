@@ -9,6 +9,8 @@ export function contextBox(reminder, { open = false } = {}) {
     if (!reminder) return "";
     const parts = [];
     if (reminder.text) parts.push(`<p><strong>Remember:</strong> ${esc(reminder.text)}</p>`);
+    // (12-19, Astra round 2) what changes at higher levels stays out of the way until asked for
+    if (reminder.later) parts.push(`<details><summary>At higher levels</summary><p>${esc(reminder.later)}</p></details>`);
     if (reminder.price) {
         const parent = reminder.abilityUuid ? `@UUID[${reminder.abilityUuid}]{${esc(reminder.ability)}}` : esc(reminder.ability);
         parts.push(`<details${open ? " open" : ""}><summary>Price of ${parent}</summary><p>${esc(reminder.price)}</p></details>`);
