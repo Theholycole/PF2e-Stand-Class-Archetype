@@ -1,6 +1,7 @@
 // (round 36) Actions whose cost drops with level ("(2 actions, 1 Stand Point; 1 action from 9th)"): the sheet's action badge follows
 // the holder's level (a stand's: its user's), on creation, on level-up or level-down, and when the world loads. The GM writes it.
-import { actionsAt } from "./cost-math.js";
+import { actionsAt, actionImg, costBody } from "./cost-math.js";
+export { actionImg, costBody };
 const MODULE_ID = "pf2e-stand-class-archetype";
 
 /** The level that sets a held card's cost: the holder's, or its user's for a stand. */
@@ -13,15 +14,15 @@ export function actionUpdate(item, level) {
     const want = actionsAt(item?.flags?.[MODULE_ID], level);
     if (want === null || want === undefined) return null;
     // (round 37, found live) the character sheet shows the item's image, PF2e's action icon for its count: it changes with the count
+    // (round 38) a custom image is kept; the cost at the top of the text follows the count too
     const img = actionImg(item?.img, want);
-    if (item?.system?.actions?.value === want && img === item?.img) return null;
-    return { _id: item.id ?? item._id, "system.actions.value": want, ...(img !== item?.img ? { img } : {}) };
-}
-const ICONS = { 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" };
-/** PF2e's default action icon for a count, when the item still uses a default action icon (a custom image is kept). */
-export function actionImg(img, count) {
-    const m = String(img ?? "").match(/^(.*systems\/pf2e\/icons\/actions\/)(OneAction|TwoActions|ThreeActions)\.webp$/);
-    return m && ICONS[count] ? `${m[1]}${ICONS[count]}.webp` : img;
+    const desc = item?.system?.description?.value;
+    const body = desc === undefined ? undefined : costBody(desc, want);
+    const out = {};
+    if (item?.system?.actions?.value !== want) out["system.actions.value"] = want;
+    if ((img ?? null) !== (item?.img ?? null)) out.img = img;
+    if (body !== desc) out["system.description.value"] = body;
+    return Object.keys(out).length ? { _id: item.id ?? item._id, ...out } : null;
 }
 export async function syncActionCosts(actor) {
     if (!actor?.items) return 0;

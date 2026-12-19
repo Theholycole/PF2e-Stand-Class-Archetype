@@ -3,6 +3,7 @@
 // update that brings the item up to date while keeping what the player chose. No Foundry calls here, so it can be tested in node.
 
 // Values the player or the table set on the copy, kept from the old item (each where the old item has it).
+import { actionsAt, actionImg, costBody } from "./cost-math.js";
 export const KEPT_PATHS = [
     "system.location",            // the feat slot it was taken in / the item that granted it
     "system.level.taken",         // the level a feat was taken at
@@ -90,16 +91,16 @@ export function refreshUpdate(oldItem, source, moduleId, { level = null } = {}) 
     else delete flags[moduleId];
     // (round 37) an action whose cost drops with level ("1 action from 9th"): the copy keeps the count its holder's level gives (or the
     // one it has, when the level isn't known), never the pack's base count
-    const steps = source.flags?.[moduleId]?.actionSteps;
-    if (steps && system.actions) {
-        let at = level === null ? (oldItem.system?.actions?.value ?? system.actions.value) : (source.flags[moduleId].actionBase ?? system.actions.value);
-        if (level !== null) for (const [lv, c] of steps) if (level >= lv) at = c;
+    // (round 38) one calculation with the level sync (cost-math.js): count, icon (a custom held image kept) and the cost at the top
+    let img = source.img;
+    const flagsNow = source.flags?.[moduleId];
+    if (flagsNow?.actionSteps && system.actions) {
+        const at = level === null ? (oldItem.system?.actions?.value ?? system.actions.value) : actionsAt(flagsNow, level);
         system.actions = { ...system.actions, value: at };
-        // (round 37) and its action icon (the character sheet shows the image)
-        const icon = String(source.img ?? "").match(/^(.*systems\/pf2e\/icons\/actions\/)(OneAction|TwoActions|ThreeActions)\.webp$/);
-        if (icon && ({ 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" })[at]) source = { ...source, img: `${icon[1]}${({ 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" })[at]}.webp` };
+        img = actionImg(oldItem.img, at, source.img);
+        if (system.description?.value !== undefined) system.description = { ...system.description, value: costBody(system.description.value, at) };
     }
-    const next = { name: source.name, img: source.img, system, flags };
+    const next = { name: source.name, img, system, flags };
     const before = { name: oldItem.name, img: oldItem.img, system: oldItem.system, flags: oldItem.flags ?? {} };
     if (stable(next) === stable(before)) return null;
     return { _id: oldItem._id, ...next };

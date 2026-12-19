@@ -1564,11 +1564,11 @@ test("round 37: level-based action costs survive an item refresh (existing and l
     // a 1-action copy whose icon still says two: only the icon changes; once current, a second refresh changes nothing
     const b = refreshUpdate(current, heat, MOD, { level: 9 });
     assert.deepEqual([b.system.actions.value, b.img.split("/").pop()], [1, "OneAction.webp"]);
-    const fixed = { ...current, img: b.img };
+    const fixed = { ...current, img: b.img, system: b.system };
     assert.equal(refreshUpdate(fixed, heat, MOD, { level: 9 }), null);
     assert.equal(refreshUpdate({ ...legacy, ...a, system: a.system, flags: a.flags }, heat, MOD, { level: 9 }), null);
     assert.equal(refreshUpdate(fixed, heat, MOD), null, "level unknown: the copy's own count and icon");
-    assert.deepEqual(actionUpdate({ id: "C", img: current.img, flags: heat.flags, system: { actions: { value: 1 } } }, 9), { _id: "C", "system.actions.value": 1, img: b.img });
+    assert.deepEqual(actionUpdate({ id: "C", img: current.img, flags: heat.flags, system: { actions: { value: 1 } } }, 9), { _id: "C", img: b.img });
     // level down to 8: 2 actions
     assert.deepEqual((({ system, img }) => [system.actions.value, img.split("/").pop()])(refreshUpdate(fixed, heat, MOD, { level: 8 })), [2, "TwoActions.webp"]);
     // String Net: 2 actions to 16th, 1 from 17th, back to 2 at 16th
@@ -1580,4 +1580,40 @@ test("round 37: level-based action costs survive an item refresh (existing and l
     item.system.actions.value = 1;
     assert.deepEqual(actionUpdate(item, 16), { _id: "n", "system.actions.value": 2 });
     assert.equal(refreshUpdate({ ...structuredClone(net), _id: "n" }, net, MOD, { level: 17 }).system.actions.value, 1);
+});
+test("round 38: one shared count/icon/body calculation: a custom held icon survives refresh and level changes; the first glyph and its bracket show the current cost on legacy and current copies, default and custom", async () => {
+    const { refreshUpdate } = await import("../scripts/item-refresh-math.js");
+    const { actionUpdate } = await import("../scripts/action-cost.js");
+    const read = (slug) => JSON.parse(fs.readFileSync(new URL(`../packs/_source/stand-abilities/${slug}.json`, import.meta.url), "utf8"));
+    const first = (i) => i.system.description.value.match(/action-glyph">([123])<\/span>\s*\(([^)]*)/);
+    for (const [slug, up] of [["heat-theft-surge", 9], ["unravel-surge-string-net", 17]]) {
+        const src = read(slug);
+        for (const custom of [false, true]) for (const legacy of [false, true]) {
+            const i = structuredClone(src); i._id = "x";
+            if (legacy) { delete i.flags[MOD].actionSteps; delete i.flags[MOD].actionBase; }
+            if (custom) i.img = "worlds/home/custom.webp";
+            for (const [lv, n] of [[up, 1], [up, 1], [up - 1, 2], [up, 1]]) {
+                Object.assign(i, refreshUpdate(i, src, MOD, { level: lv }) ?? {});
+                const tag = `${slug} ${custom ? "custom" : "default"} ${legacy ? "legacy" : "current"} ${lv}`;
+                assert.equal(i.system.actions.value, n, tag);
+                assert.equal(i.img, custom ? "worlds/home/custom.webp" : `systems/pf2e/icons/actions/${n === 1 ? "OneAction" : "TwoActions"}.webp`, tag + " icon");
+                const g = first(i);
+                assert.equal(g[1], String(n), tag + " first glyph");
+                if (n === 1) assert.match(g[2], /^1 action at your level; base cost 2 actions/, tag + " bracket");
+                else assert.match(g[2], /^2 actions, 1 Stand Point/, tag + " bracket at base");
+                assert.equal(actionUpdate({ ...i, id: "x" }, lv), null, tag + " level sync agrees");
+            }
+            // back at the base level the text is the compendium's own
+            Object.assign(i, refreshUpdate(i, src, MOD, { level: up - 1 }) ?? {});
+            assert.equal(i.system.description.value, src.system.description.value);
+        }
+        // the level sync alone (no refresh): up and down, custom icon kept
+        const j = { id: "j", img: "worlds/home/custom.webp", flags: src.flags, system: { actions: { value: 2 }, description: { value: src.system.description.value } } };
+        const u = actionUpdate(j, up);
+        assert.equal(u.img, undefined, "custom icon untouched");
+        assert.equal(u["system.actions.value"], 1);
+        assert.match(u["system.description.value"], /action-glyph">1<\/span> \(1 action at your level; base cost 2 actions/);
+        j.system.actions.value = 1; j.system.description.value = u["system.description.value"];
+        assert.equal(actionUpdate(j, up - 1)["system.description.value"], src.system.description.value);
+    }
 });

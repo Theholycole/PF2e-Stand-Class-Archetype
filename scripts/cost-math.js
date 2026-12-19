@@ -72,3 +72,28 @@ export function actionsAt(flags, level) {
     for (const [at, c] of flags.actionSteps) if (level >= at) v = c;
     return v;
 }
+
+// (round 38) The one place for a held card's action icon and the cost at the top of its text, shared by the level sync (action-cost.js)
+// and the module-update refresh (item-refresh-math.js).
+const ICONS = { 1: "OneAction", 2: "TwoActions", 3: "ThreeActions" };
+const DEFAULT_ICON = /^(.*systems\/pf2e\/icons\/actions\/)(OneAction|TwoActions|ThreeActions)\.webp$/;
+/** The icon a held card shows for a count: PF2e's default action icon follows the count; a custom image is kept as it is; a missing
+ *  one comes from the fallback (the compendium's), following the count when that is a default icon. */
+export function actionImg(held, count, fallback = null) {
+    const img = held || fallback;
+    const m = String(img ?? "").match(DEFAULT_ICON);
+    return m && ICONS[count] ? `${m[1]}${ICONS[count]}.webp` : img;
+}
+const GLYPH_COST = /<span class="action-glyph">(\d)<\/span>(\s*)\((?:(\d) actions? at your level; base cost )?(\d+) actions?\b/;
+/** The card's text with the current cost at the top: the first glyph shows the count at this level and its cost bracket opens with it
+ *  ("1 action at your level; base cost 2 actions, 1 Stand Point; 1 action from 9th"). At the base count, the compendium's own text. */
+export function costBody(html, count) {
+    const text = String(html ?? "");
+    const m = text.match(GLYPH_COST);
+    if (!m || !ICONS[count]) return text;
+    const base = Number(m[4]);
+    const head = count === base
+        ? `<span class="action-glyph">${base}</span>${m[2]}(${base} action${base === 1 ? "" : "s"}`
+        : `<span class="action-glyph">${count}</span>${m[2]}(${count} action${count === 1 ? "" : "s"} at your level; base cost ${base} action${base === 1 ? "" : "s"}`;
+    return text.slice(0, m.index) + head + text.slice(m.index + m[0].length);
+}
