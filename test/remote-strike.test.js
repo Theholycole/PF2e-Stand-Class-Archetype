@@ -15,3 +15,17 @@ test("Long-Range Stand grants Remote Strike at 8th; the stand gets the ranged pr
     assert.equal(remoteStrike({ type: "long-range-stand" }, 8), true);
     assert.equal(remoteStrike({ type: "close-range-power-stand" }, 8), false);
 });
+
+test("Bizarre Trick: twice per day from 12th (frequency alteration)", () => {
+    const f = JSON.parse(readFileSync(new URL("../packs/_source/stand-feats/bizarre-trick.json", import.meta.url)));
+    assert.deepEqual(f.system.frequency, { max: 1, per: "day" });
+    const r = f.system.rules.find((x) => x.key === "ItemAlteration");
+    assert.deepEqual([r.property, r.value, r.itemId, r.predicate], ["frequency-max", 2, "{item|id}", [{ gte: ["self:level", 12] }]]);
+});
+
+test("Stand Power effect: Distant Precision and Point-Blank Fury rules are built from type and level", async () => {
+    const src = readFileSync(new URL("../scripts/builder.js", import.meta.url), "utf8");
+    assert.match(src, /lv >= 17 \? 4 : lv >= 15 \? 3 : lv >= 5 \? 2 : 1/);
+    assert.match(src, /close-range-power-stand" && lv >= 7/);
+    assert.match(src, /predicate: \[\{ gt: \["target:distance", 60\] \}\]/);
+});

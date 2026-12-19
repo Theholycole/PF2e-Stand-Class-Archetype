@@ -46,7 +46,24 @@
       "previous": null
     },
     "maxTakable": 1,
-    "rules": [],
+    "rules": [
+      {
+        "key": "ItemAlteration",
+        "itemId": "{item|id}",
+        "itemType": "feat",
+        "mode": "upgrade",
+        "property": "frequency-max",
+        "value": 2,
+        "predicate": [
+          {
+            "gte": [
+              "self:level",
+              12
+            ]
+          }
+        ]
+      }
+    ],
     "frequency": {
       "max": 1,
       "per": "day"
