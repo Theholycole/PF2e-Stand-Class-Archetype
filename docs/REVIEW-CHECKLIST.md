@@ -70,3 +70,8 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A feat that says "gains this for free at Nth" needs the grant on the type, and the thing it describes needs to exist on the stand (a real Strike, its range, its die change); check a fresh Nth-level build and a level-up.
   - Damage that depends on where the target stands (relative to the user, not the attacker) needs a toggle the module sets from the current target, serialized, and flippable by hand; test with tokens created in place (moves can be blocked by walls in a test scene).
   - Level-scaled frequencies use an ItemAlteration on frequency-max, not text alone.
+- Round 12 (Astra round 11):
+  - Several writers of one document's rules (toggles from movement, sub-stand, targets) go through one queue per document that reads at run time, and across clients through one writer (the GM).
+  - Adjacency counts elevation; listen for elevation-only changes; recompute derived toggles when the effect is rebuilt or a token is placed.
+  - Test movement live on a scene without walls (a probe scene), moving and reversing, and read the actual damage formula.
+  - A card the parser can't fully read gets a typed-input fallback plus a short manual note, not silence.
