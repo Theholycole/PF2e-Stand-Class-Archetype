@@ -117,3 +117,8 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A preview sends what the player saw (who, and how many areas each), and the GM compares that before rolling. Ids alone miss a move from one area into two.
   - The button pass records Stand Point, target HP and condition, and store changes per click, for GM and Player alike.
   - A refusal raised on the GM client while it runs a player's request must reach that player (relayed, hidden names scrubbed). A Player-pass click with no visible result is a bug even when the GM saw a warning.
+- Round 20 (Astra round 19):
+  - No global notification hooks. An op refuses by returning its refusal, and the socket handler sends that value to that request's sender only. Test two players at once, with an unrelated GM notification while one request waits on a GM dialog.
+  - Hidden handling lives in the shared resolver: GM-hidden rows go to a GM-only card, and callers get only visible rows. Titles use the shown name. Damage, conditions and stuns on a hidden creature run inside the hidden scope, including automatic follow-ups (Pain Link) on a host hidden after linking.
+  - A stored entry is used under a per-store queue: found, taken out before rolling, and put back if no save result. Test two identical requests at once.
+  - Check save eligibility before payment or consumption. On an eligible save with no result, give back this attempt's point, use flag and entry, never an earlier manual Spend. Then verify a retry.
