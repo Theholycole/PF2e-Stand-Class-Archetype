@@ -502,3 +502,70 @@ test("round 25: the reform opens with no running encounter even when the ended e
     await w.send("reform", { actorUuid: r.uuid, point: { x: 4, y: 3 } });
     assert.deepEqual([tok.hidden, r.system.attributes.hp.value], [false, 30]);
 });
+
+/* ---------- round 26 (Astra round 25) ---------- */
+test("round 26: a scattered remnant is off the map (no Gravity Flip save or push); an ordinary hidden token still is; after reform it counts again", async () => {
+    const w = world(); utilsPaths();
+    const g = actor({ uuid: "Actor.gf", name: "Flipper", level: 9 }); w.actors.set(g.uuid, g);
+    const r = actor({ uuid: "Actor.rm", name: "Remnant", type: "npc" }), h = actor({ uuid: "Actor.hd", name: "Hidden", type: "npc" });
+    const rolls = { r: 0, h: 0 };
+    r.saves = { fortitude: { roll: async () => { rolls.r++; return { degreeOfSuccess: 1 }; } } };
+    h.saves = { fortitude: { roll: async () => { rolls.h++; return { degreeOfSuccess: 1 }; } } };
+    for (const a of [r, h]) w.actors.set(a.uuid, a);
+    const s = canvas.scene; s.tokens.get = (id) => s.tokens.find((t) => t.id === id); s.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(s.tokens.get(u._id) ?? {}, u); };
+    s.tokens.push({ id: "gf", actor: g, parent: s, name: "Flipper", x: 0, y: 0, width: 1, height: 1 },
+        { id: "rm", actor: r, parent: s, name: "Remnant", x: 100, y: 0, width: 1, height: 1, hidden: true },
+        { id: "hd", actor: h, parent: s, name: "Hidden", x: 0, y: 100, width: 1, height: 1, hidden: true });
+    r.flags.undyingRemnant = { until: 99999, scattered: { at: { x: 1, y: 0 }, ready: false } };
+    await w.send("push", { actorUuid: g.uuid });
+    assert.deepEqual([rolls.r, s.tokens.get("rm").x, rolls.h, s.tokens.get("hd").y], [0, 100, 1, 300]);
+    assert.doesNotMatch(JSON.stringify(w.messages.at(-1)), /Remnant/);
+    // reformed: it counts again
+    r.flags.undyingRemnant = { until: 99999, scattered: null };
+    await w.send("push", { actorUuid: g.uuid });
+    assert.deepEqual([rolls.r, s.tokens.get("rm").x], [1, 300]);
+});
+test("round 26: a diagonal Erasure pull reports grid feet (4 diagonals = 30 ft); straight 25 and 30 ft unchanged", async () => {
+    for (const [fx, fy, feet] of [[25, 5, 30], [26, 0, 25], [27, 0, 30]]) {
+        const w = world(), r = rangeWorld(w, true);   // (Long Arm: the 35-ft starts are in range)
+        canvas.scene.tokens[0].x = 2000; canvas.scene.tokens[0].y = 0;
+        const f = actor({ uuid: "Actor.f", name: "Foe", type: "npc" }); w.actors.set(f.uuid, f);
+        f.saves = { fortitude: { roll: async () => ({ degreeOfSuccess: 1 }) } };
+        canvas.scene.tokens.push({ id: "f", actor: f, parent: canvas.scene, name: "Foe", x: fx * 100, y: fy * 100, width: 1, height: 1, elevation: 0 });
+        await w.send("pull", { actorUuid: r.u.uuid, targetIds: ["f"], mode: "foe" });
+        assert.match(JSON.stringify(w.messages.at(-1)), new RegExp(`pulled ${feet} ft toward`), `${fx},${fy}`);
+    }
+});
+test("round 26: the Hanging Guard and Swipe action cards carry their own controls on both sheets, with no generic Resolve", async () => {
+    const w = world(), r = rangeWorld(w, true);
+    const button = (label) => label;
+    const desc = { value: "<p>Basic Reflex save. 2d6 piercing.</p><ul><li><strong>9:</strong> 4d6 piercing, basic Reflex.</li></ul>" };
+    for (const who of [r.u, r.st]) {
+        const hg = A.abilityButtons({ system: { slug: "slow-shot-hanging-guard", description: desc } }, who, button);
+        const sw = A.abilityButtons({ system: { slug: "erasure-swipe", description: desc } }, who, button);
+        assert.ok(hg.some((l) => /^Hang shots/.test(l)), who.name);
+        assert.deepEqual(sw.filter((l) => /^Pull/.test(l)).length, 3, who.name);
+        assert.ok(![...hg, ...sw].some((l) => /Resolve on targets/.test(l)), who.name);
+    }
+});
+test("round 26: Hanging Guard from the stand's sheet measures from both tokens and shares the user's two-shot cap", async () => {
+    const w = world(), r = rangeWorld(w, false);
+    canvas.scene.tokens.push({ id: "sst", actor: r.st, parent: canvas.scene, name: "Shooter's Stand", x: 2000, y: 0, width: 1, height: 1, elevation: 0 });
+    // 100 ft away; a square 5 ft from the user, asked from the stand's sheet
+    await w.send("hangShots", { actorUuid: r.st.uuid, points: [{ x: 1, y: 0 }] });
+    assert.deepEqual(r.flags.shots.map((x) => [x.x, x.owner]), [[1, r.u.uuid]]);
+    // two from each sheet, in both orders: two shots stay, the newest
+    for (const order of [[r.u, r.st], [r.st, r.u]]) {
+        r.flags.shots = [];
+        await w.send("hangShots", { actorUuid: order[0].uuid, points: [{ x: 2, y: 0 }, { x: 3, y: 0 }] });
+        await w.send("hangShots", { actorUuid: order[1].uuid, points: [{ x: 22, y: 0 }, { x: 23, y: 0 }] });
+        assert.deepEqual(r.flags.shots.map((x) => [x.x, x.owner]), [[22, r.u.uuid], [23, r.u.uuid]], order.map((a) => a.name).join(">"));
+    }
+});
+test("round 26: Pull yourself to the stand from the stand's sheet moves the user toward a distant stand", async () => {
+    const w = world(), r = rangeWorld(w, false);
+    canvas.scene.tokens.push({ id: "sst", actor: r.st, parent: canvas.scene, name: "Shooter's Stand", x: 2000, y: 0, width: 1, height: 1, elevation: 0 });
+    await w.send("pull", { actorUuid: r.st.uuid, mode: "self" });
+    assert.deepEqual([canvas.scene.tokens.get("ss").x, canvas.scene.tokens.get("sst").x], [600, 2000]);
+    assert.ok(!w.notices.some((n) => /need tokens/.test(n)));
+});

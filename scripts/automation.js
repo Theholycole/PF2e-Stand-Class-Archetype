@@ -571,7 +571,11 @@ export async function autoFromSocket({ op, args }) {
         throw e;
     }
 }
-const toks = (ids, scene = canvas.scene) => (ids ?? []).map((id) => scene?.tokens.get(id)).filter(Boolean);
+/** (round 26) Undying Remnant: a scattered remnant has left the map until it reforms. Its (hidden) token is skipped by every area, save,
+ *  move and trigger; an ordinary hidden token still counts. */
+const scatteredActor = (a) => !!a?.getFlag?.(MODULE_ID, "undyingRemnant")?.scattered;
+const onMap = (t) => !!t?.actor && !scatteredActor(t.actor);
+const toks = (ids, scene = canvas.scene) => (ids ?? []).map((id) => scene?.tokens.get(id)).filter((t) => t && !scatteredActor(t.actor));
 const actorFrom = (uuid) => (uuid ? fromUuidSync(uuid) : null);
 
 /* ---------- group 1: retaliation ---------- */
@@ -611,7 +615,7 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
     const target = picked[0];
     if (!target) return refuse("Target the creature first.");
     if (split && (picked.length < 2 || M.tokenDistance(sq(picked[0]), sq(picked[1])) > 10)) return refuse("A split Volley needs two targeted creatures within 10 ft of each other.");
-    const marked = split ? picked : canvas.scene.tokens.filter((t) => t.actor && (t.id === target.id || (!isAlly(t, actor) && !isUserSide(t, actor) && M.tokenDistance(sq(target), sq(t)) <= 5)));
+    const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (!isAlly(t, actor) && !isUserSide(t, actor) && M.tokenDistance(sq(target), sq(t)) <= 5)));
     const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, marks: marked.map((t) => ({ id: t.id, ...sq(t) })) });
     if (ok) await card(actor, `Slow volley loosed at ${names(picked)}${split ? " (split)" : ""}`, [`Lands at the start of your next turn on: ${names(marked)}.`, "A creature that moves more than 10 ft before then takes half."]);
 };
@@ -620,7 +624,10 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
 OPS.hangShots = async ({ actorUuid, points }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), g = M.hangingGuard(lv), scene = canvas.scene;
     if (!g) return;
-    const me = tokenOf(actor), st = tokenOf(standActor(actor));
+    // (round 26) one owner for both sheets: the linked user. Origins are the user's and the stand's tokens; the two-shot cap and the
+    // shots kept count the user's shots (and any an earlier version recorded under the stand)
+    const user = linkUser(actor), stand = standActor(user), owner = user?.uuid ?? actorUuid;
+    const me = tokenOf(user), st = tokenOf(stand);
     // (round 25) Long Arm doubles the placement range (never the shots' squares)
     const range = abilityFt(actor, g.range);
     const ok = [], bad = [];
@@ -628,15 +635,16 @@ OPS.hangShots = async ({ actorUuid, points }) => {
         const near = [me, st].filter(Boolean).some((t) => M.tokenDistance(sq(t), { x: p.x, y: p.y }) <= range);
         (near ? ok : bad).push(p);
     }
-    const old = (scene.getFlag(MODULE_ID, "shots") ?? []).filter((x) => x.owner === actorUuid);
+    const mine = (x) => x.owner === owner || (!!stand && x.owner === stand.uuid);
+    const old = (scene.getFlag(MODULE_ID, "shots") ?? []).filter(mine);
     const keepOld = old.slice(Math.max(0, old.length + ok.length - g.max));
     for (const x of old.filter((y) => !keepOld.includes(y))) if (x.region) await scene.regions.get(x.region)?.delete();
     const made = [];
     for (const p of ok.slice(0, g.max)) {
         const region = await drawArea({ label: "Hanging shot", point: p, radius: 0, square: true, user: actor, alpha: 0.15 });
-        made.push({ id: foundry.utils.randomID(), owner: actorUuid, x: p.x, y: p.y, until: game.time.worldTime + g.seconds, region: region?.id ?? null });
+        made.push({ id: foundry.utils.randomID(), owner, x: p.x, y: p.y, until: game.time.worldTime + g.seconds, region: region?.id ?? null });
     }
-    const others = (scene.getFlag(MODULE_ID, "shots") ?? []).filter((x) => x.owner !== actorUuid);
+    const others = (scene.getFlag(MODULE_ID, "shots") ?? []).filter((x) => !mine(x));
     await scene.setFlag(MODULE_ID, "shots", [...others, ...keepOld, ...made]);
     const lines = [`${made.length} shot${made.length === 1 ? "" : "s"} hanging for ${g.seconds / 60} minute${g.seconds > 60 ? "s" : ""} (at most ${g.max}; older ones drop).`, "The first creature to enter a shot's square (ally or foe), or a foe that starts its turn in one, takes the hit: D piercing, basic Reflex."];
     if (bad.length) lines.push(`${bad.length} square${bad.length > 1 ? "s" : ""} out of reach (${range === 5 ? "adjacent to you or your stand" : `within ${range} ft of you or your stand`}): not placed.`);
@@ -662,7 +670,7 @@ async function shotHits(scene, shot, t) {
 let shotQueue = Promise.resolve();
 function checkShotsOnMove(token, from, to) {
     const scene = token.parent, list = scene?.getFlag(MODULE_ID, "shots") ?? [];
-    if (!list.length || !token.actor || !from) return;
+    if (!list.length || !onMap(token) || !from) return;   // (round 26) a scattered remnant (or its reform placement) triggers nothing
     for (const shot of list) {
         if (shot.until <= game.time.worldTime) continue;
         const owner = actorFrom(shot.owner);
@@ -719,10 +727,10 @@ async function landPending(entry, combat) {
         let point = entry.point;
         if (entry.follow) { const f = scene.tokens.get(entry.follow); if (f) point = { x: sq(f).x, y: sq(f).y, square: true }; }
         const inArea = (t) => (entry.size === 5 && !entry.surge ? M.tokenDistance({ x: point.x, y: point.y }, sq(t)) === 0 || (sq(t).x <= point.x && point.x < sq(t).x + sq(t).w && sq(t).y <= point.y && point.y < sq(t).y + sq(t).h) : M.inBurst(point.x, point.y, sq(t), entry.surge ? M.meteorSurge(lv, entry.openSky, entry.wide !== false).burst : entry.size));
-        const hit = scene.tokens.filter((t) => t.actor && inArea(t) && !isUserSide(t, actor));
+        const hit = scene.tokens.filter((t) => onMap(t) && inArea(t) && !isUserSide(t, actor));
         // Meteor aura: allies within 30 ft of the stand resist 1½ × level, once against this meteor's total (meteorite and splash)
         const src = sourceToken(actor), aura = M.meteorAura(lv), resist = {};
-        if (src) for (const t of scene.tokens) if (t.actor && !isUserSide(t, actor) && isAlly(t, actor) && M.tokenDistance(sq(src), sq(t)) <= 30) resist[t.id] = aura;
+        if (src) for (const t of scene.tokens) if (onMap(t) && !isUserSide(t, actor) && isAlly(t, actor) && M.tokenDistance(sq(src), sq(t)) <= 30) resist[t.id] = aura;
         let lines;
         if (entry.surge) {
             const s = M.meteorSurge(lv, entry.openSky, entry.wide !== false);
@@ -735,7 +743,7 @@ async function landPending(entry, combat) {
             ({ lines } = await resolve({ actor, tokens: hit, title: "Meteorite", area: true, damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 && entry.openSky ? [["prone", 1]] : [])] }) }));
             // splash on creatures within 5 ft of the square, allies included (not you: your meteors burn up before you)
             const splash = M.meteorSplash(lv);
-            const near = scene.tokens.filter((t) => t.actor && !hit.includes(t) && !isUserSide(t, actor) && M.tokenDistance({ x: point.x, y: point.y }, sq(t)) <= 5);
+            const near = scene.tokens.filter((t) => onMap(t) && !hit.includes(t) && !isUserSide(t, actor) && M.tokenDistance({ x: point.x, y: point.y }, sq(t)) <= 5);
             for (const t of near) {
                 const shield = resist[t.id] ? { left: resist[t.id] } : null;
                 const dealt = await applyParts(t, [{ total: splash, type: "fire" }], 1, { shield, area: true });
@@ -860,7 +868,7 @@ OPS.bombArm = async ({ actorUuid, point, targetIds, creature, burst, messageId }
 /** The creatures a set of object bombs' bursts cover (token -> number of bursts). */
 function burstCover(going) {
     const count = new Map();
-    for (const p of going) for (const t of canvas.scene.tokens) if (t.actor && M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)) count.set(t.id, (count.get(t.id) ?? 0) + 1);
+    for (const p of going) for (const t of canvas.scene.tokens) if (onMap(t) && M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)) count.set(t.id, (count.get(t.id) ?? 0) + 1);
     return count;
 }
 /** (12-19, Astra round 15) Ask the GM about blast occupants the requester couldn't see (GM-hidden), privately. Returns ids to spare, or null. */
@@ -981,7 +989,7 @@ OPS.seekingRelease = async ({ actorUuid, messageId, burst = 5 }) => {
 };
 /** The creatures a seeking bomb's burst covers, and the ones the user's side spares by default. */
 function seekingCover(actor, point, burst, chasedId = null) {
-    const inside = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
+    const inside = canvas.scene.tokens.filter((t) => onMap(t) && M.inBurst(point.x, point.y, sq(t), burst));
     return inside.map((t) => ({ t, spare: t.id !== chasedId && (isAlly(t, actor) || isUserSide(t, actor)) }));
 }
 /** (12-19, Astra round 14) Detonate: who the next blast covers, with the user's spare choices (allies ticked; any creature, a neutral
@@ -992,7 +1000,7 @@ async function pickDetonateSpares(actor, lv, allAtOnce) {
     if (!bombs.length) return { spareIds: null, seen: null };
     const going = lv >= 17 && allAtOnce ? bombs : [bombs[0]];
     // (12-19, Astra round 15) a player sees only creatures the GM hasn't hidden; the GM decides for hidden ones, privately
-    const cover = canvas.scene.tokens.filter((t) => t.actor && (game.user.isGM || !t.hidden) && going.some((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)));
+    const cover = canvas.scene.tokens.filter((t) => onMap(t) && (game.user.isGM || !t.hidden) && going.some((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)));
     if (!cover.length) return { spareIds: [], seen: [], seenCounts: {} };
     // (12-19, Astra round 18) how many bursts cover each creature, as previewed: the GM compares before rolling
     const seenCounts = Object.fromEntries(cover.map((t) => [t.id, going.filter((p) => M.inBurst(p.x, p.y, sq(t), p.burst ?? 5)).length]));
@@ -1046,7 +1054,7 @@ OPS.seekingBomb = async ({ actorUuid, burst = 5, point = null, spareIds = [], ch
     if (!M.inBurst(point.x, point.y, sq(chased), burst)) return notice(from, `Seeking bomb: that burst doesn't cover ${chased.name}, the creature it chased. Nothing was rolled; press the button again.`);
     SEEKING_BUSY.add(releaseId);
     try {
-        const cover = canvas.scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), burst));
+        const cover = canvas.scene.tokens.filter((t) => onMap(t) && M.inBurst(point.x, point.y, sq(t), burst));
         // (12-19, Astra round 15) a creature that came into the burst after the GM's preview: ask again (the release stays usable)
         const newcomers = seen ? cover.filter((t) => !seen.includes(t.id)) : [];
         if (newcomers.length) return notice(from, `Seeking bomb: ${names(newcomers)} came into the burst after the preview. Nothing was rolled; press the button again.`);
@@ -1887,7 +1895,7 @@ OPS.accelerateSurge = async ({ actorUuid, size, messageId }) => {
     for (const a of [actor, stand].filter(Boolean)) await putEffect(a, "Effect: Accelerated", { flags: { origin: actor.uuid } });
     const src = sourceToken(actor) ?? tokenOf(actor);
     const radius = lv >= 9 && Number(size) === 20 ? 20 : 10;  // (12-17 book) choose 10 or 20 ft from 9th
-    const others = canvas.scene.tokens.filter((t) => t.actor && !isUserSide(t, actor) && src && M.inEmanation(sq(src), sq(t), radius));
+    const others = canvas.scene.tokens.filter((t) => onMap(t) && !isUserSide(t, actor) && src && M.inEmanation(sq(src), sq(t), radius));
     const { lines } = await resolve({ actor, tokens: others, title: "Accelerate", save: "will", basic: false, outcome: (d) => (d <= 1 ? { notes: [`–10-ft Speed for 1 round${lv >= 9 ? ", off-guard to you" : ""}`] } : {}) });
     for (const t of others) { const l = lines.find((x) => x.startsWith(esc(t.name))); if (/failure/.test(l ?? "")) await putEffect(t.actor, "Effect: Accelerated World", { flags: { origin: actor.uuid }, data: { system: { duration: { value: 1, unit: "rounds", expiry: "turn-end", sustained: false } } } }); }
     return card(actor, `${actor.name} and the stand are quickened (surge)`, [`Everyone else in the ${radius}-ft emanation:`, ...lines]);
@@ -1906,7 +1914,7 @@ OPS.freezeAir = async ({ actorUuid, messageId }) => {
     const w = iceWearer(actor);
     if (!w) return refuse("The ice's wearer (you or your stand) needs a token on the scene.");
     { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
-    const inside = canvas.scene.tokens.filter((t) => t.actor && t.id !== w.id && M.inEmanation(sq(w), sq(t), f.radius));
+    const inside = canvas.scene.tokens.filter((t) => onMap(t) && t.id !== w.id && M.inEmanation(sq(w), sq(t), f.radius));
     const friendly = new Set(inside.filter((t) => isAlly(t, actor) || isUserSide(t, actor)).map((t) => t.id));
     const { lines } = await resolve({
         actor, tokens: inside, title: "Freeze the air", area: true, damage: `(${f.dice}d6)[cold]`, save: "fortitude",
@@ -2075,7 +2083,8 @@ Hooks.on("pf2e.restForTheNight", (actor) => { if (actor?.getFlag(MODULE_ID, "sha
 
 OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), scene = canvas.scene;
-    const standT = tokenOf(standActor(actor)), userT = tokenOf(actor);
+    // (round 26) the linked pair, from either sheet: "you" is the user, the stand is the user's stand
+    const user = linkUser(actor), standT = tokenOf(standActor(user)), userT = tokenOf(user);
     const reach = lv >= 9 ? 30 : 20;
     // (round 25) Long Arm doubles the range a target can be in; the pull itself stays ${reach} feet
     const range = abilityFt(actor, reach);
@@ -2095,7 +2104,8 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
         if (!willing && d >= 2) { lines.push({ t, text: `${esc(t.name)}: ${DEGREE[d]}, not pulled` }); continue; }
         const dest = M.pullDestination(sq(toward), sq(t), reach);
         // (round 25) the distance is measured before the move (afterwards the token is already there: it read 0 ft)
-        const moved = Math.max(Math.abs(dest.x - sq(t).x), Math.abs(dest.y - sq(t).y)) * 5;
+        // (round 26) on the grid's alternating diagonal costs (5, 10, 5…), the same rule pullDestination moves by
+        const moved = M.feetFor(dest.x - sq(t).x, dest.y - sq(t).y);
         await displace(scene, [{ id: t.id, ...dest }]);
         lines.push({ t, text: `${esc(t.name)}: ${willing ? "willing ally, no save" : DEGREE[d]}; pulled ${moved} ft toward the stand (off-guard until the start of your next turn if it crossed erased space)` });
     }
@@ -2105,7 +2115,7 @@ OPS.push = async ({ actorUuid }) => {
     const actor = actorFrom(actorUuid), lv = lvOf(actor), scene = canvas.scene, me = tokenOf(actor);
     if (!me) return refuse("Your token isn't on the scene.");
     const radius = lv >= 13 ? 20 : 10, dist = lv >= 9 ? 10 : 5;
-    const near = scene.tokens.filter((t) => t.actor && t.id !== me.id && M.inEmanation(sq(me), sq(t), radius));
+    const near = scene.tokens.filter((t) => onMap(t) && t.id !== me.id && M.inEmanation(sq(me), sq(t), radius));
     const lines = [], moves = [];
     for (const t of near) {
         const d = await rollSave(t.actor, "fortitude", standDC(actor), { quiet: !!t.hidden, label: "Gravity Flip" });
@@ -2170,6 +2180,7 @@ OPS.endZone = async ({ actorUuid, slug }) => {
 };
 
 function zoneHas(z, t, lv) {
+    if (!onMap(t)) return false;   // (round 26) a scattered remnant is off the map
     const spec = M.zoneSpec(z.slug, lv, z.size);
     const scene = canvas.scene;
     if (z.follow) { const src = scene.tokens.get(z.follow); return !!src && src.id !== t.id && M.inEmanation(sq(src), sq(t), spec.radius); }
@@ -2581,9 +2592,10 @@ async function turnChange(combat, prevId, prevRound) {
     if (cur?.actor) await runTimers(combat, scene, { started: cur });
     if (ct?.actor) await undyingReady(ct.actor);
     if (ct?.actor) {
-        await absoluteCold(ct);
+        // (round 26) a scattered remnant is off the map: nothing that depends on where it stands
+        if (onMap(ct)) await absoluteCold(ct);
         // a foe that starts its turn in a hanging shot's square
-        for (const shot of scene.getFlag(MODULE_ID, "shots") ?? []) {
+        for (const shot of onMap(ct) ? scene.getFlag(MODULE_ID, "shots") ?? [] : []) {
             const owner = actorFrom(shot.owner);
             if (!owner || shot.until <= now || isUserSide(ct, owner) || isAlly(ct, owner)) continue;
             if (M.covers(sq(ct), shot)) { await shotHits(scene, shot, ct); break; }
@@ -2749,18 +2761,27 @@ export function abilityButtons(item, actor, button, message = null) {
     // (12-19, round 21) an evolving stand's card from an Act that isn't current: one note button instead of its actions
     const gate = actGate(actor, item);
     if (gate) return [button("Not the current Act (Switch Acts first)", () => ui.notifications.warn(gate))];
+    // (round 26) shared by the parent card and its action card on either sheet
+    const hangButton = () => {
+        add("Hang shots (click up to 2 squares)", async () => {
+            const points = [];
+            const hg = M.hangingGuard(lv), hr = hg ? abilityFt(actor, hg.range) : 5;
+            for (let i = 0; i < 2; i++) { const p = await pickPoint(`Click hanging shot ${i + 1} of 2's square, ${hr === 5 ? "adjacent to you or your stand" : `within ${hr} ft of you or your stand`}${i ? " (right-click to stop at one)" : ""}`, { square: true }); if (!p) break; points.push(p); }
+            if (points.length) run("hangShots", { ...A, points });
+        }, 9);
+    };
+    const pullButtons = () => {
+        add("Pull target toward the stand", () => run("pull", { ...A, targetIds: T(), mode: "foe" }));
+        add("Pull yourself to the stand", () => run("pull", { ...A, mode: "self" }));
+        add("Pull a willing ally (no save)", () => run("pull", { ...A, targetIds: T(), mode: "ally" }), 9);
+    };
     switch (slug) {
         // group 2
         case "slow-shot":
             add("Hold my last shot (lands next turn)", () => run("slowShot", { ...A, targetIds: T() }));
             add("Slow volley at target (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T() }); }, 5);
             add("Split volley at 2 targets (surge)", async () => { if (await spendPoint(actor, 1, A.messageId)) run("slowVolley", { ...A, targetIds: T(), split: true }); }, 17);
-            add("Hang shots (click up to 2 squares)", async () => {
-                const points = [];
-                const hg = M.hangingGuard(lv), hr = hg ? abilityFt(actor, hg.range) : 5;
-                for (let i = 0; i < 2; i++) { const p = await pickPoint(`Click hanging shot ${i + 1} of 2's square, ${hr === 5 ? "adjacent to you or your stand" : `within ${hr} ft of you or your stand`}${i ? " (right-click to stop at one)" : ""}`, { square: true }); if (!p) break; points.push(p); }
-                if (points.length) run("hangShots", { ...A, points });
-            }, 9);
+            hangButton();
             break;
         case "meteor-call":
             add("Call a meteor", async () => {
@@ -2965,9 +2986,14 @@ export function abilityButtons(item, actor, button, message = null) {
         case "life-giving": add("Make an animal", () => run("spawn", { ...A, kind: "life-giving" })); add("Dismiss animals", () => run("dismiss", { ...A, kind: "life-giving" })); break;
         // group 7
         case "erasure":
-            add("Pull target toward the stand", () => run("pull", { ...A, targetIds: T(), mode: "foe" }));
-            add("Pull yourself to the stand", () => run("pull", { ...A, mode: "self" }));
-            add("Pull a willing ally (no save)", () => run("pull", { ...A, targetIds: T(), mode: "ally" }), 9);
+            pullButtons();
+            break;
+        // (round 26) the action cards carry their own controls (the user's and the stand's sheets): no generic Resolve there
+        case "erasure-swipe":
+            pullButtons();
+            break;
+        case "slow-shot-hanging-guard":
+            hangButton();
             break;
         case "gravity-flip":
             add("Push everyone near you", () => run("push", A));
@@ -2983,11 +3009,11 @@ export function abilityButtons(item, actor, button, message = null) {
                 let gmRuling = false;
                 // (round 22) merged (Worn Stand): measured from the user's space
                 if (!standSource(actor)) {
-                    if (!game.user.isGM) return ui.notifications.warn("Overwhelm needs your stand's token on the scene (its burst is centred within 30 feet of the stand). Ask the GM.");
-                    gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Overwhelm" }, content: "<p>The stand has no token on this scene, so the 30-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>" });
+                    if (!game.user.isGM) return ui.notifications.warn("Overwhelm needs your stand's token on the scene (its burst is centred within ${abilityFt(actor, 30)} feet of the stand). Ask the GM.");
+                    gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Overwhelm" }, content: `<p>The stand has no token on this scene, so the ${abilityFt(actor, 30)}-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>` });
                     if (!gmRuling) return;
                 }
-                const point = await burstCentre(`Click the burst's centre (within 30 ft of ${wornMerged(typeUser(actor)) ? "you: your stand is merged" : "your stand"})`);
+                const point = await burstCentre(`Click the burst's centre (within ${abilityFt(actor, 30)} ft of ${wornMerged(typeUser(actor)) ? "you: your stand is merged" : "your stand"})`);
                 if (point) run("overwhelm", { ...A, point, gmRuling });
             }, 7);
             break;
@@ -3015,7 +3041,7 @@ export function abilityButtons(item, actor, button, message = null) {
     }
     // (0.5.3) every ability with a save or damage in the lines it has reached: resolve it on the targets
     const parsed = M.parseAbility(item.system.description?.value, lv);
-    const ownResolver = ["overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
+    const ownResolver = ["slow-shot-hanging-guard", "erasure-swipe", "overwhelm-burst", "restore-surge", "bomb-touch", "bomb-touch-detonate", "bomb-touch-killer-queens-touch", "bomb-touch-surge-creature-bomb", "bomb-touch-detonate-creature", "bomb-touch-surge-seeking-bomb", "card-storage", "card-storage-flick-a-card", "card-storage-card-burst", "pain-link", "pain-link-link", "pain-link-surge", "pain-link-surge-pain-flare", "paper-seal", "paper-seal-seal", "paper-seal-unfold", "phase-store", "phase-store-store-a-blow", "phase-store-surge-blow", "possession", "possession-feature"];  // (12-19) its own button already rolls the save and damage
     if ((parsed.checks.length || parsed.damage.length) && !ownResolver.includes(item.system.slug)) out.push(button(item.system.slug === "bizarre-trick" ? "Resolve Brute Force…" : "Resolve on targets…", () => resolveDialog(item, actor, parsed, message)));
     return out;
 }
@@ -3212,7 +3238,7 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
     if (!damage) { const s2 = standStrike(user); damage = s2 ? `(${s2.damage})[${s2.damageType ?? "bludgeoning"}]` : null; }
     if (!damage) return refuse("Your stand has no Strike to overwhelm with.");
     await drawArea({ label: `Overwhelm (${radius}-ft burst)`, point, radius, user });
-    const tokens = scene.tokens.filter((t) => t.actor && M.inBurst(point.x, point.y, sq(t), radius) && t.actor.id !== stand.id);  // "everyone there, allies included": the user too, not the stand itself
+    const tokens = scene.tokens.filter((t) => onMap(t) && M.inBurst(point.x, point.y, sq(t), radius) && t.actor.id !== stand.id);  // "everyone there, allies included": the user too, not the stand itself
     const n = await countAttack(stand);
     const { lines } = await resolve({ actor: user, tokens, title: "Overwhelm", damage, save: "reflex", basic: true, area: true });
     return card(user, `Overwhelm (${radius}-ft burst)`, [...(lines.length ? lines : ["No creature in the burst."]),
