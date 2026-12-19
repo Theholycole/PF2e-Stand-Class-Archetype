@@ -1182,3 +1182,157 @@ test("round 32: Volley checks everything before it pays: outside combat or witho
     assert.equal(x.r.u.system.resources.focus.value, 0, "the volley's own payment");
     assert.equal(x.timers.pending?.length, 2);
 });
+
+/* (round 33, Astra round 32) */
+test("round 33: Resolve reads the nearest printed duration and degree labels (Trap in the Picture, Rising Heat, Shadow Youth Surge, Absolute Fix)", () => {
+    const rows = (slug, lv) => M.conditionOutcomes(builtCard(slug), lv).filter((o) => o.kind === "apply").map((o) => [o.slug, o.value, [...o.degrees].sort(), o.timer]);
+    assert.deepEqual(rows("photo-prison-trap-in-the-picture", 9), [["paralyzed", 1, [1], "start-user"], ["paralyzed", 1, [0], "rounds2"], ["immobilized", 1, [0], "minute"]]);
+    assert.deepEqual(rows("stored-heat-surge-rising-heat", 13), [["dazzled", 1, [0, 1], "minute"], ["blinded", 1, [0], "start-user"]]);
+    const sy = rows("shadow-youth-surge", 13);
+    assert.deepEqual(sy.filter(([s]) => ["enfeebled", "clumsy"].includes(s)), [["enfeebled", 2, [1], "minute"], ["clumsy", 2, [0, 1], "minute"], ["enfeebled", 3, [0], "minute"]], "the later save's maximum is only a mention");
+    const af = rows("fix-in-place-surge-absolute-fix", 17);
+    assert.deepEqual(af.find(([s]) => s === "grabbed"), ["grabbed", 1, [1], "start-user"], "grabbed is the failure's only");
+    assert.deepEqual(af.filter(([, , d]) => d.includes(0)).map(([s, , , t]) => [s, t]), [["restrained", "start-user"], ["off-guard", "minute"], ["immobilized", "minute"]]);
+    // "Critical failure: as a failure, but …" keeps the failure's conditions on a critical failure
+    assert.deepEqual(rows("mimic-puppet-synchronize", 17).find(([s]) => s === "prone"), ["prone", 1, [0, 1], null]);
+});
+test("round 33: two rounds really last two rounds: still on after the user's next turn starts, gone after the second", async () => {
+    const x = actionWorld({ frightened: false }), f = x.foes[0]; f.deg = 0;
+    await x.w.send("resolveGeneric", { actorUuid: x.r.u.uuid, title: "Trap in the Picture", targetIds: ["f0"], save: "will", basic: false, damage: null, byDegree: { 0: [["paralyzed", 1, "rounds2"], ["immobilized", 1, "minute"]] } });
+    assert.ok(x.cond(f, "paralyzed"));
+    assert.deepEqual(x.timers.timers.map((t) => [t.slug, t.kind, t.skip]).sort(), [["immobilized", "minute", 0], ["paralyzed", "start-user", 1]]);
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.ok(x.cond(f, "paralyzed"), "one round in: still paralyzed");
+    await A._delayed.runTimers(game.combat, x.s, { started: { actor: x.r.u } });
+    assert.equal(x.cond(f, "paralyzed"), undefined, "two rounds: gone");
+    assert.ok(x.cond(f, "immobilized"), "the minute keeps going");
+});
+const gasWorld = () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 5;
+    const store = {};
+    game.combat.getFlag = (m, k) => store[k];
+    game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) store[k.replace(/^flags\.[^.]+\./, "")] = v; };
+    game.combat.started = true;
+    return { ...x, store };
+};
+test("round 33: Aging Gas at 5th over fatigued and enfeebled 1: at the end of its turn fatigued stays and enfeebled goes back to 1", async () => {
+    const x = gasWorld(), f = x.foes[0];
+    f.mk("fatigued", null); const enf = f.mk("enfeebled", 1);
+    f.saves.fortitude.roll = async () => ({ degreeOfSuccess: 1 });
+    x.store.zones = [{ id: "z1", owner: x.r.u.uuid, slug: "aging", follow: "ss", size: 20, until: 9e9 }];
+    await x.w.send("zoneSave", { zoneId: "z1", tokenId: "f0" });
+    assert.equal(x.cond(f, "enfeebled").value, 2);
+    await A._delayed.runTimers(game.combat, x.s, { ended: { actor: f, token: x.s.tokens.get("f0") } });
+    assert.ok(x.cond(f, "fatigued"), "the fatigue it already had stays");
+    assert.deepEqual([x.cond(f, "enfeebled")?.value, x.cond(f, "enfeebled")?.id], [1, enf.id], "back to enfeebled 1, same condition");
+});
+test("round 33: Aging Gas spares you and your stand, and follows the origin you choose", async () => {
+    const x = gasWorld();
+    x.store.zones = [{ id: "z1", owner: x.r.u.uuid, slug: "aging", follow: "f0", size: 20, until: 9e9 }];
+    let rolled = 0; x.r.u.saves = { fortitude: { roll: async () => { rolled++; return { degreeOfSuccess: 0 }; } } };
+    await x.w.send("zoneSave", { zoneId: "z1", tokenId: "ss" });
+    assert.equal(rolled, 0, "the user is never asked to save");
+    x.s.tokens.find((t) => t.id === "ss").actor = x.r.st;
+    await x.w.send("zoneSave", { zoneId: "z1", tokenId: "ss" });
+    assert.equal(rolled, 0, "nor the stand");
+    x.s.tokens.find((t) => t.id === "ss").actor = x.r.u;
+    // origin: you (the user's token); your stand without a token: refused with the reason
+    x.store.zones = [];
+    await x.w.send("zone", { actorUuid: x.r.st.uuid, slug: "aging", size: 20, origin: "stand" });
+    assert.equal((x.store.zones ?? []).length, 0);
+    await x.w.send("zone", { actorUuid: x.r.st.uuid, slug: "aging", size: 20, origin: "user" });
+    assert.equal(x.store.zones[0].follow, "ss");
+});
+test("round 33: Volley checks foes, 100 ft (elevation counted, doubled by Long Arm) and split spacing before it pays", async () => {
+    const run = async (at, opts = {}) => {
+        const x = actionWorld({ frightened: false, foes: 2, at }); x.r.u.level = 17;
+        const store = {}; game.combat.getFlag = (m, k) => store[k]; game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) store[k.replace(/^flags\.[^.]+\./, "")] = v; };
+        game.combat.started = true; x.r.u.system.resources.focus.value = 2;
+        if (opts.elev) x.s.tokens.find((t) => t.id === "f0").elevation = opts.elev;
+        if (opts.ally) x.s.tokens.find((t) => t.id === "f0").disposition = 1, x.foes[0].type = "character", x.foes[0].hasPlayerOwner = true;
+        if (opts.elev1) x.s.tokens.find((t) => t.id === "f1").elevation = opts.elev1;
+        await x.w.send("slowVolley", { actorUuid: x.r.u.uuid, targetIds: opts.split ? ["f0", "f1"] : ["f0"], split: !!opts.split, messageId: null, pay: true });
+        return [x.r.u.system.resources.focus.value, (store.pending ?? []).length];
+    };
+    assert.deepEqual(await run([20, 40]), [1, 1], "100 ft: paid and queued");
+    assert.deepEqual(await run([21, 40]), [2, 0], "105 ft: refused before paying");
+    assert.deepEqual(await run([19, 40], { elev: 40 }), [2, 0], "95 ft across and 40 ft up is beyond 100 ft");
+    assert.deepEqual(await run([3, 40], { ally: true }), [2, 0], "an ally can't be the target");
+    assert.deepEqual(await run([3, 4], { split: true }), [1, 1], "split, adjacent: queued");
+    assert.deepEqual(await run([3, 4], { split: true, elev1: 15 }), [2, 0], "split 15 ft apart vertically: refused");
+});
+test("round 33: Volley's Long Arm range is 200 ft", async () => {
+    const { w, r, s, flags } = delayedWorld(); r.u.level = 17; r.u.system.resources.focus.value = 2;
+    const rem = s.tokens.find((t) => t.id === "Remnant");
+    rem.x = 4000; await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"], pay: true });
+    assert.equal((flags.pending ?? []).length, 1, "200 ft with Long Arm");
+    rem.x = 4100; await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"], pay: true });
+    assert.equal((flags.pending ?? []).length, 1, "205 ft: refused");
+});
+test("round 33: Volley lands on its fixed burst: a foe that moved out is missed; 15 ft out and back takes half; late arrivals aren't hit", async () => {
+    const { w, r, s, rolls, flags } = delayedWorld();
+    const rem = s.tokens.find((t) => t.id === "Remnant"), sec = s.tokens.find((t) => t.id === "Secret");
+    sec.hidden = false;
+    await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"] });
+    const centre = flags.pending[0].centre;
+    assert.ok(centre);
+    // Remnant: 15 ft away and back (travel 30 ft, net 0); Secret: 10 ft out of the burst
+    const at = (t) => ({ x: t.x, y: t.y, w: 100, h: 100 });
+    for (const dx of [100, 100, 100, -100, -100, -100]) { const from = { ...at(rem) }; rem.x += dx; await A._delayed.volleyTravel(rem, from, at(rem)); }
+    const from = { ...at(sec) }; sec.x += 200; await A._delayed.volleyTravel(sec, from, at(sec));
+    assert.equal(flags.pending[0].marks.find((m) => m.id === "Remnant").travel, 30);
+    const dealt = {};
+    for (const t of [rem, sec]) t.actor.applyDamage = async ({ damage }) => { dealt[t.id] = damage; };
+    await A._delayed.landPending(flags.pending[0], game.combat);
+    assert.deepEqual(rolls, ["Remnant"], "Secret left the burst: no save");
+    // a success halves the 10 rolled; the 30 ft travelled halves again (2), where net displacement alone (0 ft) gave 5
+    assert.match(w.messages.at(-1).content, /Remnant: success · 2 damage/);
+});
+test("round 33: free Erased Moment then Skip on the same Time Skip card: 2 → 2 → 1, and Skip's once per combat holds", async () => {
+    const x = actionWorld({ frightened: false }); x.r.u.level = 9;
+    const store = {}; game.combat.getFlag = (m, k) => store[k]; game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) store[k.replace(/^flags\.[^.]+\./, "")] = v; };
+    game.combat.started = true;
+    x.msg.item = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/time-skip.json", import.meta.url), "utf8"));
+    x.r.u.system.resources.focus.value = 2;
+    await x.w.send("freeUse", { actorUuid: x.r.u.uuid, key: "erased-moment", label: "Erased-moment Strike", messageId: "m1" });
+    assert.equal(x.r.u.system.resources.focus.value, 2);
+    await x.w.send("freeUse", { actorUuid: x.r.u.uuid, key: "time-skip", label: "Time Skip", messageId: "m1" });
+    assert.equal(x.r.u.system.resources.focus.value, 1, "Skip pays: the free Erased Moment left no receipt on this card");
+    assert.match(x.w.messages.at(-1).content, /1 Stand Point spent/);
+    await x.w.send("freeUse", { actorUuid: x.r.u.uuid, key: "time-skip", label: "Time Skip", messageId: "m1" });
+    assert.equal(x.r.u.system.resources.focus.value, 1, "one Skip per combat");
+    // the parent's Erased-moment button sends no card id
+    const item = { name: "Time Skip", system: { slug: "time-skip", description: { value: x.msg.item.system.description.value } } };
+    const sent = [];
+    const labels = A.abilityButtons(item, x.r.u, (l, fn) => { sent.push([l, fn]); return l; });
+    assert.ok(labels.some((l) => /^Erased-moment Strike/.test(l)));
+});
+test("round 33: a hidden user's self-teleport is GM-only even when the stand's token is visible; a visible user's is public", async () => {
+    for (const [userHidden, standHidden] of [[true, false], [false, true], [true, true]]) {
+        const x = actionWorld({ frightened: false });
+        const own = x.s.tokens.find((t) => t.actor === x.r.u); own.hidden = userHidden;
+        x.s.tokens.push({ id: "st", actor: x.r.st, parent: x.s, name: "Stand", x: 100, y: 100, width: 1, height: 1, elevation: 0, hidden: standHidden });
+        await x.w.send("teleportObject", { actorUuid: x.r.st.uuid, targetIds: [], mode: "self" });
+        assert.equal(!!x.w.messages.at(-1).whisper?.length, userHidden, `user hidden ${userHidden}, stand hidden ${standHidden}`);
+    }
+});
+test("round 33: the Aging and Slow Shot parent cards offer no mixed Resolve", () => {
+    const x = actionWorld();
+    for (const [slug, lv] of [["aging", 5], ["slow-shot", 17]]) for (const who of [x.r.u, x.r.st]) {
+        x.r.u.level = lv;
+        const item = { name: slug, system: { slug, description: { value: builtCard(slug) } } };
+        const ls = A.abilityButtons(item, who, (l) => l).filter((l) => typeof l === "string");
+        assert.ok(!ls.includes("Resolve on targets…"), `${slug}: ${ls.join(" | ")}`);
+        assert.ok(ls.length > 0);
+    }
+});
+test("round 33: Shadow Youth's Surge costs 2 Stand Points at 12th and 1 from 13th; with one point at 13th it pays", async () => {
+    const C = await import("../scripts/cost-math.js");
+    const flags = JSON.parse(fs.readFileSync(new URL("../packs/_source/stand-abilities/shadow-youth-surge.json", import.meta.url), "utf8")).flags["pf2e-stand-class-archetype"];
+    assert.equal(C.costAt(flags, 12), 2);
+    assert.equal(C.costAt(flags, 13), 1);
+    const x = actionWorld({ frightened: false }); x.r.u.level = 13; x.r.u.system.resources.focus.value = 1;
+    const pay = await A.payAsGM({ actorUuid: x.r.st.uuid, messageId: "m1", cost: C.costAt(flags, 13) });
+    assert.equal(pay.ok, true); assert.equal(x.r.u.system.resources.focus.value, 0);
+    assert.match(fs.readFileSync(new URL("../scripts/main.js", import.meta.url), "utf8"), /costAt\(item\.flags\?\.\[MODULE_ID\]/, "the Spend button reads the level's cost");
+});

@@ -3856,4 +3856,4 @@ OPS.reform = async ({ actorUuid, point }) => {
 };
 
 /** (round 27) for the unit tests: the delayed-impact and hanging-shot paths. */
-export const _delayed = { landPending, shotHits, runTimers };
+export const _delayed = { landPending, shotHits, runTimers, volleyTravel };
