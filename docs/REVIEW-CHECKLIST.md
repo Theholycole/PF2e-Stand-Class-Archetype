@@ -66,3 +66,7 @@ Check each before sending a milestone. Each line has a test or a live check.
 - Round 10 (Astra round 9):
   - A stop after a price is taken gives the price back: snapshot payment, card flags and counters before paying; restore them on the stop (keep a hand payment, reopen only its use); test the retry's net cost.
   - A correction for the GM must be usable as given: a GM-only button (or a command with the UUID, never a display name) that checks the record still matches the failed claim before clearing; the player just gets "ask the GM".
+- Round 11 (Astra round 10, gameplay first):
+  - A feat that says "gains this for free at Nth" needs the grant on the type, and the thing it describes needs to exist on the stand (a real Strike, its range, its die change); check a fresh Nth-level build and a level-up.
+  - Damage that depends on where the target stands (relative to the user, not the attacker) needs a toggle the module sets from the current target, serialized, and flippable by hand; test with tokens created in place (moves can be blocked by walls in a test scene).
+  - Level-scaled frequencies use an ItemAlteration on frequency-max, not text alone.
