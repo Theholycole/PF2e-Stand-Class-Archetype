@@ -180,7 +180,9 @@ function parsePublished() {
                         cur = found;
                     }
                     if (!cur.length) lead.push(sentence);
-                    for (const e of cur) parts.set(e, [...parts.get(e), sentence]);
+                    // "Each use leaves you prone…" after a sentence about one of them: every action the line has named
+                    const to = !found.length && /^(?:Each use|Either|Both)\b/.test(sentence) ? [...parts.keys()] : cur;
+                    for (const e of to) parts.set(e, [...parts.get(e), sentence]);
                     prev = sentence;
                 }
                 // a line that opens with a bold label is a feature of its own (Flame Vigil), not an upgrade; "Your range becomes …" is every
