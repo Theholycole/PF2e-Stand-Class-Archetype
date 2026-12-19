@@ -548,19 +548,36 @@ test("round 26: the Hanging Guard and Swipe action cards carry their own control
         assert.ok(![...hg, ...sw].some((l) => /Resolve on targets/.test(l)), who.name);
     }
 });
-test("round 26: Hanging Guard from the stand's sheet measures from both tokens and shares the user's two-shot cap", async () => {
+test("round 26/27: Hanging Guard from the stand's sheet measures from both tokens; one set at a time for the pair (2/1/0 left, expiry)", async () => {
     const w = world(), r = rangeWorld(w, false);
     canvas.scene.tokens.push({ id: "sst", actor: r.st, parent: canvas.scene, name: "Shooter's Stand", x: 2000, y: 0, width: 1, height: 1, elevation: 0 });
     // 100 ft away; a square 5 ft from the user, asked from the stand's sheet
     await w.send("hangShots", { actorUuid: r.st.uuid, points: [{ x: 1, y: 0 }] });
     assert.deepEqual(r.flags.shots.map((x) => [x.x, x.owner]), [[1, r.u.uuid]]);
-    // two from each sheet, in both orders: two shots stay, the newest
+    // (round 27) one set at a time: while any of the pair's shots hangs, the other sheet (or the same) places nothing and removes nothing
+    const deleted = [];
+    canvas.scene.regions = { get: (id) => ({ delete: async () => deleted.push(id) }) };
     for (const order of [[r.u, r.st], [r.st, r.u]]) {
-        r.flags.shots = [];
+        r.flags.shots = []; deleted.length = 0;
         await w.send("hangShots", { actorUuid: order[0].uuid, points: [{ x: 2, y: 0 }, { x: 3, y: 0 }] });
+        const set = r.flags.shots.map((x) => x.x);
+        assert.match((await w.send("hangShots", { actorUuid: order[1].uuid, points: [{ x: 22, y: 0 }, { x: 23, y: 0 }] })).text, /2 of your shots are still hanging/);
+        assert.deepEqual([r.flags.shots.map((x) => x.x), deleted.length], [set, 0], order.map((a) => a.name).join(">"));
+        // one spent: still refused
+        r.flags.shots = r.flags.shots.slice(1);
+        assert.match((await w.send("hangShots", { actorUuid: order[1].uuid, points: [{ x: 22, y: 0 }] })).text, /1 of your shots is still hanging/);
+        // the last spent: a new set from the other sheet
+        r.flags.shots = [];
         await w.send("hangShots", { actorUuid: order[1].uuid, points: [{ x: 22, y: 0 }, { x: 23, y: 0 }] });
-        assert.deepEqual(r.flags.shots.map((x) => [x.x, x.owner]), [[22, r.u.uuid], [23, r.u.uuid]], order.map((a) => a.name).join(">"));
+        assert.deepEqual(r.flags.shots.map((x) => [x.x, x.owner]), [[22, r.u.uuid], [23, r.u.uuid]]);
+        // expired: the expired set is cleared (its regions too) and a new set goes up
+        game.time.worldTime += 601;
+        await w.send("hangShots", { actorUuid: order[0].uuid, points: [{ x: 2, y: 0 }] });
+        assert.deepEqual([r.flags.shots.map((x) => x.x), deleted.length >= 2], [[2], true]);
+        game.time.worldTime = 1000;
     }
+    // the receipt names the real dice and when the next set can go up
+    assert.match(JSON.stringify(w.messages), /takes the hit: \d+d6 piercing, basic Reflex[\s\S]*new set once the last of these is spent or expires/);
 });
 test("round 26: Pull yourself to the stand from the stand's sheet moves the user toward a distant stand", async () => {
     const w = world(), r = rangeWorld(w, false);
@@ -568,4 +585,78 @@ test("round 26: Pull yourself to the stand from the stand's sheet moves the user
     await w.send("pull", { actorUuid: r.st.uuid, mode: "self" });
     assert.deepEqual([canvas.scene.tokens.get("ss").x, canvas.scene.tokens.get("sst").x], [600, 2000]);
     assert.ok(!w.notices.some((n) => /need tokens/.test(n)));
+});
+
+/* round 27 */
+function delayedWorld() {
+    globalThis.CONST ??= {};
+    const w = world(), r = rangeWorld(w, true), s = canvas.scene, rolls = [];
+    let id = 0; foundry.utils.randomID = () => String(++id);
+    const flags = {};
+    game.combat.getFlag = (m, k) => flags[k];
+    game.combat.update = async (u) => { for (const [k, v] of Object.entries(u)) flags[k.split(".").pop()] = v; };
+    globalThis.CONFIG = { Dice: { rolls: [class DamageRoll { constructor() { this.instances = [{ total: 10, type: "piercing" }]; } async evaluate() { return this; } async toMessage() {} }] } };
+    for (const [name, x] of [["Remnant", 1], ["Secret", 2]]) {
+        const f = actor({ uuid: "Actor." + name, name, level: 13, feats: ["undying-remnant"] }); w.actors.set(f.uuid, f);
+        const roll = async () => { rolls.push(name); return { degreeOfSuccess: 2 }; };
+        f.saves = { reflex: { roll }, fortitude: { roll } }; f.applyDamage = async () => {};
+        s.tokens.push({ ...s.tokens[0], actor: f, name, id: name, x: x * 100, disposition: -1, hidden: name === "Secret", async update(data) { Object.assign(this, data); } });
+    }
+    s.tokens[0].disposition = 1;
+    return { w, r, s, rolls, flags };
+}
+const publicWith = (w, re) => w.messages.filter((m) => !m.whisper?.length && re.test(m.content ?? "")).map((m) => m.content);
+test("round 27: a creature that scatters after Slow Volley marks it is skipped at impact; the hidden mark still rolls; reformed, it rolls again", async () => {
+    const { w, r, s, rolls, flags } = delayedWorld();
+    await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"] });
+    const rem = s.tokens.find((t) => t.id === "Remnant");
+    rem.actor.flags.undyingRemnant = { until: 99999, scattered: { at: { x: 1, y: 0 }, ready: false } };
+    await A._delayed.landPending(flags.pending[0], game.combat);
+    assert.deepEqual(rolls, ["Secret"]);
+    assert.doesNotMatch(publicWith(w, /Slow volley lands/).join(" "), /Remnant/);
+    // reformed before a second volley lands: it counts
+    rem.actor.flags.undyingRemnant = { until: 99999, scattered: null }; rem.hidden = false; rolls.length = 0;
+    await A._delayed.landPending(flags.pending[0], game.combat);
+    assert.deepEqual(rolls.sort(), ["Remnant", "Secret"]);
+});
+test("round 27: a held Slow Shot on a target that scattered misses (no off-guard), and an old zone-save button for it rolls nothing", async () => {
+    const { w, r, s, rolls } = delayedWorld();
+    const rem = s.tokens.find((t) => t.id === "Remnant");
+    const added = []; rem.actor.createEmbeddedDocuments = async (k, d) => { added.push(...d); return d; };
+    rem.actor.flags.undyingRemnant = { until: 99999, scattered: { at: { x: 1, y: 0 }, ready: false } };
+    await A._delayed.landPending({ kind: "slow-shot", owner: r.u.uuid, from: { x: 0, y: 0, w: 1, h: 1 }, at: { x: 1, y: 0, w: 1, h: 1 }, targetId: "Remnant", outcome: "success" }, game.combat);
+    assert.deepEqual(added.length, 0);
+    assert.match(JSON.stringify(w.messages.at(-1)), /The target is gone/);
+    game.combat.getFlag = (m, k) => (k === "zones" ? [{ id: "z1", slug: "mold", owner: r.u.uuid, size: 10, x: 1, y: 0 }] : undefined);
+    await w.send("zoneSave", { zoneId: "z1", tokenId: "Remnant" });
+    assert.deepEqual(rolls, []);
+    assert.match(w.notices.at(-1) ?? "", /left the map/);
+});
+test("round 27: Slow Volley's launch card and a hanging shot's hit (movement and turn start) never name a hidden creature in public", async () => {
+    const { w, r, s } = delayedWorld();
+    await w.send("slowVolley", { actorUuid: r.u.uuid, targetIds: ["Remnant"] });
+    assert.deepEqual(publicWith(w, /Secret/), []);
+    assert.ok(w.messages.some((m) => m.whisper?.length && /Also marked: Secret/.test(m.content)));
+    const secret = s.tokens.find((t) => t.id === "Secret");
+    await w.send("hangShots", { actorUuid: r.u.uuid, points: [{ x: 2, y: 0 }, { x: 5, y: 0 }] });
+    await A._delayed.shotHits(s, r.flags.shots[0], secret);
+    assert.deepEqual(publicWith(w, /Secret/), []);
+    assert.ok(!w.messages.some((m) => !m.whisper?.length && /hanging shot hits/.test(m.content)));
+    // a visible creature's hit stays public
+    await A._delayed.shotHits(s, r.flags.shots[0], s.tokens.find((t) => t.id === "Remnant"));
+    assert.equal(publicWith(w, /A hanging shot hits Remnant/).length, 1);
+    // both spent: a new set, and the hidden creature again (the turn-start path calls the same shotHits)
+    await w.send("hangShots", { actorUuid: r.u.uuid, points: [{ x: 2, y: 0 }] });
+    await A._delayed.shotHits(s, r.flags.shots[0], secret);
+    assert.deepEqual(publicWith(w, /Secret/), []);
+});
+test("round 27: the Player's missing-stand Overwhelm warning shows the number (30, or 60 with Long Arm)", async () => {
+    for (const [la, ft] of [[false, 30], [true, 60]]) {
+        const w = world(), r = rangeWorld(w, la);
+        game.user = { id: "p1", isGM: false };
+        const [btn] = A.abilityButtons({ name: "Overwhelm", system: { slug: "overwhelm-burst", description: { value: "" } } }, r.u, (label, click) => ({ label, click }), { id: "m" });
+        await btn.click();
+        assert.match(w.notices.at(-1), new RegExp(`within ${ft} feet of the stand`));
+        assert.doesNotMatch(w.notices.at(-1), /\$\{/);
+    }
 });

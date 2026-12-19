@@ -451,6 +451,13 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
  */
 async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null, split = true }) {
     const dc = standDC(actor);
+    // (round 27) a scattered remnant left the map after the effect was aimed (a delayed volley, a held shot, an old save button):
+    // it's skipped here, at the moment of resolution, with a GM-only note; ordinary hidden creatures still resolve
+    const offMap = (tokens ?? []).filter((t) => t?.actor && !onMap(t));
+    if (offMap.length) {
+        await card(actor, `${title}: off the map (GM only)`, [`${names(offMap)}: scattered (Undying Remnant), not affected.`], { gmOnly: true });
+        tokens = tokens.filter((t) => !offMap.includes(t));
+    }
     // (12-19, Astra round 7) every requested save first: one without a result stops the resolution before any damage or condition
     const degrees = new Map(), byToken = new Map();
     const hiddenHere = tokens.filter((t) => t?.hidden && !HIDDEN_SPEAKERS.has(t.id)).map((t) => t.id);
@@ -605,7 +612,7 @@ OPS.slowShot = async ({ actorUuid, targetIds }) => {
     // the held attack: this actor's last attack roll
     const msg = game.messages.contents.findLast((m) => m.actor?.id === actor.id && m.flags.pf2e?.context?.type === "attack-roll");
     const ok = await addPending({ kind: "slow-shot", owner: actorUuid, turns: 1, from: sq(user), at: sq(target), targetId: target.id, messageId: msg?.id ?? null, outcome: msg?.flags.pf2e.context.outcome ?? null });
-    if (ok) await card(actor, `Slow Shot hangs in the air toward ${target.name}`, [`It lands at the start of ${actor.name}'s next turn if ${target.name} is still in the shot's line.`, msg ? `Held result: ${msg.flags.pf2e.context.outcome ?? "?"}.` : "Roll the Strike now; the card at your next turn reads its result."]);
+    if (ok) await card(actor, `Slow Shot hangs in the air toward ${shownName(target)}`, [`It lands at the start of ${actor.name}'s next turn if ${shownName(target)} is still in the shot's line.`, msg ? `Held result: ${msg.flags.pf2e.context.outcome ?? "?"}.` : "Roll the Strike now; the card at your next turn reads its result."]);
 };
 
 OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
@@ -617,7 +624,12 @@ OPS.slowVolley = async ({ actorUuid, targetIds, split, messageId }) => {
     if (split && (picked.length < 2 || M.tokenDistance(sq(picked[0]), sq(picked[1])) > 10)) return refuse("A split Volley needs two targeted creatures within 10 ft of each other.");
     const marked = split ? picked : canvas.scene.tokens.filter((t) => onMap(t) && (t.id === target.id || (!isAlly(t, actor) && !isUserSide(t, actor) && M.tokenDistance(sq(target), sq(t)) <= 5)));
     const ok = await addPending({ kind: "slow-volley", owner: actorUuid, turns: 1, split: !!split, marks: marked.map((t) => ({ id: t.id, ...sq(t) })) });
-    if (ok) await card(actor, `Slow volley loosed at ${names(picked)}${split ? " (split)" : ""}`, [`Lands at the start of your next turn on: ${names(marked)}.`, "A creature that moves more than 10 ft before then takes half."]);
+    // (round 27) players see visible creatures only; the full list goes to the GM
+    if (ok) {
+        const seenPicked = picked.filter((t) => !t.hidden), seenMarked = marked.filter((t) => !t.hidden), hidden = marked.filter((t) => t.hidden);
+        await card(actor, `Slow volley loosed${seenPicked.length ? ` at ${names(seenPicked)}` : ""}${split ? " (split)" : ""}`, [seenMarked.length ? `Lands at the start of your next turn on: ${names(seenMarked)}.` : "Lands at the start of your next turn.", "A creature that moves more than 10 ft before then takes half."]);
+        if (hidden.length) await card(actor, "Slow volley: hidden creatures (GM only)", [`Also marked: ${names(hidden)}.`], { gmOnly: true });
+    }
 };
 
 /* Slow Shot's hanging guard (9th): shots hanging in squares, kept in the scene's flags so they work out of combat too. */
@@ -636,17 +648,22 @@ OPS.hangShots = async ({ actorUuid, points }) => {
         (near ? ok : bad).push(p);
     }
     const mine = (x) => x.owner === owner || (!!stand && x.owner === stand.uuid);
-    const old = (scene.getFlag(MODULE_ID, "shots") ?? []).filter(mine);
-    const keepOld = old.slice(Math.max(0, old.length + ok.length - g.max));
-    for (const x of old.filter((y) => !keepOld.includes(y))) if (x.region) await scene.regions.get(x.region)?.delete();
+    // (round 27) "a new set as soon as the last shot is spent or expires": expired shots go first; while one of the pair's shots is
+    // still hanging, nothing is placed and nothing is removed
+    await expireShots(scene);
+    const live = (scene.getFlag(MODULE_ID, "shots") ?? []).filter(mine);
+    if (live.length) {
+        const mins = Math.max(1, Math.ceil((Math.max(...live.map((x) => x.until)) - game.time.worldTime) / 60));
+        return refuse(`Hanging Guard: ${live.length} of your shots ${live.length === 1 ? "is" : "are"} still hanging. You can place a new set once the last is spent or expires (at most ${mins} minute${mins === 1 ? "" : "s"}).`);
+    }
     const made = [];
     for (const p of ok.slice(0, g.max)) {
         const region = await drawArea({ label: "Hanging shot", point: p, radius: 0, square: true, user: actor, alpha: 0.15 });
         made.push({ id: foundry.utils.randomID(), owner, x: p.x, y: p.y, until: game.time.worldTime + g.seconds, region: region?.id ?? null });
     }
     const others = (scene.getFlag(MODULE_ID, "shots") ?? []).filter((x) => !mine(x));
-    await scene.setFlag(MODULE_ID, "shots", [...others, ...keepOld, ...made]);
-    const lines = [`${made.length} shot${made.length === 1 ? "" : "s"} hanging for ${g.seconds / 60} minute${g.seconds > 60 ? "s" : ""} (at most ${g.max}; older ones drop).`, "The first creature to enter a shot's square (ally or foe), or a foe that starts its turn in one, takes the hit: D piercing, basic Reflex."];
+    await scene.setFlag(MODULE_ID, "shots", [...others, ...made]);
+    const lines = [`${made.length} shot${made.length === 1 ? "" : "s"} hanging for ${g.seconds / 60} minute${g.seconds > 60 ? "s" : ""} (at most ${g.max}).`, `The first creature to enter a shot's square (ally or foe), or a foe that starts its turn in one, takes the hit: ${M.dice.D(lv)}d6 piercing, basic Reflex.`, "You can place a new set once the last of these is spent or expires."];
     if (bad.length) lines.push(`${bad.length} square${bad.length > 1 ? "s" : ""} out of reach (${range === 5 ? "adjacent to you or your stand" : `within ${range} ft of you or your stand`}): not placed.`);
     await card(actor, `${actor.name} leaves slowed shots hanging`, lines, { whisperGM: true });
 };
@@ -665,6 +682,8 @@ async function shotHits(scene, shot, t) {
     if (shot.region) await scene.regions.get(shot.region)?.delete();
     const actor = actorFrom(shot.owner), lv = lvOf(actor), g = M.hangingGuard(lv);
     const { lines } = await resolve({ actor, tokens: [t], title: "Hanging shot", damage: `(${M.dice.D(lv)}d6)[piercing]`, save: "reflex", outcome: (d) => (d === 0 && g?.offGuard ? { conditions: [["off-guard", 1]], timers: [["off-guard", "end-own"]], notes: ["off-guard until the end of its turn"] } : {}) });
+    // (round 27) a hidden creature: its rows (and the damage) went to the GM only, and no public card names it
+    if (t.hidden) return null;
     return card(actor, `A hanging shot hits ${t.name}`, lines);
 }
 let shotQueue = Promise.resolve();
@@ -696,7 +715,8 @@ OPS.meteor = async ({ actorUuid, point, size, openSky, indoors, follow, surge, w
 async function landPending(entry, combat) {
     const actor = actorFrom(entry.owner), lv = lvOf(actor), scene = combat?.scene ?? canvas.scene;
     if (entry.kind === "slow-shot") {
-        const t = scene.tokens.get(entry.targetId);
+        // (round 27) a target that scattered (Undying Remnant) since the shot left the map: the shot misses
+        const t0 = scene.tokens.get(entry.targetId), t = t0 && onMap(t0) ? t0 : null;
         const inLine = t && M.onLine(entry.from, entry.at, sq(t));
         const msg = entry.messageId ? game.messages.get(entry.messageId) : null;
         const out = msg?.flags.pf2e?.context?.outcome ?? entry.outcome;
@@ -711,7 +731,7 @@ async function landPending(entry, combat) {
         const tokens = [], half = {};
         for (const m of entry.marks) {
             const t = scene.tokens.get(m.id);
-            if (!t) continue;
+            if (!t || !onMap(t)) continue;   // (round 27) gone, or scattered since it was marked
             tokens.push(t);
             if (M.tokenDistance(m, sq(t)) > 10) half[t.id] = 0.5;
         }
@@ -2204,6 +2224,8 @@ OPS.zoneSave = async ({ zoneId, tokenId }) => {
     const combat = game.combat, z = (combat?.getFlag(MODULE_ID, "zones") ?? []).find((x) => x.id === zoneId), t = canvas.scene.tokens.get(tokenId);
     if (!z || !t) return;
     const actor = actorFrom(z.owner), lv = lvOf(actor), spec = M.zoneSpec(z.slug, lv, z.size);
+    // (round 27) an old save button for a creature that has since scattered (Undying Remnant): nothing to roll
+    if (!onMap(t)) return refuse(`${spec.label}: ${shownName(t)} has left the map (scattered); nothing was rolled.`);
     const ally = isAlly(t, actor) || isUserSide(t, actor);
     let o0;
     const { lines } = await resolve({
@@ -2217,6 +2239,7 @@ OPS.zoneSave = async ({ zoneId, tokenId }) => {
             return r;
         },
     });
+    if (t.hidden) return null;   // (round 27) a hidden creature's rows went on resolve's GM-only card
     return card(actor, `${spec.label}: ${t.name}`, lines);
 };
 
@@ -3009,7 +3032,7 @@ export function abilityButtons(item, actor, button, message = null) {
                 let gmRuling = false;
                 // (round 22) merged (Worn Stand): measured from the user's space
                 if (!standSource(actor)) {
-                    if (!game.user.isGM) return ui.notifications.warn("Overwhelm needs your stand's token on the scene (its burst is centred within ${abilityFt(actor, 30)} feet of the stand). Ask the GM.");
+                    if (!game.user.isGM) return ui.notifications.warn(`Overwhelm needs your stand's token on the scene (its burst is centred within ${abilityFt(actor, 30)} feet of the stand). Ask the GM.`);
                     gmRuling = await foundry.applications.api.DialogV2.confirm({ window: { title: "Overwhelm" }, content: `<p>The stand has no token on this scene, so the ${abilityFt(actor, 30)}-foot range can't be measured. Resolve it anyway (your ruling on range)?</p>` });
                     if (!gmRuling) return;
                 }
@@ -3533,3 +3556,6 @@ OPS.reform = async ({ actorUuid, point }) => {
     await actor.setFlag(MODULE_ID, "undyingRemnant", { until: f.until, scattered: null });
     return card(actor, `${actor.name} reforms (Undying Remnant)`, [`Back with ${hp} Hit Points.`]);
 };
+
+/** (round 27) for the unit tests: the delayed-impact and hanging-shot paths. */
+export const _delayed = { landPending, shotHits };
