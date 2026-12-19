@@ -229,7 +229,7 @@ async function payNow({ actorUuid, messageId, cost, use = false }) {
     const before = pool?.system?.resources?.focus?.value;
     // (12-19, Astra round 5) a free first use (Pull Across) is never charged: its card stays free, also after it's resolved
     const fu = firstUseOf(message.item, actorFrom(actorUuid), messageId);
-    if (fu?.free) return use ? { ok: true, free: true } : { ok: false, text: "This is the free first use this combat: no Stand Point to spend." };
+    if (fu?.free || message.getFlag(MODULE_ID, "free")) return use ? { ok: true, free: true } : { ok: false, text: "This is the free first use this combat: no Stand Point to spend." };
     const d = payDecision({ spent: message.getFlag(MODULE_ID, "spent"), used: message.getFlag(MODULE_ID, "used"), cost, use, paying: false, focus: before });
     if (d.act === "refuse") return { ok: false, text: d.text };
     if (d.act === "already") { if (d.markUsed) await message.setFlag(MODULE_ID, "used", true); return { ok: true, already: true }; }
@@ -376,14 +376,6 @@ OPS.payCard = async ({ actorUuid, messageId, cost, use, reqId, from }) => {
     if (reqId) game.socket.emit(SOCKET, { type: "payReply", reqId, to: from, ok: r.ok, text: r.text ?? "" });
     return r;
 };
-/** (12-19, Astra round 5) GM side: record a completed first use once per combat (a second resolution in the same combat changes nothing) */
-export async function markFirstUseDone({ ownerUuid, key, combat, messageId }) {
-    const owner = actorFrom(ownerUuid);
-    if (!owner || !key || !combat) return false;
-    if (owner.getFlag(MODULE_ID, `firstUse.${key}`)?.combat === combat) return false;
-    await owner.setFlag(MODULE_ID, `firstUse.${key}`, { combat, messageId: messageId ?? null });
-    return true;
-}
 /** Run an operation: here if this is the active GM, else on the GM's client. */
 export function run(op, args = {}) {
     if (isGM()) return OPS[op](args);
@@ -1994,6 +1986,7 @@ async function resolveDialog(item, actor, parsed, message = null) {
     // (12-19, Astra round 5) a first use (Pull Across) is one decision for the save, the stun and the price: available until a resolution
     // of the ability completes in this combat, for the user (parent card, action card and the stand's mirror share it)
     const fu = firstUseOf(item, actor, message?.id);
+    const openCombat = game.combat?.id ?? null;
     const firstUse = !!fu, usedThisCombat = !!fu && !fu.available;
     // (12-19, Astra/crew review) Restore's Reassemble and Reassembling Strike: Reassemble's own outcomes plus its passives
     // (off-guard on a failure from 5th, clumsy 1 from 9th). The Strike resolves Reassemble on a hit with no extra actions.
@@ -2075,7 +2068,8 @@ async function resolveDialog(item, actor, parsed, message = null) {
     const chosen = r.save === "none" ? null : parsed.checks[Number(r.save)];
     const traits = chosen?.incap ? ["incapacitation"] : [];
     // (12-19, Astra round 5) the first use is marked by the GM once the resolution completes (never on a cancel or an empty target list)
-    const firstUseMark = fu?.available && game.combat ? { ownerUuid: fu.owner.uuid, key: fu.key, combat: game.combat.id, messageId: message?.id ?? null } : null;
+    // (12-19, Astra round 6) and the GM rechecks it before rolling: the combat the dialog was opened in, and whether it was the first use
+    const firstUseMark = fu ? { ownerUuid: fu.owner.uuid, key: fu.key, combat: openCombat, first: !!fu.available, messageId: message?.id ?? null } : null;
     try { await resolveChosen(item, actor, parsed, T, apply, cols, strikeLike, r, traits, firstUseMark); }
     catch (e) { console.error(MODULE_ID, e); ui.notifications.error(`Resolve failed: ${e.message}`); }
 }
@@ -2119,7 +2113,52 @@ OPS.overwhelm = async ({ actorUuid, point, gmRuling = false }) => {
         `Counts as one attack toward the multiple attack penalty you and your stand share (the save ignores it). ${M.mapGuide(n)}`,
         ...(gmRuling ? ["Range: GM's ruling (no stand token on the scene)."] : [])]);
 };
-OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], firstUseMark = null, fail, crit, timer }) => {
+/** (12-19, Astra round 6) a GM-side refusal: told to the GM, and to the player who sent the request */
+function notice(from, text) {
+    ui.notifications?.warn?.(text);
+    if (from && from !== game.user?.id) game.socket?.emit?.(SOCKET, { type: "notice", to: from, text });
+}
+/* (12-19, Astra round 6) First uses resolve one at a time per user and ability on the GM's client. Before anything is rolled the GM
+ * rechecks the dialog against the record: same combat as when it was opened, and still the first use if it was opened as one (or no
+ * longer, if it wasn't). The first use is claimed before the roll and given back if the resolution doesn't complete. */
+const FIRST_USE_CHAIN = new Map();
+function firstUseQueue(id, fn) {
+    const run = (FIRST_USE_CHAIN.get(id) ?? Promise.resolve()).then(fn);
+    FIRST_USE_CHAIN.set(id, run.catch(() => {}));
+    return run;
+}
+export function firstUseStale(mark, record, combatId) {
+    const first = mark.first !== false;
+    if ((mark.combat ?? null) !== (combatId ?? null)) return "the combat changed since its Resolve dialog was opened";
+    const available = !!combatId && record?.combat !== combatId;
+    if (first && !available) return "this combat's free first use was already resolved";
+    if (!first && available) return "this is now the free first use";
+    return null;
+}
+OPS.resolveGeneric = async (args) => {
+    const { targetIds, title, firstUseMark: mark = null, from = null } = args;
+    // (12-19, Astra round 6) only targets still on the scene, with an actor; none left: nothing is rolled, posted or used up
+    if (!toks(targetIds).some((t) => t.actor)) {
+        notice(from, `${title}: none of its targets is on the scene any more. Nothing was rolled${mark && mark.first !== false ? "; the free first use is still available" : ""}.`);
+        return null;
+    }
+    if (!mark) return resolveGenericNow(args);
+    return firstUseQueue(`${mark.ownerUuid}:${mark.key}`, async () => {
+        const owner = actorFrom(mark.ownerUuid), path = `firstUse.${mark.key}`;
+        const before = owner?.getFlag(MODULE_ID, path) ?? null;
+        const stale = firstUseStale(mark, before, game.combat?.id ?? null);
+        if (stale) { notice(from, `${title}: ${stale}. Nothing was rolled. Open Resolve again for the right save, outcomes and cost.`); return null; }
+        const first = mark.first !== false && !!mark.combat;
+        if (first) await owner.setFlag(MODULE_ID, path, { combat: mark.combat, messageId: mark.messageId ?? null });
+        let done;
+        try { done = await resolveGenericNow(args); }
+        catch (e) { if (first) await owner.setFlag(MODULE_ID, path, before).catch(() => {}); throw e; }
+        // the card it came from keeps its free receipt, also after the combat ends
+        if (first && mark.messageId) await game.messages.get(mark.messageId)?.setFlag(MODULE_ID, "free", true).catch(() => {});
+        return done;
+    });
+};
+async function resolveGenericNow({ actorUuid, title, targetIds, save, basic, damage, byDegree = null, strike = false, results = null, traits = [], fail, crit, timer }) {
     const actor = actorFrom(actorUuid);
     // (older clients send fail/crit/timer: failure list, critical-failure list, one timer)
     if (!byDegree) byDegree = { 1: (fail ?? []).map(([s, v]) => [s, v, timer]), 0: (crit?.length ? crit : fail ?? []).map(([s, v]) => [s, v, timer]) };
@@ -2128,10 +2167,8 @@ OPS.resolveGeneric = async ({ actorUuid, title, targetIds, save, basic, damage, 
         outcome: (d, t) => M.genericOutcome({ save, strike, results, byDegree }, d, t?.id),
     });
     const lasting = Object.values(byDegree).flat().filter(([, , t]) => t);
-    // (12-19, Astra round 5) the resolution completed: this combat's first use is spent, and the card it came from stays the free one
-    if (firstUseMark) await markFirstUseDone(firstUseMark);
     return card(actor, `${title}: resolved on the targets`, [...lines, ...(lasting.length ? ["Timed conditions come off by themselves."] : [])]);
-};
+}
 
 // (2026-12-12 Cole 14:17Z "in the module can you make boost eidolon apply the damage bonus") Boost Eidolon cast from Link Spells: PF2e's
 // own effect needs an eidolon's unarmed weapon, which a stand's Strikes (NPC attacks) never are, so the bonus never landed. On the cast the

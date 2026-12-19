@@ -85,6 +85,8 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => {
     game.socket.on(SOCKET, (data) => {
         if (data?.type === "payReply") { if (data.to === game.user.id) payReply(data); return; }
+        // (12-19, Astra round 6) a GM refusal meant for this player (a stale first-use dialog, no target left)
+        if (data?.type === "notice") { if (data.to === game.user.id) ui.notifications.warn(data.text); return; }
         if (game.user !== game.users.activeGM) return;
         if (data?.type === "toggle") toggleStand(data.userUuid).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "build") buildFromSocket(data).catch((e) => console.error(MODULE_ID, e));
@@ -237,10 +239,10 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
         const spent = message.getFlag(MODULE_ID, "spent");
         // (12-19, Astra round 5) the first use each combat costs no Stand Point (Pull Across): no Spend button on that card
         const fu = firstUseOf(item, actor, message.id);
-        if (!spent && fu?.free) {
+        if (!spent && (fu?.free || message.getFlag(MODULE_ID, "free"))) {
             const note = document.createElement("span");
             note.style.cssText = "flex:1 1 auto;text-align:center;opacity:.8";
-            note.textContent = fu.available ? "Free: first use this combat" : "Free: this combat's first use";
+            note.textContent = fu?.available ? "Free: first use this combat" : "Free: first use (resolved)";
             row.append(note);
         } else if (spent) {
             const note = document.createElement("span");
