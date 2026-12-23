@@ -416,7 +416,7 @@ export function standFeatures() {
         tags: ["stand-body"],
         description: enrichBlockNoDice(
             [
-                "*Put this on your stand's actor, not on the Stand User.*",
+                "*Put this on your stand's actor, not on the Stand User. A suicidal stand has it on its own sheet.*",
                 "A stand is ghostly. It has resistance to all damage equal to half its level (minimum 1), except force, spirit and ghost touch damage, and its unarmed Strikes have the ghost touch property, so stands hurt each other and ghosts at full strength.",
             ].join("\n\n"),
         ),

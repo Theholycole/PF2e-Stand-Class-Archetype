@@ -8,7 +8,7 @@ export const isLocked = (item) => item?.type === "effect" && LOCKED.some((flag) 
 export function registerEffectLock() {
     Hooks.on("preDeleteItem", (item, options) => {
         if (!isLocked(item) || options?.[MODULE_ID]?.builder) return true;
-        ui.notifications.warn(`${item.name} is kept by the Stand module and can't be deleted. To change or reset it, press Rebuild stand on the Manifest card.`);
+        ui.notifications.warn(`${item.name} is kept by the Stand module and can't be deleted. To change or reset it, press ${item.getFlag?.(MODULE_ID, "oneBody") ? "Stand builder at the top of the sheet" : "Rebuild stand on the Manifest card"}.`);
         return false;
     });
 }

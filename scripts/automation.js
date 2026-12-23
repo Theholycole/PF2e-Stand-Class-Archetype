@@ -10,6 +10,8 @@
 // against the user's stand DC; damage is rolled once and applied per creature by its degree of success, through PF2e's
 // applyDamage, so resistances and weaknesses apply. What a card can't know (who the area really spares, cover, "the GM decides")
 // stays with the GM: every card lists what it did.
+import { isOneBody, oneBodyStrikes } from "./one-body.js";
+import { boostRules } from "./one-body-math.js";
 import * as M from "./automation-math.js";
 import * as P from "./placement-math.js";
 import { payDecision } from "./cost-math.js";
@@ -36,6 +38,7 @@ function sq(t) {
 }
 const tokenOf = (actor, scene = canvas.scene) => scene?.tokens.find((t) => t.actor?.id === actor?.id) ?? null;
 function standActor(user) {
+    if (isOneBody(user)) return null;   // (Cole 12-23) a Suicidal stand is its user: never a second actor, even a stale link
     const uuid = user?.getFlag(MODULE_ID, "stand");
     return uuid ? fromUuidSync(uuid) : null;
 }
@@ -47,6 +50,7 @@ function userActor(stand) {
  *  standing in for a missing or unresolved link. */
 export function resolvedStand(actor) {
     if (!actor) return null;
+    if (isOneBody(actor)) return actor;   // you are the stand
     // (12-19, Astra round 3 P5) only a pair that resolves and points both ways, from either sheet (the same test as the link checks)
     const stand = actor.type === "character" ? standActor(actor) : actor;
     const user = actor.type === "character" ? actor : userActor(actor);
@@ -54,6 +58,10 @@ export function resolvedStand(actor) {
     return reciprocal(user.uuid, stand.getFlag(MODULE_ID, "user"), user.getFlag(MODULE_ID, "stand"), stand.uuid) ? stand : null;
 }
 /** Ranges are measured from the stand: its token if it's on the scene, else the user's. */
+/** (Cole 12-23) "Your stand": the linked stand, or yourself when you are the stand (Suicidal). */
+const standBody = (user) => (isOneBody(user) ? user : standActor(user));
+/** The stand's own Strikes' traits and first damage, from its attack items or a one-body character's prepared Strikes. */
+const standStrikeTraits = (stand) => (isOneBody(stand) ? oneBodyStrikes(stand).map((a) => a.item) : stand?.itemTypes?.melee ?? []).flatMap((m) => m.system.traits.value);
 const sourceToken = (user) => tokenOf(standActor(user)) ?? tokenOf(user);
 const standDC = (actor) => actor?.getStatistic?.("stand")?.dc?.value ?? 10 + (actor?.level ?? 0);
 const lvOf = (actor) => actor?.level ?? 1;
@@ -2166,7 +2174,7 @@ OPS.freeUse = async ({ actorUuid, key, label, messageId }) => {
     // (round 33) only on the action's own card: a receipt on a card with other paid actions would waive them too
     if (r.ok && !r.pay && messageId && game.combat?.started && COMBAT_FREE_CARDS[game.messages.get(messageId)?.item?.system?.slug] === key) await keepFreeReceipt(firstUseOwner(actor) ?? actor, messageId, actor);
     if (key === "accelerate-quicken") {
-        const stand = standActor(actor);
+        const stand = standBody(actor);
         if (stand) await putEffect(stand, "Effect: Accelerated", { flags: { origin: actor.uuid } });
         lines.push(`${stand?.name ?? "Your stand"} is quickened for 1 minute (the extra action only to Stride, Step or Strike${lvOf(actor) >= 13 ? "; from 13th, any action" : ""}).`);
     }
@@ -2189,7 +2197,7 @@ OPS.skip = async ({ actorUuid, targetIds = [], messageId }) => {
         // (round 35) off-guard to the stand's Strikes only: an effect on the stand that makes that creature off-guard against its Strikes
         // (PF2e's EphemeralEffect, matched by the creature's signature). No condition on the creature, so everyone else's attacks and any
         // off-guard it has from elsewhere are untouched; the effect (only it) ends after your next turn.
-        const stand = standActor(actor), skipId = foundry.utils.randomID();
+        const stand = standBody(actor), skipId = foundry.utils.randomID();
         const sig = t.actor.signature ?? t.actor.uuid;
         if (stand) {
             await stand.createEmbeddedDocuments("Item", [{ type: "effect", name: `Effect: Skipped (${t.actor.name})`, img: "icons/svg/clockwork.svg",
@@ -2403,6 +2411,8 @@ OPS.pull = async ({ actorUuid, targetIds, mode }) => {
     // (round 25) Long Arm doubles the range a target can be in; the pull itself stays ${reach} feet
     const range = abilityFt(actor, reach);
     if (mode === "self") {
+        // (book, Remnant) one body: the pull toward the stand is a move through the space you just erased
+        if (isOneBody(user)) return card(user, `${user.name} moves through the erased space`, ["Move up to 20 feet in a straight line through the space you just erased: move your token. This doesn't trigger reactions."]);
         if (!standT || !userT) return refuse("Both you and your stand need tokens on the scene.");
         const dest = M.pullDestination(sq(standT), sq(userT), reach);  // (12-17 book) "your pulls reach 30 ft" at 9th
         await displace(scene, [{ id: userT.id, ...dest }]);
@@ -2567,6 +2577,14 @@ async function refreshFog(combat) {
 /* ---------- group 6: minions ---------- */
 
 function standStrike(user) {
+    // (Cole 12-23) you are the stand: its Strike as built, with your handwraps' runes
+    if (isOneBody(user)) {
+        const a = oneBodyStrikes(user)[0], base = a?.item?.system?.damage;
+        if (!a) return null;
+        const flat = (a.item.rule?.item?.system?.rules ?? []).find((r) => r.slug === "stand-damage-1")?.value ?? 0;
+        const dice = `${base.dice}${base.die}`, plus = (n) => (n > 0 ? `+${n}` : n < 0 ? `${n}` : "");
+        return { attack: a.totalModifier ?? 0, damage: `${dice}${plus(flat)}`, damageMinus4: `${dice}${plus(Math.max(0, flat - 4))}`, flat, damageType: base.damageType };
+    }
     const stand = standActor(user);
     const strike = stand?.itemTypes?.melee?.[0];
     if (!strike) return null;
@@ -3493,7 +3511,7 @@ export function firstUseOf(item, actor, messageId = null) {
 function standReachTo(user, target) {
     // (round 22) merged (Worn Stand): the stand reaches from its user's space
     const stand = resolvedStand(user), st = stand ? (wornMerged(typeUser(user)) ? tokenOf(typeUser(user)) : tokenOf(stand)) : null, t = target?.document ?? target;
-    const reach = Math.max(5, ...(stand?.itemTypes?.melee ?? []).flatMap((m) => m.system.traits.value).map((tr) => Number(tr.match(/^reach-(\d+)$/)?.[1] ?? 0)));
+    const reach = Math.max(5, ...standStrikeTraits(stand).map((tr) => Number(tr.match(/^reach-(\d+)$/)?.[1] ?? 0)));
     if (!st || !t) return { stand, d: null, reach };
     const h = M.tokenDistance(sq(st), sq(t)), v = Math.abs((st.elevation ?? 0) - (t.elevation ?? 0));
     return { stand, d: v ? M.feetFor(Math.round(h / 5), Math.round(v / 5)) : h, reach };
@@ -3983,6 +4001,13 @@ Hooks.on("createChatMessage", (message) => {
 async function boostStand(user) {
     const stand = standActor(user);
     const origin = user.uuid;
+    // (Cole 12-23) you are the stand: the bonus is on your own sheet, on the stand's Strikes only
+    if (isOneBody(user)) {
+        const old = user.itemTypes.effect.filter((e) => /^Spell Effect: (Reinforce|Boost) Eidolon$/.test(e.name)).map((e) => e.id);
+        if (old.length) await user.deleteEmbeddedDocuments("Item", old);
+        await putEffect(user, "Effect: Boost Eidolon (Stand)", { flags: { origin }, data: { system: { rules: boostRules() } } });
+        return;
+    }
     if (stand) {
         const old = stand.itemTypes.effect.filter((e) => /^Spell Effect: (Reinforce|Boost) Eidolon$/.test(e.name)).map((e) => e.id);
         if (old.length) await stand.deleteEmbeddedDocuments("Item", old);

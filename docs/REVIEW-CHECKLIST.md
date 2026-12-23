@@ -256,3 +256,10 @@ Check each before sending a milestone. Each line has a test or a live check.
   - One calculation for a level-based cost (count, icon, text), shared by every writer (level sync and refresh); never a second copy. A custom held image is kept; only PF2e's default action icon follows the count. Test default and custom icons on legacy and current copies, refreshing twice, then level down.
   - What a player reads first must match the badge: the first glyph and its cost bracket say the current cost ("1 action at your level; base cost 2 actions, ..."), with the level progression kept as reference, and the compendium's own text at the base count. Check the expanded text and a newly posted card body on both sheets, before and after the level change, not only the header or the item data.
   - Check the native sheet before adding rows to it: PF2e 8.6 lists passive actions under Free Actions, so the module's Passives list removes PF2e's row for its own passives (scoped to module items; real free actions, other passives and the Free Actions header with its controls stay). Inspect row IDs and the actor's items on a fresh character, and take a fresh screenshot.
+- One body (Cole 12-23, "the user becomes the stand instead of generating a new one"):
+  - A Suicidal character is its own stand: no second actor is made, linked or looked up, even with a stale link (isOneBody first, then the link).
+  - The character never gets the eidolon or minion trait: PF2e keeps both out of the initiative order.
+  - Modifiers made by one effect need a slug each: PF2e keeps one of two that share a slug, even when the kept one doesn't apply. Read every Strike's total live, not only the first.
+  - PF2e refuses a Strike rule with an unlisted item tag, and only logs it. Check the prepared Strikes, not the stored rules.
+  - A module item taken off a sheet on purpose stays off after a reload: the grant repair must know about it. Test a second reload.
+  - Test the change of type in both directions.

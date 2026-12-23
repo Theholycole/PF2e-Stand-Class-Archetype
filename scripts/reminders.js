@@ -3,6 +3,8 @@
 // a stand manifesting) and, when one of a character's Stand reactions or free actions could trigger, whispers its owners a
 // short card: the action, its trigger, what just happened and a button that posts the action. Reminders never spend
 // anything or roll anything; the player decides. Which events each action listens for is in scripts/reminder-math.js.
+import { isOneBody } from "./one-body.js";
+import { STRIKE_SLUGS } from "./one-body-math.js";
 import { contextLines } from "./context-math.js";
 import { costAt } from "./cost-math.js";
 import { tokenDistance } from "./automation-math.js";
@@ -35,7 +37,7 @@ export function registerReminderSettings() {
 
 /* ---------- who holds what ---------- */
 
-const standOf = (a) => { const u = a?.getFlag(MODULE_ID, "stand"); return u ? fromUuidSync(u) : null; };
+const standOf = (a) => { if (isOneBody(a)) return null; const u = a?.getFlag(MODULE_ID, "stand"); return u ? fromUuidSync(u) : null; };
 const userOf = (a) => { const u = a?.getFlag(MODULE_ID, "user"); return u ? fromUuidSync(u) : null; };
 const tokenOf = (actor, scene) => (actor ? scene?.tokens.find((t) => t.actor?.id === actor.id) ?? null : null);
 const sq = (t) => { const g = t.parent?.grid.size ?? 100; return { x: Math.round(t.x / g), y: Math.round(t.y / g), w: t.width ?? 1, h: t.height ?? 1 }; };
@@ -86,6 +88,8 @@ function distFrom(token, holder) {
     return { self: feet(token, self), stand: feet(token, stand) };
 }
 function ctxFor(holder, scene) {
+    // (Cole 12-23) a Suicidal stand is its user: "your stand" is you, always beside you
+    if (isOneBody(holder)) return { oneBody: true, standToSelf: 0, standReach: holder.system?.attributes?.reach?.base ?? 5, level: holder.level ?? 0 };
     const self = tokenOf(holder, scene), st = tokenOf(standOf(holder), scene);
     return { standToSelf: self && st ? feet(self, st) : null, standReach: standOf(holder)?.system?.attributes?.reach?.base ?? 5, level: holder.level ?? 0 };
 }
@@ -157,7 +161,8 @@ Hooks.on("createChatMessage", (message) => {
     const roller = message.token ?? tokenOf(message.actor, canvas.scene);
     if (ctx.type === "damage-roll") {
         // a stand's Strike dealt damage: its user's "your stand's Strike damages a creature" actions
-        const user = userOf(message.actor);
+        const one = isOneBody(message.actor) && STRIKE_SLUGS.includes(message.item?.slug);
+        const user = one ? message.actor : userOf(message.actor);
         if (user && /strike|melee|weapon/.test(`${ctx.options?.join(" ")} ${message.item?.type}`))
             dispatch((h) => (h.id === user.id ? { kind: "standStrikeDamage" } : null), {}, message.id);
         return;

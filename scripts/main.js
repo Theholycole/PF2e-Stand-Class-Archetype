@@ -23,6 +23,7 @@ import { registerStandPassives } from "./stand-passives.js";
 import { registerColonyFlank } from "./colony-flank.js";
 import { registerStandAlliance } from "./stand-alliance.js";
 import { registerActionCosts } from "./action-cost.js";
+import { isOneBody, registerOneBody } from "./one-body.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -32,7 +33,7 @@ registerLinkSpells();
 // (0.5.28) the stand actor carries its user's stand DC (scripts/stand-dc.js)
 registerStandDC();
 // (0.5.28) open the linked sheet, link by drag and drop, the user's Stand Points on the stand's sheet (scripts/stand-link.js)
-registerStandLink({ linkStand, standOf, userOf, setOutOfSight });
+registerStandLink({ linkStand, standOf, userOf, setOutOfSight, buildStand });
 registerStandPairs({ standOf, userOf });
 Hooks.once("setup", registerActionContext);  // (12-19, after PF2e sets its Item class) Stand Ability child context boxes (scripts/action-context.js)
 // (0.5.28) the stand picks up its user's runes (scripts/stand-runes.js)
@@ -45,6 +46,8 @@ registerStandPassives();
 registerColonyFlank();
 registerStandAlliance();
 registerActionCosts();
+// (Cole 12-23) a Suicidal stand is its user: one sheet, one token (scripts/one-body.js)
+registerOneBody({ standOf: linkedStand, runsHere });
 registerStandElements({ standOf, userOf, runsHere });
 
 Hooks.once("init", () => {
@@ -115,9 +118,15 @@ Hooks.once("ready", () => {
 /* Linking                                      */
 /* -------------------------------------------- */
 
-function standOf(user) {
+/** The separate stand actor a character's link names (a Suicidal character may still have one from an older version). */
+function linkedStand(user) {
     const uuid = user?.getFlag(MODULE_ID, "stand");
     return uuid ? fromUuidSync(uuid) : null;
+}
+
+/** The user's separate stand; none when the character is its own stand (Suicidal). */
+function standOf(user) {
+    return isOneBody(user) ? null : linkedStand(user);
 }
 
 function userOf(stand) {
@@ -133,6 +142,7 @@ function runsHere(userId, ...docs) {
 }
 
 async function linkStand(user, stand) {
+    if (isOneBody(user)) return ui.notifications.warn(`${user.name} is a Suicidal stand: the character is the stand, so there is no second actor to link.`);
     await user.setFlag(MODULE_ID, "stand", stand.uuid);
     await stand.setFlag(MODULE_ID, "user", user.uuid);
     ui.notifications.info(`${stand.name} is now ${user.name}'s stand.`);
@@ -143,6 +153,7 @@ async function linkStand(user, stand) {
 /** A basic NPC actor for the stand: the user's level and HP, the Ghostly Stand Body, the stand's size. Strikes and
  *  grades are filled in by the player, as with an eidolon. */
 async function createStand(user) {
+    if (isOneBody(user)) return buildStand(user);   // the character is the stand
     const body = await fromUuid(`${FEATURES}.${await bodyId()}`);
     const hp = user.system.attributes.hp;
     const stand = await Actor.create({
@@ -340,7 +351,10 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
             }));
         }
     }
-    if (owner && item.system.slug === "manifest-stand") {
+    // (Cole 12-23) a Suicidal character is the stand: nothing to manifest; its type's cards build or rebuild it
+    if (owner && isOneBody(actor)) {
+        if (["suicidal-stand", "remnant", "stand-apex", "manifest-stand"].includes(item.system.slug)) row.append(button(actor.getFlag(MODULE_ID, "build") ? "Rebuild stand (on this sheet)" : "Build stand (on this sheet)", () => buildStand(actor)));
+    } else if (owner && item.system.slug === "manifest-stand") {
         const stand = standOf(actor);
         if (stand) {
             row.append(button(`Manifest / unmanifest ${stand.name}`, () => requestToggle(actor)));
@@ -424,7 +438,7 @@ async function setOutOfSight(stand, away) {
 
 /** Open the guided stand builder for a user actor (creates the stand, or updates the linked one). */
 function buildStand(user) {
-    return openBuilder(user, { stand: standOf(user), getStand: () => standOf(user), linkStand, requestBuild });
+    return openBuilder(user, { stand: linkedStand(user), getStand: () => linkedStand(user), linkStand, requestBuild });
 }
 
 /** A player who can't create actors sends the finished build to the GM, who creates the stand. */
@@ -442,7 +456,7 @@ function requestBuild(user, build) {
 
 async function buildFromSocket({ userUuid, build }) {
     const user = await fromUuid(userUuid);
-    if (user) await applyBuild(user, build, { stand: standOf(user), linkStand });
+    if (user) await applyBuild(user, build, { stand: linkedStand(user), linkStand });
 }
 
 // When the Stand User feature lands on a character, offer the builder to the player who added it.
@@ -463,7 +477,7 @@ Hooks.on("createItem", (item, options, userId) => {
 Hooks.on("updateActor", (actor, changes, options, userId) => {
     const level = foundry.utils.getProperty(changes, "system.details.level.value");
     if (level === undefined || game.user.isGM || !actor.isOwner) return;
-    const build = standOf(actor)?.getFlag(MODULE_ID, "build");
+    const build = (isOneBody(actor) ? actor : standOf(actor))?.getFlag(MODULE_ID, "build");
     if (!build) return;
     const due = [5, 10, 15, 17, 20].some((at) => level >= at && (at === 17 ? !build.transcendPicked : !(build.boosts?.[at]?.length === 4)));
     if (due) setTimeout(() => {
@@ -477,7 +491,7 @@ Hooks.once("ready", () => {
     if (game.user !== game.users.activeGM) return;
     for (const stand of game.actors) {
         const build = stand.getFlag(MODULE_ID, "build"), user = userOf(stand);
-        if (!build || !user || stand.itemTypes.effect?.some((e) => e.getFlag(MODULE_ID, "power"))) continue;
+        if (!build || !user || isOneBody(user) || stand.itemTypes.effect?.some((e) => e.getFlag(MODULE_ID, "power"))) continue;
         applyBuild(user, build, { stand, linkStand }).catch((e) => console.error(MODULE_ID, e));
     }
 });
@@ -576,9 +590,9 @@ const isStandUser = (a) => a?.type === "character" && a.items.some((i) => STAND_
 async function prepareShell(actor) {
     if (game.user !== game.users.activeGM || !isStandUser(actor)) return;
     const pending = actor.getFlag(MODULE_ID, "pendingBuild");
-    if (!standOf(actor) && (pending || game.settings.get(MODULE_ID, "standShells"))) await createStand(actor);
+    if (!isOneBody(actor) && !standOf(actor) && (pending || game.settings.get(MODULE_ID, "standShells"))) await createStand(actor);
     if (pending) {
-        await applyBuild(actor, pending, { stand: standOf(actor), linkStand });
+        await applyBuild(actor, pending, { stand: linkedStand(actor), linkStand });
         await actor.unsetFlag(MODULE_ID, "pendingBuild");
     }
     // (0.5.11) a stand a player made alone joins the user's party when a GM logs in

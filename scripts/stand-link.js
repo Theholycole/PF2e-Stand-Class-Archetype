@@ -3,6 +3,7 @@
 // 2. dropping one actor onto the other's sheet links them (a user character and a stand NPC, after a confirm);
 // 3. the stand's sheet shows its user's Stand Points (with − / + for the user's owners), and a surge's "Spend Stand Point" button on a
 //    stand's card spends the user's points (main.js, standPointPool).
+import { isOneBody } from "./one-body.js";
 const MODULE_ID = "pf2e-stand-class-archetype";
 
 let api = null;  // { linkStand, standOf, userOf } from main.js
@@ -16,6 +17,7 @@ export function standPointPool(actor) {
     return actor;
 }
 
+const oneBody = (actor) => actor?.type === "character" && isOneBody(actor);
 const otherOf = (actor) => (actor?.type === "character" ? api.standOf(actor) : api.userOf(actor)) ?? null;
 const isStandActor = (actor) => actor?.type === "npc" && (actor.system?.traits?.value?.includes("stand") || actor.items.some((i) => i.system?.slug === "ghostly-stand-body"));
 const isUserActor = (actor) => actor?.type === "character";
@@ -23,6 +25,8 @@ const el = (html) => (html instanceof HTMLElement ? html : html?.[0] ?? null);
 
 function headerButtons(sheet, buttons) {
     const actor = sheet.actor;
+    // (Cole 12-23) a Suicidal character is the stand: its own sheet rebuilds it
+    if (oneBody(actor) && actor.isOwner) buttons.unshift({ label: "Stand builder", class: "stand-rebuild", icon: "fa-solid fa-person-rays", onclick: () => api.buildStand(actor) });
     const other = otherOf(actor);
     if (!other || !other.testUserPermission(game.user, "LIMITED")) return;
     buttons.unshift({
@@ -41,6 +45,7 @@ async function dropLink(target, data) {
     const user = isUserActor(target) ? target : isUserActor(dropped) ? dropped : null;
     const stand = isStandActor(target) ? target : isStandActor(dropped) ? dropped : null;
     if (!user || !stand) return true;  // not a user–stand pair: the sheet's own drop goes on
+    if (oneBody(user)) { ui.notifications.warn(`${user.name} is a Suicidal stand: the character is the stand, so there is no second actor to link.`); return false; }
     if (!user.isOwner || !stand.isOwner) { ui.notifications.warn("To link them you must own both the character and the stand."); return false; }
     // (12-19, Astra S3) "already" only for a link that points both ways; a one-way link is repaired by this drop
     if (api.standOf(user) === stand && api.userOf(stand) === user) { ui.notifications.info(`${stand.name} is already ${user.name}'s stand.`); return false; }

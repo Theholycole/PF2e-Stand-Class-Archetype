@@ -25,9 +25,10 @@ export const repairable = (rule) => rule?.key === "GrantItem" && typeof rule.uui
  * @param {object} granter  the granter, as toObject(): { _id, system: { rules }, flags: { pf2e: { itemGrants } } }
  * @param {object[]} items  the actor's items: { _id, type, name, slug, sourceId, grantedBy } (grantedBy = flags.pf2e.grantedBy.id)
  * @param {(uuid: string) => string|null} nameOf  the slug or name of the item a uuid points to (for naming a link)
+ * @param {(rule: object) => boolean} unwanted  a grant this actor is meant to be without (a one-body stand's Manifest Stand)
  * @returns {null | { rules, itemGrants, grantedBy: {_id, id, onDelete}[], create: {uuid, flag}[] }}  null when nothing is wrong
  */
-export function repairGrants(granter, items, nameOf = () => null) {
+export function repairGrants(granter, items, nameOf = () => null, unwanted = () => false) {
     const rules = clone(granter?.system?.rules ?? []);
     const grants = clone(granter?.flags?.pf2e?.itemGrants ?? {});
     const byId = new Map(items.map((item) => [item._id, item]));
@@ -50,10 +51,10 @@ export function repairGrants(granter, items, nameOf = () => null) {
     const broken = indexes.some((i) => {
         const rule = rules[i], link = rule.flag ? grants[rule.flag] : null, item = target.get(i);
         if (!rule.flag || flags.filter((f) => f === rule.flag).length > 1) return true;
-        if (link && !byId.has(link.id)) return true;
+        if (link && !byId.has(link.id)) return !unwanted(rule);
         if (link && byId.get(link.id).sourceId !== rule.uuid) return true;
         if (item && (!link || link.id !== item._id)) return true;
-        if (!item && !rule.predicate?.length) return true;
+        if (!item && !rule.predicate?.length && !unwanted(rule)) return true;
         return false;
     });
     if (!broken) return null;
@@ -71,7 +72,7 @@ export function repairGrants(granter, items, nameOf = () => null) {
         if (item) {
             out.itemGrants[flag] = { id: item._id, onDelete: "detach" };
             if (item.grantedBy !== granter._id) out.grantedBy.push({ _id: item._id, id: granter._id, onDelete: PHYSICAL.has(item.type) ? "detach" : "cascade" });
-        } else if (!rules[i].predicate?.length) {
+        } else if (!rules[i].predicate?.length && !unwanted(rules[i])) {
             out.create.push({ uuid: rules[i].uuid, flag });
         }
     }

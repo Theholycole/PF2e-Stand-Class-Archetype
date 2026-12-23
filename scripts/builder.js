@@ -2,6 +2,8 @@ import { syncElements } from "./stand-elements.js";
 // Stand builder: a guided form that asks every question a stand needs (type, name, size, key attribute, the six
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
+import { leaveOneBody, retireStand, syncOneBody } from "./one-body.js";
+import { isOneBodyType } from "./one-body-math.js";
 import { standSight } from "./stand-vision.js";
 import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, colonyAreaWeakness, outOfSightHp, standStats, strikeOverridesApply } from "./stand-math.js";
 
@@ -30,7 +32,7 @@ function defaults(user, stand) {
             type: t,
             name: `${user.name}'s Stand`,
             img: user.img,
-            size: TYPES[t].sizes[0],
+            size: isOneBodyType(t) && TYPES[t].sizes.includes(user.size) ? user.size : TYPES[t].sizes[0],
             key: "str",
             grades: {},
             primary: { name: atk[0][0], damageType: atk[0][1], form: "maneuver", maneuver: "shove" },
@@ -97,10 +99,11 @@ function formHtml(user, b, index) {
     return `<div class="stand-builder">
 
 <fieldset><legend>Stand</legend>
-<label>Name <input type="text" name="name" value="${esc(b.name)}"></label>
+<label class="sb-two">Name <input type="text" name="name" value="${esc(b.name)}"></label>
 <label>Type <select name="type">${typeOpts}</select></label>
 <label>Size <select name="size">${options(sizeList, b.size, (x) => SIZES[x] ?? x)}</select></label>
-<label>Image <input type="text" name="img" value="${esc(b.img)}"></label>
+<label class="sb-two">Image <input type="text" name="img" value="${esc(b.img)}"></label>
+<div class="sb-note sb-one">You are the stand: these numbers go on ${esc(user.name)}'s own sheet, with its name and token. No second actor is made.</div>
 </fieldset>
 <fieldset><legend>Stand Ability</legend>${abilityField(abilities, index, b)}
 </fieldset>
@@ -178,6 +181,10 @@ export async function openBuilder(user, { stand = null, getStand = null, build =
                 box.querySelector(".sb-problems").textContent = list.join(" ");
                 box.querySelector(".sb-rule").textContent = TYPES[now.type]?.rule ?? "";
                 box.querySelector(".sb-maneuver").style.display = now.primary.form === "maneuver" ? "" : "none";
+                // (Cole 12-23) Suicidal: the character is the stand, so there is no second name or image to give
+                const one = isOneBodyType(now.type);
+                for (const el of box.querySelectorAll(".sb-two")) el.style.display = one ? "none" : "";
+                box.querySelector(".sb-one").style.display = one ? "" : "none";
                 submit.disabled = list.length > 0;
             };
             form.querySelector('[name="type"]').addEventListener("change", () => {
@@ -213,6 +220,8 @@ export async function openBuilder(user, { stand = null, getStand = null, build =
     }
     // (0.5.10) a stand prepared while the dialog was open (the GM's stand shell) is updated, not made twice
     stand ??= getStand?.() ?? null;
+    // (Cole 12-23) a Suicidal stand is the character itself: its owner needs no permission to create actors
+    if (isOneBodyType(result.type)) return applyBuild(user, result, { stand, linkStand });
     if (!stand && !game.user.can("ACTOR_CREATE") && !game.user.isGM) return requestBuild(user, result);
     return applyBuild(user, result, { stand, linkStand });
 }
@@ -236,6 +245,17 @@ function skills(user, stats, type) {
 /** (round 24) the user's Stand Apex choice (its ChoiceSet), or null */
 export const apexChoice = (user) => user?.items?.find?.((i) => i.type === "feat" && (i.slug ?? i.system?.slug) === "stand-apex")?.flags?.pf2e?.rulesSelections?.standApex ?? null;
 export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
+    // (Cole 12-23 "the user becomes the stand instead of generating a new one") Suicidal: the numbers go on the character
+    if (isOneBodyType(b.type)) {
+        b = { ...b, name: user.name, img: user.img };
+        await user.setFlag(MODULE_ID, "build", b);
+        await pickAbility(user, b);
+        const stats = await syncOneBody(user, b);
+        await retireStand(user, stand);
+        ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: user }), content: summary(b, stats, user) });
+        return user;
+    }
+    if (user.items.some((i) => i.getFlag(MODULE_ID, "oneBody"))) await leaveOneBody(user);
     const stats = standStats({ ...b, level: user.level, apex: apexChoice(user) });
     const size = b.size === "user" ? (user.size ?? "med") : b.size;
     const hp = user.system.attributes.hp;
@@ -334,15 +354,18 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     );
     await powerEffect(stand, stats, made[0]?.id, made.find((i) => stats.strikes.find((s) => s.remote)?.name === i.name)?.id, b);
     await userEffect(user, b, stats);
-    // A Stand Ability picked in the builder (the user had none yet) goes on the user.
-    if (b.ability && !userChoices(user).abilities.length) {
-        const doc = await game.packs.get(`${MODULE_ID}.stand-abilities`)?.getDocument(b.ability);
-        if (doc) await user.createEmbeddedDocuments("Item", [doc.toObject()]);
-    }
+    await pickAbility(user, b);
     await user.setFlag(MODULE_ID, "build", b);
     await syncElements(stand, user);
     ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: user }), content: summary(b, stats) });
     return stand;
+}
+
+/** A Stand Ability picked in the builder (the user had none yet) goes on the user. */
+async function pickAbility(user, b) {
+    if (!b.ability || userChoices(user).abilities.length) return;
+    const doc = await game.packs.get(`${MODULE_ID}.stand-abilities`)?.getDocument(b.ability);
+    if (doc) await user.createEmbeddedDocuments("Item", [doc.toObject()]);
 }
 
 /**
@@ -434,14 +457,19 @@ async function userEffect(user, b, stats) {
 }
 
 function notes(b, stats) {
-    return `<p><strong>Type</strong> ${esc(TYPES[b.type].label)} · <strong>Grades</strong> ${STATS.map((s) => `${STAT_LABELS[s]} ${stats.apex === s ? "A+" : b.grades[s]}`).join(", ")} · <strong>Tether</strong> ${stats.tether}</p>`;
+    return `<p><strong>Type</strong> ${esc(TYPES[b.type].label)} · <strong>Grades</strong> ${STATS.map((s) => `${STAT_LABELS[s]} ${stats.apex === s ? "A+" : b.grades[s]}`).join(", ")} ${isOneBodyType(b.type) ? "" : ` · <strong>Tether</strong> ${stats.tether}`}</p>`;
 }
 
-function summary(b, stats) {
+function summary(b, stats, self = null) {
     const [early, late] = stats.potential;
     const potBase = early || late ? `Potential ${b.grades.potential}: take ${[early ? `${early} bonus evolution feat${early > 1 ? "s" : ""} at 1st level` : "", late ? `${late} at 11th level` : ""].filter(Boolean).join(" and ")}.` : `Potential ${b.grades.potential}: no bonus evolution feats.`;
     const pot = stats.apexFeat ? `${potBase} Potential A+ (Stand Apex): one more bonus evolution feat.` : potBase;
     const strikes = TYPES[b.type].noStrikes ? "none (a useless stand can't Strike)" : stats.strikes.map((s) => `${esc(s.name)} +${s.bonus} (${s.traits.join(", ")}${s.range ? `, range ${s.range} feet` : ""}), ${s.damage} ${s.damageType}${s.remote ? " (d4 beyond 60 feet)" : ""}`).join("; ");
+    // (Cole 12-23) one body: only what comes from the stand; Hit Points, AC, saves and Perception are the character's
+    if (self) return `<h3>${esc(self.name)} is the stand</h3>${notes(b, stats)}
+<p><strong>Strikes</strong> ${strikes}</p>
+<p><strong>Ghostly resistance</strong> ${stats.resistance} · <strong>Guard</strong> +${stats.user.guard} AC, always on · <strong>Speed</strong> at least ${stats.speed} feet · darkvision, lifesense (imprecise) 30 feet</p>
+<p>${pot} Hit Points, AC, saves and skills are your own. Use your own token for initiative, movement and Strikes.</p>`;
     return `<h3>${esc(b.name)}</h3>${notes(b, stats)}
 <p><strong>AC</strong> ${stats.ac} · <strong>Fort</strong> +${stats.saves.fortitude} · <strong>Ref</strong> +${stats.saves.reflex} · <strong>Will</strong> +${stats.saves.will} · <strong>Perception</strong> +${stats.perception} · <strong>Speed</strong> ${stats.speed} feet</p>
 <p><strong>Strikes</strong> ${strikes}</p>

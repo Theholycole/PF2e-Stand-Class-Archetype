@@ -10,6 +10,7 @@
 //   turnStart { role, helpless }   roundStart {}   manifest {}   standStrikeDamage {}
 // Distances are in feet; "stand" distances fall back to the holder's token when the stand isn't on the scene.
 
+import { oneBodyReminder } from "./one-body-math.js";
 const HIT = new Set(["success", "criticalSuccess"]);
 const FAIL = new Set(["failure", "criticalFailure"]);
 
@@ -232,7 +233,7 @@ export function ruleMatches(rule, ev, ctx = {}) {
 }
 
 /** The first matching rule of an item's rules, or null. */
-export const firstMatch = (rules, ev, ctx) => rules.find((r) => ruleMatches(r, ev, ctx)) ?? null;
+export const firstMatch = (rules, ev, ctx) => rules.find((r) => ruleMatches(ctx?.oneBody ? oneBodyReminder(r) : r, ev, ctx)) ?? null;
 
 /** A short "why" line for a card. `names` = { attacker, target, roller, mover }. */
 export function whyLine(ev, names = {}) {

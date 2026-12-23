@@ -2,6 +2,8 @@
 // time the world loads, after the item refresh, the active GM's client relinks every module item's grants to the items they
 // granted, and gives back an unconditional grant whose item is gone (Fix in Place's Release Fix on older characters). Healthy
 // actors are left untouched. Also game.modules.get("pf2e-stand-class-archetype").api.repairGrants() at any time, no reload.
+import { isOneBody } from "./one-body.js";
+import { NOT_ONE_BODY } from "./one-body-math.js";
 import { PHYSICAL, repairGrants, repairable } from "./grant-repair-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
@@ -16,7 +18,9 @@ export async function repairActor(actor) {
         const items = actor.items.map((item) => ({ _id: item.id, type: item.type, name: item.name, slug: item.slug ?? null,
             sourceId: item.sourceId ?? item._stats?.compendiumSource ?? null, grantedBy: item.flags.pf2e?.grantedBy?.id ?? null }));
         const nameOf = (uuid) => { try { const doc = fromUuidSync(uuid); return doc?.system?.slug ?? doc?.slug ?? doc?.name ?? null; } catch { return null; } };
-        const fix = repairGrants(granter.toObject(), items, nameOf);
+        // (Cole 12-23) a Suicidal stand has no user: Manifest Stand, Act Together and Share Senses stay off its sheet
+        const unwanted = (rule) => isOneBody(actor) && NOT_ONE_BODY.includes(String(nameOf(rule.uuid) ?? "").toLowerCase().replace(/\s+/g, "-"));
+        const fix = repairGrants(granter.toObject(), items, nameOf, unwanted);
         if (!fix) continue;
         // Give back the unconditional grants whose item is gone, as PF2e grants them (marked as granted, linked by flag).
         if (fix.create.length) {
