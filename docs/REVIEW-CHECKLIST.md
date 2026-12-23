@@ -270,3 +270,6 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Read back flags, unlinks and deletes as well as creates, and save a choice together with the note of what it replaces: a retry must not bring the older one back.
   - A token that isn't known is asked for, never guessed. Compare Foundry scene Levels as well as elevation.
   - A line on a public card must not name a creature whose name PF2e hides from that player.
+  - After every await in a two-document change, check the pair again before clearing anything: someone may have linked it elsewhere.
+  - Two marks that make one bond are deleted separately and read back, and the bond has its own "over" record, so one stuck mark can't revive it.
+  - When a choice is put off, keep the facts for every candidate (place, elevation, level, visibility), not only the question.

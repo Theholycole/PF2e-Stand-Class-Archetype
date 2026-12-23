@@ -82,7 +82,7 @@ async function syncNow(user, b) {
 }
 
 /** Does the sheet still hold anything of a one-body stand (an unfinished change of type included)? */
-export const hasOneBody = (user) => user.items.some((i) => i.getFlag(MODULE_ID, FLAG)) || !!user.getFlag(MODULE_ID, KEPT)?.length;
+export const hasOneBody = (user) => user.items.some((i) => i.getFlag(MODULE_ID, FLAG)) || !!user.getFlag(MODULE_ID, KEPT)?.length || !!user.getFlag(MODULE_ID, WAITING);
 
 /** A character that was its own stand takes a type with a separate stand: its own sheet goes back to a user's. */
 export async function leaveOneBody(user) {
@@ -94,6 +94,7 @@ export async function leaveOneBody(user) {
     if (left.length) { await user.setFlag(MODULE_ID, KEPT, left); need(false, left.map((k) => k.name).join(", "), user); }
     await remove(user, user.items.filter((i) => i.getFlag(MODULE_ID, FLAG)).map((i) => i.id), "Effect: You Are the Stand", OPTS);
     if (user.getFlag(MODULE_ID, KEPT)) await user.unsetFlag(MODULE_ID, KEPT);
+    await clearWaiting(user);
     need(!hasOneBody(user), "The change back to a separate stand", user);
 }
 
@@ -105,6 +106,14 @@ const stateOf = (user, stand) => {
     return state === "loose" && waitingFor(user, stand)?.ready ? "match" : state;
 };
 const tellGM = (content) => ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), content });
+
+/** Both links are gone: the note goes too. If that write fails, the next login (or a change of type) clears it: it's done, so nobody is told again. */
+async function clearWaiting(user) {
+    if (!user.getFlag(MODULE_ID, WAITING)) return true;
+    try { await user.unsetFlag(MODULE_ID, WAITING); } catch (e) { console.error(MODULE_ID, "one body", e); }
+    if (user.getFlag(MODULE_ID, WAITING)) console.warn(MODULE_ID, `${user.name}: the note about its old stand wasn't cleared; the next login clears it.`);
+    return !user.getFlag(MODULE_ID, WAITING);
+}
 
 /** Save the build (and which old actor it replaces) in one write, read back before anything is built from it. */
 export async function saveBuild(user, build, stand = null) {
@@ -121,18 +130,26 @@ export async function saveBuild(user, build, stand = null) {
 export async function retireStand(user, stand) {
     if (stand === user) stand = null;
     const state = stateOf(user, stand), esc = foundry.utils.escapeHTML, link = () => user.getFlag(MODULE_ID, "stand");
+    const expected = stand?.uuid ?? link(), changed = "Its stand link changed meanwhile, so the old stand";
     if (state === "match") {
-        need(link() === stand.uuid, `The link to ${stand.name} changed meanwhile, so it`, user);
+        need(link() === stand.uuid, changed, user);
         const ready = { stand: stand.uuid, ready: true };
         await user.setFlag(MODULE_ID, WAITING, ready);
         need(holds(user.getFlag(MODULE_ID, WAITING), ready), `The note that ${stand.name} isn't used any more`, user);
         if (!stand.isOwner) return "waiting";
-        if (stand.getFlag(MODULE_ID, "user")) await stand.unsetFlag(MODULE_ID, "user");
+        // someone may have linked either side elsewhere during a save: that new link is never the one that's cleared
+        const side = stand.getFlag(MODULE_ID, "user");
+        need(link() === stand.uuid && (!side || side === user.uuid), changed, user);
+        if (side) await stand.unsetFlag(MODULE_ID, "user");
         need(!stand.getFlag(MODULE_ID, "user"), `Unlinking ${stand.name}`, user);
     }
-    if (link()) await user.unsetFlag(MODULE_ID, "stand");
+    if (link()) {
+        need(link() === expected, changed, user);
+        await user.unsetFlag(MODULE_ID, "stand");
+    }
     need(!link(), "Clearing the old stand link", user);
-    if (user.getFlag(MODULE_ID, WAITING)) await user.unsetFlag(MODULE_ID, WAITING);
+    need(state !== "match" || !stand.getFlag(MODULE_ID, "user"), changed, user);
+    await clearWaiting(user);
     if (state === "none") return state;
     if (state !== "match") {
         await tellGM(`<p><strong>${esc(user.name)}</strong> is its own stand now. Its old link pointed at <strong>${esc(stand.name)}</strong>, which ${state === "foreign" ? "isn't its stand (it belongs to someone else)" : "doesn't link back"}. Only that link was removed: ${esc(stand.name)} wasn't changed.</p>`);
@@ -147,7 +164,9 @@ export async function retireStand(user, stand) {
 
 /** Bring one existing Suicidal character onto its own sheet. The old actor is let go only after the sheet has everything. */
 export async function convertOneBody(user, stand) {
-    const own = user.getFlag(MODULE_ID, "build");
+    const own = user.getFlag(MODULE_ID, "build"), note = user.getFlag(MODULE_ID, WAITING);
+    // a note left over from an old actor that's no longer linked
+    if (note && user.getFlag(MODULE_ID, "stand") !== note.stand) await clearWaiting(user);
     // a rebuild on the sheet is newer than the old actor's numbers; someone else's stand is never copied
     const build = stateOf(user, stand) === "match" && !waitingFor(user, stand) ? stand.getFlag(MODULE_ID, "build") ?? own : own;
     // a stand built as another type before the sheet's type changed can't be converted: the builder asks again

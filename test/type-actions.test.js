@@ -1744,3 +1744,41 @@ test("12-23: Foundry scene Levels: a remnant reforms on the level it left, and o
     const y = await riderWorld(); y.ut.level = y.ht.level = "L1"; await A.scatter(y.u); await A.undyingReady(y.u);
     assert.match((await y.w.send("reform", { actorUuid: y.u.uuid, point: { x: 1, y: 0 }, sceneId: "A", levelId: "L1" })).text, /isn't open/);
 });
+test("12-23: the GM's pick keeps its own record: 30 feet, elevation, level and an earlier hidden state; a token with no record needs the GM's word", async () => {
+    const x = await riderWorld(), two = copyOf(x, canvas.scene, "u2", { hidden: true, elevation: 20, level: "upper" });
+    game.combat.combatants = [{ actor: x.u, token: x.ut }, { actor: x.u, token: two }];
+    await A.scatter(x.u); await A.undyingReady(x.u);
+    const go = (extra) => A.autoFromSocket({ op: "reform", args: { actorUuid: x.u.uuid, sceneId: "A", levelId: "upper", tokenUuid: "Token.u2", point: { x: 8, y: 0 }, ...extra } });
+    assert.match((await go({ levelId: "lower", point: { x: 15, y: 0 } })).text, /another level/);
+    assert.match((await go({ point: { x: 15, y: 0 } })).text, /more than 30 feet/);
+    assert.deepEqual([two.x, two.hidden, two.elevation], [500, true, 20]);
+    await go({}); assert.deepEqual([two.x, two.hidden, two.elevation, x.u.flags.undyingRemnant.scattered], [800, true, 20, null]);
+    // hidden by the GM's hand after it scattered: it comes back into view
+    const y = await riderWorld(), b = copyOf(y, canvas.scene, "u2"); await A.scatter(y.u); await A.undyingReady(y.u); b.hidden = true;
+    await A.autoFromSocket({ op: "reform", args: { actorUuid: y.u.uuid, sceneId: "A", tokenUuid: "Token.u2", point: { x: 7, y: 0 } } });
+    assert.deepEqual([b.x, b.hidden], [700, false]);
+    // placed on the scene later: no record
+    const z = await riderWorld(); copyOf(z, canvas.scene, "u2"); await A.scatter(z.u); await A.undyingReady(z.u); const late = copyOf(z, canvas.scene, "late");
+    const pick = (extra) => A.autoFromSocket({ op: "reform", args: { actorUuid: z.u.uuid, sceneId: "A", tokenUuid: "Token.late", point: { x: 7, y: 0 }, ...extra } });
+    assert.match((await pick({})).text, /no record/); assert.match((await pick({ from: "p1", placed: true })).text, /isn't clear/);
+    assert.equal(late.x, 500);
+    await pick({ placed: true }); assert.equal(late.x, 700);
+});
+test("12-23: a possession mark that can't be deleted (thrown or refused, either side) never revives the possession after a reform; drained shares are kept once", async () => {
+    for (const side of ["h", "u"]) for (const fail of [async () => { throw new Error("no"); }, async () => {}]) {
+        const x = await riderWorld(); canvas.scene.getFlag = () => null;
+        const he = x.h.itemTypes.effect[0], mark = (side === "h" ? x.h : x.u).itemTypes.effect[0]; mark.id = "stuck";
+        await he.setFlag(MOD, "shares", [{ condId: "d", amount: 1 }]); x.h.itemTypes.condition = [{ id: "d", slug: "drained", value: 1 }];
+        const del = mark.delete; mark.delete = fail;
+        await A.scatter(x.u); await A.undyingReady(x.u);
+        const other = (side === "h" ? x.u : x.h).itemTypes.effect.filter((e) => /Possess/.test(e.name)); assert.equal(other.length, 0, "the other mark still goes");
+        assert.match(JSON.stringify(x.w.messages), /effect is stuck/);
+        await x.w.send("reform", { actorUuid: x.u.uuid, point: { x: 3, y: 0 }, sceneId: "A" });
+        const hp = x.u.system.attributes.hp.value; assert.equal(hp, 30);
+        await fire("updateActor", x.h, { system: { attributes: { hp: { value: 40 } } } }, { [`${MOD}-hp`]: 50 });
+        await fire("updateToken", x.ht, { x: 900 }, {});
+        assert.deepEqual([x.u.system.attributes.hp.value, x.ut.x], [hp, 300]);
+        if (side === "u") { mark.delete = del; await x.w.send("leaveHost", { actorUuid: x.u.uuid }); assert.equal(x.ut.x, 300, "only the leftover goes, nobody is moved"); assert.equal(x.u.itemTypes.effect.length, 0); }
+        assert.equal(x.h.flags.possessionDrain.length, 1);
+    }
+});

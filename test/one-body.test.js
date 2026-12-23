@@ -216,3 +216,26 @@ test("half-healing: a name PF2e hides from the player isn't given away; a card a
     const aimed = draw({ target: "Actor.x" }); assert.equal(aimed.buttons, 1); assert.match(aimed.note, /^This creature:/);
     assert.match(draw({ named: true }).note, /^Secret:/); assert.match(draw({ isGM: true }).note, /^Secret:/);
 });
+test("one body: a relink on either side during the retirement stops it: the new pairing stays and nobody gets delete advice", async () => {
+    // while the note is being saved, the old stand is linked to someone else
+    let told = table(), st = sheet("S", { type: "npc", flags: { user: "A", build } }), a = sheet("A", { flags: { stand: "S", build } });
+    const set = a.setFlag; a.setFlag = async (m, k, v) => { await set(m, k, v); if (k === "oneBodyWaiting") st.flags.user = "B"; };
+    await assert.rejects(() => retireStand(a, st)); assert.deepEqual([st.flags.user, told.length], ["B", 0]);
+    // while its side is being cleared, the character gets another link
+    told = table(); st = sheet("S", { type: "npc", flags: { user: "A", build } }); a = sheet("A", { flags: { stand: "S", build } });
+    const un = st.unsetFlag; st.unsetFlag = async (m, k) => { await un(m, k); a.flags.stand = "T"; };
+    await assert.rejects(() => retireStand(a, st)); assert.deepEqual([a.flags.stand, told.length], ["T", 0]);
+    // while ours is being cleared, the old stand is linked again
+    told = table(); st = sheet("S", { type: "npc", flags: { user: "A", build } }); a = sheet("A", { flags: { stand: "S", build } });
+    const ua = a.unsetFlag; a.unsetFlag = async (m, k) => { await ua(m, k); if (k === "stand") st.flags.user = "B"; };
+    await assert.rejects(() => retireStand(a, st)); assert.deepEqual([st.flags.user, told.length], ["B", 0]);
+});
+test("one body: a leftover handoff note is cleared at the next login or type change, without a second message", async () => {
+    const told = table(), st = sheet("S", { type: "npc", flags: { user: "A", build } }), a = sheet("A", { flags: { stand: "S", build } });
+    a.refuse = { unset: "oneBodyWaiting" };
+    assert.equal(await convertOneBody(a, st), "retired"); assert.equal(told.length, 1); assert.ok(a.flags.oneBodyWaiting);
+    a.refuse = {};
+    assert.equal(await convertOneBody(a, null), "none"); assert.deepEqual([a.flags.oneBodyWaiting, told.length], [undefined, 1]);
+    a.flags.oneBodyWaiting = { stand: "S", ready: true }; assert.equal(hasOneBody(a), true);
+    await leaveOneBody(a); assert.equal(a.flags.oneBodyWaiting, undefined);
+});
