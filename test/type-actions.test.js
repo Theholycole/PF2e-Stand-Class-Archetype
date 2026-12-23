@@ -367,7 +367,7 @@ test("Undying Remnant (13th): once a day a drop to 0 scatters instead; reform at
     r.increaseCondition = async () => {};
     game.combat.combatants = [{ actor: r }];   // (round 25) the remnant is in the running encounter
     const tok = { id: "r", actor: r, parent: canvas.scene, name: "Remnant", uuid: "Token.r", x: 300, y: 300, width: 1, height: 1, elevation: 0, hidden: false, async update(u) { Object.assign(this, u); } };
-    canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
+    w.actors.set(tok.uuid, tok); canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
     // a 12th-level remnant (or anyone without the feature) just drops
     const low = actor({ uuid: "Actor.l", name: "Low", level: 12, feats: ["suicidal-stand", "undying-remnant"] });
     let ch = { system: { attributes: { hp: { value: 0 } } } }, opt = {};
@@ -414,7 +414,7 @@ test("round 25: scattered, then the encounter ends before its next turn: the ref
     Object.assign(game.combat, { getFlag: () => null, async update() {}, combatant: null });
     const r = actor({ uuid: "Actor.r", name: "Remnant", level: 13, feats: ["suicidal-stand", "undying-remnant"] }); w.actors.set(r.uuid, r);
     const tok = { id: "r", actor: r, parent: canvas.scene, name: "Remnant", uuid: "Token.r", x: 300, y: 300, width: 1, height: 1, elevation: 0, hidden: false, async update(u) { Object.assign(this, u); } };
-    canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
+    w.actors.set(tok.uuid, tok); canvas.scene.tokens.push(tok); canvas.scene.tokens.get = (id) => canvas.scene.tokens.find((t) => t.id === id); canvas.scene.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(canvas.scene.tokens.get(u._id) ?? {}, u); };
     await A.scatter(r);
     const until = r.flags.undyingRemnant.until;
     assert.equal(r.flags.undyingRemnant.scattered.ready, false);
@@ -1636,4 +1636,63 @@ test("round 38: one shared count/icon/body calculation: a custom held icon survi
         j.system.actions.value = 1; j.system.description.value = u["system.description.value"];
         assert.equal(actionUpdate(j, up - 1)["system.description.value"], src.system.description.value);
     }
+});
+
+/* ---------- 12-23 (one-body Suicidal stand, Astra's review) ---------- */
+/** A remnant inside a host, in a running encounter. */
+async function riderWorld(level = 13) {
+    const w = world(), p = possWorld(w); utilsPaths();
+    Object.assign(game.combat, { getFlag: () => null, async update() {}, combatants: [] });
+    p.u.level = level; p.u.itemTypes.feat.push({ system: { slug: "undying-remnant" } }); p.u.alliance = p.h.alliance = "party";
+    for (const t of canvas.scene.tokens) { w.actors.set(t.uuid, t); t.update = async function (u) { Object.assign(this, u); }; }
+    const sc = canvas.scene; sc.id = "A"; sc.updateEmbeddedDocuments = async (k, ups) => { for (const u of ups) Object.assign(sc.tokens.get(u._id), u); };
+    await A.autoFromSocket({ op: "possess", args: { actorUuid: p.u.uuid, targetIds: ["h"], willing: true } });
+    return { w, ...p, ut: canvas.scene.tokens[0], ht: canvas.scene.tokens[1] };
+}
+test("12-23: scattering ends Possession: no shared damage, no following, no eject onto the map; the drained share is kept to end a day later", async () => {
+    const x = await riderWorld();
+    assert.equal(x.h.itemTypes.effect.length, 1);
+    await x.h.itemTypes.effect[0].setFlag(MOD, "shares", [{ condId: "d", amount: 1 }]);
+    x.h.itemTypes.condition = [{ id: "d", slug: "drained", value: 1 }];
+    await A.scatter(x.u);
+    assert.deepEqual([x.h.itemTypes.effect.length, x.u.itemTypes.effect.map((e) => e.name), x.ut.hidden], [0, ["Effect: Scattered (Undying Remnant)"], true]);
+    assert.deepEqual([x.ut.x, x.ut.y], [100, 0], "it stays where it scattered");
+    assert.deepEqual(x.h.flags.possessionDrain.map((d) => d.condId), ["d"]);
+    assert.match(titles(x.w) + JSON.stringify(x.w.messages), /It leaves its host/);
+});
+test("12-23: the token that scattered is the one that reforms: another scene, a second copy and a GM-hidden token", async () => {
+    const x = await riderWorld(); await A.scatter(x.u); await A.undyingReady(x.u);
+    const A1 = canvas.scene, ut = x.ut;
+    const copy = { id: "u2", actor: x.u, uuid: "Token.u2", name: "Rider", x: 0, y: 0, width: 1, height: 1, elevation: 0, hidden: true, async update(u) { Object.assign(this, u); } };
+    const B = { id: "B", name: "B", grid: { size: 100 }, tokens: Object.assign([copy], { get: () => copy }), updateEmbeddedDocuments: async () => { throw new Error("wrong scene"); } };
+    copy.parent = B; canvas.scene = B;   // the GM looks at another scene that has a linked copy
+    assert.match((await x.w.send("reform", { actorUuid: x.u.uuid, point: { x: 3, y: 0 }, sceneId: "B" })).text, /Open that scene/);
+    assert.deepEqual([copy.hidden, ut.hidden], [true, true]);
+    const r = await x.w.send("reform", { actorUuid: x.u.uuid, point: { x: 3, y: 0 }, sceneId: "A" });   // the player clicked on A
+    assert.equal(r?.text ?? null, null);
+    assert.deepEqual([ut.x, ut.hidden, copy.hidden, x.u.flags.undyingRemnant.scattered], [300, false, true, null]);
+    canvas.scene = A1;
+    // the GM had hidden it: still hidden after it reforms
+    const y = await riderWorld(); y.ut.hidden = true; await A.scatter(y.u); await A.undyingReady(y.u);
+    await y.w.send("reform", { actorUuid: y.u.uuid, point: { x: 3, y: 0 }, sceneId: "A" });
+    assert.deepEqual([y.ut.x, y.ut.hidden], [300, true]);
+    // its token was deleted meanwhile: nobody else's is moved
+    const z = await riderWorld(); await A.scatter(z.u); await A.undyingReady(z.u); z.w.actors.delete(z.ut.uuid);
+    assert.match((await z.w.send("reform", { actorUuid: z.u.uuid, point: { x: 3, y: 0 }, sceneId: "A" })).text, /token that scattered is gone/);
+    assert.ok(z.u.flags.undyingRemnant.scattered);
+});
+test("12-23: Skip on a one-body stand covers its two stand Strikes only; Aging Gas has one origin", async () => {
+    const w = world(); utilsPaths();
+    const u = actor({ uuid: "Actor.s", name: "Skipper", level: 13, feats: ["suicidal-stand"] }); w.actors.set(u.uuid, u);
+    u.system.resources.focus.value = 2;
+    const foe = actor({ uuid: "Actor.f", name: "Foe", type: "npc" }); foe.signature = "sig";
+    const s = canvas.scene; s.tokens.get = (id) => s.tokens.find((t) => t.id === id);
+    s.tokens.push({ id: "f", uuid: "Token.f", actor: foe, name: "Foe", parent: s, x: 100, y: 0, width: 1, height: 1 }, { id: "s", uuid: "Token.s", actor: u, name: "Skipper", parent: s, x: 0, y: 0, width: 1, height: 1 });
+    const flags = {}; Object.assign(game.combat, { getFlag: (m, k) => flags[k], async update() {}, async setFlag(m, k, v) { flags[k] = v; }, combatants: [{ actor: u }], combatant: null });
+    await w.send("skip", { actorUuid: u.uuid, targetIds: ["f"], messageId: null });
+    const e = u.itemTypes.effect.find((x) => /Skipped/.test(x.name));
+    assert.deepEqual(e.system.rules[0].predicate, ["target:signature:sig", { or: ["item:slug:stand-strike-primary", "item:slug:stand-strike-secondary"] }]);
+    const src = fs.readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
+    assert.match(src, /if \(isOneBody\(actor\)\) origin = "user";/);
+    assert.match(src, /const origin = isOneBody\(actor\) \? "" :/);
 });

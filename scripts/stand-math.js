@@ -184,7 +184,8 @@ export function standStats(b) {
     const p = PRIMARY[b.primary.form] ?? PRIMARY.maneuver;
     const die = apex === "power" ? stepDie(powerDie(p.die, g.power), 1) : powerDie(p.die, g.power);
     // Power one grade lower (Point-Blank Power beyond 10 feet, Sub-Stand's Price): the primary's die with the next grade down.
-    const dieDown = powerDie(p.die, GRADES[Math.min(GRADES.length - 1, GRADES.indexOf(g.power) + 1)] ?? g.power);
+    // (12-23, Astra) A+ goes down to A, not two grades to B
+    const dieDown = apex === "power" ? powerDie(p.die, g.power) : powerDie(p.die, GRADES[Math.min(GRADES.length - 1, GRADES.indexOf(g.power) + 1)] ?? g.power);
     const strike = (name, die, traits, damageType) => {
         const finesse = traits.includes("finesse");
         const attr = finesse ? Math.max(a.str, a.dex) : a.str;

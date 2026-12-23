@@ -11,7 +11,7 @@
 // applyDamage, so resistances and weaknesses apply. What a card can't know (who the area really spares, cover, "the GM decides")
 // stays with the GM: every card lists what it did.
 import { isOneBody, oneBodyStrikes } from "./one-body.js";
-import { boostRules } from "./one-body-math.js";
+import { ONLY_STAND, boostRules } from "./one-body-math.js";
 import * as M from "./automation-math.js";
 import * as P from "./placement-math.js";
 import { payDecision } from "./cost-math.js";
@@ -2027,7 +2027,7 @@ OPS.possess = async ({ actorUuid, targetIds, willing = false, objectName = "", f
     lines.push("You share its space and move with it, and can Strike through its body with your numbers or its weapon's damage die.", "Damage it takes is split: it takes half and you take the other half. Area effects that hit it also hit you.", "Price: each hour a living host carries you, it's drained 1 more (ends 1 day after you leave). Leave Host takes 1 action.");
     return card(me, `${me.name} possesses ${shownName(t)} (Possession)`, lines, { gmOnly: !!t.hidden });
 };
-async function eject(me, { stun = false, why = "", out = {} } = {}) {
+async function eject(me, { stun = false, why = "", out = {}, place = true } = {}) {
     const e = riderEffect(me), scene = canvas.scene;
     if (!e) return null;
     const host = e.getFlag(MODULE_ID, "host") ? fromUuidSync(e.getFlag(MODULE_ID, "host")) : null;
@@ -2048,7 +2048,7 @@ async function eject(me, { stun = false, why = "", out = {} } = {}) {
     await e.delete();
     const mt = tokenOf(me, scene);
     // (round 35) out next to the host, or the nearest open space: never stacked on someone or off the map
-    if (mt && host) {
+    if (place && mt && host) {
         const fp = { w: mt.width ?? 1, h: mt.height ?? 1 }, next = freeNextTo(host, scene, { ...fp, ignore: [mt.id] }), p = next ?? freeNear(host, scene, { ...fp, ignore: [mt.id] });
         // (round 35) the card says where it actually went
         if (p) {
@@ -2201,7 +2201,7 @@ OPS.skip = async ({ actorUuid, targetIds = [], messageId }) => {
         const sig = t.actor.signature ?? t.actor.uuid;
         if (stand) {
             await stand.createEmbeddedDocuments("Item", [{ type: "effect", name: `Effect: Skipped (${t.actor.name})`, img: "icons/svg/clockwork.svg",
-                system: { slug: "stand-skipped", rules: [{ key: "EphemeralEffect", affects: "target", selectors: ["strike-attack-roll"], predicate: [`target:signature:${sig}`], uuid: OFF_GUARD_UUID }],
+                system: { slug: "stand-skipped", rules: [{ key: "EphemeralEffect", affects: "target", selectors: ["strike-attack-roll"], predicate: [`target:signature:${sig}`, ...(isOneBody(stand) ? ONLY_STAND : [])], uuid: OFF_GUARD_UUID }],
                     duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, description: { value: `<p>${esc(t.actor.name)} is off-guard to this stand's Strikes until the end of its user's next turn (Time Skip).</p>` } },
                 flags: { [MODULE_ID]: { origin: actor.uuid, skipId, skipTarget: t.actor.uuid } } }]);
             await addTimer(t, null, 1, "end-user", actor, { effectOn: stand.uuid, skipId });
@@ -2479,6 +2479,7 @@ OPS.zone = async ({ actorUuid, slug, point, size, intense, origin = null }) => {
     // (round 32) from the stand's sheet (the standalone Aging Gas card) the zone is the user's: its level, its owner, its stand's token
     actorUuid = (linkUser(actorFrom(actorUuid)) ?? actorFrom(actorUuid))?.uuid ?? actorUuid;
     const actor = actorFrom(actorUuid), lv = lvOf(actor), spec = M.zoneSpec(slug, lv, size), combat = game.combat;
+    if (isOneBody(actor)) origin = "user";   // you are the stand: one token, one origin
     if (!spec) return;
     if (!combat?.started) return refuse("Zones are tracked in a running combat.");
     // (round 33) a chosen origin (Aging Gas: you or your stand) is followed as chosen; otherwise the stand's token, else yours
@@ -3013,6 +3014,7 @@ export function autoButtons(message, button) {
                 const p = await pickPoint(a.label, { square: true });
                 if (!p) return;
                 extra.point = p;
+                extra.sceneId = canvas.scene?.id ?? null;
             } else if (a.pick === "seeking") {
                 const r = await pickSeeking(a.args);
                 if (!r) return;
@@ -3381,7 +3383,7 @@ export function abilityButtons(item, actor, button, message = null) {
         // (round 32) the standalone Aging Gas card is the same aura (its zone math reads the level: drained +2 on a failure from 5th)
         case "aging-aging-gas":
         // (round 33) you or your stand releases the gas: the emanation follows whichever you choose (the card's sheet by default)
-        case "aging": add("Gas aura (zone)", async () => { const fromStand = actor?.type !== "character"; const origin = `<div class="form-group"><label>Released by</label><select name="origin"><option value="user"${fromStand ? "" : " selected"}>you</option><option value="stand"${fromStand ? " selected" : ""}>your stand</option></select></div>`; const r = await pickSize("Aging Gas", M.zoneSpec("aging", lv).sizes, origin + (lv >= 17 ? `<div class="form-group"><label>Intensify</label><input type="checkbox" name="intense"></div>` : "")); if (r) run("zone", { ...A, slug: "aging", size: r.size, intense: !!r.intense, origin: r.origin ?? (fromStand ? "stand" : "user") }); }); add("End the aura", () => run("endZone", { ...A, slug: "aging" }));
+        case "aging": add("Gas aura (zone)", async () => { const fromStand = actor?.type !== "character"; const origin = isOneBody(actor) ? "" : `<div class="form-group"><label>Released by</label><select name="origin"><option value="user"${fromStand ? "" : " selected"}>you</option><option value="stand"${fromStand ? " selected" : ""}>your stand</option></select></div>`; const r = await pickSize("Aging Gas", M.zoneSpec("aging", lv).sizes, origin + (lv >= 17 ? `<div class="form-group"><label>Intensify</label><input type="checkbox" name="intense"></div>` : "")); if (r) run("zone", { ...A, slug: "aging", size: r.size, intense: !!r.intense, origin: r.origin ?? (fromStand ? "stand" : "user") }); }); add("End the aura", () => run("endZone", { ...A, slug: "aging" }));
             // (round 33) the parent card's other moves open their own cards (their own Resolve), instead of a mixed Resolve here
             if (slug === "aging") { actionCard("aging-withering-grip", "Withering Grip"); actionCard("aging-surge", "Surge", 5); }
             break;
@@ -4085,13 +4087,27 @@ Hooks.on("updateActor", (actor, changes, options) => {
     scatter(actor).catch((e) => console.error(MODULE_ID, "Undying Remnant", e));
 });
 const REFORM = (actor) => ({ label: "Reform (click a square within 30 ft)", op: "reform", args: { actorUuid: actor.uuid }, who: `owner:${actor.uuid}`, pick: "square" });
+/** The token a scattering remnant leaves the map from: its combatant's, else its only one on the viewed scene, else its only one anywhere. */
+function scatterToken(actor) {
+    const mine = (scene) => (scene?.tokens ?? []).filter((t) => t.actor?.uuid === actor.uuid);
+    const fighting = (game.combat?.started ? [...(game.combat.combatants ?? [])] : []).find((c) => c.actor?.uuid === actor.uuid)?.token;
+    if (fighting) return fighting;
+    const here = mine(canvas.scene);
+    if (here.length) return here.length === 1 ? here[0] : null;
+    const all = [...(game.scenes ?? [])].flatMap(mine);
+    return all.length === 1 ? all[0] : null;
+}
 export async function scatter(actor) {
-    const t = tokenOf(actor);
+    // (12-23, Astra) the token it scattered from is the one that reforms, whichever scene is being viewed then
+    const t = scatterToken(actor);
     const at = t ? { x: sq(t).x, y: sq(t).y } : null;
-    await actor.setFlag(MODULE_ID, "undyingRemnant", { until: game.time.worldTime + DAY, scattered: { at, ready: !game.combat?.started } });
+    await actor.setFlag(MODULE_ID, "undyingRemnant", { until: game.time.worldTime + DAY, scattered: { at, ready: !game.combat?.started, token: t?.uuid ?? null, z: t?.elevation ?? 0, hidden: !!t?.hidden } });
+    // it leaves the map, so it leaves its host too: no more shared damage, saves or moving along
+    const inside = !!riderEffect(actor);
+    if (inside) await eject(actor, { place: false });
     await makeEffect(actor, "Effect: Scattered (Undying Remnant)", {}, "<p>Off the map. You reform at the start of your next turn within 30 feet of where you scattered.</p>");
     if (t) await t.update({ hidden: true }, quietOpts());
-    const lines = [`${esc(actor.name)} would drop to 0 Hit Points and scatters instead (once per day).`, `At the start of its next turn it reforms within 30 feet with ${undyingHp(actor)} Hit Points.`];
+    const lines = [`${esc(actor.name)} would drop to 0 Hit Points and scatters instead (once per day).`, `At the start of its next turn it reforms within 30 feet with ${undyingHp(actor)} Hit Points.`, ...(inside ? ["It leaves its host."] : [])];
     return card(actor, `${actor.name} scatters (Undying Remnant)`, lines, { actions: [REFORM(actor)] });
 }
 export async function undyingReady(actor, why = "Start of its turn: click a square within 30 feet of where it scattered.") {
@@ -4100,20 +4116,23 @@ export async function undyingReady(actor, why = "Start of its turn: click a squa
     await actor.setFlag(MODULE_ID, "undyingRemnant", { ...f, scattered: { ...f.scattered, ready: true } });
     return card(actor, `${actor.name} reforms (Undying Remnant)`, [why], { actions: [REFORM(actor)] });
 }
-OPS.reform = async ({ actorUuid, point }) => {
+OPS.reform = async ({ actorUuid, point, sceneId = null }) => {
     const actor = actorFrom(actorUuid), f = actor?.getFlag(MODULE_ID, "undyingRemnant");
     if (!f?.scattered) return refuse("Undying Remnant: you aren't scattered.");
     // (round 25) outside any running encounter there is no next turn to wait for: the reform is open (a missed encounter end too)
     if (!f.scattered.ready && inRunningCombat(actor)) return refuse("Undying Remnant: you reform at the start of your next turn.");
-    const t = tokenOf(actor), at = f.scattered.at;
+    const at = f.scattered.at, t = f.scattered.token ? fromUuidSync(f.scattered.token) : scatterToken(actor);
+    if (f.scattered.token && t?.actor?.uuid !== actor.uuid) return refuse("Undying Remnant: the token that scattered is gone. The GM puts it back by hand.");
+    if (t && sceneId && t.parent?.id !== sceneId) return refuse(`Undying Remnant: it scattered on ${t.parent?.name ?? "another scene"}. Open that scene and click a square there.`);
     if (!point || !t) return refuse("Undying Remnant: click a square on the scene (your token must be on it).");
     const s = sq(t);
     if (at && M.tokenDistance({ x: at.x, y: at.y, w: s.w, h: s.h }, { x: point.x, y: point.y, w: s.w, h: s.h }) > 30) return refuse("Undying Remnant: that square is more than 30 feet from where you scattered.");
     // (round 35) an open space on the map, like any placement (no stacking; the text never says who is there)
-    { const no = placementProblem({ spot: { x: point.x, y: point.y, w: s.w, h: s.h, z: t.elevation ?? 0 }, ignore: [t.id], sight: false, effect: false }); if (no) return refuse(`Undying Remnant: ${no}`); }
-    const g = canvas.scene.grid.size;
-    await placeAt(t, point.x * g, point.y * g, t.elevation ?? 0);
-    await t.update({ hidden: false }, quietOpts());
+    const scene = t.parent ?? canvas.scene, z = f.scattered.z ?? t.elevation ?? 0;
+    { const no = placementProblem({ scene, spot: { x: point.x, y: point.y, w: s.w, h: s.h, z }, ignore: [t.id], sight: false, effect: false }); if (no) return refuse(`Undying Remnant: ${no}`); }
+    const g = scene.grid.size;
+    await placeAt(t, point.x * g, point.y * g, z);
+    await t.update({ hidden: f.scattered.hidden ?? false }, quietOpts());   // one the GM had hidden stays hidden
     const hp = undyingHp(actor);
     await actor.update({ "system.attributes.hp.value": hp });
     await effectOn(actor, "Effect: Scattered (Undying Remnant)")?.delete();

@@ -2,7 +2,7 @@ import { syncElements } from "./stand-elements.js";
 // Stand builder: a guided form that asks every question a stand needs (type, name, size, key attribute, the six
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
-import { leaveOneBody, retireStand, syncOneBody } from "./one-body.js";
+import { hasOneBody, leaveOneBody, retireStand, syncOneBody } from "./one-body.js";
 import { isOneBodyType } from "./one-body-math.js";
 import { standSight } from "./stand-vision.js";
 import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, colonyAreaWeakness, outOfSightHp, standStats, strikeOverridesApply } from "./stand-math.js";
@@ -250,12 +250,17 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
         b = { ...b, name: user.name, img: user.img };
         await user.setFlag(MODULE_ID, "build", b);
         await pickAbility(user, b);
-        const stats = await syncOneBody(user, b);
+        let stats;
+        try { stats = await syncOneBody(user, b); } catch (e) { console.error(MODULE_ID, "one body", e); ui.notifications.error(e.message); return null; }
         await retireStand(user, stand);
         ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: user }), content: summary(b, stats, user) });
         return user;
     }
-    if (user.items.some((i) => i.getFlag(MODULE_ID, "oneBody"))) await leaveOneBody(user);
+    if (hasOneBody(user)) {
+        try { await leaveOneBody(user); } catch (e) { console.error(MODULE_ID, "one body", e); ui.notifications.error(e.message); return null; }
+    }
+    // (12-23, Astra) a stale link never rebuilds someone else's stand
+    { const claimed = stand?.getFlag?.(MODULE_ID, "user"); if (claimed && claimed !== user.uuid) stand = null; }
     const stats = standStats({ ...b, level: user.level, apex: apexChoice(user) });
     const size = b.size === "user" ? (user.size ?? "med") : b.size;
     const hp = user.system.attributes.hp;

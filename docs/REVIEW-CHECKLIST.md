@@ -264,3 +264,6 @@ Check each before sending a milestone. Each line has a test or a live check.
   - A module item taken off a sheet on purpose stays off after a reload: the grant repair must know about it. Test a second reload.
   - Test the change of type in both directions.
   - PF2e's healing cards have no half button, and Half on a mixed card halves damage: a reminder must point at a button that heals half.
+  - Before anyone is told an old actor can go, its link must name this character back, and the sheet must be read back: a refused write returns [] without an error. Same for the copies of removed items.
+  - A flag that remembers where a token was needs its uuid: the GM may be viewing another scene, and an actor can have two tokens.
+  - Leaving the map ends what being on it was for (a possessed host's shared damage, saves and following).

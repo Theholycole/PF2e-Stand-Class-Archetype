@@ -5,7 +5,8 @@
 export const ONE_BODY_TYPE = "suicidal-stand";
 /** The stand's two Strikes, whatever they're named: its numbers reach only these (never the character's own weapons or fist). */
 export const STRIKE_SLUGS = ["stand-strike-primary", "stand-strike-secondary"];
-const ONLY_STAND = [{ or: STRIKE_SLUGS.map((s) => `item:slug:${s}`) }];
+/** Roll-option predicate: one of the stand's own two Strikes. */
+export const ONLY_STAND = [{ or: STRIKE_SLUGS.map((s) => `item:slug:${s}`) }];
 /** What a stand with no user doesn't have. */
 export const NOT_ONE_BODY = ["manifest-stand", "act-together", "share-senses", "manifest-eidolon"];
 
@@ -58,6 +59,16 @@ export function oneBodyRules(b, stats, { traits = [], size = null } = {}) {
 
 /** Boost Eidolon on a one-body stand: 2 status damage per weapon damage die, on the stand's Strikes only. */
 export const boostRules = () => [{ key: "FlatModifier", selector: "strike-damage", type: "status", slug: "boost-eidolon", label: "Boost Eidolon", value: "@weapon.system.damage.dice * 2", predicate: ONLY_STAND }];
+
+/**
+ * Is this old stand actor really the character's? "match": an NPC and the two links name each other. "foreign": it isn't a stand NPC, or
+ * it's linked to someone else. "loose": it names nobody.
+ */
+export function pairState(userUuid, stand) {
+    if (!stand) return "none";
+    if (stand.type !== "npc") return "foreign";
+    return !stand.user ? "loose" : stand.user === userUuid ? "match" : "foreign";
+}
 
 /** A reminder rule read for one body: "your stand" is you, and it's always beside you. */
 export function oneBodyReminder(rule) {
