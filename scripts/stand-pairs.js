@@ -1,6 +1,7 @@
 // (12-19, Astra review, Cole's play notes) A player who owns a character must also own its stand, or the stand's automation (shared
 // HP, surges, its own sheet) silently stops working for them. The GM is asked, never changed silently: once at login for every
 // pair, and whenever a character's or stand's ownership changes. Links that don't point both ways are listed too, without changes.
+import { isOneBody } from "./one-body.js";
 import { missingOwners, pairsBothWays, reciprocal, withOwners } from "./stand-pairs-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
@@ -13,7 +14,8 @@ function pairs() {
         ? { uuid: a.uuid, kind: "user", partner: a.getFlag(MODULE_ID, "stand") ?? null }
         : { uuid: a.uuid, kind: "stand", partner: a.getFlag(MODULE_ID, "user") ?? null });
     return pairsBothWays(links).map(({ userUuid, standUuid }) => ({ user: fromUuidSync(userUuid), stand: fromUuidSync(standUuid) }))
-        .filter(({ user, stand }) => user?.documentName === "Actor" && stand?.documentName === "Actor");
+        .filter(({ user, stand }) => user?.documentName === "Actor" && stand?.documentName === "Actor")
+        .filter(({ user }) => !isOneBody(user));   // (Cole 12-23) a Suicidal stand has no second actor: an old link is one-body.js's to clear
 }
 
 function problems(list) {
