@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { standStats } from "../scripts/stand-math.js";
-import { NOT_ONE_BODY, STRIKE_SLUGS, boostRules, isOneBodyType, oneBodyRules } from "../scripts/one-body-math.js";
+import { NOT_ONE_BODY, STRIKE_SLUGS, boostRules, halfHealed, isOneBodyType, oneBodyRules } from "../scripts/one-body-math.js";
 import { firstMatch } from "../scripts/reminder-math.js";
 import { repairGrants } from "../scripts/grant-repair-math.js";
 globalThis.Hooks ??= { on() {}, once() {}, off() {} };
@@ -76,4 +76,12 @@ test("one body: the grant repair doesn't bring Manifest Stand back", () => {
     const granter = { _id: "g", system: { rules: [{ key: "GrantItem", uuid: "X.manifest", flag: "manifestStand" }] }, flags: { pf2e: { itemGrants: { manifestStand: { id: "gone" } } } } };
     assert.equal(repairGrants(granter, [], () => "manifest-stand", () => NOT_ONE_BODY.includes("manifest-stand")), null);
     assert.equal(repairGrants(granter, [], () => "manifest-stand").create.length, 1);
+});
+test("one body: healing from others is halved, your own isn't, and a card aimed at someone else says nothing", () => {
+    const b = [{ id: "a", name: "Anubis" }, { id: "n", name: "Notorious" }];
+    assert.deepEqual(halfHealed(b, { healer: "cleric" }).map((x) => x.id), ["a", "n"]);
+    assert.deepEqual(halfHealed(b, { healer: "a" }).map((x) => x.id), ["n"]);
+    assert.deepEqual(halfHealed(b, { healer: "cleric", target: "n" }).map((x) => x.id), ["n"]);
+    assert.deepEqual(halfHealed(b, { healer: "cleric", target: "fighter" }), []);
+    assert.deepEqual(halfHealed([], {}), []);
 });

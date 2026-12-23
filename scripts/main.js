@@ -24,6 +24,7 @@ import { registerColonyFlank } from "./colony-flank.js";
 import { registerStandAlliance } from "./stand-alliance.js";
 import { registerActionCosts } from "./action-cost.js";
 import { isOneBody, registerOneBody } from "./one-body.js";
+import "./half-healing.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;

@@ -67,3 +67,11 @@ export function oneBodyReminder(rule) {
     if (out.by === "stand") out.by = "self";
     return out;
 }
+
+/**
+ * Who on this healing card heals only half (Suicidal: "Healing from anyone else restores only half")?
+ * @param bodies  the Suicidal characters in play: [{ id, name }]
+ * @param healer  the actor id the healing comes from (your own healing is full), or null
+ * @param target  the one actor id the card was rolled against, or null when it names nobody
+ */
+export const halfHealed = (bodies, { healer = null, target = null } = {}) => bodies.filter((b) => b.id !== healer && (!target || b.id === target));

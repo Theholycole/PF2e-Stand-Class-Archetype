@@ -263,3 +263,4 @@ Check each before sending a milestone. Each line has a test or a live check.
   - PF2e refuses a Strike rule with an unlisted item tag, and only logs it. Check the prepared Strikes, not the stored rules.
   - A module item taken off a sheet on purpose stays off after a reload: the grant repair must know about it. Test a second reload.
   - Test the change of type in both directions.
+  - PF2e's healing cards have no half button, and Half on a mixed card halves damage: a reminder must point at a button that heals half.
