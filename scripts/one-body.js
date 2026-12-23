@@ -4,7 +4,7 @@
 // Share Senses). A character built before this, with a separate stand actor, is converted when the world loads; the old actor is only
 // unlinked, never deleted.
 import { standStats } from "./stand-math.js";
-import { NOT_ONE_BODY, STRIKE_SLUGS, isOneBodyType, oneBodyRules, pairState } from "./one-body-math.js";
+import { kept as holds, NOT_ONE_BODY, STRIKE_SLUGS, isOneBodyType, oneBodyRules, pairState } from "./one-body-math.js";
 import { strikeTraits } from "./stand-elements.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
@@ -37,7 +37,13 @@ export function syncOneBody(user, b = null) {
     return run;
 }
 /** Nothing is taken away or retired until the document that replaces it is read back from the sheet. */
-const need = (ok, what, user) => { if (!ok) throw new Error(`${user.name}: ${what} wasn't saved. Nothing was removed: try again.`); };
+const need = (ok, what, user) => { if (!ok) throw new Error(`${user.name}: ${what} wasn't saved. Try again.`); };
+/** Delete items and make sure they're gone (a refused delete returns [] without an error). */
+async function remove(user, ids, what, options = {}) {
+    if (!ids.length) return;
+    await user.deleteEmbeddedDocuments("Item", ids, options);
+    need(!user.items.some((i) => ids.includes(i.id)), `Removing ${what}`, user);
+}
 async function syncNow(user, b) {
     if (!b || !isOneBodyType(null, b)) return null;
     const stats = standStats({ ...b, level: user.level, apex: apexOf(user) });
@@ -54,7 +60,7 @@ async function syncNow(user, b) {
     }
     // the grades effect of a separate stand (or a second copy) goes once this one is there
     const extra = effectOf(user).filter((e) => e !== current()).map((e) => e.id);
-    if (extra.length) await user.deleteEmbeddedDocuments("Item", extra, OPTS);
+    await remove(user, extra, "the old grades effect", OPTS);
     // the Ghostly Stand Body is yours
     const body = () => user.items.some((i) => slugOf(i) === "ghostly-stand-body");
     if (!body()) {
@@ -70,7 +76,7 @@ async function syncNow(user, b) {
         await user.setFlag(MODULE_ID, KEPT, [...kept.filter((k) => !gone.some((g) => slugOf(g) === k.system.slug)), ...keep.map((g) => g.toObject())]);
         const saved = (user.getFlag(MODULE_ID, KEPT) ?? []).map((k) => k.system?.slug);
         need(keep.every((g) => saved.includes(slugOf(g))), "The copy of its stand actions", user);
-        await user.deleteEmbeddedDocuments("Item", gone.map((i) => i.id));
+        await remove(user, gone.map((i) => i.id), "Manifest Stand, Act Together and Share Senses");
     }
     return stats;
 }
@@ -86,27 +92,46 @@ export async function leaveOneBody(user) {
     if (kept.length) await user.createEmbeddedDocuments("Item", kept, { keepId: true });
     const left = missing();
     if (left.length) { await user.setFlag(MODULE_ID, KEPT, left); need(false, left.map((k) => k.name).join(", "), user); }
+    await remove(user, user.items.filter((i) => i.getFlag(MODULE_ID, FLAG)).map((i) => i.id), "Effect: You Are the Stand", OPTS);
     if (user.getFlag(MODULE_ID, KEPT)) await user.unsetFlag(MODULE_ID, KEPT);
-    const ids = user.items.filter((i) => i.getFlag(MODULE_ID, FLAG)).map((i) => i.id);
-    if (ids.length) await user.deleteEmbeddedDocuments("Item", ids, OPTS);
+    need(!hasOneBody(user), "The change back to a separate stand", user);
 }
 
-const stateOf = (user, stand) => pairState(user.uuid, stand ? { type: stand.documentName === "Actor" ? stand.type : null, user: stand.getFlag?.(MODULE_ID, "user") } : null);
+/** The old actor this character is letting go of: { stand: its uuid, ready: the sheet is done }. Its build is then older than the sheet's. */
+const waitingFor = (user, stand) => { const w = user.getFlag(MODULE_ID, WAITING); return !!stand && w?.stand === stand.uuid ? w : null; };
+const stateOf = (user, stand) => {
+    const state = pairState(user.uuid, stand ? { type: stand.documentName === "Actor" ? stand.type : null, user: stand.getFlag?.(MODULE_ID, "user") } : null);
+    // its side was cleared and this side wasn't: finish that one
+    return state === "loose" && waitingFor(user, stand)?.ready ? "match" : state;
+};
 const tellGM = (content) => ChatMessage.create({ whisper: ChatMessage.getWhisperRecipients("GM").map((u) => u.id), content });
+
+/** Save the build (and which old actor it replaces) in one write, read back before anything is built from it. */
+export async function saveBuild(user, build, stand = null) {
+    const wait = stateOf(user, stand) === "match" ? { stand: stand.uuid, ready: false } : null;
+    await user.update({ [`flags.${MODULE_ID}.build`]: build, ...(wait ? { [`flags.${MODULE_ID}.${WAITING}`]: wait } : {}) });
+    need(holds(user.getFlag(MODULE_ID, "build"), build) && (!wait || holds(user.getFlag(MODULE_ID, WAITING), wait)), "The build", user);
+}
 
 /**
  * A separate stand actor from before: unlinked both ways and left for the GM to keep or delete. Only one whose link names this character
- * back is called unused. A player who can't edit it leaves both links for the GM's client (registerOneBody).
+ * back is called unused, and only once both links are gone. A player who can't edit it leaves both links for the GM's client.
  * @returns "retired" | "waiting" | "foreign" | "loose" | "none"
  */
 export async function retireStand(user, stand) {
     if (stand === user) stand = null;
-    const state = stateOf(user, stand), esc = foundry.utils.escapeHTML;
+    const state = stateOf(user, stand), esc = foundry.utils.escapeHTML, link = () => user.getFlag(MODULE_ID, "stand");
     if (state === "match") {
-        if (!stand.isOwner) { await user.setFlag(MODULE_ID, WAITING, true); return "waiting"; }
-        await stand.unsetFlag(MODULE_ID, "user");   // its side first: a stop in between leaves a link that names nobody, never a wrong one
+        need(link() === stand.uuid, `The link to ${stand.name} changed meanwhile, so it`, user);
+        const ready = { stand: stand.uuid, ready: true };
+        await user.setFlag(MODULE_ID, WAITING, ready);
+        need(holds(user.getFlag(MODULE_ID, WAITING), ready), `The note that ${stand.name} isn't used any more`, user);
+        if (!stand.isOwner) return "waiting";
+        if (stand.getFlag(MODULE_ID, "user")) await stand.unsetFlag(MODULE_ID, "user");
+        need(!stand.getFlag(MODULE_ID, "user"), `Unlinking ${stand.name}`, user);
     }
-    if (user.getFlag(MODULE_ID, "stand")) await user.unsetFlag(MODULE_ID, "stand");
+    if (link()) await user.unsetFlag(MODULE_ID, "stand");
+    need(!link(), "Clearing the old stand link", user);
     if (user.getFlag(MODULE_ID, WAITING)) await user.unsetFlag(MODULE_ID, WAITING);
     if (state === "none") return state;
     if (state !== "match") {
@@ -123,11 +148,11 @@ export async function retireStand(user, stand) {
 /** Bring one existing Suicidal character onto its own sheet. The old actor is let go only after the sheet has everything. */
 export async function convertOneBody(user, stand) {
     const own = user.getFlag(MODULE_ID, "build");
-    // a rebuild that waited for the GM is newer than the old actor's numbers; someone else's stand is never copied
-    const build = stateOf(user, stand) === "match" && !user.getFlag(MODULE_ID, WAITING) ? stand.getFlag(MODULE_ID, "build") ?? own : own;
+    // a rebuild on the sheet is newer than the old actor's numbers; someone else's stand is never copied
+    const build = stateOf(user, stand) === "match" && !waitingFor(user, stand) ? stand.getFlag(MODULE_ID, "build") ?? own : own;
     // a stand built as another type before the sheet's type changed can't be converted: the builder asks again
     if (!isOneBodyType(null, build)) return null;
-    if (build !== own) await user.setFlag(MODULE_ID, "build", build);
+    if (stateOf(user, stand) === "match" && !waitingFor(user, stand)) await saveBuild(user, build, stand);
     await syncOneBody(user, build);
     return stand || user.getFlag(MODULE_ID, "stand") ? retireStand(user, stand) : "none";
 }
@@ -150,9 +175,11 @@ export function registerOneBody({ standOf, runsHere }) {
         try { await convertOneBody(user, stand); }
         catch (e) {
             console.error(MODULE_ID, "one body", user.name, e);
-            ui.notifications.error(`${user.name} couldn't be made its own stand. Its old stand is still linked. ${e.message}`);
+            ui.notifications.error(`${user.name} isn't finished becoming its own stand; its old stand wasn't let go. ${e.message}`);
         }
     };
-    Hooks.on("updateActor", (actor, changes) => { if (changes.flags?.[MODULE_ID]?.[WAITING] && game.user === game.users.activeGM && isOneBody(actor)) convert(actor); });
+    Hooks.on("updateActor", (actor, changes, _o, userId) => { if (changes.flags?.[MODULE_ID]?.[WAITING]?.ready && game.user === game.users.activeGM && isOneBody(actor)
+        // only when the one who built it can't let go of the old actor themselves
+        && !standOf(actor)?.testUserPermission?.(game.users.get(userId), "OWNER")) convert(actor); });
     Hooks.once("ready", async () => { for (const user of game.actors.filter((a) => isOneBody(a))) await convert(user); });
 }

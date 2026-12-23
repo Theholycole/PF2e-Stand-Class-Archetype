@@ -6,7 +6,7 @@ import { NOT_ONE_BODY, STRIKE_SLUGS, boostRules, halfHealed, isOneBodyType, oneB
 import { firstMatch } from "../scripts/reminder-math.js";
 import { repairGrants } from "../scripts/grant-repair-math.js";
 globalThis.Hooks ??= { on() {}, once() {}, off() {} };
-const { convertOneBody, hasOneBody, isOneBody, leaveOneBody, retireStand, syncOneBody } = await import("../scripts/one-body.js");
+const { convertOneBody, hasOneBody, isOneBody, leaveOneBody, retireStand, saveBuild, syncOneBody } = await import("../scripts/one-body.js");
 const { resolvedStand } = await import("../scripts/automation.js");
 
 const build = { type: "suicidal-stand", key: "str", size: "med", grades: { power: "B", speed: "A", range: "D", durability: "A", precision: "C", potential: "E" }, primary: { name: "Claw", damageType: "slashing", form: "forceful" }, secondary: { name: "Grasp", damageType: "bludgeoning" }, boosts: {} };
@@ -97,16 +97,17 @@ test("one body: Power A+ goes down one grade (to A) when a sub-stand is out", ()
 const MOD = "pf2e-stand-class-archetype";
 let nextId = 0;
 function sheet(uuid, { type = "character", feats = ["suicidal-stand"], actions = [], flags = {}, isOwner = true } = {}) {
-    const a = { uuid, id: uuid, name: uuid, type, documentName: "Actor", level: 9, isOwner, flags, refuse: {}, log: [], _source: { system: { traits: { size: { value: "med" } } } }, items: [] };
+    const a = { uuid, id: uuid, name: uuid, type, documentName: "Actor", level: 9, isOwner, flags, refuse: {}, _source: { system: { traits: { size: { value: "med" } } } }, items: [] };
     const wrap = (d) => ({ ...structuredClone(d), id: `i${nextId++}`, slug: d.system?.slug, getFlag: (m, k) => d.flags?.[MOD]?.[k], toObject: () => structuredClone(d),
         async update(u) { if (a.refuse.update) return; this.system = { ...this.system, rules: u["system.rules"] }; (d.flags[MOD]).oneBody = u[`flags.${MOD}.oneBody`]; } });
     a.items.push(...feats.map((slug) => wrap({ type: "feat", system: { slug, traits: { otherTags: /-stand$/.test(slug) ? ["stand-type"] : [] } } })), ...actions.map((slug) => wrap({ type: "action", name: slug, system: { slug } })));
     Object.defineProperty(a, "itemTypes", { get: () => ({ feat: a.items.filter((i) => i.type === "feat") }) });
     a.getFlag = (m, k) => flags[k];
     a.setFlag = async (m, k, v) => { if (a.refuse.flag === k) return; flags[k] = structuredClone(v); };
-    a.unsetFlag = async (m, k) => { a.log.push(`unset ${k}`); delete flags[k]; };
+    a.unsetFlag = async (m, k) => { if (a.refuse.unset === k) return null; delete flags[k]; };
+    a.update = async (u) => { if (a.refuse.update) return null; for (const [k, v] of Object.entries(u)) flags[k.split(".").pop()] = structuredClone(v); };
     a.createEmbeddedDocuments = async (_k, docs) => { if (a.refuse.create?.(docs[0])) return []; a.items.push(...docs.map(wrap)); if (a.refuse.throwAfter) throw new Error("late"); return docs; };
-    a.deleteEmbeddedDocuments = async (_k, ids) => { a.items = a.items.filter((i) => !ids.includes(i.id)); };
+    a.deleteEmbeddedDocuments = async (_k, ids) => { if (a.refuse.delete) return []; a.items = a.items.filter((i) => !ids.includes(i.id)); };
     return a;
 }
 function table() {
@@ -138,12 +139,12 @@ test("one body: a player who can't edit the old actor leaves both links; the GM 
     assert.match(told[0], /not deleted/);
 });
 test("one body: a refused or failed write never retires the old actor or loses an action; the next login finishes it", async () => {
-    for (const refuse of [{ create: (d) => d.type === "effect" }, { create: (d) => d.type === "action" }, { flag: "oneBodyRemoved" }, { throwAfter: true }]) {
+    for (const refuse of [{ create: (d) => d.type === "effect" }, { create: (d) => d.type === "action" }, { flag: "oneBodyRemoved" }, { throwAfter: true }, { update: true }, { flag: "oneBodyWaiting" }, { delete: true }]) {
         const told = table(), st = sheet("S", { type: "npc", flags: { user: "A", build } }), a = sheet("A", { actions: THREE, flags: { stand: "S", build } });
         a.refuse = refuse;
         await assert.rejects(() => convertOneBody(a, st));
         assert.deepEqual([a.flags.stand, st.flags.user, told.length], ["S", "A", 0], "still linked");
-        assert.ok(THREE.every((s) => slugs(a).includes(s)), "its actions are still there");
+        if (refuse.flag !== "oneBodyWaiting") assert.ok(THREE.every((s) => slugs(a).includes(s)), "its actions are still there");
         a.refuse = {};
         assert.equal(await convertOneBody(a, st), "retired");
         assert.deepEqual([slugs(a), a.items.filter((i) => i.type === "effect").length], [["ghostly-stand-body"], 1]);
@@ -161,4 +162,57 @@ test("one body: the way back restores the actions first and keeps every copy tha
     a.refuse = {};
     await leaveOneBody(a);
     assert.deepEqual([slugs(a), a.flags.oneBodyRemoved, a.items.filter((i) => i.type === "effect").length, hasOneBody(a)], [THREE, undefined, 0, false]);
+});
+test("one body: a refused build or handoff changes nothing, and the player's newer build always wins later", async () => {
+    table();
+    const old = { ...build, key: "str" }, mine = { ...build, key: "dex" };
+    const st = sheet("S", { type: "npc", isOwner: false, flags: { user: "A", build: old } }), a = sheet("A", { flags: { stand: "S", build: old } });
+    a.refuse = { update: true };
+    await assert.rejects(() => saveBuild(a, mine, st));
+    assert.deepEqual([a.flags.build.key, a.flags.oneBodyWaiting], ["str", undefined]);
+    a.refuse = {};
+    await saveBuild(a, mine, st);
+    // the last note is refused: the build and the actor it replaces are already on record
+    a.refuse = { flag: "oneBodyWaiting" };
+    await syncOneBody(a, mine); await assert.rejects(() => retireStand(a, st));
+    a.refuse = {}; st.isOwner = true;
+    assert.equal(await convertOneBody(a, st), "retired");
+    assert.equal(a.flags.build.key, "dex");
+});
+test("one body: a link that couldn't be cleared is an error without delete advice, and the next login finishes it", async () => {
+    for (const [who, key] of [["st", "user"], ["a", "stand"]]) {
+        const told = table(), st = sheet("S", { type: "npc", flags: { user: "A", build } }), a = sheet("A", { flags: { stand: "S", build } });
+        const x = { st, a }[who]; x.refuse = { unset: key };
+        await assert.rejects(() => convertOneBody(a, st));
+        assert.equal(told.length, 0);
+        x.refuse = {};
+        assert.equal(await convertOneBody(a, st), "retired");
+        assert.deepEqual([a.flags.stand, st.flags.user, a.flags.oneBodyWaiting, told.length], [undefined, undefined, undefined, 1]);
+    }
+    // linked to another stand meanwhile: that one is left alone
+    const told = table(), st = sheet("S", { type: "npc", flags: { user: "A", build } }), a = sheet("A", { flags: { stand: "T", build } });
+    await assert.rejects(() => retireStand(a, st)); assert.deepEqual([a.flags.stand, st.flags.user, told.length], ["T", "A", 0]);
+});
+test("one body: a refused delete on the way back is an error, never both sets of benefits", async () => {
+    table(); const a = sheet("A", { actions: THREE, flags: { build } }); await syncOneBody(a, build);
+    a.refuse = { delete: true }; await assert.rejects(() => leaveOneBody(a)); assert.equal(hasOneBody(a), true);
+    a.refuse = {}; await leaveOneBody(a); assert.deepEqual([slugs(a), hasOneBody(a)], [THREE, false]);
+});
+test("half-healing: a name PF2e hides from the player isn't given away; a card aimed at that creature speaks of 'this creature'", async () => {
+    const hooks = []; const was = globalThis.Hooks; globalThis.Hooks = { on: (k, f) => hooks.push([k, f]) };
+    await import("../scripts/half-healing.js"); globalThis.Hooks = was;
+    const render = hooks.find(([k]) => k === "renderChatMessageHTML")[1];
+    const a = Object.assign(sheet("Actor.x", { isOwner: false }), { id: "x" }); globalThis.fromUuidSync = (u) => (u === "Actor.x" ? a : null);
+    const draw = ({ isGM = false, named = false, target = null } = {}) => {
+        globalThis.game = { user: { isGM }, settings: { get: (m, k) => (k === "reminders" ? "players" : true) } };
+        globalThis.canvas = { scene: { tokens: [{ actor: a, name: "Secret", hidden: false, playersCanSeeName: named }] } };
+        globalThis.document = { createElement: () => ({ dataset: {}, style: {} }) };
+        const got = { buttons: 0, note: null };
+        const heal = { className: "", after: () => got.buttons++, closest: () => ({ after: (n) => (got.note = n.textContent) }) };
+        render({ actor: { id: "cleric" }, flags: { pf2e: { context: target ? { target: { actor: target } } : {} } } }, { querySelectorAll: () => [heal], querySelector: () => null });
+        return got;
+    };
+    assert.deepEqual(draw(), { buttons: 0, note: null });
+    const aimed = draw({ target: "Actor.x" }); assert.equal(aimed.buttons, 1); assert.match(aimed.note, /^This creature:/);
+    assert.match(draw({ named: true }).note, /^Secret:/); assert.match(draw({ isGM: true }).note, /^Secret:/);
 });

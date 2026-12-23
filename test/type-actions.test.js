@@ -494,8 +494,8 @@ test("round 25: the rider's token is removed during the GM's willingness questio
 test("round 25: the reform opens with no running encounter even when the ended encounter didn't list the remnant", async () => {
     const w = world(); utilsPaths();
     const r = actor({ uuid: "Actor.r2", name: "Remnant", level: 13, feats: ["suicidal-stand", "undying-remnant"] }); w.actors.set(r.uuid, r);
-    const tok = { id: "r2", actor: r, parent: canvas.scene, name: "Remnant", x: 300, y: 300, width: 1, height: 1, async update(u) { Object.assign(this, u); } };
-    canvas.scene.tokens.push(tok); canvas.scene.updateEmbeddedDocuments = async () => {};
+    const tok = { id: "r2", actor: r, parent: canvas.scene, name: "Remnant", uuid: "Token.r2", x: 300, y: 300, width: 1, height: 1, async update(u) { Object.assign(this, u); } };
+    w.actors.set(tok.uuid, tok); canvas.scene.tokens.push(tok); canvas.scene.updateEmbeddedDocuments = async () => {};
     game.combat.combatants = [{ actor: r }]; game.combats = { contents: [game.combat] };
     await A.scatter(r);
     assert.match((await w.send("reform", { actorUuid: r.uuid, point: { x: 4, y: 3 } })).text, /start of your next turn/);
@@ -1695,4 +1695,52 @@ test("12-23: Skip on a one-body stand covers its two stand Strikes only; Aging G
     const src = fs.readFileSync(new URL("../scripts/automation.js", import.meta.url), "utf8");
     assert.match(src, /if \(isOneBody\(actor\)\) origin = "user";/);
     assert.match(src, /const origin = isOneBody\(actor\) \? "" :/);
+});
+/** Another linked copy of the rider on `scene`. */
+const copyOf = (x, scene, id, extra = {}) => { const t = { id, actor: x.u, parent: scene, uuid: `Token.${id}`, name: "Rider", x: 500, y: 0, width: 1, height: 1, elevation: 0, hidden: false, async update(u) { Object.assign(this, u); }, ...extra }; scene.tokens.push(t); x.w.actors.set(t.uuid, t); return t; };
+test("12-23: a scatter with two possible tokens hides none, and only the GM's own pick reforms (no copy elsewhere is guessed)", async () => {
+    for (const combatants of [0, 2]) {
+        const x = await riderWorld(), two = copyOf(x, canvas.scene, "u2");
+        game.combat.combatants = combatants ? [{ actor: x.u, token: x.ut }, { actor: x.u, token: two }] : [];
+        await A.scatter(x.u); await A.undyingReady(x.u);
+        assert.deepEqual([x.ut.hidden, two.hidden, x.u.flags.undyingRemnant.scattered.token], [undefined, false, null]);
+        assert.match(JSON.stringify(x.w.messages), /which token/);
+        const A1 = canvas.scene, B = { id: "B", grid: { size: 100 }, tokens: [], updateEmbeddedDocuments: async () => { throw new Error("wrong scene"); } };
+        const far = copyOf(x, B, "far", { hidden: true }); canvas.scene = B;
+        for (const extra of [{}, { tokenUuid: "Token.far" }]) assert.match((await x.w.send("reform", { actorUuid: x.u.uuid, point: { x: 15, y: 0 }, sceneId: "B", ...extra })).text, /isn't clear which token/);
+        assert.deepEqual([far.x, far.hidden], [500, true]);
+        canvas.scene = A1;
+        await A.autoFromSocket({ op: "reform", args: { actorUuid: x.u.uuid, point: { x: 7, y: 0 }, sceneId: "A", tokenUuid: "Token.u2" } });
+        assert.deepEqual([two.x, x.u.flags.undyingRemnant.scattered], [700, null]);
+    }
+});
+test("12-23: a host whose token is gone still lets go when the rider scatters; a leftover mark never shares damage with a scattered or detached rider", async () => {
+    const x = await riderWorld();
+    x.w.actors.delete(x.ht.uuid); canvas.scene.tokens.splice(1, 1);
+    await A.scatter(x.u);
+    assert.equal(x.h.itemTypes.effect.length, 0);
+    // the cleanup was refused: the mark stays, but nothing is shared, followed or rolled
+    const y = await riderWorld(); const mark = y.h.itemTypes.effect[0]; canvas.scene.getFlag = () => null;
+    const h0 = y.u.system.attributes.hp.value;
+    await fire("updateActor", y.h, { system: { attributes: { hp: { value: 40 } } } }, { [`${MOD}-hp`]: 50 });
+    assert.equal(y.u.system.attributes.hp.value, h0 - 5, "inside: half of 10 is the rider's");
+    mark.delete = async () => {};
+    await A.scatter(y.u); assert.equal(y.h.itemTypes.effect.length, 1);
+    const hp = y.u.system.attributes.hp.value, at = y.ut.x, rolls = y.rolls.n;
+    mark.setFlag(MOD, "unwilling", true);
+    await fire("updateActor", y.h, { system: { attributes: { hp: { value: 30 } } } }, { [`${MOD}-hp`]: 40 });
+    await fire("updateToken", y.ht, { x: 900 }, {}); await A.possessionTurnEnd(y.ht);
+    assert.deepEqual([y.u.system.attributes.hp.value, y.ut.x, y.rolls.n], [hp, at, rolls]);
+});
+test("12-23: Foundry scene Levels: a remnant reforms on the level it left, and only that level's creatures block", async () => {
+    const x = await riderWorld(); x.ut.level = "L1"; x.ht.level = "L2";
+    await A.scatter(x.u); await A.undyingReady(x.u);
+    const go = (extra) => x.w.send("reform", { actorUuid: x.u.uuid, point: { x: 1, y: 0 }, sceneId: "A", ...extra });
+    assert.match((await go({ levelId: "L2" })).text, /another level/);
+    x.ut.level = "L2"; assert.match((await go({ levelId: "L1" })).text, /another level/); x.ut.level = "L1";
+    await go({ levelId: "L1" });
+    assert.deepEqual([x.ut.x, x.u.flags.undyingRemnant.scattered], [100, null], "the host stands there on the other level");
+    // same level: blocked
+    const y = await riderWorld(); y.ut.level = y.ht.level = "L1"; await A.scatter(y.u); await A.undyingReady(y.u);
+    assert.match((await y.w.send("reform", { actorUuid: y.u.uuid, point: { x: 1, y: 0 }, sceneId: "A", levelId: "L1" })).text, /isn't open/);
 });

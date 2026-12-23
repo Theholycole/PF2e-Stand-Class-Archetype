@@ -267,3 +267,6 @@ Check each before sending a milestone. Each line has a test or a live check.
   - Before anyone is told an old actor can go, its link must name this character back, and the sheet must be read back: a refused write returns [] without an error. Same for the copies of removed items.
   - A flag that remembers where a token was needs its uuid: the GM may be viewing another scene, and an actor can have two tokens.
   - Leaving the map ends what being on it was for (a possessed host's shared damage, saves and following).
+  - Read back flags, unlinks and deletes as well as creates, and save a choice together with the note of what it replaces: a retry must not bring the older one back.
+  - A token that isn't known is asked for, never guessed. Compare Foundry scene Levels as well as elevation.
+  - A line on a public card must not name a creature whose name PF2e hides from that player.

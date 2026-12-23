@@ -6,18 +6,23 @@ import { halfHealed } from "./one-body-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 
-/** The Suicidal characters on the scene being viewed (a token the GM hid is named to the GM only). */
-function bodies() {
+/** The Suicidal characters on the scene being viewed. One a player can't see, or whose name PF2e hides from them, isn't given away: it's
+ *  left out, and only a card aimed at it speaks of "this creature". */
+function bodies(target) {
     const seen = new Map();
-    for (const t of canvas?.scene?.tokens ?? []) if (t.actor && (!t.hidden || game.user.isGM) && isOneBody(t.actor)) seen.set(t.actor.id, { id: t.actor.id, name: t.name });
+    for (const t of canvas?.scene?.tokens ?? []) {
+        if (!t.actor || !isOneBody(t.actor) || (t.hidden && !game.user.isGM)) continue;
+        const named = game.user.isGM || t.actor.isOwner || !!t.playersCanSeeName;
+        if (named || t.actor.id === target) seen.set(t.actor.id, { id: t.actor.id, name: named ? t.name : "This creature" });
+    }
     return [...seen.values()];
 }
 
 Hooks.on("renderChatMessageHTML", (message, html) => {
     const heals = [...html.querySelectorAll('button[data-action="applyDamage"][data-multiplier="-1"]')];
     if (!heals.length || html.querySelector(".stand-half-heal")) return;
-    const target = message.flags?.pf2e?.context?.target?.actor;
-    const who = halfHealed(bodies(), { healer: message.actor?.id ?? null, target: target ? fromUuidSync(target)?.id ?? null : null });
+    const uuid = message.flags?.pf2e?.context?.target?.actor, target = uuid ? fromUuidSync(uuid)?.id ?? null : null;
+    const who = halfHealed(bodies(target), { healer: message.actor?.id ?? null, target });
     if (!who.length) return;
     for (const heal of heals) {
         const half = document.createElement("button");

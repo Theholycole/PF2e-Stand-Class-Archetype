@@ -1734,10 +1734,10 @@ function sensesReach(ut, point, z) {
  * ones too (the text never says who is there); `knownOnly` (a player's own pre-check) skips the ones hidden from them. Sight is tested
  * from the user's token against walls (and a blinded user sees nothing), never from the GM's view, shared sight or explored fog.
  */
-export function placementProblem({ scene = canvas.scene, spot, ut = null, mode = null, ignore = [], sight = true, effect = true, knownOnly = false }) {
+export function placementProblem({ scene = canvas.scene, spot, ut = null, mode = null, ignore = [], sight = true, effect = true, knownOnly = false, level = null }) {
     const g = scene.grid.size, z = ut ? srcZ(ut) : spot.z ?? 0, from = ut ? { ...srcSq(ut), z } : null;
     const skip = new Set([...ignore, ut?.id].filter(Boolean));
-    const occupants = scene.tokens.filter((t) => !skip.has(t.id) && onMap(t) && !(knownOnly && t.hidden && !game.user.isGM)).map((t) => ({ ...srcSq(t), z: srcZ(t) }));
+    const occupants = scene.tokens.filter((t) => !skip.has(t.id) && onMap(t) && !(level && t.level && t.level !== level) && !(knownOnly && t.hidden && !game.user.isGM)).map((t) => ({ ...srcSq(t), z: srcZ(t) }));
     const eye = from ? { x: (from.x + from.w / 2) * g, y: (from.y + from.h / 2) * g } : null, mid = (c) => ({ x: (c.x + 0.5) * g, y: (c.y + 0.5) * g });
     const blind = !!ut?.actor?.hasCondition?.("blinded");
     const code = P.spaceProblem({
@@ -1961,6 +1961,11 @@ async function vesselGuardNow({ actorUuid }) {
 }
 
 /* ---------- Suicidal: Possession and Leave Host ---------- */
+/** Who a host really carries: its rider, on the map and still marked as inside this host. */
+const riderIn = (host) => {
+    const rider = actorFrom(hostEffect(host)?.getFlag(MODULE_ID, "rider") ?? "");
+    return rider && !scatteredActor(rider) && riderEffect(rider)?.getFlag(MODULE_ID, "hostActor") === host.uuid ? rider : null;
+};
 const riderEffect = (actor) => actor?.itemTypes?.effect?.find((e) => e.name === "Effect: Possessing") ?? null;
 const hostEffect = (actor) => actor?.itemTypes?.effect?.find((e) => e.name === "Effect: Possessed") ?? null;
 async function makeEffect(actor, name, flags, description, rules = []) {
@@ -2031,7 +2036,9 @@ async function eject(me, { stun = false, why = "", out = {}, place = true } = {}
     const e = riderEffect(me), scene = canvas.scene;
     if (!e) return null;
     const host = e.getFlag(MODULE_ID, "host") ? fromUuidSync(e.getFlag(MODULE_ID, "host")) : null;
-    const he = hostEffect(host?.actor);
+    // its token may be gone while the actor stays
+    const hostActor = host?.actor ?? actorFrom(e.getFlag(MODULE_ID, "hostActor") ?? "");
+    const he = hostEffect(hostActor);
     if (he && he.getFlag(MODULE_ID, "rider") === me.uuid) {
         // (round 22) Price: the drained this possession gave ends 1 day after the rider leaves (only this source's share)
         // (round 23) the share belongs to this drained condition: if it's removed, the share is retired with it
@@ -2039,10 +2046,10 @@ async function eject(me, { stun = false, why = "", out = {}, place = true } = {}
         // a condition cleared while inside took its share with it, so a replacement is never scheduled
         const out = [];
         for (const x of he.getFlag(MODULE_ID, "shares") ?? []) {
-            const cond = host.actor.itemTypes?.condition?.find((c) => c.slug === "drained" && c.id === x.condId);
+            const cond = hostActor.itemTypes?.condition?.find((c) => c.slug === "drained" && c.id === x.condId);
             if (cond && x.amount > 0) out.push({ amount: Math.min(x.amount, cond.value ?? x.amount), until: game.time.worldTime + DAY, by: me.uuid, condId: cond.id });
         }
-        if (out.length) await host.actor.setFlag(MODULE_ID, "possessionDrain", [...(host.actor.getFlag(MODULE_ID, "possessionDrain") ?? []), ...out]);
+        if (out.length) await hostActor.setFlag(MODULE_ID, "possessionDrain", [...(hostActor.getFlag(MODULE_ID, "possessionDrain") ?? []), ...out]);
         await he.delete();
     }
     await e.delete();
@@ -2075,14 +2082,13 @@ OPS.leaveHost = async ({ actorUuid }) => {
 Hooks.on("updateToken", (doc, changes, options) => {
     if (!isGM() || options?.[MODULE_ID]?.follow || !("x" in changes || "y" in changes || "elevation" in changes)) return;
     const he = hostEffect(doc.actor);
-    if (!he) return;
+    if (!he || !riderIn(doc.actor)) return;
     const rt = fromUuidSync(he.getFlag(MODULE_ID, "riderToken") ?? "");
     // (round 22) the rider follows its host's elevation too (a vertical-only move included)
     if (rt && rt.parent?.id === doc.parent?.id) placeAt(rt, changes.x ?? doc.x, changes.y ?? doc.y, changes.elevation ?? doc.elevation ?? 0).catch((e) => console.error(MODULE_ID, e));
 });
 async function splitHostDamage(host, loss, tempLoss = 0) {
-    const he = hostEffect(host);
-    const rider = he ? actorFrom(he.getFlag(MODULE_ID, "rider")) : null;
+    const rider = riderIn(host);
     if (!rider) return;
     const hostTakes = Math.floor(loss / 2), riderTakes = loss - hostTakes;
     // the rider's half goes back to the pools the hit took from (Hit Points first, then temporary Hit Points)
@@ -2096,7 +2102,7 @@ async function splitHostDamage(host, loss, tempLoss = 0) {
 export async function possessionTurnEnd(pt) {
     const he = hostEffect(pt.actor);
     if (!he?.getFlag(MODULE_ID, "unwilling")) return;
-    const me = actorFrom(he.getFlag(MODULE_ID, "rider"));
+    const me = riderIn(pt.actor);
     if (!me) return;
     const d = await rollSave(pt.actor, "will", standDC(me), { label: "Possession", traits: ["incapacitation"], origin: me, quiet: !!pt.hidden });
     if (d === null) return card(me, "Possession: the host's save gave no result", ["The GM rolls it by hand."], { gmOnly: true });
@@ -2144,7 +2150,7 @@ Hooks.on("updateWorldTime", (now) => {
     }
     for (const t of canvas.scene?.tokens ?? []) {
         const he = hostEffect(t.actor);
-        if (!he) continue;
+        if (!he || !riderIn(t.actor)) continue;
         const living = !t.actor.traits?.has?.("undead") && !t.actor.traits?.has?.("construct") && t.actor.type !== "vehicle";
         const hours = Math.floor((now - (he.getFlag(MODULE_ID, "since") ?? now)) / 3600), done = he.getFlag(MODULE_ID, "drained") ?? 0;
         if (!living || hours <= done) continue;
@@ -3011,10 +3017,14 @@ export function autoButtons(message, button) {
         out.push(button(a.label, async () => {
             const extra = a.targets ? { targetIds: targetsNow().map((t) => t.id) } : {};
             if (a.pick === "square") {
+                // the GM's explicit choice when it isn't known which token left the map
+                const chosen = game.user.isGM ? (canvas.tokens?.controlled ?? []).filter((t) => t.actor?.uuid === a.args?.actorUuid) : [];
+                if (chosen.length === 1) extra.tokenUuid = chosen[0].document.uuid;
                 const p = await pickPoint(a.label, { square: true });
                 if (!p) return;
                 extra.point = p;
                 extra.sceneId = canvas.scene?.id ?? null;
+                extra.levelId = canvas.level?.id ?? null;
             } else if (a.pick === "seeking") {
                 const r = await pickSeeking(a.args);
                 if (!r) return;
@@ -4087,11 +4097,12 @@ Hooks.on("updateActor", (actor, changes, options) => {
     scatter(actor).catch((e) => console.error(MODULE_ID, "Undying Remnant", e));
 });
 const REFORM = (actor) => ({ label: "Reform (click a square within 30 ft)", op: "reform", args: { actorUuid: actor.uuid }, who: `owner:${actor.uuid}`, pick: "square" });
-/** The token a scattering remnant leaves the map from: its combatant's, else its only one on the viewed scene, else its only one anywhere. */
+/** The token a scattering remnant leaves the map from: its combatant's, else its only one on the viewed scene, else its only one anywhere.
+ *  Null when that isn't clear: nothing is hidden, and the GM picks the token when it reforms. */
 function scatterToken(actor) {
     const mine = (scene) => (scene?.tokens ?? []).filter((t) => t.actor?.uuid === actor.uuid);
-    const fighting = (game.combat?.started ? [...(game.combat.combatants ?? [])] : []).find((c) => c.actor?.uuid === actor.uuid)?.token;
-    if (fighting) return fighting;
+    const fighting = (game.combat?.started ? [...(game.combat.combatants ?? [])] : []).filter((c) => c.actor?.uuid === actor.uuid && c.token).map((c) => c.token);
+    if (fighting.length) return fighting.length === 1 ? fighting[0] : null;
     const here = mine(canvas.scene);
     if (here.length) return here.length === 1 ? here[0] : null;
     const all = [...(game.scenes ?? [])].flatMap(mine);
@@ -4101,12 +4112,13 @@ export async function scatter(actor) {
     // (12-23, Astra) the token it scattered from is the one that reforms, whichever scene is being viewed then
     const t = scatterToken(actor);
     const at = t ? { x: sq(t).x, y: sq(t).y } : null;
-    await actor.setFlag(MODULE_ID, "undyingRemnant", { until: game.time.worldTime + DAY, scattered: { at, ready: !game.combat?.started, token: t?.uuid ?? null, z: t?.elevation ?? 0, hidden: !!t?.hidden } });
+    await actor.setFlag(MODULE_ID, "undyingRemnant", { until: game.time.worldTime + DAY, scattered: { at, ready: !game.combat?.started, token: t?.uuid ?? null, z: t?.elevation ?? 0, level: t?.level ?? null, hidden: !!t?.hidden } });
     // it leaves the map, so it leaves its host too: no more shared damage, saves or moving along
     const inside = !!riderEffect(actor);
-    if (inside) await eject(actor, { place: false });
+    if (inside) await eject(actor, { place: false }).catch((e) => console.error(MODULE_ID, "Undying Remnant: leaving the host", e));
     await makeEffect(actor, "Effect: Scattered (Undying Remnant)", {}, "<p>Off the map. You reform at the start of your next turn within 30 feet of where you scattered.</p>");
     if (t) await t.update({ hidden: true }, quietOpts());
+    else await card(actor, `${actor.name} scattered: which token? (GM only)`, ["It has no token, or more than one, so none was hidden. Hide it by hand. When it reforms, select the token to bring back, then press Reform."], { gmOnly: true });
     const lines = [`${esc(actor.name)} would drop to 0 Hit Points and scatters instead (once per day).`, `At the start of its next turn it reforms within 30 feet with ${undyingHp(actor)} Hit Points.`, ...(inside ? ["It leaves its host."] : [])];
     return card(actor, `${actor.name} scatters (Undying Remnant)`, lines, { actions: [REFORM(actor)] });
 }
@@ -4116,20 +4128,24 @@ export async function undyingReady(actor, why = "Start of its turn: click a squa
     await actor.setFlag(MODULE_ID, "undyingRemnant", { ...f, scattered: { ...f.scattered, ready: true } });
     return card(actor, `${actor.name} reforms (Undying Remnant)`, [why], { actions: [REFORM(actor)] });
 }
-OPS.reform = async ({ actorUuid, point, sceneId = null }) => {
+OPS.reform = async ({ actorUuid, point, sceneId = null, levelId = null, tokenUuid = null, from = null }) => {
     const actor = actorFrom(actorUuid), f = actor?.getFlag(MODULE_ID, "undyingRemnant");
     if (!f?.scattered) return refuse("Undying Remnant: you aren't scattered.");
     // (round 25) outside any running encounter there is no next turn to wait for: the reform is open (a missed encounter end too)
     if (!f.scattered.ready && inRunningCombat(actor)) return refuse("Undying Remnant: you reform at the start of your next turn.");
-    const at = f.scattered.at, t = f.scattered.token ? fromUuidSync(f.scattered.token) : scatterToken(actor);
-    if (f.scattered.token && t?.actor?.uuid !== actor.uuid) return refuse("Undying Remnant: the token that scattered is gone. The GM puts it back by hand.");
+    // no token on record: only the GM's own pick counts, never a guess
+    const byGM = !from || !!game.users?.get?.(from)?.isGM, known = f.scattered.token ?? (byGM ? tokenUuid : null);
+    if (!known) return refuse("Undying Remnant: it isn't clear which token scattered. The GM selects the token to bring back, then presses Reform.");
+    const at = f.scattered.at, t = fromUuidSync(known), level = f.scattered.level ?? null;
+    if ( t?.actor?.uuid !== actor.uuid) return refuse("Undying Remnant: the token that scattered is gone. The GM puts it back by hand.");
     if (t && sceneId && t.parent?.id !== sceneId) return refuse(`Undying Remnant: it scattered on ${t.parent?.name ?? "another scene"}. Open that scene and click a square there.`);
+    if (level && t && ((levelId && levelId !== level) || (t.level && t.level !== level))) return refuse("Undying Remnant: it scattered on another level of this scene. Reform on that level (the GM moves its token back if it was moved).");
     if (!point || !t) return refuse("Undying Remnant: click a square on the scene (your token must be on it).");
     const s = sq(t);
     if (at && M.tokenDistance({ x: at.x, y: at.y, w: s.w, h: s.h }, { x: point.x, y: point.y, w: s.w, h: s.h }) > 30) return refuse("Undying Remnant: that square is more than 30 feet from where you scattered.");
     // (round 35) an open space on the map, like any placement (no stacking; the text never says who is there)
     const scene = t.parent ?? canvas.scene, z = f.scattered.z ?? t.elevation ?? 0;
-    { const no = placementProblem({ scene, spot: { x: point.x, y: point.y, w: s.w, h: s.h, z }, ignore: [t.id], sight: false, effect: false }); if (no) return refuse(`Undying Remnant: ${no}`); }
+    { const no = placementProblem({ scene, spot: { x: point.x, y: point.y, w: s.w, h: s.h, z }, level: level ?? t.level ?? null, ignore: [t.id], sight: false, effect: false }); if (no) return refuse(`Undying Remnant: ${no}`); }
     const g = scene.grid.size;
     await placeAt(t, point.x * g, point.y * g, z);
     await t.update({ hidden: f.scattered.hidden ?? false }, quietOpts());   // one the GM had hidden stays hidden

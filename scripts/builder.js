@@ -2,7 +2,7 @@ import { syncElements } from "./stand-elements.js";
 // Stand builder: a guided form that asks every question a stand needs (type, name, size, key attribute, the six
 // stat grades with the type's limits, both unarmed attacks, attribute boosts), then builds or updates the stand's
 // NPC actor and puts the grade effects (initiative, guard, stand DC) on the user.
-import { hasOneBody, leaveOneBody, retireStand, syncOneBody } from "./one-body.js";
+import { hasOneBody, leaveOneBody, retireStand, saveBuild, syncOneBody } from "./one-body.js";
 import { isOneBodyType } from "./one-body-math.js";
 import { standSight } from "./stand-vision.js";
 import { ATTRS, GRADES, MANEUVERS, PRIMARY, STATS, STAT_LABELS, TYPES, defaultBoosts, gradeProblems, colonyAreaWeakness, outOfSightHp, standStats, strikeOverridesApply } from "./stand-math.js";
@@ -248,11 +248,13 @@ export async function applyBuild(user, b, { stand = null, linkStand } = {}) {
     // (Cole 12-23 "the user becomes the stand instead of generating a new one") Suicidal: the numbers go on the character
     if (isOneBodyType(b.type)) {
         b = { ...b, name: user.name, img: user.img };
-        await user.setFlag(MODULE_ID, "build", b);
-        await pickAbility(user, b);
         let stats;
-        try { stats = await syncOneBody(user, b); } catch (e) { console.error(MODULE_ID, "one body", e); ui.notifications.error(e.message); return null; }
-        await retireStand(user, stand);
+        try {
+            await saveBuild(user, b, stand);
+            await pickAbility(user, b);
+            stats = await syncOneBody(user, b);
+            await retireStand(user, stand);
+        } catch (e) { console.error(MODULE_ID, "one body", e); ui.notifications.error(e.message); return null; }
         ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: user }), content: summary(b, stats, user) });
         return user;
     }

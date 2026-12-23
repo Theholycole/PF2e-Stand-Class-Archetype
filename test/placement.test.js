@@ -156,7 +156,8 @@ test("round 35: Long Arm keeps its range (not adjacency) with the same space che
 
 test("round 35: Undying Remnant reforms only into an open space (never named), on the map", async () => {
     const w = world();
-    w.u.flags.undyingRemnant = { until: 0, scattered: { ready: true, at: { x: 5, y: 5 } } };
+    w.u.flags.undyingRemnant = { until: 0, scattered: { ready: true, at: { x: 5, y: 5 }, token: "Token.ut" } };
+    const look = globalThis.fromUuidSync; globalThis.fromUuidSync = (u) => (u === "Token.ut" ? w.ut : look(u));
     w.ut.hidden = true;
     w.put(6, 5, { name: "Guard", hidden: true });
     assert.match((await w.send("reform", { actorUuid: w.u.uuid, point: { x: 6, y: 5 } })).text, /That space isn't open/);

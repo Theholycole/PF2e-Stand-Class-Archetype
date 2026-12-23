@@ -70,6 +70,13 @@ export function pairState(userUuid, stand) {
     return !stand.user ? "loose" : stand.user === userUuid ? "match" : "foreign";
 }
 
+/** Did the server keep everything in `want`? (A flag update merges, so older extra keys may remain.) */
+export function kept(saved, want) {
+    if (want === null || typeof want !== "object") return saved === want || (want === undefined && saved == null);
+    if (Array.isArray(want)) return Array.isArray(saved) && saved.length === want.length && want.every((v, i) => kept(saved[i], v));
+    return !!saved && typeof saved === "object" && Object.entries(want).every(([k, v]) => kept(saved[k], v));
+}
+
 /** A reminder rule read for one body: "your stand" is you, and it's always beside you. */
 export function oneBodyReminder(rule) {
     if (!rule) return rule;
