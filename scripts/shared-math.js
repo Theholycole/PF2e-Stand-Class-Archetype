@@ -26,12 +26,16 @@ const plus = (a, b, by = 1) => ({ value: (a?.value ?? 0) + by * (b?.value ?? 0),
 export const lostBetween = (before, after) => plus(before, after, -1);
 export const addLost = plus;
 
-/** The pool once one body's hit is undone: everything the effect took comes back, then what the other body's own result takes by itself. */
-export function undoHit(pool, lost, other = null) {
-    const back = { ...pool, value: Math.max(0, Math.min(pool.max, pool.value + lost.value)), temp: Math.max(0, pool.temp + lost.temp) };
-    const next = other ? takeFrom(back, other.raw) : back;
-    return { next, lost: lostBetween(back, next) };
+/** What the pool gets back when one body's hit is undone (`raw`, its own result), and what the effect still accounts for: from the pool
+ *  before the effect, only what the other body's own result takes by itself. Undoing damage never takes Hit Points, nor undoing healing gives them. */
+export function undoHit({ before, lost }, raw, other = null) {
+    const still = other ? lostBetween(before, takeFrom(before, other.raw)) : { value: 0, temp: 0 }, all = lostBetween(lost, still);
+    const bound = (n) => (raw < 0 ? Math.min(0, n) : Math.max(0, n)), back = { value: bound(all.value), temp: bound(all.temp) };
+    return { back, lost: lostBetween(lost, back) };
 }
+
+/** The pool after some change, within its bounds. */
+export const within = (pool, change) => ({ max: pool.max, value: Math.max(0, Math.min(pool.max, pool.value + change.value)), temp: Math.max(0, pool.temp + change.temp) });
 
 /** Attack number for a use of the shared penalty: counts start again with each new turn. */
 export function countUp(prev, key, apart = false) {

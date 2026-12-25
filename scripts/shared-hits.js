@@ -2,7 +2,7 @@
 // by the greater amount: the second body only takes what its own result adds. An effect is known by its id: the damage roll's own (stamped
 // when it's rolled, kept through halving, doubling and the chat log), or `effectUse` in applyDamage's arguments, which a card that rolls
 // again for each creature passes: actor.applyDamage({ damage, token, effectUse: "<the same text for every creature this use hits>" }).
-import { addLost, hitIdOf, isNewUse, lostBetween, raceResult, remaining, undoHit } from "./shared-math.js";
+import { addLost, hitIdOf, isNewUse, lostBetween, raceResult, remaining, undoHit, within } from "./shared-math.js";
 import { isOneBody } from "./one-body.js";
 import { reciprocal } from "./stand-pairs-math.js";
 
@@ -11,11 +11,13 @@ export const HIT = "standHit";
 export const MIRROR = `${MODULE_ID}-mirror`;
 export const OPTION = `${MODULE_ID}-hit`;
 const MARK = "stand-hit:";
-// "<user uuid>|<effect id>" → { bodies: { <actor uuid>: { raw, credit, before } }, lost: what the pool really lost to it }, on every client
-const RECORDS = new Map();
+const LOST = `${MODULE_ID}-lost`;
+// Each use of an effect on a pair, on every client: { before: the pool it found, bodies: { <actor uuid>: { raw, credit, before, entry } },
+// lost: what the pool really lost to it }. LATEST by "<user uuid>|<effect id>", USES by the use's own id, which each damage message keeps.
+const LATEST = new Map(), USES = new Map();
 const COVERED = new Set();    // the hits being applied on this client
 const RACES = new Set();      // user uuids whose crossed hits are being set right (the active GM's client)
-const CHANGES = new Map();    // user uuid → its pool's latest changes, in order: { seq, id, lost } (the active GM's client)
+const CHANGES = new Map();    // user uuid → its pool's latest changes, in order: { seq, lost }
 let SEQ = 0;
 const QUEUES = new Map();    // user uuid → the pair's last application on this client
 
@@ -33,23 +35,31 @@ export function sharedPair(actor) {
     return stand.getFlag(MODULE_ID, "outOfSight") ? null : { user, stand };
 }
 const otherBody = (pair, uuid) => (pair.user.uuid === uuid ? pair.stand : pair.user);
-const recordOf = (pair, id) => RECORDS.get(`${pair.user.uuid}|${id}`) ?? { bodies: {}, lost: { value: 0, temp: 0 } };
-const creditOf = (pair, id, uuid) => { const { bodies } = recordOf(pair, id); return isNewUse(bodies, uuid) ? 0 : bodies[otherBody(pair, uuid).uuid]?.raw ?? 0; };
+const keep = (map, key, value) => { map.delete(key); map.set(key, value); if (map.size > 2000) map.delete(map.keys().next().value); };
+/** Still the same two, sharing Hit Points now. */
+const still = (pair) => sharedPair(from(pair.user.uuid))?.stand.uuid === pair.stand.uuid;
+/** The use a hit on this body belongs to: the other body's, or a new one; and what the other body took from it. */
+function useOf(pair, id, uuid) {
+    const latest = LATEST.get(`${pair.user.uuid}|${id}`), other = latest && !isNewUse(latest.bodies, uuid) ? latest.bodies[otherBody(pair, uuid).uuid] : null;
+    return other ? { use: latest.use, credit: other.raw } : { use: foundry.utils.randomID(), credit: 0 };
+}
 
 const markIn = (options) => [...(options ?? [])].find((o) => typeof o === "string" && o.startsWith(MARK))?.slice(MARK.length) ?? null;
 /** The effect a hit comes from: what the caller says, the roll's id, or the id its chat message carries (PF2e turns healing into a number). */
 const effectOf = (args) => (args.effectUse ? String(args.effectUse).replace(/\s+/g, "_") : null) ?? hitIdOf(args.damage, HIT) ?? markIn(args.rollOptions);
 
 /** The client that applies a hit writes the shared total to the other body too, before its next hit (else main.js copies it over). */
-async function copyTo(other, pool) {
+async function copyTo(pair, other, pool) {
+    if (!still(pair)) return;   // linked to another stand, or out of sight, since
     const now = poolOf(other), value = Math.min(pool.value, now.max);
     if (now.value !== value || now.temp !== pool.temp) await other.update({ "system.attributes.hp.value": value, "system.attributes.hp.temp": pool.temp }, { [MIRROR]: true });
 }
 
 /** Another client may still be copying: wait for it, so the next change starts from the shared total. */
-async function settled({ user, stand }) {
+async function settled(pair) {
+    const { user, stand } = pair;
     const same = () => { const a = poolOf(user), b = poolOf(stand); return a.temp === b.temp && (a.value === b.value || Math.min(a.value, b.max) === b.value || Math.min(b.value, a.max) === a.value); };
-    for (let i = 0; i < 40 && !same(); i++) await new Promise((r) => setTimeout(r, 50));
+    for (let i = 0; i < 40 && !same() && still(pair); i++) await new Promise((r) => setTimeout(r, 50));
 }
 
 /** One application at a time for a pair on this client (never waiting more than 5 seconds, for one that itself applies more). */
@@ -91,11 +101,12 @@ const actorProto = (method) => {
 async function applyShared(orig, actor, args, pair, id) {
     const uuid = actor.uuid, other = otherBody(pair, uuid), live = otherBody(pair, other.uuid);
     await settled(pair);
-    const credit = creditOf(pair, id, uuid);
+    if (!still(pair)) return orig.call(actor, args);
+    const { use, credit } = useOf(pair, id, uuid);
     const pool = { ...poolOf(live), temp: Math.max(poolOf(live).temp, poolOf(other).temp) };
     const copy = actor === live && live.getContextualClone ? live.getContextualClone([], []) : actor;
     if (copy !== live) for (const hp of [copy._source?.system?.attributes?.hp, copy.system.attributes.hp]) if (hp) Object.assign(hp, { value: pool.value, temp: pool.temp });
-    const breakdown = [...(args.breakdown ?? [])], hit = { id, raw: 0, credit, before: pool, lost: { value: 0, temp: 0 }, both: !!other.isOwner };
+    const breakdown = [...(args.breakdown ?? [])], hit = { id, use, uuid, raw: 0, credit, before: pool, lost: { value: 0, temp: 0 }, both: !!other.isOwner };
     const own = { calculateHealthDelta: copy.calculateHealthDelta, update: copy.update, createEmbeddedDocuments: copy.createEmbeddedDocuments };
     let written = false;
     // (PF2e works out resistances, shields and hardness first; this is its last step before the Hit Points change.)
@@ -111,7 +122,7 @@ async function applyShared(orig, actor, args, pair, id) {
         if (!Number.isFinite(context?.damageTaken)) return own.update.call(copy, changes, context);
         written = true;
         const result = await own.update.call(copy, changes, { ...context, [OPTION]: hit });
-        if (result && hit.both) await copyTo(other, { value: pool.value - hit.lost.value, temp: pool.temp - hit.lost.temp });
+        if (result && hit.both) await copyTo(pair, other, { value: pool.value - hit.lost.value, temp: pool.temp - hit.lost.temp });
         return result;
     };
     copy.createEmbeddedDocuments = (type, data, operation = {}) => own.createEmbeddedDocuments.call(copy, type, data, { ...operation, [OPTION]: { id } });
@@ -142,13 +153,14 @@ function wrapDamage() {
 }
 
 /** For a module that writes Hit Points itself: what's left of its damage (or negative healing) for this body, and the options for its update.
- *  Null when this body shares with nobody. */
+ *  Null when this body shares with nobody. Read the actor's Hit Points after this, not before: it waits for the shared total. */
 export async function shareHit(actor, raw, effectUse) {
     const pair = sharedPair(actor), id = effectOf({ effectUse });
     if (!pair || !id) return null;
     await settled(pair);
-    const credit = creditOf(pair, id, actor.uuid), delta = remaining(raw, credit), before = poolOf(actor);
-    return { delta, options: { [OPTION]: { id, raw, credit, before, lost: null } } };
+    if (!still(pair)) return null;
+    const { use, credit } = useOf(pair, id, actor.uuid);
+    return { delta: remaining(raw, credit), options: { [OPTION]: { id, use, raw, credit, before: poolOf(actor), lost: null } } };
 }
 
 /** PF2e's undo, for the effect its damage message names: the pool gets back all the effect took, less what the other body's own result takes. */
@@ -158,21 +170,21 @@ function wrapUndo() {
     const orig = proto.undoDamage;
     const wrapped = function (applied) {
         const pair = sharedPair(this), message = pair && game.messages.contents.findLast((m) => m.flags.pf2e?.appliedDamage === applied);
-        const id = markIn(message?.flags.pf2e?.context?.options);
-        if (!id) return orig.call(this, applied);
+        const use = message?.getFlag(MODULE_ID, "use");
+        if (!use) return orig.call(this, applied);
         return inTurn(pair, async () => {
             await settled(pair);
-            const record = recordOf(pair, id);
-            if (!record.bodies[this.uuid]) return orig.call(this, applied);   // from before this client was opened
-            const other = otherBody(pair, this.uuid), both = !!other.isOwner;
-            const { next, lost } = undoHit(poolOf(this), record.lost, record.bodies[other.uuid]);
+            const record = USES.get(use), mine = record?.bodies[this.uuid];
+            if (!mine || !still(pair)) return orig.call(this, applied);   // from before this client was opened, or no longer shared
+            const other = otherBody(pair, this.uuid), both = !!other.isOwner, pool = poolOf(this);
+            const { back, lost: left } = undoHit(record, mine.raw, record.bodies[other.uuid]), next = within(pool, back);
             let writing = null;
             const facade = Object.create(this, {
                 deleteEmbeddedDocuments: { value: (...args) => this.deleteEmbeddedDocuments(...args) },
                 update: { value: (changes, context = {}) => {
                     const key = "system.attributes.hp";
-                    writing = this.update({ ...changes, [`${key}.value`]: next.value, [`${key}.temp`]: next.temp, [`flags.${MODULE_ID}.hit`]: foundry.utils.randomID() }, { ...context, [OPTION]: { id, undo: true, lost, both } })
-                        .then(async (result) => { if (result && both) await copyTo(other, next); return result; });
+                    writing = this.update({ ...changes, [`${key}.value`]: next.value, [`${key}.temp`]: next.temp, [`flags.${MODULE_ID}.hit`]: foundry.utils.randomID() }, { ...context, [OPTION]: { use, undo: true, lost: lostBetween(pool, next), left, both } })
+                        .then(async (result) => { if (result && both) await copyTo(pair, other, next); return result; });
                     return writing;
                 } },
             });
@@ -200,72 +212,79 @@ function onePersistent(item, _data, options) {
 }
 
 /** Two clients applied the same effect to the two bodies at once, neither having seen the other. The active GM's client works out the shared
- *  total, less whatever else has changed the pool since the first of them. */
-async function reconcile(pair, id, first, second) {
-    const key = pair.user.uuid, pool = raceResult(first, second);
-    if (!pool || RACES.has(key)) return;
+ *  total: the pool the first of them found, less every change since. */
+async function reconcile(pair, { before, entry }) {
+    const key = pair.user.uuid;
+    if (RACES.has(key)) return;   // (one under way counts every later change too)
     RACES.add(key);
     try {
         await inTurn(pair, async () => {
             // (Worked out from what happened, not from what either body shows now: both clients' copies may still be landing.)
-            for (let tries = 0, right = false; !right && tries < 8; tries++) {
+            for (let tries = 0; tries < 8; tries++) {
                 await new Promise((r) => setTimeout(r, 200));
-                const now = sharedPair(from(key));
-                if (now?.stand.uuid !== pair.stand.uuid) return;   // linked to another stand since
-                const since = (CHANGES.get(key) ?? []).filter((c) => c.seq > first.seq && c.id !== id).reduce((sum, c) => addLost(sum, c.lost), { value: 0, temp: 0 });
-                const left = lostBetween(pool, since), total = { value: Math.max(0, Math.min(pool.max, left.value)), temp: Math.max(0, left.temp) };
-                right = [now.user, now.stand].every((body) => { const hp = poolOf(body); return hp.value === Math.min(total.value, hp.max) && hp.temp === total.temp; });
-                if (right) break;
-                await copyTo(now.user, total);
-                await copyTo(now.stand, total);
+                if (!still(pair)) return;
+                const since = (CHANGES.get(key) ?? []).filter((c) => c.seq >= entry.seq).reduce((sum, c) => addLost(sum, c.lost), { value: 0, temp: 0 });
+                const total = within(before, lostBetween({ value: 0, temp: 0 }, since));
+                if ([pair.user, pair.stand].map((body) => poolOf(from(body.uuid) ?? body)).every((hp) => hp.value === Math.min(total.value, hp.max) && hp.temp === total.temp)) return;
+                await copyTo(pair, pair.user, total);
+                await copyTo(pair, pair.stand, total);
             }
         });
     } finally { RACES.delete(key); }
 }
 
-/** Every change to a pair's pool, in order, less the copies from one body to the other. */
-function noteChange(actor, changes, options) {
-    const total = options?.[`${MODULE_ID}-hp`], hp = changes?.system?.attributes?.hp;
-    if (total === undefined || !hp || options[MIRROR] || game.user !== game.users.activeGM) return;
-    const pair = sharedPair(actor);
-    if (!pair) return;
-    const temp = options[`${MODULE_ID}-temp`] ?? 0, before = { value: total - temp, temp }, list = CHANGES.get(pair.user.uuid) ?? [];
-    list.push({ seq: ++SEQ, id: options[OPTION]?.id ?? null, lost: lostBetween(before, { value: hp.value ?? before.value, temp: hp.temp ?? temp }) });
-    CHANGES.set(pair.user.uuid, list.slice(-40));
+/** What an update takes from the pool travels with it, less the copies from one body to the other. */
+function measure(actor, changes, options) {
+    const hp = changes?.system?.attributes?.hp;
+    if (!hp || (hp.value === undefined && hp.temp === undefined) || options[MIRROR] || !sharedPair(actor)) return;
+    const now = poolOf(actor);
+    options[LOST] = lostBetween(now, { value: hp.value ?? now.value, temp: hp.temp ?? now.temp });
 }
 
-function recordHit(actor, hit) {
+/** Every change to a pair's pool, in order; and for a hit, what each body took. */
+function noteChange(actor, options) {
+    const hit = options?.[OPTION], lost = hit?.lost ?? options?.[LOST];
+    if ((!hit && !lost) || options[MIRROR]) return;
     const pair = sharedPair(actor);
     if (!pair) return;
-    const key = `${pair.user.uuid}|${hit.id}`, other = otherBody(pair, actor.uuid).uuid;
-    let record = recordOf(pair, hit.id);
-    if (hit.undo) {
-        delete record.bodies[actor.uuid];
-        record.lost = hit.lost;
-    } else {
-        if (isNewUse(record.bodies, actor.uuid)) record = { bodies: {}, lost: { value: 0, temp: 0 } };
-        const first = record.bodies[other], mine = { raw: hit.raw, credit: hit.credit, before: hit.before, seq: SEQ };
+    const entry = { seq: ++SEQ, lost: lost ?? { value: 0, temp: 0 } };
+    CHANGES.set(pair.user.uuid, [...(CHANGES.get(pair.user.uuid) ?? []), entry].slice(-60));
+    if (hit?.undo) {
+        const record = USES.get(hit.use);
+        if (record) { delete record.bodies[actor.uuid]; record.lost = hit.left; }
+    } else if (hit?.use) recordHit(actor, pair, hit, entry);
+}
+
+function recordHit(actor, pair, hit, entry) {
+    const key = `${pair.user.uuid}|${hit.id}`, other = otherBody(pair, actor.uuid).uuid, mine = { raw: hit.raw, credit: hit.credit, before: hit.before, entry };
+    let record = USES.get(hit.use) ?? LATEST.get(key);
+    const first = record?.bodies[other];
+    if (!first || isNewUse(record.bodies, actor.uuid)) record = { use: hit.use, before: hit.before, bodies: { [actor.uuid]: mine }, lost: entry.lost };
+    else {
         record.bodies[actor.uuid] = mine;
-        const crossed = first && raceResult(first, mine);
-        record.lost = crossed ? lostBetween(first.before, crossed) : addLost(record.lost, hit.lost ?? lostBetween(hit.before, poolOf(actor)));
-        if (crossed && game.user === game.users.activeGM) reconcile(pair, hit.id, first, mine).catch((e) => console.error(MODULE_ID, e));
+        const crossed = raceResult(first, mine);
+        // (Neither saw the other: together they took the greater of the two, so the second adds only what the first didn't take.)
+        if (crossed) entry.lost = lostBetween(lostBetween(first.before, crossed), first.entry.lost);
+        record.lost = addLost(record.lost, entry.lost);
+        if (crossed && game.user === game.users.activeGM) reconcile(pair, first).catch((e) => console.error(MODULE_ID, e));
     }
-    RECORDS.delete(key);
-    RECORDS.set(key, record);
-    if (RECORDS.size > 2000) RECORDS.delete(RECORDS.keys().next().value);
+    keep(LATEST, key, record);
+    keep(USES, hit.use, record);
 }
 
-/** A hit that was all counted already has nothing for PF2e to undo, so its message gets the undo here: the other body's may be undone later. */
+/** A damage message keeps which use of the effect it was. A hit that was all counted already has nothing for PF2e to undo, so its message gets the undo here: the other body's may be undone later. */
 function undoable(message) {
-    const data = message.flags?.pf2e, id = data?.context?.type === "damage-taken" && !data.appliedDamage ? markIn(data.context.options) : null;
-    const hit = id ? [...COVERED].find((h) => h.id === id && h.raw && h.credit) : null, actor = hit ? message.speakerActor ?? message.actor : null;
-    if (!actor) return;
+    const data = message.flags?.pf2e, id = markIn(data?.context?.options), hits = id ? [...COVERED].filter((h) => h.id === id && h.raw) : [];
+    const uuid = (message.speakerActor ?? message.actor)?.uuid, hit = hits.find((h) => h.uuid === uuid) ?? (hits.length === 1 ? hits[0] : null);
+    if (!hit) return;
+    message.updateSource({ [`flags.${MODULE_ID}.use`]: hit.use });
+    if (data.appliedDamage || !hit.credit) return;
     const box = document.createElement("div");
     box.innerHTML = message.content;
     const statements = box.querySelector(".damage-taken .statements");
     if (!statements) return;
     (statements.parentElement.querySelector(".iwr") ?? statements).insertAdjacentHTML("afterend", '<button type="button" class="revert-damage" data-action="revertDamage" data-tooltip="PF2E.RevertDamage.ButtonTooltip" data-tooltip-direction="UP"><i class="fa-solid fa-rotate-left"></i></button>');
-    message.updateSource({ content: box.innerHTML, "flags.pf2e.appliedDamage": { uuid: actor.uuid, isHealing: hit.raw < 0, shield: null, persistent: [], updates: [{ path: "system.attributes.hp.value", value: 0 }] } });
+    message.updateSource({ content: box.innerHTML, "flags.pf2e.appliedDamage": { uuid: hit.uuid, isHealing: hit.raw < 0, shield: null, persistent: [], updates: [{ path: "system.attributes.hp.value", value: 0 }] } });
 }
 
 export function registerSharedHits() {
@@ -279,5 +298,6 @@ export function registerSharedHits() {
         if (ids.length === 1 && !markIn(context?.options)) message.updateSource({ "flags.pf2e.context.options": [...(context?.options ?? []), `${MARK}${ids[0]}`] });
     });
     // The effect and both amounts travel with the update, so every client knows what this body took.
-    Hooks.on("updateActor", (actor, changes, options) => { noteChange(actor, changes, options); if (options?.[OPTION]) recordHit(actor, options[OPTION]); });
+    Hooks.on("preUpdateActor", measure);
+    Hooks.on("updateActor", (actor, _changes, options) => noteChange(actor, options));
 }

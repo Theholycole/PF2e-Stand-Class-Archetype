@@ -60,6 +60,7 @@ export function registerActTogether({ standActor, userActor, run, OPS, refuse })
         if (mine) await release(user);
         if (mine && user.getFlag(MODULE_ID, LAST)) return refuse("Act Together couldn't be undone. Try again.");
         if (own) await message.unsetFlag(MODULE_ID, FLAG);
+        if (own && message.getFlag(MODULE_ID, FLAG)) refuse("Act Together is undone, but this card couldn't be cleared. Delete it.");
     });
 
     // one message at a time: a Strike and its activity's card can arrive together
