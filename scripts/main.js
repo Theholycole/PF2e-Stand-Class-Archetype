@@ -25,6 +25,7 @@ import { registerStandAlliance } from "./stand-alliance.js";
 import { registerActionCosts } from "./action-cost.js";
 import { isOneBody, registerOneBody } from "./one-body.js";
 import "./half-healing.js";
+import { registerSharedHits } from "./shared-hits.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -47,6 +48,8 @@ registerStandPassives();
 registerColonyFlank();
 registerStandAlliance();
 registerActionCosts();
+// one effect that catches a stand and its user counts once (scripts/shared-hits.js)
+registerSharedHits();
 // (Cole 12-23) a Suicidal stand is its user: one sheet, one token (scripts/one-body.js)
 registerOneBody({ standOf: linkedStand, runsHere });
 registerStandElements({ standOf, userOf, runsHere });

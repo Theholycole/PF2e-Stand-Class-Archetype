@@ -17,6 +17,10 @@ import * as P from "./placement-math.js";
 import { payDecision } from "./cost-math.js";
 import { reciprocal } from "./stand-pairs-math.js";
 
+import { registerActTogether } from "./act-together.js";
+import { registerSharedAttacks } from "./shared-attacks.js";
+import { stampHit } from "./shared-hits.js";
+
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
 const EFFECTS = `${MODULE_ID}.stand-effects`;
@@ -102,7 +106,8 @@ const partsOf = (roll) => roll.instances.map((i) => ({ total: i.total, type: i.t
 // (12-19, Astra round 12) area damage (bursts, emanations, cones, lines) carries PF2e's area options, so area weakness and area
 // exceptions (Worn Stand, Colony) apply
 const AREA_OPTIONS = ["area-damage", "area-effect"];
-async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield = null, area = false } = {}) {
+let HITS = 0;
+async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield = null, area = false, hit = null } = {}) {
     if (!t?.actor || mult <= 0) return 0;
     // one instance per damage type: halving and IWR (weaknesses above all) apply to the total once, as for one PF2e damage roll
     const merged = [];
@@ -122,6 +127,8 @@ async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield =
     }
     if (!bits.length) return 0;
     const roll = await rollDamage(bits.length === 1 ? bits[0] : `{${bits.join(",")}}`);
+    // (one id for every creature the effect hits: a stand and its user take it once)
+    if (hit) stampHit(roll, hit, true);
     await t.actor.applyDamage({ damage: roll, token: t, ...(area ? { rollOptions: new Set(AREA_OPTIONS) } : {}) });
     return total;
 }
@@ -546,7 +553,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         degrees.set(t, d);
     }
     const roll = damage ? await rollDamage(damage) : null;
-    const parts = roll ? partsOf(roll) : [];
+    const parts = roll ? partsOf(roll) : [], hit = `${title}.${Date.now()}.${++HITS}`;
     // (12-19, Astra round 16) when every creature it lands on is GM-hidden, even a whispered roll's header would tell players something
     // went off: the GM gets the roll as a plain GM-only card instead
     const allHidden = tokens.length && tokens.every((t) => t?.hidden);
@@ -563,7 +570,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         const shield = resist?.[t.id] ? { left: resist[t.id] } : null;
         // (12-19, Astra round 13) a token's extra parts (overlapping bursts) join the one damage roll: one save multiplier, IWR once
         const own = extra?.[t.id]?.length ? [...parts, ...extra[t.id]] : parts;
-        const dealt = own.length ? await applyParts(t, own, mult, { persistent: o.persistent ?? (save ? degree <= 1 : true), shield, area }) : 0;
+        const dealt = own.length ? await applyParts(t, own, mult, { persistent: o.persistent ?? (save ? degree <= 1 : true), shield, area, hit }) : 0;
         if (shield) {
             const used = resist[t.id] - shield.left;
             resist[t.id] = shield.left;
@@ -2377,7 +2384,7 @@ for (const hook of ["createItem", "deleteItem"])
 
 /** Forceful counts the attacks you and your stand make this turn together, like the multiple attack penalty. */
 const turnKey = () => (game.combat?.started ? `${game.combat.id}.${game.combat.round}.${game.combat.turn}` : null);
-async function countAttack(actor) {
+async function countAttack(actor, { forceful = true } = {}) {
     const user = actor?.type === "character" ? actor : userActor(actor);
     const stand = standActor(user);
     if (!user || !stand || (user.id !== actor.id && stand.id !== actor.id)) return null;
@@ -2386,12 +2393,27 @@ async function countAttack(actor) {
     let count = null;
     if (key0) {
         const prev0 = user.getFlag(MODULE_ID, "mapCount");
-        count = (prev0?.key === key0 ? prev0.n : 0) + 1;
-        await user.setFlag(MODULE_ID, "mapCount", { key: key0, n: count });
+        const was = prev0?.key === key0 ? prev0 : { n: 0, away: 0 }, own = stand.id === actor.id && countsAlone(user, stand);
+        count = (own ? was.away ?? 0 : was.n) + 1;
+        await user.setFlag(MODULE_ID, "mapCount", { key: key0, n: own ? was.n : count, away: own ? count : was.away ?? 0 });
     }
-    await countForceful(stand);
+    if (forceful) await countForceful(stand);
     return count;
 }
+/** An Autonomous stand (Set Program, 7th) out of its user's sight keeps its own multiple attack penalty. */
+const countsAlone = (user, stand) => !!stand?.getFlag(MODULE_ID, "outOfSight") && user.level >= 7 && user.itemTypes.feat.some((i) => i.system.slug === "set-program");
+/** The attacks this pair has made on its own turn, for the shared penalty; null at any other time. */
+function attacksMade(actor) {
+    const user = actor?.type === "character" ? actor : userActor(actor), stand = resolvedStand(user);
+    const key = turnKey(), acting = game.combat?.combatant?.actor?.id;
+    if (!key || !stand || stand.id === user.id || ![user.id, stand.id].includes(acting) || ![user.id, stand.id].includes(actor.id)) return null;
+    const count = user.getFlag(MODULE_ID, "mapCount");
+    if (count?.key !== key) return null;
+    const n = actor.id === stand.id && countsAlone(user, stand) ? count.away ?? 0 : count.n;
+    return n ? { n, user: user.name, stand: stand.name } : null;
+}
+registerSharedAttacks({ attacksMade });
+registerActTogether({ standActor: (user) => { const s = resolvedStand(user); return s?.id === user?.id ? null : s; }, userActor, run, OPS, refuse });
 async function countForceful(stand) {
     const effect = powerEffectOf(stand);
     if (!effect?.system.rules.some((r) => r.option === "stand-forceful-second")) return;
@@ -2739,9 +2761,11 @@ Hooks.on("updateActor", (actor, changes, options) => {
 Hooks.on("createChatMessage", (message) => {
     if (!isGM()) return;
     const ctx = message.flags.pf2e?.context;
-    if (!["attack-roll", "spell-attack-roll"].includes(ctx?.type)) return;
+    // (a Grapple or Trip counts toward the penalty, not toward Forceful; a rerolled attack is still the same attack)
+    const attack = ["attack-roll", "spell-attack-roll"].includes(ctx?.type);
+    if (ctx?.isReroll || !(attack || (ctx?.type === "skill-check" && Number.isInteger(ctx.mapIncreases)))) return;
     const actor = message.actor ?? message.token?.actor;
-    if (actor) countAttack(actor).catch((e) => console.error(MODULE_ID, e));
+    if (actor) countAttack(actor, { forceful: attack }).catch((e) => console.error(MODULE_ID, e));
 });
 
 // Retaliation (Ice Armor, Devouring Flesh) and Loop's bomb read attack and damage messages.

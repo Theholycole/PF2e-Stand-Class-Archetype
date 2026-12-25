@@ -145,6 +145,12 @@ When one of a character's Stand reactions or free actions could trigger, its own
 - **Settings:** *Reaction and free action reminders* (world: player characters, player characters and NPCs, or off; NPC cards go to the GM) and *Show me reaction reminders* (each player can hide the cards on their own computer).
 - The active GM's client sends the cards, so a GM must be logged in.
 
+### Two bodies, one effect (0.9.0)
+- **One effect counts once:** when the same damage or healing roll reaches a stand and its user, their shared Hit Points change once, by the greater amount. It works from PF2e's own damage buttons and from other modules' cards. Persistent damage from one effect stays on one of them. A separate roll is a separate effect.
+- **Shared attack penalty:** in an encounter, the module counts both bodies' attacks each turn, Grapples and Trips included. Roll with too low a penalty and it asks which to use.
+- **Act Together:** its chat card asks who takes how many actions, then counts them. Strikes and action cards tick by themselves; tick or clear the rest by hand. It's once per round in an encounter.
+- The attack count and the Act Together card need a GM logged in.
+
 ### What the GM runs by hand
 
 Foundry doesn't automate these; the ability text says what to do:
