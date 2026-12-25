@@ -147,7 +147,7 @@ When one of a character's Stand reactions or free actions could trigger, its own
 
 ### Two bodies, one effect (0.9.0)
 - **One effect counts once:** when the same damage or healing roll reaches a stand and its user, their shared Hit Points change once, by the greater amount. Temporary Hit Points are shared too. It works from PF2e's own damage and healing buttons. Persistent damage from one effect stays on one of them. A separate roll is a separate effect.
-- **For other modules:** a card that makes a new roll, or a plain number, for each creature passes `effectUse` to `applyDamage`: the same text for every creature that use of the effect hits, different for each use and for each separate part of it.
+- **For other modules:** a card that makes a new roll, or a plain number, for each creature passes `effectUse` to `applyDamage`: the same text for every creature that use of the effect hits, different for each use and for each separate part of it. A card that writes Hit Points itself asks the module's `api.shareHit(actor, damage, effectUse)` how much is left and passes its `options` to the update.
 - **Shared attack penalty:** in an encounter, the module counts both bodies' attacks each turn, Grapples and Trips included. Roll with too low a penalty and it asks which to use.
 - **Act Together:** its chat card asks who takes how many actions, then counts them. Strikes and action cards tick by themselves; tick or clear the rest by hand. It's once per round in an encounter, even if its card is deleted. Undo gives it back.
 - The attack count and the Act Together card need a GM logged in.

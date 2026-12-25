@@ -25,7 +25,7 @@ import { registerStandAlliance } from "./stand-alliance.js";
 import { registerActionCosts } from "./action-cost.js";
 import { isOneBody, registerOneBody } from "./one-body.js";
 import "./half-healing.js";
-import { registerSharedHits } from "./shared-hits.js";
+import { MIRROR, OPTION, registerSharedHits, shareHit } from "./shared-hits.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -109,7 +109,7 @@ Hooks.once("ready", () => {
         if (data?.type === "rewind") rewindFromSocket(data.data).catch((e) => console.error(MODULE_ID, e));
         if (data?.type === "auto") Promise.resolve(autoFromSocket(data)).catch((e) => console.error(MODULE_ID, e));
     });
-    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, regrant, repairGrants, syncStandDC, syncStandRunes, linkStand, standOf, userOf, toggleStand: requestToggle, createStand, buildStand,
+    game.modules.get(MODULE_ID).api = { refreshItems: refreshAll, regrant, repairGrants, syncStandDC, syncStandRunes, linkStand, standOf, userOf, shareHit, toggleStand: requestToggle, createStand, buildStand,
         // (0.5.1) rewind({ kind: "round" | "turn" | "undo" | "lastMove", actorUuid, force }): force skips the use limits and costs (GM macro use)
         rewind: requestRewind,
         // (0.5.2) automation operations, e.g. automation("zone", { actorUuid, slug: "aging" }) (see scripts/automation.js)
@@ -398,7 +398,7 @@ function button(label, onClick) {
 
 Hooks.on("updateActor", (actor, changes, options, userId) => {
     if (!game.settings.get(MODULE_ID, "sharedHp")) return;
-    // (A hit on one body settles both: its shared total is the pool, temporary Hit Points included.)
+    if (options[OPTION]?.both || options[MIRROR]) return;   // that client writes both bodies itself
     const changed = foundry.utils.getProperty(changes, "system.attributes.hp") ?? {};
     if (changed.value === undefined && changed.temp === undefined) return;
     const other = standOf(actor) ?? userOf(actor);
@@ -414,7 +414,7 @@ Hooks.on("updateActor", (actor, changes, options, userId) => {
     if (!Object.keys(update).length) return;
     // temporary Hit Points that ran out weren't damage
     const quiet = changed.value === undefined && !options.damageTaken ? { [`${MODULE_ID}-notDamage`]: true } : {};
-    other.update(update, quiet);
+    other.update(update, { ...quiet, [MIRROR]: true });
 });
 
 /** (12-19) Relentless Program (automatic stand, 7th): out of the user's sight the stand has its own HP (5 × level), damage to it doesn't

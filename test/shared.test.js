@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hitIdOf, isNewUse, messageCost, penaltyStep, raceResult, remaining, spend, takeFrom, togetherSplits, undoShortfall, validSplit } from "../scripts/shared-math.js";
+import { countUp, hitIdOf, isNewUse, lostBetween, messageCost, penaltyStep, raceResult, remaining, spend, takeFrom, togetherSplits, undoHit, validSplit } from "../scripts/shared-math.js";
 
 test("one effect on both bodies counts once, the greater amount", () => {
     assert.equal(remaining(12, 10), 2);
@@ -27,11 +27,25 @@ test("temporary Hit Points go first, whichever body is hit first", () => {
     assert.deepEqual(takeFrom(takeFrom({ value: 50, temp: 10, max: 50 }, 5), remaining(10, 5)), { value: 50, temp: 0, max: 50 });
     assert.deepEqual(takeFrom({ value: 40, temp: 3, max: 50 }, -20), { value: 50, temp: 3, max: 50 });
 });
-test("undoing one hit leaves what the other body's own result does", () => {
-    // stand 10, then user 20 (10 more): undoing the stand's leaves the user's 20
-    assert.equal(undoShortfall({ raw: 10, applied: 10 }, { raw: 20, applied: 10 }), 10);
-    assert.equal(undoShortfall({ raw: 20, applied: 20 }, { raw: 10, applied: 0 }), 10);
-    assert.equal(undoShortfall({ raw: 10, applied: 10 }, undefined), 0);
+test("undoing both hits gives everything back, in either order", () => {
+    const start = { value: 50, temp: 4, max: 50 }, run = (raws, undo) => {
+        const bodies = { a: { raw: raws[0] }, b: { raw: raws[1] } };
+        let pool = takeFrom(takeFrom(start, raws[0]), remaining(raws[1], raws[0])), lost = lostBetween(start, pool);
+        const seen = [pool.value + pool.temp];
+        for (const who of undo) { const other = bodies[who === "a" ? "b" : "a"]; ({ next: pool, lost } = undoHit(pool, lost, other)); delete bodies[who]; seen.push(pool.value + pool.temp); }
+        return seen;
+    };
+    assert.deepEqual(run([10, 20], ["a", "b"]), [34, 34, 54]);
+    assert.deepEqual(run([10, 20], ["b", "a"]), [34, 44, 54]);
+    assert.deepEqual(run([20, 10], ["a", "b"]), [34, 44, 54]);
+    assert.deepEqual(run([20, 10], ["b", "a"]), [34, 34, 54]);
+    assert.deepEqual(run([80, 60], ["a", "b"]), [0, 0, 54]);
+});
+test("attacks this turn: the pair's count, an Autonomous stand's own, a new turn starts again", () => {
+    let c = countUp(undefined, "t1");
+    c = countUp(c, "t1"); assert.deepEqual(c, { key: "t1", n: 2, away: 0 });
+    c = countUp(c, "t1", true); assert.deepEqual(c, { key: "t1", n: 2, away: 1 });
+    assert.deepEqual(countUp(c, "t2"), { key: "t2", n: 1, away: 0 });
 });
 test("two clients hitting both bodies at once end at the greater hit", () => {
     const before = { value: 60, temp: 0, max: 60 };

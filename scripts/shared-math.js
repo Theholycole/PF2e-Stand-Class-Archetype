@@ -22,8 +22,22 @@ export function takeFrom({ value, temp = 0, max }, delta) {
     return { value: Math.max(0, Math.min(max, value - (delta - soaked))), temp: temp - soaked, max };
 }
 
-/** What the other body's own result still has to take once this body's hit is undone. */
-export const undoShortfall = (undone, other) => (undone && other && Math.sign(undone.raw) === Math.sign(other.raw) ? other.raw - other.applied : 0);
+const plus = (a, b, by = 1) => ({ value: (a?.value ?? 0) + by * (b?.value ?? 0), temp: (a?.temp ?? 0) + by * (b?.temp ?? 0) });
+export const lostBetween = (before, after) => plus(before, after, -1);
+export const addLost = plus;
+
+/** The pool once one body's hit is undone: everything the effect took comes back, then what the other body's own result takes by itself. */
+export function undoHit(pool, lost, other = null) {
+    const back = { ...pool, value: Math.max(0, Math.min(pool.max, pool.value + lost.value)), temp: Math.max(0, pool.temp + lost.temp) };
+    const next = other ? takeFrom(back, other.raw) : back;
+    return { next, lost: lostBetween(back, next) };
+}
+
+/** Attack number for a use of the shared penalty: counts start again with each new turn. */
+export function countUp(prev, key, apart = false) {
+    const was = prev?.key === key ? prev : { n: 0, away: 0 };
+    return { key, n: was.n + (apart ? 0 : 1), away: (was.away ?? 0) + (apart ? 1 : 0) };
+}
 
 /** The shared total when both bodies were hit at once and neither hit knew of the other, else null. */
 export function raceResult(first, second) {

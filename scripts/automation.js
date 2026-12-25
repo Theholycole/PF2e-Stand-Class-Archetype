@@ -20,6 +20,7 @@ import { reciprocal } from "./stand-pairs-math.js";
 import { registerActTogether } from "./act-together.js";
 import { registerSharedAttacks } from "./shared-attacks.js";
 import { stampHit } from "./shared-hits.js";
+import { countUp } from "./shared-math.js";
 
 const MODULE_ID = "pf2e-stand-class-archetype";
 const SOCKET = `module.${MODULE_ID}`;
@@ -2387,29 +2388,37 @@ for (const hook of ["createItem", "deleteItem"])
 
 /** Forceful counts the attacks you and your stand make this turn together, like the multiple attack penalty. */
 const turnKey = () => (game.combat?.started ? `${game.combat.id}.${game.combat.round}.${game.combat.turn}` : null);
-async function countAttack(actor, { forceful = true } = {}) {
+/** The turn the shared penalty counts for: the encounter this pair is in, its round and who is acting (moving in the order changes nothing). */
+const combatOf = (user, stand) => [game.combat, ...(game.combats ?? [])].find((c) => c?.started && [...(c.combatants ?? [])].some((x) => [user.id, stand.id].includes(x.actor?.id))) ?? null;
+const mapKey = (c) => (c ? `${c.id}.${c.round}.${c.combatant?.id ?? c.turn}` : null);
+const attackQueues = new Map();
+function countAttack(actor, { forceful = true } = {}) {
     const user = actor?.type === "character" ? actor : userActor(actor);
     const stand = standActor(user);
-    if (!user || !stand || (user.id !== actor.id && stand.id !== actor.id)) return null;
+    if (!user || !stand || (user.id !== actor.id && stand.id !== actor.id)) return Promise.resolve(null);
     // (12-19, Astra P5) the shared count, Forceful or not: returns this attack's number this turn (null outside an encounter)
-    const key0 = turnKey();
-    let count = null;
-    if (key0) {
-        const prev0 = user.getFlag(MODULE_ID, "mapCount");
-        const was = prev0?.key === key0 ? prev0 : { n: 0, away: 0 }, own = stand.id === actor.id && countsAlone(user, stand);
-        count = (own ? was.away ?? 0 : was.n) + 1;
-        await user.setFlag(MODULE_ID, "mapCount", { key: key0, n: own ? was.n : count, away: own ? count : was.away ?? 0 });
-    }
-    if (forceful) await countForceful(stand);
-    return count;
+    // (the turn is the one it was made in; one at a time, so two attacks at once count as two)
+    const key = mapKey(combatOf(user, stand)), apart = stand.id === actor.id && countsAlone(user, stand);
+    const next = (attackQueues.get(user.id) ?? Promise.resolve()).then(async () => {
+        let count = null;
+        if (key) {
+            const now = countUp(user.getFlag(MODULE_ID, "mapCount"), key, apart);
+            await user.setFlag(MODULE_ID, "mapCount", now);
+            count = apart ? now.away : now.n;
+        }
+        if (forceful) await countForceful(stand);
+        return count;
+    });
+    attackQueues.set(user.id, next.catch(() => null));
+    return next;
 }
 /** An Autonomous stand (Set Program, 7th) out of its user's sight keeps its own multiple attack penalty. */
 const countsAlone = (user, stand) => !!stand?.getFlag(MODULE_ID, "outOfSight") && user.level >= 7 && user.itemTypes.feat.some((i) => i.system.slug === "set-program");
 /** The attacks this pair has made on its own turn, for the shared penalty; null at any other time. */
 function attacksMade(actor) {
     const user = actor?.type === "character" ? actor : userActor(actor), stand = resolvedStand(user);
-    const key = turnKey(), acting = game.combat?.combatant?.actor?.id;
-    if (!key || !stand || stand.id === user.id || ![user.id, stand.id].includes(acting) || ![user.id, stand.id].includes(actor.id)) return null;
+    const combat = user && stand ? combatOf(user, stand) : null, key = mapKey(combat), acting = combat?.combatant?.actor?.id;
+    if (!key || stand.id === user.id || ![user.id, stand.id].includes(acting) || ![user.id, stand.id].includes(actor.id)) return null;
     const count = user.getFlag(MODULE_ID, "mapCount");
     if (count?.key !== key) return null;
     const n = actor.id === stand.id && countsAlone(user, stand) ? count.away ?? 0 : count.n;

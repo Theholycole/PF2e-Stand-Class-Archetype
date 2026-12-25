@@ -55,9 +55,11 @@ export function registerActTogether({ standActor, userActor, run, OPS, refuse })
         const message = game.messages.get(messageId), user = message && cardUser(message);
         if (!user || !allowed(user, from)) return;
         const last = used(user), own = message.getFlag(MODULE_ID, FLAG);
+        const mine = own ? user.getFlag(MODULE_ID, LAST)?.messageId === messageId : last?.gone;
+        // the round's use first: if that stays, so does the card with its Undo
+        if (mine) await release(user);
+        if (mine && user.getFlag(MODULE_ID, LAST)) return refuse("Act Together couldn't be undone. Try again.");
         if (own) await message.unsetFlag(MODULE_ID, FLAG);
-        if (message.getFlag(MODULE_ID, FLAG)) return refuse("Act Together couldn't be undone. Try again.");
-        if (own ? user.getFlag(MODULE_ID, LAST)?.messageId === messageId : last?.gone) await release(user);
     });
 
     // one message at a time: a Strike and its activity's card can arrive together
@@ -78,11 +80,12 @@ export function registerActTogether({ standActor, userActor, run, OPS, refuse })
         await message.setFlag(MODULE_ID, FLAG, { ...state, done: spend(state, who, cost.n), activity: { ...state.activity, ...(cost.activity ? { [who]: true } : {}) } });
     }
 
+    const refresh = (actor) => { for (const m of game.messages.contents.slice(-60)) if (m.actor?.id === actor.id && cardUser(m)) ui.chat?.updateMessage?.(m); };
     Hooks.on("updateActor", (actor, changes) => {
         const flags = changes?.flags?.[MODULE_ID];
-        if (!flags || !(LAST in flags || `-=${LAST}` in flags)) return;
-        for (const m of game.messages.contents.slice(-60)) if (m.actor?.id === actor.id && cardUser(m)) ui.chat?.updateMessage?.(m);
+        if (flags && (LAST in flags || `-=${LAST}` in flags)) refresh(actor);
     });
+    Hooks.on("deleteChatMessage", (message) => { const user = message.getFlag(MODULE_ID, FLAG) ? cardUser(message) : null; if (user) refresh(user); });
 
     Hooks.on("renderChatMessageHTML", (message, html) => {
         const user = cardUser(message), stand = user && standActor(user);
