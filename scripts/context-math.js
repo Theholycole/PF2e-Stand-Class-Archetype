@@ -2,7 +2,7 @@
 // first, then the parent's Price (collapsed) and links to related actions. Display only: built from the flag the build stores, never
 // from or into the description that the cost, roll, condition and trigger parsers read.
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const BOX = "border-left:3px solid #7a1f24;background:rgba(122,31,36,0.07);padding:2px 8px;margin:0 0 6px;font-size:0.95em";
+const BOX = "border:1px solid var(--color-border);border-radius:3px;padding:2px 8px;margin:0 0 6px";
 
 /** HTML for an item's context box, or "" when it has none. Links are @UUID references (enriched by the caller's enricher). */
 export function contextBox(reminder, { open = false } = {}) {

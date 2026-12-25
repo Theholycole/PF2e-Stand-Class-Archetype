@@ -13,11 +13,22 @@ export function hitIdOf(damage, key) {
     return damage.instances?.map((i) => i.options?.[key]).find(Boolean) ?? damage.options?.[key] ?? null;
 }
 
-/** Still the same use of an effect: the same turn in an encounter, else within 10 minutes (a plain number, as healing is: 5 seconds). */
-export function sameUse(record, { turn = null, now, plain = false }) {
-    if (!record) return false;
-    if (plain) return now - record.at <= 5000;
-    return record.turn || turn ? record.turn === turn : now - record.at <= 600000;
+/** This body already took this effect: hitting it again is a new use, and what the other body took from the last one no longer counts. */
+export const isNewUse = (record, uuid) => !!record?.[uuid];
+
+/** Hit Points after `delta` damage (temporary ones first) or healing (negative). */
+export function takeFrom({ value, temp = 0, max }, delta) {
+    const soaked = delta > 0 ? Math.min(temp, delta) : 0;
+    return { value: Math.max(0, Math.min(max, value - (delta - soaked))), temp: temp - soaked, max };
+}
+
+/** What the other body's own result still has to take once this body's hit is undone. */
+export const undoShortfall = (undone, other) => (undone && other && Math.sign(undone.raw) === Math.sign(other.raw) ? other.raw - other.applied : 0);
+
+/** The shared total when both bodies were hit at once and neither hit knew of the other, else null. */
+export function raceResult(first, second) {
+    if (second.credit === first.raw || Math.sign(first.raw) !== Math.sign(second.raw)) return null;
+    return takeFrom(first.before, Math.abs(first.raw) >= Math.abs(second.raw) ? first.raw : second.raw);
 }
 
 /** The penalty step (0, 1 or 2) an attack should have after `made` attacks this turn, when the one picked is lower; else null. */

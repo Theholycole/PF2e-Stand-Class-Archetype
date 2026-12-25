@@ -13,7 +13,7 @@ const ord = (l) => (l === 1 ? "1st" : `${l}th`);
 
 const CSS = `.stand-calc{display:flex;flex-direction:column;gap:6px;font-size:13px}.stand-calc fieldset{margin:0;padding:4px 8px}
 .stand-calc label{display:inline-flex;gap:4px;align-items:center;margin:2px 10px 2px 0}.stand-calc table{width:100%;border-collapse:collapse}
-.stand-calc th,.stand-calc td{padding:2px 4px;border-bottom:1px solid #8883;text-align:left}.stand-calc input[type=number]{width:4.5em}
+.stand-calc th,.stand-calc td{padding:2px 4px;border-bottom:1px solid var(--color-border);text-align:left}.stand-calc input[type=number]{width:4.5em}
 .stand-calc .big{font-size:15px;font-weight:bold}.stand-calc .note{font-size:12px;opacity:.8}.stand-calc .buttons{display:flex;gap:6px}.stand-calc .buttons button{flex:1}`;
 
 function addStyle() {

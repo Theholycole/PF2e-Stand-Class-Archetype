@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hitIdOf, messageCost, penaltyStep, remaining, sameUse, spend, togetherSplits, validSplit } from "../scripts/shared-math.js";
+import { hitIdOf, isNewUse, messageCost, penaltyStep, raceResult, remaining, spend, takeFrom, togetherSplits, undoShortfall, validSplit } from "../scripts/shared-math.js";
 
 test("one effect on both bodies counts once, the greater amount", () => {
     assert.equal(remaining(12, 10), 2);
@@ -16,13 +16,27 @@ test("the effect id is read from the roll's parts, a plain number has none", () 
     assert.equal(hitIdOf(7, "k"), null);
     assert.equal(hitIdOf({ instances: [] }, "k"), null);
 });
-test("a use lasts for the turn, 10 minutes outside an encounter, 5 seconds for a plain number", () => {
-    assert.equal(sameUse({ at: 0, turn: "c.1.0" }, { turn: "c.1.0", now: 9e9 }), true);
-    assert.equal(sameUse({ at: 0, turn: "c.1.0" }, { turn: "c.1.1", now: 1 }), false);
-    assert.equal(sameUse({ at: 0, turn: null }, { now: 599999 }), true);
-    assert.equal(sameUse({ at: 0, turn: null }, { now: 600001 }), false);
-    assert.equal(sameUse({ at: 0, turn: "c.1.0" }, { turn: "c.1.0", now: 6000, plain: true }), false);
-    assert.equal(sameUse(undefined, { now: 0 }), false);
+test("a body hit again by the same effect starts a new use", () => {
+    assert.equal(isNewUse(undefined, "a"), false);
+    assert.equal(isNewUse({ b: { raw: 5 } }, "a"), false);
+    assert.equal(isNewUse({ a: { raw: 5 }, b: { raw: 5 } }, "a"), true);
+});
+test("temporary Hit Points go first, whichever body is hit first", () => {
+    const pool = { value: 50, temp: 5, max: 50 };
+    assert.deepEqual(takeFrom(pool, 10), { value: 45, temp: 0, max: 50 });
+    assert.deepEqual(takeFrom(takeFrom({ value: 50, temp: 10, max: 50 }, 5), remaining(10, 5)), { value: 50, temp: 0, max: 50 });
+    assert.deepEqual(takeFrom({ value: 40, temp: 3, max: 50 }, -20), { value: 50, temp: 3, max: 50 });
+});
+test("undoing one hit leaves what the other body's own result does", () => {
+    // stand 10, then user 20 (10 more): undoing the stand's leaves the user's 20
+    assert.equal(undoShortfall({ raw: 10, applied: 10 }, { raw: 20, applied: 10 }), 10);
+    assert.equal(undoShortfall({ raw: 20, applied: 20 }, { raw: 10, applied: 0 }), 10);
+    assert.equal(undoShortfall({ raw: 10, applied: 10 }, undefined), 0);
+});
+test("two clients hitting both bodies at once end at the greater hit", () => {
+    const before = { value: 60, temp: 0, max: 60 };
+    assert.deepEqual(raceResult({ raw: 10, credit: 0, before }, { raw: 20, credit: 0, before }), { value: 40, temp: 0, max: 60 });
+    assert.equal(raceResult({ raw: 10, credit: 0, before }, { raw: 20, credit: 10, before }), null);
 });
 test("the shared penalty only ever asks to raise the one picked", () => {
     assert.equal(penaltyStep(0, 0), null);

@@ -6,53 +6,70 @@ import { isOneBody } from "./one-body.js";
 const MODULE_ID = "pf2e-stand-class-archetype";
 const FLAG = "together", LAST = "actTogether";
 const isGM = () => game.user === game.users.activeGM;
-const roundOf = () => (game.combat?.started ? `${game.combat.id}.${game.combat.round}` : null);
-const turnOf = () => (game.combat?.started ? `${roundOf()}.${game.combat.turn}` : null);
+// (the encounter the pair is in, and whose turn it is there: moving someone in the initiative order changes neither)
+const combatOf = (user) => [game.combat, ...(game.combats ?? [])].find((c) => c?.started && [...(c.combatants ?? [])].some((x) => x.actor?.id === user.id || x.actor?.getFlag?.(MODULE_ID, "user") === user.uuid)) ?? null;
+const roundOf = (user) => { const c = combatOf(user); return c ? `${c.id}.${c.round}` : null; };
+const turnOf = (user) => { const c = combatOf(user); return c ? `${roundOf(user)}.${c.combatant?.id ?? c.turn}` : null; };
 const slugOf = (item) => item?.system?.slug ?? item?.slug ?? null;
 const cardUser = (message) => (slugOf(message.item) === "act-together" && message.actor?.type === "character" && !isOneBody(message.actor) ? message.actor : null);
 const fullMerge = (user) => user.items.some((i) => slugOf(i) === "full-merge");
 
-/** The card this round's Act Together was chosen on, if it's still there. */
-function current(user) {
-    const last = user.getFlag(MODULE_ID, LAST), round = roundOf();
-    const message = round && last?.key === round ? game.messages.get(last.messageId) : null;
-    return message?.getFlag(MODULE_ID, FLAG) ? message : null;
+/** This round's use: { messageId, message, gone } (gone once its card was deleted: the use still counts), or null. */
+function used(user) {
+    const last = user.getFlag(MODULE_ID, LAST), round = roundOf(user);
+    if (!round || last?.key !== round) return null;
+    const message = game.messages.get(last.messageId);
+    return { messageId: last.messageId, message: message?.getFlag(MODULE_ID, FLAG) ? message : null, gone: !message };
 }
 
 export function registerActTogether({ standActor, userActor, run, OPS, refuse }) {
     const allowed = (user, from) => !from || user.testUserPermission(game.users.get(from), "OWNER");
 
-    OPS.togetherPick = async ({ messageId, you, stand, from }) => {
+    // One change at a time for each character, on the GM's client.
+    const queues = new Map();
+    const inTurn = (id, run) => { const next = (queues.get(id) ?? Promise.resolve()).then(run); queues.set(id, next.catch(() => null)); return next; };
+    const release = (user) => user.unsetFlag(MODULE_ID, LAST);
+
+    OPS.togetherPick = ({ messageId, you, stand, from }) => inTurn(game.messages.get(messageId)?.actor?.id, async () => {
         const message = game.messages.get(messageId), user = message && cardUser(message);
         if (!user || !standActor(user) || !allowed(user, from)) return refuse("Act Together: post it again from the sheet.");
         if (!validSplit(you, stand, fullMerge(user))) return refuse("Act Together can't split the actions that way.");
-        const used = current(user);
-        if (message.getFlag(MODULE_ID, FLAG) || (used && used.id !== messageId)) return refuse("Act Together: already used this round.");
-        await user.setFlag(MODULE_ID, LAST, { key: roundOf(), messageId });
-        await message.setFlag(MODULE_ID, FLAG, { you, stand, done: { you: 0, stand: 0 }, activity: { you: false, stand: false }, turn: turnOf() });
-    };
-    OPS.togetherTick = async ({ messageId, who, n, from }) => {
+        if (message.getFlag(MODULE_ID, FLAG) || (used(user)?.messageId ?? messageId) !== messageId) return refuse("Act Together: already used this round.");
+        const key = roundOf(user), before = user.getFlag(MODULE_ID, LAST) ?? null;
+        // the round's use first, read back, then the card: a card never shows a use that isn't held
+        await user.setFlag(MODULE_ID, LAST, { key, messageId });
+        const held = user.getFlag(MODULE_ID, LAST);
+        if (held?.messageId !== messageId || held.key !== key) return refuse("Act Together couldn't be recorded. Try again.");
+        const giveBack = async () => { if (before) await user.setFlag(MODULE_ID, LAST, before); else await release(user); };
+        try { await message.setFlag(MODULE_ID, FLAG, { you, stand, done: { you: 0, stand: 0 }, activity: { you: false, stand: false }, turn: turnOf(user) }); }
+        catch (e) { console.error(MODULE_ID, e); }
+        if (!message.getFlag(MODULE_ID, FLAG)) { await giveBack(); return refuse("Act Together couldn't be recorded. Try again."); }
+    });
+    OPS.togetherTick = ({ messageId, who, n, from }) => inTurn(game.messages.get(messageId)?.actor?.id, async () => {
         const message = game.messages.get(messageId), user = message && cardUser(message), state = message?.getFlag(MODULE_ID, FLAG);
         if (!state || !user || !allowed(user, from) || !["you", "stand"].includes(who) || ![1, -1].includes(n)) return;
         await message.setFlag(MODULE_ID, `${FLAG}.done`, spend(state, who, n));
-    };
-    OPS.togetherUndo = async ({ messageId, from }) => {
+    });
+    // Undo frees the round's use, from its own card or, once that's gone, from another one.
+    OPS.togetherUndo = ({ messageId, from }) => inTurn(game.messages.get(messageId)?.actor?.id, async () => {
         const message = game.messages.get(messageId), user = message && cardUser(message);
-        if (!user || !allowed(user, from) || !message.getFlag(MODULE_ID, FLAG)) return;
-        await message.unsetFlag(MODULE_ID, FLAG);
-        if (user.getFlag(MODULE_ID, LAST)?.messageId === messageId) await user.unsetFlag(MODULE_ID, LAST);
-    };
+        if (!user || !allowed(user, from)) return;
+        const last = used(user), own = message.getFlag(MODULE_ID, FLAG);
+        if (own) await message.unsetFlag(MODULE_ID, FLAG);
+        if (message.getFlag(MODULE_ID, FLAG)) return refuse("Act Together couldn't be undone. Try again.");
+        if (own ? user.getFlag(MODULE_ID, LAST)?.messageId === messageId : last?.gone) await release(user);
+    });
 
     // one message at a time: a Strike and its activity's card can arrive together
-    let queue = Promise.resolve();
     Hooks.on("createChatMessage", (posted) => {
-        if (!isGM() || !turnOf()) return;
-        queue = queue.then(() => tick(posted)).catch((e) => console.error(MODULE_ID, e));
+        if (!isGM()) return;
+        const actor = posted.actor ?? posted.token?.actor, user = actor?.type === "character" ? actor : userActor(actor);
+        if (user && turnOf(user)) inTurn(user.id, () => tick(posted)).catch((e) => console.error(MODULE_ID, e));
     });
     async function tick(posted) {
         const actor = posted.actor ?? posted.token?.actor, user = actor?.type === "character" ? actor : userActor(actor);
-        const message = user && standActor(user) ? current(user) : null, state = message?.getFlag(MODULE_ID, FLAG);
-        if (!state || message.id === posted.id || state.turn !== turnOf()) return;
+        const message = user && standActor(user) ? used(user)?.message : null, state = message?.getFlag(MODULE_ID, FLAG);
+        if (!state || message.id === posted.id || state.turn !== turnOf(user)) return;
         const who = actor.id === user.id ? "you" : "stand", item = posted.item, context = posted.flags.pf2e?.context;
         if (["act-together", "manifest-stand"].includes(slugOf(item))) return;
         const cost = messageCost({ type: context?.type ?? null, reroll: !!context?.isReroll, itemType: item?.type, text: item?.system?.description?.value ?? "", inActivity: state.activity?.[who],
@@ -92,8 +109,11 @@ export function registerActTogether({ standActor, userActor, run, OPS, refuse })
             }
             if (owner) button("Undo", () => run("togetherUndo", { actorUuid: user.uuid, messageId: message.id }));
         } else if (owner) {
-            const used = current(user);
-            if (used && used.id !== message.id) line("Already used this round.");
+            const last = used(user);
+            if (last && last.messageId !== message.id) {
+                line("Already used this round.");
+                if (last.gone) button("Undo", () => run("togetherUndo", { actorUuid: user.uuid, messageId: message.id }));
+            }
             else {
                 line("Who takes how many actions?");
                 for (const { you, stand: its, cost } of togetherSplits(fullMerge(user)))

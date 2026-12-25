@@ -14,9 +14,22 @@ function penaltyOf(actor, item, step) {
     return step * (item?.system?.traits?.value?.includes("agile") ? -4 : -5);
 }
 
-async function shared(check, context, attacksMade) {
+/** Grapple, Trip and the like: PF2e's skill actions carry the attack trait and a penalty, not a count of attacks. Work it out from both. */
+function skillAttack(check, context) {
+    if (context.type !== "skill-check" || Number.isInteger(context.mapIncreases)) return null;
+    const traits = (context.traits ?? []).map((t) => t?.name ?? t);
+    if (!traits.includes("attack")) return null;
+    const penalty = Math.min(0, ...check.modifiers.filter((m) => m.enabled !== false && isPenalty(m)).map((m) => m.modifier));
+    return penalty === 0 ? 0 : penalty <= -8 ? 2 : 1;
+}
+
+async function shared(check, context, attacksMade, inPair) {
     const actor = context.origin?.actor ?? context.actor;
-    if (context.isReroll || !Number.isInteger(context.mapIncreases) || !actor) return true;
+    if (context.isReroll || !actor) return true;
+    // (noted on the roll, so its chat message counts as an attack too)
+    const skill = inPair(actor) ? skillAttack(check, context) : null;
+    if (skill !== null) context.mapIncreases = skill;
+    if (!Number.isInteger(context.mapIncreases)) return true;
     const made = attacksMade(actor), step = made ? penaltyStep(made.n, context.mapIncreases) : null;
     if (step === null) return true;
     const penalty = penaltyOf(actor, context.origin?.item ?? context.item, step);
@@ -41,13 +54,13 @@ async function shared(check, context, attacksMade) {
 }
 
 /** attacksMade(actor) → { n, user, stand } on the pair's own turn, else null. */
-export function registerSharedAttacks({ attacksMade }) {
+export function registerSharedAttacks({ attacksMade, inPair }) {
     Hooks.once("ready", () => {
         const Check = game.pf2e?.Check;
         if (!Check || Check.roll.__stand) return;
         const orig = Check.roll;
         const wrapped = async function (check, context = {}, ...rest) {
-            if (!(await shared(check, context, attacksMade).catch((e) => { console.error(MODULE_ID, e); return true; }))) return null;
+            if (!(await shared(check, context, attacksMade, inPair).catch((e) => { console.error(MODULE_ID, e); return true; }))) return null;
             return orig.call(this, check, context, ...rest);
         };
         wrapped.__stand = true;

@@ -107,6 +107,8 @@ const partsOf = (roll) => roll.instances.map((i) => ({ total: i.total, type: i.t
 // exceptions (Worn Stand, Colony) apply
 const AREA_OPTIONS = ["area-damage", "area-effect"];
 let HITS = 0;
+/** An id for one use of an effect, shared by every creature it hits. */
+const newHit = (title) => `${title}.${Date.now()}.${++HITS}`;
 async function applyParts(t, parts, mult = 1, { persistent = mult >= 1, shield = null, area = false, hit = null } = {}) {
     if (!t?.actor || mult <= 0) return 0;
     // one instance per damage type: halving and IWR (weaknesses above all) apply to the total once, as for one PF2e damage roll
@@ -524,7 +526,7 @@ async function runTimers(combat, scene, { ended = null, started = null, now = ga
  * null (no save). basic: damage by degree. outcome(degree, t) → { conditions:[[slug, value]], increase:[[slug, by, max]], notes,
  * remove:[slug], mult } for extra rules. Returns the lines for the card.
  */
-async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null, split = true }) {
+async function resolve({ actor, tokens, title, damage = null, save = null, basic = true, outcome = null, mod = 0, traits = [], noSaveMult = 1, perToken = null, resist = null, area = false, extra = null, split = true, hit = newHit(title) }) {
     const dc = standDC(actor);
     // (round 27) a scattered remnant left the map after the effect was aimed (a delayed volley, a held shot, an old save button):
     // it's skipped here, at the moment of resolution, with a GM-only note; ordinary hidden creatures still resolve
@@ -553,7 +555,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         degrees.set(t, d);
     }
     const roll = damage ? await rollDamage(damage) : null;
-    const parts = roll ? partsOf(roll) : [], hit = `${title}.${Date.now()}.${++HITS}`;
+    const parts = roll ? partsOf(roll) : [];
     // (12-19, Astra round 16) when every creature it lands on is GM-hidden, even a whispered roll's header would tell players something
     // went off: the GM gets the roll as a plain GM-only card instead
     const allHidden = tokens.length && tokens.every((t) => t?.hidden);
@@ -610,7 +612,7 @@ async function resolve({ actor, tokens, title, damage = null, save = null, basic
         byToken.set(t, line);
     }
     if (gmRows.length) await card(actor, `${title}: hidden creatures (GM only)`, gmRows, { gmOnly: true });
-    return { lines, roll, dc, degrees, byToken, gmRows };
+    return { lines, roll, dc, degrees, byToken, gmRows, hit };
     } finally { hiddenHere.forEach((id) => HIDDEN_SPEAKERS.delete(id)); }
 }
 
@@ -877,15 +879,15 @@ async function landPending(entry, combat) {
             ({ lines } = await resolve({ actor, tokens: hit, title: "Meteor (surge)", area: true, damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 || (entry.openSky && d <= 1) ? [["prone", 1]] : []), ...(entry.openSky && d <= 1 ? [["dazzled", 1]] : [])], timers: entry.openSky && d <= 1 ? [["dazzled", "start-user"]] : [] }) }));
             if (lv >= 17) lines.push("A second meteor lands too: each creature in it takes half the first's damage again, on the same save (apply it by hand).");
         } else {
-            const n = M.meteorDice(lv, entry.size, entry.openSky);
+            const n = M.meteorDice(lv, entry.size, entry.openSky), meteor = newHit("Meteorite");
             const half = Math.ceil(n / 2), rest = n - half;
-            ({ lines } = await resolve({ actor, tokens: hit, title: "Meteorite", area: true, damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 && entry.openSky ? [["prone", 1]] : [])] }) }));
+            ({ lines } = await resolve({ actor, tokens: hit, title: "Meteorite", hit: meteor, area: true, damage: `{(${half}d6)[bludgeoning],(${rest}d6)[fire]}`, save: "reflex", resist, outcome: (d) => ({ conditions: [...(d <= 1 ? [["frightened", d === 0 ? 2 : 1]] : []), ...(d === 0 && entry.openSky ? [["prone", 1]] : [])] }) }));
             // splash on creatures within 5 ft of the square, allies included (not you: your meteors burn up before you)
             const splash = M.meteorSplash(lv);
             const near = scene.tokens.filter((t) => onMap(t) && !hit.includes(t) && !isUserSide(t, actor) && M.tokenDistance({ x: point.x, y: point.y }, sq(t)) <= 5);
             for (const t of near) {
                 const shield = resist[t.id] ? { left: resist[t.id] } : null;
-                const dealt = await applyParts(t, [{ total: splash, type: "fire" }], 1, { shield, area: true });
+                const dealt = await applyParts(t, [{ total: splash, type: "fire" }], 1, { shield, area: true, hit: meteor });
                 if (shield) resist[t.id] = shield.left;
                 lines.push(`${esc(t.name)}: ${dealt} fire splash${shield && dealt < splash ? ` (Meteor aura resisted ${splash - dealt})` : ""}`);
             }
@@ -1451,7 +1453,7 @@ OPS.ironBlood = async ({ actorUuid, targetIds, surge, messageId }) => {
     if (!list.length) return refuse("Target the creature first.");
     if (surge) { const p = await payOrRefuse(actor, 1, messageId); if (p instanceof Refusal) return p; }
     const formula = surge ? `(${M.ironSurge(lv)})[slashing]` : `{(${M.dice.D(lv)}d6)[slashing]}`;  // (12-17 book) surge table
-    const { lines } = await resolve({
+    const { lines, hit } = await resolve({
         actor, tokens: list, title: "Iron Blood", damage: formula, save: "fortitude",
         outcome: (d) => {
             const o = { conditions: [] };
@@ -1464,7 +1466,7 @@ OPS.ironBlood = async ({ actorUuid, targetIds, surge, messageId }) => {
     for (const t of list) {
         const line = lines.find((l) => l.startsWith(esc(t.name)));
         if (!/failure/.test(line ?? "")) continue;
-        if (/critical failure/.test(line) && !surge) await applyParts(t, [{ persistent: true, formula: "1d6", type: "bleed" }], 1);
+        if (/critical failure/.test(line) && !surge) await applyParts(t, [{ persistent: true, formula: "1d6", type: "bleed" }], 1, { hit });
         const e = effectOn(t.actor, "Effect: Iron Loss");
         const n = Math.min(3, (e?.system.badge?.value ?? 0) + 1);
         await putEffect(t.actor, "Effect: Iron Loss", { badge: n, flags: { origin: actor.uuid, raisedAt: game.time.worldTime } });
@@ -1667,14 +1669,15 @@ async function unfoldNow({ actorUuid, targetIds, index, entry, focused }) {
     if (tk) await owner.setFlag(MODULE_ID, "unfoldTurn", tk);
     const putBack0 = await claimEntry(owner, "seals", index);
     const putBack = async () => { await putBack0(); if (tk) await owner.setFlag(MODULE_ID, "unfoldTurn", prevTurn); };
+    const paper = newHit("Paper Seal");
     let lines, degrees;
     try {
         ({ lines, degrees } = await resolve({
-            actor, tokens: hit, title: focus ? "Paper Seal (focused)" : "Paper Seal", damage: `(${n}d6)[${type}]`, save: "reflex", area: lv >= 5 && !focus,
+            actor, tokens: hit, title: focus ? "Paper Seal (focused)" : "Paper Seal", hit: paper, damage: `(${n}d6)[${type}]`, save: "reflex", area: lv >= 5 && !focus,
             outcome: (d) => (d === 1 ? { conditions: [["frightened", 1]] } : d === 0 ? { conditions: [["frightened", 2]], notes: [`1d6 persistent ${type}`] } : {}),
         }));
     } catch (e) { if (e instanceof SaveIncomplete) { await putBack(); return refuse(`${e.message} The paper stays sealed.`); } throw e; }
-    for (const t of hit) if (degrees.get(t) === 0) await hiddenScope([t], () => applyParts(t, [{ persistent: true, formula: "1d6", type }]));
+    for (const t of hit) if (degrees.get(t) === 0) await hiddenScope([t], () => applyParts(t, [{ persistent: true, formula: "1d6", type }], 1, { hit: paper }));
     return card(actor, `${actor.name} unfolds a sealed paper: ${esc(seal.name)}`, lines.length ? lines : ["The GM resolves it."]);
 }
 
@@ -2412,7 +2415,7 @@ function attacksMade(actor) {
     const n = actor.id === stand.id && countsAlone(user, stand) ? count.away ?? 0 : count.n;
     return n ? { n, user: user.name, stand: stand.name } : null;
 }
-registerSharedAttacks({ attacksMade });
+registerSharedAttacks({ attacksMade, inPair: (actor) => { const user = actor?.type === "character" ? actor : userActor(actor), stand = resolvedStand(user); return !!stand && [user.id, stand.id].includes(actor.id); } });
 registerActTogether({ standActor: (user) => { const s = resolvedStand(user); return s?.id === user?.id ? null : s; }, userActor, run, OPS, refuse });
 async function countForceful(stand) {
     const effect = powerEffectOf(stand);

@@ -398,8 +398,9 @@ function button(label, onClick) {
 
 Hooks.on("updateActor", (actor, changes, options, userId) => {
     if (!game.settings.get(MODULE_ID, "sharedHp")) return;
-    const value = foundry.utils.getProperty(changes, "system.attributes.hp.value");
-    if (value === undefined) return;
+    // (A hit on one body settles both: its shared total is the pool, temporary Hit Points included.)
+    const changed = foundry.utils.getProperty(changes, "system.attributes.hp") ?? {};
+    if (changed.value === undefined && changed.temp === undefined) return;
     const other = standOf(actor) ?? userOf(actor);
     // (12-19, Astra review) only a link that points both ways shares HP: a stale or one-way link never writes to a third actor
     const [u, st] = actor.type === "character" ? [actor, other] : [other, actor];
@@ -407,8 +408,13 @@ Hooks.on("updateActor", (actor, changes, options, userId) => {
     // Relentless Program: an automatic stand out of its user's sight keeps its own Hit Points
     if (st.getFlag(MODULE_ID, "outOfSight")) return;
     if (!runsHere(userId, other)) return;
-    if (!other || other.system.attributes.hp.value === value) return;
-    other.update({ "system.attributes.hp.value": Math.min(value, other.system.attributes.hp.max) });
+    const mine = actor.system.attributes.hp, its = other.system.attributes.hp, update = {};
+    if (changed.value !== undefined && its.value !== changed.value && its.value !== Math.min(changed.value, its.max)) update["system.attributes.hp.value"] = Math.min(changed.value, its.max);
+    if ((changed.temp !== undefined || options.damageTaken) && (its.temp ?? 0) !== (mine.temp ?? 0)) update["system.attributes.hp.temp"] = mine.temp ?? 0;
+    if (!Object.keys(update).length) return;
+    // temporary Hit Points that ran out weren't damage
+    const quiet = changed.value === undefined && !options.damageTaken ? { [`${MODULE_ID}-notDamage`]: true } : {};
+    other.update(update, quiet);
 });
 
 /** (12-19) Relentless Program (automatic stand, 7th): out of the user's sight the stand has its own HP (5 × level), damage to it doesn't

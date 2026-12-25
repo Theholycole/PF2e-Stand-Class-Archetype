@@ -72,7 +72,7 @@ async function enrich(html, user) {
 
 // DialogV2 strips <style> from its content and wraps it in its own <form>, so the CSS goes in the page head once.
 const CSS = `.stand-builder fieldset{margin:0 0 6px;padding:4px 8px}.stand-builder label{display:inline-flex;gap:4px;align-items:center;margin:2px 8px 2px 0}
-.sb-grade select{width:4em}.sb-problems{color:#a00;min-height:1.2em}.sb-boost span{display:inline-block;width:9em}.sb-note{font-size:0.9em;opacity:.8}.stand-builder .sb-desc{max-height:220px;overflow:auto;font-size:0.9em;border-left:3px solid #8884;padding-left:6px;margin-top:4px}.stand-builder .sb-grades{display:grid;grid-template-columns:repeat(3,1fr)}`;
+.sb-grade select{width:4em}.sb-problems{color:var(--color-level-error);min-height:1.2em}.sb-boost span{display:inline-block;width:9em}.sb-note{font-size:0.9em;opacity:.8}.stand-builder .sb-desc{max-height:220px;overflow:auto;font-size:0.9em;margin-top:4px}.stand-builder .sb-grades{display:grid;grid-template-columns:repeat(3,1fr)}`;
 function addStyle() {
     if (document.getElementById("stand-builder-css")) return;
     const el = document.createElement("style");
