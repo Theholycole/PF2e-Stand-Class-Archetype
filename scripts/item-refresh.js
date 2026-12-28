@@ -63,9 +63,11 @@ export async function refreshAll({ actors = game.actors, report = true } = {}) {
             const update = refreshUpdate(item.toObject(), source.toObject(), MODULE_ID, { level: holderLevel(actor) });
             if (update) updates.push(update);
         }
-        if (!updates.length) continue;
-        await actor.updateEmbeddedDocuments("Item", updates, { recursive: false, render: false, [MODULE_ID]: { refresh: true } });
-        done.push({ actor: actor.name, items: updates.map((u) => u.name) });
+        // (12-28) an import running at the same time can replace the actor's items meanwhile: only the ones still there
+        const live = updates.filter((u) => actor.items.has(u._id));
+        if (!live.length) continue;
+        await actor.updateEmbeddedDocuments("Item", live, { recursive: false, render: false, [MODULE_ID]: { refresh: true } });
+        done.push({ actor: actor.name, items: live.map((u) => u.name) });
     }
     // (round 37) every level-based action cost set for its holder's level once the copies are current (the ready pass may have run first)
     for (const actor of actors) { try { await syncActionCosts(actor); } catch (e) { console.error(MODULE_ID, "action cost", actor.name, e); } }

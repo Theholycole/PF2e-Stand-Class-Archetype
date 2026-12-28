@@ -30,13 +30,15 @@ export async function unbakePremade(stand) {
     const baked = stand.itemTypes.melee.filter((i) => BAKED.test(i.system.description?.value ?? ""));
     if (!baked.length) return false;
     const upd = baked.map((i) => {
-        const rolls = foundry.utils.deepClone(i.system.damageRolls);
+        const rolls = foundry.utils.deepClone(i._source.system.damageRolls);
         for (const r of Object.values(rolls)) r.damage = String(r.damage).replace(/^2d/, "1d");
-        return { _id: i.id, "system.bonus.value": i.system.bonus.value - 1, "system.damageRolls": rolls, "system.description.value": (i.system.description.value ?? "").replace(BAKED, "") };
+        return { _id: i.id, "system.bonus.value": i._source.system.bonus.value - 1, "system.damageRolls": rolls, "system.description.value": (i.system.description.value ?? "").replace(BAKED, "") };
     });
     await stand.updateEmbeddedDocuments("Item", upd);
-    if (/^\+1 item bonus: the user's/.test(stand.system.attributes.ac.details ?? ""))
-        await stand.update({ "system.attributes.ac.value": stand.system.attributes.ac.value - 1, "system.attributes.ac.details": "" });
+    // (12-28) the stored AC: the prepared one already has the Stand Runes effect's potency on it when that effect came first
+    const ac = stand._source.system.attributes.ac;
+    if (/^\+1 item bonus: the user's/.test(ac.details ?? ""))
+        await stand.update({ "system.attributes.ac.value": ac.value - 1, "system.attributes.ac.details": "" });
     return true;
 }
 
