@@ -432,7 +432,7 @@ async function powerEffect(stand, stats, primaryId, remoteId = null, b = null) {
     ]);
 }
 
-/** The user's "Stand Grades" effect: initiative from Speed, guard from Durability, stand DC from Precision. */
+/** The user's "Stand Grades" effect: initiative from Speed, guard from Durability, stand DC from Precision A+ (Stand Apex). */
 async function userEffect(user, b, stats) {
     const old = user.items.filter((i) => i.type === "effect" && i.getFlag(MODULE_ID, "grades"));
     if (old.length) await user.deleteEmbeddedDocuments("Item", old.map((i) => i.id), { [MODULE_ID]: { builder: true } });
